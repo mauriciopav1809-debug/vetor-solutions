@@ -1,0 +1,87 @@
+/* Vetor Jogos: interface comum dos três jogos (Prumo, Coral, Abdução). */
+@font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url('./outfit-latin-wght-normal.woff2') format('woff2')}
+
+:root{--ink:#0E1016;--panel:#1A1D26;--bone:#F2EEE6;--mute:#B9B4AA;--line:rgba(242,238,230,.14);--accent:#FFB86B;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#07080B;color:var(--bone);overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;font-family:'Outfit',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.vj-frame{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,62dvh);transform:translateX(-50%);overflow:hidden;background:var(--ink);touch-action:none}
+@supports not (height:1dvh){.vj-frame{width:min(100vw,62vh)}}
+@media (min-width:700px) and (min-height:500px){.vj-frame{top:18px;bottom:18px;width:min(100vw,calc((100dvh - 36px) * .58));border-radius:34px;box-shadow:0 0 0 1px rgba(242,238,230,.09),0 30px 80px rgba(0,0,0,.6)}}
+.vj-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vj-probe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+
+/* placar durante a partida */
+.vj-hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 18px) 20px 0;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.vj-hud.on{opacity:1;transform:none}
+.vj-score{font-size:min(84px,11dvh);line-height:1;font-weight:200;font-variant-numeric:tabular-nums;letter-spacing:.01em;text-shadow:0 2px 24px rgba(8,9,14,.55)}
+.vj-score.pop{animation:vjpop .32s var(--ease)}
+@keyframes vjpop{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+.vj-best{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--bone);opacity:.72;text-shadow:0 1px 12px rgba(8,9,14,.6)}
+.vj-pausebtn{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 14px);width:44px;height:44px;border-radius:22px;display:grid;place-items:center;pointer-events:auto;background:rgba(14,16,22,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.vj-pausebtn svg{width:16px;height:16px}
+.vj-hud:not(.on) .vj-pausebtn{pointer-events:none}
+.vj-hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);text-align:center;font-size:14px;font-weight:500;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .4s;text-shadow:0 1px 14px rgba(8,9,14,.8)}
+.vj-hint.on{opacity:.86;animation:vjbreath 2.4s ease-in-out infinite}
+@keyframes vjbreath{50%{opacity:.45}}
+
+/* telas */
+.vj-scr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 52px) 28px calc(env(safe-area-inset-bottom) + 30px);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .4s var(--ease),transform .6s var(--ease)}
+.vj-scr.on{opacity:1;pointer-events:auto;transform:none}
+.vj-start{cursor:pointer}
+.vj-top{display:flex;flex-direction:column;gap:10px}
+.vj-kicker{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase}
+.vj-scr h1{margin:0;font-size:min(68px,19vw,10dvh);line-height:1;font-weight:200;letter-spacing:.01em}
+.vj-tag{margin:0;max-width:17em;font-size:15px;line-height:1.45;font-weight:400;text-shadow:0 1px 16px rgba(8,9,14,.7)}
+.vj-bottom{display:flex;flex-direction:column;align-items:center;gap:16px}
+.vj-btn{display:block;width:100%;min-height:56px;border-radius:28px;background:var(--bone);color:#14161C;font-size:17px;font-weight:500;letter-spacing:.02em;transition:transform .18s var(--ease),opacity .2s}
+.vj-btn:active{transform:scale(.97)}
+.vj-btn[disabled]{opacity:.5}
+.vj-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;font-size:14px;font-weight:500}
+.vj-links>*{min-height:44px;padding:0 10px;display:inline-flex;align-items:center;color:var(--bone);text-decoration:none;text-shadow:0 1px 12px rgba(8,9,14,.7)}
+.vj-by{font-size:12px;letter-spacing:.06em;color:var(--bone);opacity:.7;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+
+/* fim de jogo e pausa: véu sobre a cena */
+.vj-over,.vj-pause{background:rgba(10,11,16,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.vj-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.vj-label{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.vj-label.rec{color:var(--accent)}
+.vj-final{font-size:min(132px,34vw,20dvh);line-height:1;font-weight:200;font-variant-numeric:tabular-nums}
+.vj-unit{font-size:15px;color:var(--mute)}
+.vj-msg{margin-top:10px;font-size:16px;font-weight:300;max-width:16em;line-height:1.4}
+
+/* folhas: ranking e nome */
+.vj-veil{position:absolute;inset:0;background:rgba(6,7,10,.5);opacity:0;pointer-events:none;transition:opacity .35s}
+.vj-veil.on{opacity:1;pointer-events:auto}
+.vj-sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;display:flex;flex-direction:column;background:var(--panel);border-radius:30px 30px 0 0;padding:26px 22px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);transition:transform .55s var(--ease);box-shadow:0 -20px 60px rgba(0,0,0,.45)}
+.vj-sheet.on{transform:none}
+.vj-sheet h2{margin:0;font-size:30px;font-weight:300;line-height:1.1}
+.vj-sub{margin:6px 0 14px;font-size:13px;color:var(--mute)}
+.vj-list{list-style:none;margin:0 -6px 14px;padding:0 6px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;flex:1;min-height:120px}
+.vj-list li{display:flex;align-items:center;gap:14px;min-height:46px;padding:0 10px;border-bottom:1px solid var(--line);font-size:16px}
+.vj-list li:last-child{border-bottom:0}
+.vj-list .p{width:2.2em;color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+.vj-list li:nth-child(-n+3) .p{color:var(--bone);font-weight:600}
+.vj-list .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.04em}
+.vj-list .s{font-variant-numeric:tabular-nums;font-weight:500}
+.vj-list li.me{color:var(--accent);background:rgba(242,238,230,.05);border-radius:14px;border-bottom-color:transparent}
+.vj-list li.me .p{color:var(--accent)}
+.vj-empty{padding:34px 10px;text-align:center;color:var(--mute);font-size:15px;line-height:1.5}
+.vj-ghost{display:block;width:100%;min-height:52px;border-radius:26px;border:1px solid var(--line);font-size:16px;font-weight:500}
+.vj-name .vj-final{font-size:72px;margin:4px 0 2px}
+.vj-field{display:flex;flex-direction:column;gap:8px;margin:18px 0 14px}
+.vj-field label{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.vj-field input{width:100%;height:56px;border-radius:16px;border:1px solid var(--line);background:rgba(242,238,230,.06);color:var(--bone);font:500 20px 'Outfit',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.vj-field input::placeholder{color:rgba(242,238,230,.4)}
+.vj-note{min-height:18px;margin:8px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+.vj-name .vj-links{margin-top:4px}
+
+@media (max-height:600px){
+  .vj-scr{padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:calc(env(safe-area-inset-bottom) + 16px)}
+  .vj-bottom{gap:8px}
+  .vj-btn{min-height:50px}
+}
+@media (prefers-reduced-motion:reduce){.vj-scr,.vj-sheet,.vj-hud{transition-duration:.01s}.vj-hint.on,.vj-score.pop{animation:none}}

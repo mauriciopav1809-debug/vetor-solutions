@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Abdução · jogo do disco voador | Vetor Solutions</title>
+<meta name="description" content="Pilote um disco voador com um toque por impulso e passe pelos vãos entre os pilares de pedra. Escolha o piloto: ET de Varginha, Chupa-cabra, Saci, Curupira ou Lobisomem. Jogo de navegador com ranking online, feito pela Vetor Solutions.">
+<link rel="canonical" href="https://vetorsolutions.dev.br/jogos/abducao/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vetor Solutions">
+<meta property="og:title" content="Abdução: pilote o disco voador">
+<meta property="og:description" content="Um toque, um impulso. Por quantos vãos o seu disco passa?">
+<meta property="og:url" content="https://vetorsolutions.dev.br/jogos/abducao/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/jogos/abducao/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090D1C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abdução">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="preload" href="../comum/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comum/vj.css">
+<style>
+.vj-start{justify-content:flex-start}.vj-extra.ab-pick{margin-top:auto;margin-bottom:18px;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:default}
+.ab-name{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 12px rgba(8,9,14,.8)}
+.ab-row{display:flex;gap:8px}
+.ab-row button{width:44px;height:44px;border-radius:22px;opacity:.6;box-shadow:0 0 0 1.5px rgba(242,238,230,.2);transition:transform .25s var(--ease),opacity .2s,box-shadow .2s}
+.ab-row button[aria-checked="true"]{opacity:1;transform:scale(1.1);box-shadow:0 0 0 2px var(--accent)}
+.ab-row canvas{display:block;width:44px;height:44px;border-radius:22px}
+</style>
+</head>
+<body>
+<noscript>Este jogo precisa de JavaScript para funcionar.</noscript>
+<script src="../comum/vj.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
