@@ -208,8 +208,8 @@ button {
   text-align: center;
   box-shadow: 0 0 0 var(--red);
   transition:
-    transform 0.14s steps(2),
-    box-shadow 0.14s steps(2);
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .btn svg {
   width: 11px;
@@ -267,7 +267,7 @@ button {
   width: 10px;
   height: 10px;
   fill: currentColor;
-  transition: transform 0.14s steps(2);
+  transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .link:hover svg {
   transform: translate(3px, -3px);
@@ -323,7 +323,7 @@ button {
   width: 0;
   height: 2px;
   background: var(--red);
-  transition: width 0.16s steps(4);
+  transition: width 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .nav a:hover::after,
 .nav a[aria-current='page']::after {
@@ -381,10 +381,10 @@ html.intro .logo--intro .lg-anchors {
   display: block;
 }
 html.intro .logo--intro .lg-cursor {
-  animation: lg-cursor 0.5s steps(8) both;
+  animation: lg-cursor 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 html.intro .logo--intro .lg-px rect {
-  animation: lg-px 0.24s steps(3) both;
+  animation: lg-px 0.24s ease-out both;
   animation-delay: calc(0.42s + var(--i) * 14ms);
 }
 html.intro .logo--intro .lg-px {
@@ -397,11 +397,11 @@ html.intro .logo--intro .lg-anchors {
   animation: lg-anchors 0.75s 1.44s step-end both;
 }
 html.intro .logo--intro .lg-l {
-  animation: lg-letter 0.26s steps(4) both;
+  animation: lg-letter 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: calc(1.56s + var(--n) * 70ms);
 }
 html.intro .logo--intro .lg-sol {
-  animation: lg-letter 0.4s 1.9s steps(9) both;
+  animation: lg-letter 0.45s 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes lg-cursor {
   0% {
@@ -538,7 +538,7 @@ html.intro .logo--intro .lg-sol {
   font-size: clamp(56px, 12vw, 88px);
   line-height: 0.9;
   color: var(--red);
-  transition: transform 0.16s steps(2);
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .service:hover .service__n {
   transform: translate(6px, -6px);
@@ -632,7 +632,7 @@ html.intro .logo--intro .lg-sol {
   aspect-ratio: 4 / 5;
   background: var(--pixel);
   overflow: hidden;
-  transition: transform 0.16s steps(3);
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .work:hover .work__in,
 .work__link:focus-visible .work__in {
@@ -1143,7 +1143,7 @@ html.intro .logo--intro .lg-sol {
   height: 16px;
   flex: none;
   fill: var(--red);
-  transition: transform 0.16s steps(3);
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .faq details[open] .faq__plus {
   transform: rotate(45deg);
@@ -1240,8 +1240,8 @@ html.intro .logo--intro .lg-sol {
   text-decoration: none;
   box-shadow: 0 0 0 var(--red);
   transition:
-    transform 0.14s steps(2),
-    box-shadow 0.14s steps(2);
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
   view-transition-name: fab;
 }
 .fab svg {
@@ -1345,28 +1345,28 @@ html.intro .logo--intro .lg-sol {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.32s steps(4),
-    transform 0.32s steps(4);
-  transition-delay: calc(var(--r, 0) * 70ms);
+    opacity 0.45s ease-out,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--r, 0) * 60ms);
 }
 
 /* ---------- cursor de pixel (só desktop com mouse) ---------- */
 @media (hover: hover) and (pointer: fine) {
   html {
-    cursor: url('/cursor.svg') 0 0, auto;
+    cursor: url('/cursor.png') 0 0, url('/cursor.svg') 0 0, auto;
   }
   a,
   button,
   summary,
   label {
-    cursor: url('/cursor.svg') 0 0, pointer;
+    cursor: url('/cursor.png') 0 0, url('/cursor.svg') 0 0, pointer;
   }
   .btn,
   .fab {
-    cursor: url('/cursor-v.svg') 0 0, pointer;
+    cursor: url('/cursor-v.png') 0 0, url('/cursor-v.svg') 0 0, pointer;
   }
   button:disabled {
-    cursor: url('/cursor.svg') 0 0, not-allowed;
+    cursor: url('/cursor.png') 0 0, url('/cursor.svg') 0 0, not-allowed;
   }
 }
 
@@ -1375,21 +1375,21 @@ html.intro .logo--intro .lg-sol {
   navigation: auto;
 }
 ::view-transition-old(root) {
-  animation: vt-out 0.18s steps(3) both;
+  animation: vt-out 0.16s ease-in both;
 }
 ::view-transition-new(root) {
-  animation: vt-in 0.28s steps(5) both;
+  animation: vt-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes vt-out {
   to {
     opacity: 0;
-    transform: translate(-16px, -16px);
+    transform: translate(-8px, -8px);
   }
 }
 @keyframes vt-in {
   from {
     opacity: 0;
-    transform: translate(16px, 16px);
+    transform: translate(8px, 8px);
   }
 }
 
@@ -1476,4 +1476,18 @@ html.intro .logo--intro .lg-sol {
   width: 100%;
   justify-content: space-between;
   text-align: left;
+}
+
+/* ---------- menu do celular: abre suave ---------- */
+.js .nav--mobile.is-open {
+  animation: menu-in 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.faq details[open] p {
+  animation: menu-in 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
