@@ -36,7 +36,7 @@
 html,body{height:100%}
 body{font-variant-numeric:lining-nums;margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 42%,#faf6ec 0%,#efe8d8 55%,#e2d9c5 100%);background-color:var(--table);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
-.cena-ramo{position:fixed;z-index:0;pointer-events:none;width:min(64vw,760px);height:auto;mix-blend-mode:multiply;opacity:.92}
+.cena-ramo{position:fixed;z-index:0;pointer-events:none;width:min(64vw,60vh,760px);height:auto;mix-blend-mode:multiply;opacity:.92}
 .cr1{top:-3vh;left:-12vw;transform:scaleY(-1)}
 .cr2{bottom:-4vh;right:-12vw;transform:scaleX(-1)}
 .stage{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 16px 26px}
@@ -63,6 +63,8 @@ button{font:inherit;color:inherit}
 .formal .r2{width:44%;bottom:-6%}
 .formal .ramo,.page[aria-label="Informações"] .ramo,.page[aria-label="Calendário"] .ramo{width:64%}
 .page[aria-label="Foto do casal"] .ramo{width:70%}
+.page[aria-label="Informações"] .r1{width:50%;top:-5%}
+@media(max-aspect-ratio:1/1) and (min-width:600px){.cena-ramo{width:min(40vw,40vh)}}
 .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--olive);line-height:1}
 .serif{font-family:"Cormorant Garamond",serif}
 .nomes{font-size:47px;margin:.2em 0}
@@ -100,7 +102,7 @@ button{font:inherit;color:inherit}
 .cont small{display:block;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.08em;color:var(--soft);margin-top:4px}
 .virar{position:absolute;right:0;bottom:0;width:68px;height:68px;border:0;cursor:pointer;background:linear-gradient(135deg,transparent 50%,#e9e2cf 50%,#f8f4e8 72%,#ddd4bd);border-radius:0 0 10px 0;z-index:50;overflow:hidden;padding:0}
 .virar span{position:absolute;left:30px;top:38px;font-size:10px;letter-spacing:.04em;color:var(--olive);transform:rotate(-45deg);white-space:nowrap}
-.voltar{position:absolute;left:4px;bottom:4px;border:0;background:none;color:var(--soft);font-size:13px;cursor:pointer;z-index:50;padding:12px 14px;min-height:44px;min-width:64px}
+.voltar{position:absolute;left:4px;bottom:4px;border:0;background:none;color:var(--soft);font-size:13px;cursor:pointer;z-index:50;padding:12px 14px;background:radial-gradient(closest-side,var(--paper) 55%,transparent);min-height:44px;min-width:64px}
 .pontos{display:flex;gap:7px;opacity:0;transition:opacity .6s .6s}
 .aberto .pontos{opacity:1}
 .pontos i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--olive) 30%,transparent)}
