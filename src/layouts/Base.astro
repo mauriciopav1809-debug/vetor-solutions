@@ -71,7 +71,7 @@ const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: empre
         }
       } catch (e) {}
     </script>
-    {[business, site, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {[business, site, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
