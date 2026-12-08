@@ -78,6 +78,7 @@
         <li><b>Entre um dia e outro</b>, contrate e amplie. Batida a meta, embarque para a próxima cidade.</li>
       </ol>
       <button class="tb-btn tb-primary" id="btnPlay">Jogar</button>
+      <button class="tb-btn" id="btnRankStart">Ranking</button>
       <a class="tb-by" href="/">Vetor Solutions</a>
     </div>
   </section>
@@ -89,6 +90,7 @@
       <p class="tb-tag" id="menuStats"></p>
       <button class="tb-btn tb-primary" id="btnResume">Continuar</button>
       <button class="tb-btn" id="btnSave">Salvar e continuar depois</button>
+      <button class="tb-btn" id="btnRankMenu">Ranking</button>
       <button class="tb-btn" id="btnSound">Som ligado</button>
       <a class="tb-btn" href="/">Voltar ao site da Vetor</a>
       <button class="tb-btn tb-danger" id="btnReset">Recomeçar do zero</button>
@@ -105,6 +107,7 @@
       <button class="tb-btn tb-primary" id="btnDeNext">Abrir o dia 2</button>
       <button class="tb-btn tb-light" id="btnDeShop">Loja</button>
       <button class="tb-btn tb-gobtn" id="btnDeGo" hidden>Embarcar</button>
+      <button class="tb-btn tb-ghost" id="btnRankDay">Ranking</button>
     </div>
   </section>
 
@@ -115,6 +118,20 @@
       <p class="tb-tag" id="arrMod"></p>
       <p class="tb-selos" id="arrSelos"></p>
       <button class="tb-btn tb-primary" id="btnArrive">Abrir o restaurante</button>
+    </div>
+  </section>
+  <section class="tb-modal tb-rank" id="rank" aria-label="Ranking" hidden>
+    <div class="tb-card">
+      <div class="tb-kicker">Ranking</div>
+      <h2>Renome</h2>
+      <p class="tb-tag" id="rkMine"></p>
+      <form class="tb-rkform" id="rkForm" autocomplete="off">
+        <input id="rkName" type="text" maxlength="12" placeholder="Seu apelido" aria-label="Seu apelido no ranking" autocapitalize="characters" spellcheck="false">
+        <button class="tb-buy" type="submit">Salvar</button>
+      </form>
+      <p class="tb-rkstate" id="rkState"></p>
+      <div class="tb-rklist" id="rkList"></div>
+      <button class="tb-btn tb-primary" id="btnRankClose">Voltar</button>
     </div>
   </section>
 </div>

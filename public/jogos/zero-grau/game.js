@@ -60,7 +60,7 @@ function fresh() {
     v: 1, n: 0, day: 1, money: 0, stars: 0, served: 0, combo: 0,
     up: { cook: 0, busser: 0, host: 0, waiter: 0, tables: 0, menu: 0, shoes: 0, tray: 0, sign: 0, lounge: 0 },
     decor: {}, selos: 0, perks: { fama: 0, bagagem: 0, equipe: 0, pe: 0, calma: 0 },
-    total: { served: 0, lost: 0 }, mute: false, started: false,
+    total: { served: 0, lost: 0, stars: 0 }, mute: false, started: false,
   };
 }
 let S = fresh();
@@ -76,6 +76,9 @@ function load() {
     for (const k in d.perks) d.perks[k] = Math.min(Math.floor(num(j.perks && j.perks[k], 0)), PERKS[k].max);
     for (const [id] of DECOR) if (j.decor && j.decor[id]) d.decor[id] = 1;
     if (j.total) { d.total.served = Math.floor(num(j.total.served, 0)); d.total.lost = Math.floor(num(j.total.lost, 0)); }
+    /* renome total (pontuação do ranking): gravações antigas não tinham, então é reconstruído das metas já batidas */
+    let antes = d.stars; for (let i = 0; i < Math.min(d.n, 100000); i++) antes += 150 + 50 * i;
+    d.total.stars = Math.max(Math.floor(num(j.total && j.total.stars, 0)), antes);
     S = d;
   } catch (e) {}
 }
@@ -213,7 +216,7 @@ function serve(t) {
 }
 function clean(t) {
   addMoney(t.money); S.stars += t.stars; S.served++; S.total.served++;
-  D.money += t.money; D.served++; D.stars += t.stars;
+  D.money += t.money; D.served++; D.stars += t.stars; S.total.stars += t.stars;
   float(t.x, t.y - .7, '+' + money$(t.money), '#FFC46B');
   float(t.x, t.y - 1.15, '★'.repeat(t.stars), '#F2EEE6');
   t.money = 0; t.stars = 0; t.state = 'free'; t.bClaim = null; t.pop = 1.25; hudDirty = true;
@@ -363,7 +366,7 @@ function endDay() {
   for (const t of tables) { if (t.state === 'dirty') clean(t); t.state = 'free'; t.cust = null; t.oClaim = t.dClaim = t.bClaim = null; }
   D.bonus = D.served > 0 && D.lost === 0 ? nice(D.money * .2) : 0;
   if (D.bonus) addMoney(D.bonus);
-  phase = 'closed'; S.day++; save(); showDayEnd();
+  phase = 'closed'; S.day++; save(); rankSend(); showDayEnd();
 }
 function stepDay(dt) {
   if (phase === 'open') {
@@ -642,9 +645,10 @@ cv.addEventListener('pointerup', joyEnd); cv.addEventListener('pointercancel', j
 cv.addEventListener('contextmenu', e => e.preventDefault());
 const KEYMAP = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down' };
 window.addEventListener('keydown', e => {
+  if (e.target && e.target.tagName === 'INPUT') return;
   const k = KEYMAP[e.key];
   if (k) { keys[k] = true; e.preventDefault(); audio(); return; }
-  if (e.key === 'Escape') { if (!$('sheet').hidden) closeShop(); else if (!$('menu').hidden) closeMenu(); else if (running()) openMenu(); }
+  if (e.key === 'Escape') { if (!$('rank').hidden) closeRank(); else if (!$('sheet').hidden) closeShop(); else if (!$('menu').hidden) closeMenu(); else if (running()) openMenu(); }
   if ((e.key === 'l' || e.key === 'L') && running()) openShop();
 });
 window.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) keys[k] = false; });
@@ -652,7 +656,7 @@ window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; j
 
 /* ===================== Interface ===================== */
 let hudDirty = true, hintCur = null, hintTxt = '', toastT = 0, tab = 'equipe', resetArm = 0;
-const modalOpen = () => !$('start').hidden || !$('menu').hidden || !$('arrive').hidden || !$('dayEnd').hidden;
+const modalOpen = () => !$('start').hidden || !$('menu').hidden || !$('arrive').hidden || !$('dayEnd').hidden || !$('rank').hidden;
 const running = () => !modalOpen() && $('sheet').hidden && !document.hidden && phase !== 'closed';
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2400); }
 function anyAffordable() {
@@ -764,7 +768,7 @@ function depart() {
   for (const k in S.up) S.up[k] = 0;
   applyCrew();
   S.money = 0; ST = station(S.n); S.money = nice(40 * S.perks.bagagem * scale());
-  resetWorld(); save(); hudDirty = true; lastMoney = -1;
+  resetWorld(); save(); rankSend(); hudDirty = true; lastMoney = -1;
   $('sheet').hidden = true; $('dayEnd').hidden = true;
   $('arrKicker').textContent = (S.n + 1) + 'ª estação da linha';
   $('arrName').textContent = ST.nome;
@@ -792,6 +796,55 @@ $('btnReset').addEventListener('click', () => {
 });
 $('btnPlay').addEventListener('click', () => { audio(); S.started = true; $('start').hidden = true; $('start').classList.remove('on'); last = 0; save(); });
 $('btnArrive').addEventListener('click', () => { $('arrive').hidden = true; last = 0; });
+
+/* ===================== Ranking online ===================== */
+/* Pontuação: renome total (todas as estrelas já ganhas). O servidor guarda apelido, pontos e estação; nada mais. */
+const RANK_URL = 'https://script.google.com/macros/s/AKfycbwHPK74IpZCh7YILu8zVk9ewulZBfnmqOqom_0v--9WjDS3-2bROc6lVITcXm7w1eQSeg/exec';
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const cleanName = v => String(v || '').replace(/[^\p{L}\p{N} ._\-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12).toUpperCase();
+const RK = { rows: null, me: null, state: '', name: cleanName(lsGet('zg_nome')), uid: '', sent: -1 };
+(function () {
+  let u = lsGet('zg_uid') || '';
+  if (!/^[a-z0-9]{12,32}$/.test(u)) {
+    try { u = Array.from(crypto.getRandomValues(new Uint8Array(14)), b => (b % 36).toString(36)).join(''); } catch (e) { u = ''; while (u.length < 14) u += Math.floor(Math.random() * 36).toString(36); }
+    lsSet('zg_uid', u);
+  }
+  RK.uid = u;
+})();
+function rankCall(q) {
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = setTimeout(() => { if (ctl) ctl.abort(); }, 12000);
+  return fetch(RANK_URL + '?' + q + '&id=' + RK.uid + '&_=' + Date.now(), { signal: ctl ? ctl.signal : undefined }).then(r => r.json()).then(j => {
+    clearTimeout(tm);
+    if (!j || !Array.isArray(j.rows)) throw new Error('resp');
+    RK.rows = j.rows.slice(0, 100).map(v => ({ n: cleanName(v.n) || 'ANÔNIMO', s: Math.max(0, Math.floor(Number(v.s) || 0)), e: Math.max(1, Math.floor(Number(v.e) || 1)), me: !!v.me }));
+    RK.me = j.me && j.me.pos ? { pos: Math.floor(j.me.pos), s: Math.floor(Number(j.me.s) || 0) } : null;
+    RK.state = j.ok === false ? 'recusado' : 'ok'; rankRender(); return j;
+  }).catch(e => { clearTimeout(tm); RK.state = 'offline'; rankRender(); });
+}
+function rankSend(force) {
+  if (!RK.name || silent) return Promise.resolve();
+  if (!force && RK.sent === S.total.stars) return Promise.resolve();
+  RK.sent = S.total.stars;
+  return rankCall('a=save&n=' + encodeURIComponent(RK.name) + '&s=' + S.total.stars + '&e=' + (S.n + 1));
+}
+function rankRender() {
+  if ($('rank').hidden) return;
+  $('rkMine').textContent = 'Seu renome total: ★ ' + fmt(S.total.stars) + ' · ' + (S.n + 1) + 'ª estação' + (RK.me ? ' · ' + RK.me.pos + 'º lugar' : '');
+  $('rkState').textContent = RK.state === 'offline' ? 'Sem conexão agora. Seu progresso continua salvo no aparelho.' : RK.state === 'recusado' ? 'O servidor não aceitou esta pontuação agora. Tente de novo mais tarde.' : !RK.rows ? 'Carregando…' : !RK.rows.length ? 'Ninguém no ranking ainda. Seja o primeiro.' : RK.name ? '' : 'Escolha um apelido para entrar no ranking.';
+  $('rkList').innerHTML = (RK.rows || []).map((r, i) => '<div class="tb-rk' + (r.me ? ' me' : '') + '"><i>' + (i + 1) + '</i><span>' + esc(r.n) + '</span><em>' + r.e + 'ª est.</em><b>★ ' + fmt(r.s) + '</b></div>').join('');
+}
+function openRank() {
+  $('rank').hidden = false; $('rkName').value = RK.name; RK.state = RK.rows ? RK.state : ''; rankRender();
+  if (RK.name) rankSend(true); else rankCall('a=top');
+}
+function closeRank() { $('rank').hidden = true; last = 0; }
+$('rkForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = cleanName($('rkName').value); if (!n) { $('rkName').focus(); return; }
+  RK.name = n; lsSet('zg_nome', n); $('rkName').value = n; $('rkName').blur(); RK.state = ''; rankRender(); rankSend(true);
+});
+for (const id of ['btnRankStart', 'btnRankMenu', 'btnRankDay']) $(id).addEventListener('click', openRank);
+$('btnRankClose').addEventListener('click', closeRank);
 $('btnDeShop').addEventListener('click', () => dayShop());
 $('btnDeGo').addEventListener('click', () => dayShop('viagem'));
 $('btnDeNext').addEventListener('click', () => { audio(); nextDay(); });

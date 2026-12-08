@@ -103,5 +103,23 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .tb-srv{margin:-2px 0 0;font-size:12px;letter-spacing:.08em;color:var(--mute)}
 .tb-srv b{display:inline-block;font-weight:650;color:var(--bone);transition:opacity .3s,transform .3s var(--ease)}
 .tb-srv b.out{opacity:0;transform:translateY(5px)}
-.tb-bottom .tb-btn{padding:0 16px;font-size:15px;white-space:nowrap}
+.tb-bottom{gap:8px;padding-left:10px;padding-right:10px}
+.tb-bottom .tb-btn{flex:0 1 auto;min-width:0;padding:0 14px;font-size:14.5px;white-space:nowrap}
+.tb-bottom .tb-shopbtn{min-width:84px}
 .tb-endbtn{box-shadow:inset 0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.4)}
+.tb-ghost{background:transparent;box-shadow:none;color:var(--mute);min-height:40px}
+.tb-rank{z-index:9;background:rgba(8,9,13,.94)}
+.tb-rank .tb-card{max-height:100%}
+.tb-rkform{display:flex;gap:8px}
+.tb-rkform input{flex:1;width:0;min-width:0;min-height:44px;padding:0 14px;border-radius:13px;border:0;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);color:var(--bone);font:inherit;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;-webkit-user-select:text;user-select:text}
+.tb-rkform input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.tb-rkform input::placeholder{color:var(--mute);text-transform:none;letter-spacing:0;font-weight:500}
+.tb-rkstate{margin:0;min-height:18px;font-size:13px;color:var(--mute)}
+.tb-rkstate:empty{display:none}
+.tb-rklist{flex:1;min-height:60px;max-height:42vh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:flex;flex-direction:column;gap:1px;border-radius:16px;text-align:left}
+.tb-rk{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(242,238,230,.07);font-size:14px;font-variant-numeric:tabular-nums}
+.tb-rk i{flex:none;width:24px;font-style:normal;color:var(--mute);text-align:right}
+.tb-rk span{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-rk em{flex:none;font-style:normal;font-size:12px;color:var(--mute)}
+.tb-rk b{flex:none;min-width:62px;text-align:right;color:var(--gold);font-weight:650}
+.tb-rk.me{background:rgba(255,196,107,.18)}
