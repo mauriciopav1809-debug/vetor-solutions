@@ -6,7 +6,7 @@ import Faq from '../components/Faq.astro';
 import StarlinkCard from '../components/StarlinkCard.astro';
 import { comprarStarlink, empresa, faq, reais, starlink as s, totalStarlink, wa } from '../content/site';
 
-const title = `Aluguel de Starlink Mini em ${empresa.cidade}, ${empresa.uf} · a partir de ${reais(totalStarlink(s.minimoDias))} · Vetor Solutions`;
+const title = `Aluguel de Starlink Mini em ${empresa.cidade}, ${empresa.uf} · desde ${reais(totalStarlink(s.minimoDias))}`;
 const description = `Alugue o Starlink Mini em ${empresa.cidade}, ${empresa.uf}: a partir de ${reais(totalStarlink(s.minimoDias))} por ${s.minimoDias} dias, com a internet inclusa. Via satélite, para sítio, viagem, camping e evento. Reserve pelo WhatsApp.`;
 const duvidas = faq.filter((f) => /starlink/i.test(f.pergunta + f.resposta));
 const msg = s.mensagem.replace('{dias}', String(s.minimoDias)).replace('{plano}', s.planos[0].nome).replace('{total}', reais(totalStarlink(s.minimoDias)));

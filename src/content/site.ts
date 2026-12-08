@@ -20,7 +20,7 @@ export const empresa = {
 export const seo = {
   titulo: 'Vetor Solutions · Design, foto e vídeo em Três Corações, MG',
   descricao:
-    'Logomarcas, vetorização, convites, fotografia, filmagem, planilhas Excel sob medida, impressão 3D e aluguel de Starlink Mini em Três Corações, MG. Peça seu orçamento pelo WhatsApp.',
+    'Logomarca, vetorização, convites, foto, vídeo, sites e aluguel de Starlink Mini em Três Corações, MG. Orçamento pelo WhatsApp.',
 };
 
 /**
@@ -40,7 +40,7 @@ export const mensagens = {
 export const hero = {
   titulo: 'Do pixel ao vetor.',
   texto:
-    'Design, foto e vídeo e soluções sob medida em Três Corações, MG. Cada trabalho sai alinhado, nítido e pronto para qualquer tamanho.',
+    'Logomarca, convite, foto, vídeo, site e Starlink para alugar em Três Corações, MG. Você fala direto com quem faz e pede o orçamento pelo WhatsApp.',
   cta: 'Pedir orçamento',
   ctaSecundario: 'Ver serviços',
 };
@@ -68,10 +68,10 @@ export const servicos = [
     id: 'solucoes',
     numero: '03',
     titulo: 'Soluções',
-    resumo: 'Ferramentas que resolvem: do controle em planilha à internet no meio do mato.',
-    itens: ['Planilhas Excel sob medida', 'Impressão 3D', 'Aluguel de Starlink'],
+    resumo: 'Site, aplicativo, planilha ou internet via satélite: a ferramenta certa para o seu problema.',
+    itens: ['Sites para negócios', 'Aplicativos e sistemas', 'Cronometragem de provas', 'Planilhas Excel sob medida', 'Impressão 3D', 'Aluguel de Starlink'],
     cta: 'Orçar soluções',
-    mensagem: 'Olá! Vim pelo site e quero um orçamento de SOLUÇÕES (planilha, impressão 3D ou Starlink).',
+    mensagem: 'Olá! Vim pelo site e quero um orçamento de SOLUÇÕES (site, aplicativo, cronometragem, planilha, impressão 3D ou Starlink).',
   },
 ];
 
@@ -121,39 +121,6 @@ export const portfolio: {
     ],
   },
   {
-    slug: 'torre-de-pedra',
-    titulo: 'Torre de Pedra',
-    descricao: 'Jogo de celular com ranking online',
-    categoria: 'solucoes',
-    arte: 'torre',
-    sobre: ['Jogo casual de celular com ranking online, ambientado em São Thomé das Letras, MG. Abre direto no navegador, sem instalar nada.'],
-    entregas: ['Jogo completo para celular', 'Ranking online', 'Publicação com link para compartilhar'],
-    link: 'https://mauriciopav1809-debug.github.io/torre-de-pedra/',
-    rotuloLink: 'Jogar agora',
-  },
-  {
-    slug: 'cobra-mistica',
-    titulo: 'Cobra Mística',
-    descricao: 'Jogo de celular com ranking online',
-    categoria: 'solucoes',
-    arte: 'cobra',
-    sobre: ['Jogo casual de celular com ranking online, ambientado em São Thomé das Letras, MG. Abre direto no navegador, sem instalar nada.'],
-    entregas: ['Jogo completo para celular', 'Ranking online', 'Publicação com link para compartilhar'],
-    link: 'https://mauriciopav1809-debug.github.io/cobra-mistica/',
-    rotuloLink: 'Jogar agora',
-  },
-  {
-    slug: 'abducao-em-sao-thome',
-    titulo: 'Abdução em São Thomé',
-    descricao: 'Jogo de celular',
-    categoria: 'solucoes',
-    arte: 'abducao',
-    sobre: ['Jogo casual de celular com o clima de São Thomé das Letras, MG. Abre direto no navegador, sem instalar nada.'],
-    entregas: ['Jogo completo para celular', 'Publicação com link para compartilhar'],
-    link: 'https://mauriciopav1809-debug.github.io/abducao-sao-thome/',
-    rotuloLink: 'Jogar agora',
-  },
-  {
     slug: 'sites-para-negocios',
     titulo: 'Sites para negócios',
     descricao: 'Páginas sob medida para o comércio local',
@@ -179,24 +146,6 @@ export const portfolio: {
     arte: 'podio',
     sobre: ['Página de resultados que se atualiza durante a competição, para o público acompanhar a classificação pelo celular.'],
     entregas: ['Placar que atualiza sozinho', 'Feito para abrir no celular', 'Link para divulgar no evento'],
-  },
-  {
-    slug: 'simulador-de-carreira',
-    titulo: 'Simulador de carreira',
-    descricao: 'Compara cenários e mostra o resultado',
-    categoria: 'solucoes',
-    arte: 'grafico',
-    sobre: ['Simulador que calcula uma pontuação de carreira a partir das regras oficiais, compara cenários lado a lado e mostra quanto vale cada escolha.', 'Funciona sem internet, e os dados ficam só no computador de quem usa.'],
-    entregas: ['Cálculo automático pelas regras', 'Comparação de cenários lado a lado', 'Funciona offline'],
-  },
-  {
-    slug: 'painel-de-demandas',
-    titulo: 'Painel de demandas',
-    descricao: 'Quadro de tarefas ligado a planilha',
-    categoria: 'solucoes',
-    arte: 'painel',
-    sobre: ['Painel de trabalho para uma equipe, com quadro de demandas ligado a uma planilha Google. Cada pedido entra, anda e fecha no mesmo lugar.'],
-    entregas: ['Painel único para a equipe', 'Quadro de demandas', 'Dados em planilha Google'],
   },
   {
     slug: 'logomarca',
@@ -233,6 +182,57 @@ export const portfolio: {
     arte: 'video',
     sobre: ['Filmagem e edição de eventos e de vídeos para divulgação, do roteiro ao arquivo final.'],
     entregas: ['Filmagem', 'Edição', 'Vídeo pronto para as redes'],
+  },
+  {
+    slug: 'painel-de-demandas',
+    titulo: 'Painel de demandas',
+    descricao: 'Quadro de tarefas ligado a planilha',
+    categoria: 'solucoes',
+    arte: 'painel',
+    sobre: ['Painel de trabalho para uma equipe, com quadro de demandas ligado a uma planilha Google. Cada pedido entra, anda e fecha no mesmo lugar.'],
+    entregas: ['Painel único para a equipe', 'Quadro de demandas', 'Dados em planilha Google'],
+  },
+  {
+    slug: 'simulador-de-carreira',
+    titulo: 'Simulador de carreira',
+    descricao: 'Compara cenários e mostra o resultado',
+    categoria: 'solucoes',
+    arte: 'grafico',
+    sobre: ['Simulador que calcula uma pontuação de carreira a partir das regras oficiais, compara cenários lado a lado e mostra quanto vale cada escolha.', 'Funciona sem internet, e os dados ficam só no computador de quem usa.'],
+    entregas: ['Cálculo automático pelas regras', 'Comparação de cenários lado a lado', 'Funciona offline'],
+  },
+  {
+    slug: 'torre-de-pedra',
+    titulo: 'Torre de Pedra',
+    descricao: 'Jogo de celular com ranking online',
+    categoria: 'solucoes',
+    arte: 'torre',
+    sobre: ['Jogo casual de celular com ranking online, ambientado em São Thomé das Letras, MG. Abre direto no navegador, sem instalar nada.'],
+    entregas: ['Jogo completo para celular', 'Ranking online', 'Publicação com link para compartilhar'],
+    link: 'https://mauriciopav1809-debug.github.io/torre-de-pedra/',
+    rotuloLink: 'Jogar agora',
+  },
+  {
+    slug: 'cobra-mistica',
+    titulo: 'Cobra Mística',
+    descricao: 'Jogo de celular com ranking online',
+    categoria: 'solucoes',
+    arte: 'cobra',
+    sobre: ['Jogo casual de celular com ranking online, ambientado em São Thomé das Letras, MG. Abre direto no navegador, sem instalar nada.'],
+    entregas: ['Jogo completo para celular', 'Ranking online', 'Publicação com link para compartilhar'],
+    link: 'https://mauriciopav1809-debug.github.io/cobra-mistica/',
+    rotuloLink: 'Jogar agora',
+  },
+  {
+    slug: 'abducao-em-sao-thome',
+    titulo: 'Abdução em São Thomé',
+    descricao: 'Jogo de celular',
+    categoria: 'solucoes',
+    arte: 'abducao',
+    sobre: ['Jogo casual de celular com o clima de São Thomé das Letras, MG. Abre direto no navegador, sem instalar nada.'],
+    entregas: ['Jogo completo para celular', 'Publicação com link para compartilhar'],
+    link: 'https://mauriciopav1809-debug.github.io/abducao-sao-thome/',
+    rotuloLink: 'Jogar agora',
   },
 ];
 
@@ -280,7 +280,7 @@ export const starlink = {
   kitPreco: 1199,
   /** Exemplos mostrados na tabela da página do Starlink. */
   exemplos: [4, 7, 14, 30],
-  publico: ['Sítio', 'Viagem', 'Camping', 'Evento'],
+  publico: ['Sítio', 'Evento', 'Obra', 'Camping', 'Viagem'],
   regras: [
     'Mínimo de 4 dias de aluguel.',
     'Plano de internet já incluso no valor.',
@@ -291,6 +291,8 @@ export const starlink = {
   ],
   cta: 'Reservar pelo WhatsApp',
   /** {dias}, {plano} e {total} são trocados automaticamente pela calculadora. */
+  // Opções do campo "Para quê" do mini formulário
+  usos: ['Sítio ou fazenda', 'Evento', 'Obra', 'Camping', 'Outro'],
   mensagem: 'Olá! Quero reservar o Starlink Mini por {dias} dias, no plano {plano} (total de {total}). Tem disponibilidade?',
   comoFunciona: [
     { numero: '01', titulo: 'Reserve', texto: 'Chame no WhatsApp com as datas. Confirmamos a disponibilidade.' },

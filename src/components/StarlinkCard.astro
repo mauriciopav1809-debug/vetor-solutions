@@ -41,6 +41,19 @@ const config = { min: s.minimoDias, max: s.maximoDias, ciclo: s.cicloDias, kit: 
       <p class="calc__total"><span class="calc__label">Total</span><b data-calc-total>{reais(total)}</b></p>
       <p class="calc__note" data-calc-note aria-live="polite">Sai a {reais(total / s.minimoDias)} por dia, com a internet inclusa.</p>
       <p class="calc__buy" data-calc-buy aria-live="polite">Comprar o seu custaria {reais(comprar)} (kit + plano). Alugando, você economiza {reais(comprar - total)}.</p>
+      <fieldset class="pedido">
+        <legend class="calc__label">Adiante seu pedido (opcional)</legend>
+        <label class="field"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" maxlength="60" data-lead="Nome" /></label>
+        <label class="field"><span>Data de retirada</span><input type="date" name="retirada" data-lead="Retirada" /></label>
+        <label class="field"><span>Onde vai usar</span><input type="text" name="local" maxlength="80" placeholder="Cidade ou lugar" data-lead="Local de uso" /></label>
+        <label class="field"><span>Para quê</span>
+          <select name="uso" data-lead="Uso">
+            <option value="">Escolha</option>
+            {s.usos.map((u) => <option>{u}</option>)}
+          </select>
+        </label>
+        <p class="pedido__note">Nada fica salvo no site. Os dados vão só na sua mensagem do WhatsApp.</p>
+      </fieldset>
     </div>
     <ul class="rules">
       {s.regras.map((r) => <li>{r}</li>)}

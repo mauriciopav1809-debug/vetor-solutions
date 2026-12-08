@@ -1,0 +1,36 @@
+---
+// Página do link da bio do Instagram. Use sempre com a origem: /links/?o=ig-bio
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Trail from '../components/Trail.astro';
+import { empresa, reais, starlink as s, totalStarlink, wa } from '../content/site';
+
+const minimo = reais(totalStarlink(s.minimoDias));
+const links = [
+  { rotulo: 'Pedir orçamento no WhatsApp', href: wa('Olá! Vim pelo Instagram da Vetor e quero um orçamento.'), principal: true, externo: true },
+  { rotulo: `Alugar Starlink Mini · a partir de ${minimo}`, href: '/starlink/' },
+  { rotulo: 'Vetorizar minha logo', href: wa('Olá! Vim pelo Instagram e quero vetorizar minha logo. Vou mandar a imagem.'), externo: true },
+  { rotulo: 'Convite de casamento ou festa', href: wa('Olá! Vim pelo Instagram e quero um orçamento de CONVITE.'), externo: true },
+  { rotulo: 'Ver trabalhos', href: '/#portfolio' },
+  { rotulo: 'Site completo', href: '/' },
+];
+---
+<Base title={`Links · ${empresa.nome}`} description={`Orçamento, aluguel de Starlink Mini e trabalhos da ${empresa.nome}, em ${empresa.cidade}, ${empresa.uf}.`}>
+  <section class="page-head">
+    <Trail n={6} />
+    <div class="wrap">
+      <p class="eyebrow">{empresa.cidade}, {empresa.uf}</p>
+      <h1 class="h1">Por onde começar?</h1>
+      <p class="lead">Escolha um caminho. Você fala direto com quem faz.</p>
+      <ul class="linklist">
+        {links.map((l) => (
+          <li>
+            <a class:list={['btn', !l.principal && 'btn--ghost']} href={l.href} target={l.externo ? '_blank' : undefined} rel={l.externo ? 'noopener' : undefined}>
+              {l.rotulo} <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
