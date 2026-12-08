@@ -274,7 +274,7 @@ export const paginas: {
     titulo: 'Vetorização de logomarca',
     tituloSeo: 'Vetorização de logomarca · Três Corações, MG e online',
     descricao:
-      'Sua logo só existe em foto, print ou imagem borrada? A Vetor redesenha em vetor, pronta para gráfica, fachada, bordado e redes sociais. Orçamento pelo WhatsApp.',
+      'Sua logo só existe em foto, print ou imagem borrada? A Vetor redesenha em vetor, pronta para gráfica, fachada e redes sociais. Orçamento pelo WhatsApp.',
     intro:
       'Você manda a imagem que tem, mesmo que seja uma foto do cartão ou um print do Instagram. A logo volta redesenhada em vetor, nítida em qualquer tamanho.',
     arte: 'logomarca',
@@ -340,7 +340,7 @@ export const paginas: {
     titulo: 'Convite de casamento',
     tituloSeo: 'Convite de casamento digital e impresso · Três Corações, MG',
     descricao:
-      'Convite de casamento com arte exclusiva, em versão digital para o WhatsApp e arquivo pronto para a gráfica. Feito em Três Corações, MG. Orçamento pelo WhatsApp.',
+      'Convite de casamento com arte exclusiva, em versão digital para o WhatsApp e arquivo pronto para a gráfica. Em Três Corações, MG. Orçamento pelo WhatsApp.',
     intro:
       'O convite é a primeira coisa que o convidado vê do casamento. A Vetor desenha uma arte só de vocês, para mandar pelo WhatsApp e para imprimir.',
     arte: 'convite',
@@ -371,7 +371,7 @@ export const paginas: {
     item: 'Cronometragem de provas',
     categoria: 'solucoes',
     titulo: 'Cronometragem de provas hípicas',
-    tituloSeo: 'Cronometragem de provas hípicas e cross country · Sul de Minas',
+    tituloSeo: 'Cronometragem de provas hípicas · Sul de Minas',
     descricao:
       'Cronometragem de provas hípicas e de cross country no Sul de Minas, com sistema próprio que funciona sem internet e placar ao vivo no celular do público.',
     intro:

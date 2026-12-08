@@ -20,7 +20,9 @@ const bruto = `${p.descricao}. ${p.sobre[0]}`;
 const frases = bruto.match(/[^.!?]+[.!?]+/g) ?? [bruto];
 let description = '';
 for (const f of frases) { if ((description + f).length > 155) break; description += f; }
-description = (description || bruto.slice(0, 152).replace(/\s+\S*$/, '') + '...').trim();
+// Se sobrou pouco texto (a frase seguinte não coube), corta na última palavra inteira.
+if (description.length < 70 && bruto.length > 155) description = bruto.slice(0, 152).replace(/[\s,;:]+\S*$/, '') + '...';
+description = description.trim();
 const schema = [
   {
     '@context': 'https://schema.org',
