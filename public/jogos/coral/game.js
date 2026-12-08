@@ -12,8 +12,8 @@ const G = { dir: 1, q: [], snake: [], prevTail: 0, acc: 0, started: false, eaten
   mouse: null, demoT: 0 };
 const occ = new Uint8Array(CAP);
 /* modo fácil: a coral atravessa as paredes. Tem recorde próprio, só neste aparelho, e não entra no ranking online */
-let easy = false, easyBest = 0;
-try { easy = localStorage.getItem('cobrinha_modo') === 'facil'; easyBest = parseInt(localStorage.getItem('cobrinha_best_facil') || '0', 10) || 0; } catch (e) {}
+let easy = false;
+try { const o = localStorage.getItem('cobrinha_best_facil'); if (o && !localStorage.getItem('cobrinha_facil_best')) localStorage.setItem('cobrinha_facil_best', o); } catch (e) {} // recorde do modo fácil na chave antiga
 const stepTime = () => Math.max(0.088, 0.2 - 0.0042 * G.eaten);
 const cx = c => bx + ((c % COLS) + 0.5) * CS, cy = c => by + (Math.floor(c / COLS) + 0.5) * CS;
 
@@ -78,8 +78,7 @@ function die(why) {
   G.dead = true; G.dieT = 0; G.shake = 1; sfx.die(); vj.haptic([30, 40, 60]);
   const h = G.snake[0], d = G.dir, hx = cx(h) + DX[d] * CS * 0.5, hy = cy(h) + DY[d] * CS * 0.5;
   for (let i = 0; i < 16; i++) spawnP(hx, hy, (rnd() - 0.5) * 240 - DX[d] * 50, (rnd() - 0.5) * 240 - DY[d] * 50, 0.5 + rnd() * 0.5, 1.5 + rnd() * 2.5, rnd() < 0.5 ? BONE : ACC);
-  if (easy) { const rec = G.score > 0 && G.score > easyBest; if (rec) { easyBest = G.score; try { localStorage.setItem('cobrinha_best_facil', String(easyBest)); } catch (e) {} } vj.over(G.score, { msg: why, delay: 700, casual: true, rec, best: easyBest, tag: 'modo fácil' }); }
-  else vj.over(G.score, { msg: why, delay: 700 });
+  vj.over(G.score, { msg: why, delay: 700 });
 }
 /* o ratinho anda uma casa de cada vez, devagar, e tende a se afastar da cabeça da cobra */
 function mouseStep(dt) {
@@ -320,20 +319,13 @@ function resize(w, h) {
 vj = VJ.create({
   title: 'Coral', tagline: 'Conduza a cobra-coral. Colha os ovos e não deixe o ratinho escapar.', accent: ACC, unit: ['ponto', 'pontos'],
   rank: { url: 'https://script.google.com/macros/s/AKfycbwt3vHhHNXw-QENhINZwur2GnmpcLSSYLxUJ2U4cj8dDar7cq7BlskBKsBCce4ktAyt8g/exec', jogo: 'cobrinha', prefix: 'cobrinha_', uidKey: 'jogos_uid' },
-  resize, update, draw, resumeTap: true, best: () => easy ? easyBest : null,
+  modes: [{ id: 'facil', label: 'Fácil', note: 'Atravessa as paredes' }, { id: 'dificil', label: 'Difícil', note: 'Parede encerra · ranking online', ranked: true }],
+  onMode(m) { easy = m === 'facil'; },
+  resize, update, draw, resumeTap: true,
   onStart() { resetGame(); vj.hint(matchMedia('(pointer:coarse)').matches ? 'Deslize para qualquer lado' : 'Use as setas do teclado'); },
 });
-A = vj.audio;
+A = vj.audio; easy = vj.mode === 'facil';
 
-/* ----- escolha do modo na tela inicial ----- */
-(() => {
-  const box = vj.extra; box.className += ' co-mode';
-  box.innerHTML = '<div class="co-seg" role="radiogroup" aria-label="Modo de jogo"><button type="button" role="radio" data-m="facil">Fácil</button><button type="button" role="radio" data-m="dificil">Difícil</button></div><div class="co-note"></div>';
-  const btns = Array.from(box.querySelectorAll('button')), note = box.querySelector('.co-note');
-  const sync = () => { btns.forEach(b => b.setAttribute('aria-checked', (b.dataset.m === 'facil') === easy ? 'true' : 'false')); note.textContent = easy ? 'Atravessa paredes · sem ranking' : 'Parede encerra · vale ranking'; vj.refreshBest(); };
-  btns.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); easy = b.dataset.m === 'facil'; try { localStorage.setItem('cobrinha_modo', easy ? 'facil' : 'dificil'); } catch (x) {} A.init(); A.ui(); sync(); }));
-  sync();
-})();
 resize(vj.w, vj.h); resetGame();
 
 /* ----- entrada: deslizar, setas e WASD ----- */

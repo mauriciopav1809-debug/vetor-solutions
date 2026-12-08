@@ -31,12 +31,6 @@ const jogos = [
     descricao: 'Conduza uma cobra-coral pelo tabuleiro: colha os ovos, cresça e pegue o ratinho antes que ele fuja, sem bater na borda nem no próprio corpo. Jogo de navegador com ranking online, feito pela Vetor Solutions.',
     ogTitulo: 'Coral: a cobrinha que caça um ratinho', ogDesc: 'Colha os ovos, cresça e pegue o ratinho antes que ele fuja.',
     linhas: ['Conduza a cobra-coral, colha os ovos', 'e não deixe o ratinho escapar.'],
-    extraCss: `.vj-start{justify-content:flex-start}.vj-extra.co-mode{margin-top:auto;margin-bottom:20px;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:default}
-.co-seg{display:flex;gap:4px;padding:4px;border-radius:26px;background:rgba(242,238,230,.07);box-shadow:inset 0 0 0 1px rgba(242,238,230,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.co-seg button{min-width:96px;height:44px;padding:0 20px;border-radius:22px;font-size:14px;font-weight:500;letter-spacing:.05em;color:rgba(242,238,230,.72);transition:background .25s var(--ease),color .25s,transform .22s var(--spring)}
-.co-seg button:active{transform:scale(.95)}
-.co-seg button[aria-checked="true"]{background:var(--bone);color:#14161C;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.co-note{font-size:11px;font-weight:500;letter-spacing:.16em;white-space:nowrap;text-transform:uppercase;color:rgba(242,238,230,.7);text-shadow:0 1px 12px rgba(6,12,11,.8);text-align:center}`,
     arte: (() => {
       const d = 'M150 408H282Q346 408 346 344V312Q346 248 282 248H230Q166 248 166 184V168Q166 112 222 112H330';
       return `<rect width="512" height="512" fill="#1C2927"/>
@@ -51,10 +45,10 @@ ${Array.from({ length: 49 }, (_, i) => `<circle cx="${64 + (i % 7) * 64}" cy="${
   },
   {
     slug: 'abducao', nome: 'Abdução', tema: '#090D1C', fundo: '#090D1C', acento: '#B9F58C',
-    titulo: 'Abdução · jogo do disco voador | Vetor Solutions',
-    descricao: 'Pilote um disco voador com um toque por impulso e passe pelos vãos entre os pilares de pedra. Escolha o piloto: ET de Varginha, Chupa-cabra, Saci, Curupira ou Lobisomem. Jogo de navegador com ranking online, feito pela Vetor Solutions.',
-    ogTitulo: 'Abdução: pilote o disco voador', ogDesc: 'Um toque, um impulso. Por quantos vãos o seu disco passa?',
-    linhas: ['Um toque dá impulso ao disco.', 'Passe pelos vãos sem encostar na pedra.'],
+    titulo: 'Abdução em São Thomé · jogo do disco voador | Vetor Solutions',
+    descricao: 'Pilote um disco voador sobre São Thomé das Letras: um toque por impulso, vãos entre pilares de quartzito e os pontos da cidade pelo caminho, da Igreja Matriz à Pedra da Bruxa. Modo fácil e difícil, com ranking online. Jogo de navegador feito pela Vetor Solutions.',
+    ogTitulo: 'Abdução em São Thomé: pilote o disco voador', ogDesc: 'Um toque, um impulso. Sobrevoe São Thomé das Letras e veja até onde o disco chega.',
+    linhas: ['Sobrevoe São Thomé das Letras.', 'Um toque dá impulso ao disco.'],
     extraCss: `.vj-start{justify-content:flex-start}.vj-extra.ab-pick{margin-top:auto;margin-bottom:22px;display:flex;flex-direction:column;align-items:center;gap:14px;cursor:default}
 .ab-name{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 12px rgba(8,9,14,.8)}
 .ab-name b{font-weight:600;color:var(--accent)}
@@ -63,7 +57,8 @@ ${Array.from({ length: 49 }, (_, i) => `<circle cx="${64 + (i % 7) * 64}" cy="${
 .ab-row button[aria-checked="true"]{opacity:1;filter:none;transform:scale(1.08);box-shadow:0 0 0 2px var(--accent),0 0 18px rgba(185,245,140,.35)}
 .ab-row canvas{display:block;width:100%;height:100%;border-radius:50%}
 .ab-row{gap:8px}
-@media (max-width:350px){.ab-row button{width:44px;height:44px}.ab-row{gap:6px;padding:6px}}`,
+@media (max-width:350px){.ab-row button{width:44px;height:44px}.ab-row{gap:6px;padding:6px}}
+@media (max-height:620px){.vj-extra.ab-pick{margin-bottom:10px;gap:9px}}`,
     arte: `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090D1C"/><stop offset="1" stop-color="#22234A"/></linearGradient>
 <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9F58C" stop-opacity=".55"/><stop offset="1" stop-color="#B9F58C" stop-opacity=".04"/></linearGradient>
 <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E6EE"/><stop offset=".5" stop-color="#A8AEC2"/><stop offset="1" stop-color="#5E6480"/></linearGradient></defs>

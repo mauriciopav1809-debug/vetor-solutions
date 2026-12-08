@@ -27,18 +27,21 @@ function makeRank(o) {
   const tail = () => (o.jogo ? '&jogo=' + o.jogo : '') + '&id=' + R.uid + '&_=' + Date.now();
   function localBoard() { try { const r = JSON.parse(ls.get('board') || '[]'); return Array.isArray(r) ? r.filter(e => e && typeof e.n === 'string' && isFinite(e.s)) : []; } catch (e) { return []; } }
   function showLocal() { const b = localBoard().sort((a, b) => b.s - a.s).slice(0, 300); R.rows = b.map(e => ({ n: e.n, s: e.s, me: e.n === R.name })); }
+  /* a última lista vista fica guardada: o ranking abre na hora e atualiza por trás */
+  function keep() { try { ls.set('rows', JSON.stringify((R.rows || []).slice(0, 200))); } catch (e) {} }
+  function kept() { try { const r = JSON.parse(ls.get('rows') || 'null'); return Array.isArray(r) ? r.filter(e => e && typeof e.n === 'string' && isFinite(e.s)).map(e => ({ n: e.n, s: e.s, me: !!e.me })) : null; } catch (e) { return null; } }
   function call(q) {
     const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = setTimeout(() => { if (ctl) ctl.abort(); }, 12000);
     return fetch(o.url + '?' + q + tail(), { signal: ctl ? ctl.signal : undefined }).then(r => r.json()).then(j => {
       clearTimeout(tm);
       if (!j || j.ok === false || !Array.isArray(j.rows)) throw new Error('resp');
       R.rows = j.rows.map(v => ({ n: R.clean(v.n) || 'ANÔNIMO', s: Math.max(0, Math.floor(Number(v.s) || 0)), me: !!v.me }));
-      R.state = 'live'; return j;
-    }).catch(e => { clearTimeout(tm); if (!R.rows || R.state !== 'live') { R.state = 'offline'; showLocal(); } throw e; });
+      R.state = 'live'; keep(); return j;
+    }).catch(e => { clearTimeout(tm); R.state = 'offline'; if (!R.rows) showLocal(); throw e; });
   }
   R.init = function () {
     R.uid = uid(); R.name = ls.get('name') || ''; R.best = parseInt(ls.get('best') || '0', 10) || 0;
-    if (R.web) { R.state = 'loading'; setTimeout(() => R.refresh(), 3000); } else { R.state = 'local'; showLocal(); }
+    if (R.web) { R.rows = kept(); R.state = 'loading'; setTimeout(() => R.refresh(), 250); } else { R.state = 'local'; showLocal(); }
   };
   R.setBest = function (p) { if (p > R.best) { R.best = p; ls.set('best', String(p)); } };
   R.start = function () {
@@ -51,7 +54,7 @@ function makeRank(o) {
   R.refresh = function () {
     if (!R.web) { showLocal(); return Promise.resolve(); }
     const n = Date.now(); if (n - lastRefresh < 15000 && R.state === 'live') return Promise.resolve(); lastRefresh = n;
-    if (R.state !== 'live') R.state = 'loading';
+    R.state = 'loading';
     return call('a=top').catch(() => {});
   };
   R.save = function (raw, score) {
@@ -61,6 +64,10 @@ function makeRank(o) {
     if (ex) { if (score > ex.s) ex.s = score; } else b.push({ n: name, s: score });
     b.sort((a, c) => c.s - a.s); ls.set('board', JSON.stringify(b.slice(0, 300)));
     if (!R.web) { showLocal(); return Promise.resolve(); }
+    /* a linha do jogador entra na lista na hora; a resposta do servidor confirma depois */
+    const rows = (R.rows || []).slice(), mine = rows.find(r => r.me);
+    if (mine) { mine.n = name; if (score > mine.s) mine.s = score; } else rows.push({ n: name, s: score, me: true });
+    R.rows = rows.sort((a, c) => c.s - a.s); R.state = 'saving'; keep();
     lastRefresh = Date.now();
     return call('a=save&n=' + encodeURIComponent(name) + '&s=' + score + (R.tok ? '&k=' + encodeURIComponent(R.tok) : '')).catch(() => {});
   };
@@ -115,7 +122,19 @@ function makeAudio(key) {
 }
 
 window.VJ = { create(cfg) {
-  const Rank = makeRank(cfg.rank), audio = makeAudio(cfg.rank.prefix + 'snd');
+  const audio = makeAudio(cfg.rank.prefix + 'snd');
+  /* cfg.modes: cada modo tem o próprio recorde e o próprio ranking. Só o modo `ranked` usa o ranking online;
+     os outros guardam o ranking neste aparelho (o servidor só conhece o placar do modo principal). */
+  const modes = cfg.modes || null, ranks = {}, mainRank = makeRank(cfg.rank);
+  let mode = null;
+  if (modes) {
+    modes.forEach(m => { ranks[m.id] = m.ranked ? mainRank : makeRank({ url: '', prefix: cfg.rank.prefix + m.id + '_', uidKey: cfg.rank.uidKey }); });
+    try { mode = localStorage.getItem(cfg.rank.prefix + 'modo'); } catch (e) {}
+    if (!ranks[mode]) mode = modes[0].id;
+  }
+  let Rank = modes ? ranks[mode] : mainRank, view = mode;
+  const modeOf = id => modes.find(m => m.id === id);
+  const seg = cls => '<div class="vj-seg ' + cls + '" role="radiogroup" aria-label="Modo de jogo">' + modes.map(m => '<button type="button" role="radio" data-m="' + m.id + '">' + esc(m.label) + '</button>').join('') + '</div>';
   const unit = n => n === 1 ? cfg.unit[0] : cfg.unit[1];
   document.documentElement.style.setProperty('--accent', cfg.accent);
 
@@ -135,7 +154,7 @@ window.VJ = { create(cfg) {
     '<div class="vj-hint"></div>' +
     '<section class="vj-scr vj-start on" aria-label="Início"><div class="vj-top"><div class="vj-kicker">Vetor Jogos</div><h1>' + esc(cfg.title) + '</h1><p class="vj-tag">' + esc(cfg.tagline) + '</p></div>' +
     '<div class="vj-extra"></div>' +
-    '<div class="vj-bottom"><div class="vj-rec"></div><button type="button" class="vj-go">Toque para começar</button>' +
+    '<div class="vj-bottom">' + (modes ? '<div class="vj-modes">' + seg('vj-mseg') + '<div class="vj-mnote"></div></div>' : '') + '<div class="vj-rec"></div><button type="button" class="vj-go">Toque para começar</button>' +
     '<div class="vj-tools">' + T_RANK + T_SND + '</div>' +
     '<a class="vj-by" href="/">Vetor Solutions</a></div></section>' +
     '<section class="vj-scr vj-over" aria-label="Fim de jogo"><div class="vj-mid"><div class="vj-label"></div><div class="vj-final">0</div><div class="vj-unit"></div><div class="vj-msg"></div></div>' +
@@ -143,7 +162,7 @@ window.VJ = { create(cfg) {
     '<section class="vj-scr vj-pause" aria-label="Pausa"><div class="vj-mid"><div class="vj-label">Pausado</div><div class="vj-final vj-pscore">0</div><div class="vj-unit vj-punit"></div></div>' +
     '<div class="vj-bottom"><button type="button" class="vj-btn vj-resume">Continuar</button><div class="vj-tools"><button type="button" class="vj-tool vj-quit">' + IC.home + '<span>Sair</span></button>' + T_SND + '</div></div></section>' +
     '<div class="vj-veil"></div>' +
-    '<div class="vj-sheet vj-rank" role="dialog" aria-label="Ranking"><h2>Ranking</h2><p class="vj-sub"></p><ol class="vj-list"></ol><button type="button" class="vj-ghost vj-close">Fechar</button></div>' +
+    '<div class="vj-sheet vj-rank" role="dialog" aria-label="Ranking"><h2>Ranking</h2>' + (modes ? seg('vj-rseg') : '') + '<p class="vj-sub"></p><ol class="vj-list"></ol><button type="button" class="vj-ghost vj-close">Fechar</button></div>' +
     '<div class="vj-sheet vj-name" role="dialog" aria-label="Novo recorde"><div class="vj-label rec">Novo recorde</div><div class="vj-final vj-nscore">0</div><div class="vj-unit vj-nunit"></div>' +
     '<div class="vj-field"><input id="vj-nm" aria-label="Seu nome no ranking" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="SEU NOME"></div>' +
     '<button type="button" class="vj-btn vj-save">Salvar</button><button type="button" class="vj-skip">Agora não</button><p class="vj-note"></p></div>';
@@ -155,7 +174,7 @@ window.VJ = { create(cfg) {
   const scr = { start: $('.vj-start'), over: $('.vj-over'), pause: $('.vj-pause') };
   const veil = $('.vj-veil'), rankSheet = $('.vj-rank'), nameSheet = $('.vj-name'), nmEl = $('#vj-nm');
 
-  const vj = { state: 'start', score: 0, canvas, ctx, w: 300, h: 600, dpr: 1, safeT: 0, safeB: 0, audio, rank: Rank, extra: $('.vj-extra'), sheet: null, t: 0 };
+  const vj = { state: 'start', score: 0, canvas, ctx, w: 300, h: 600, dpr: 1, safeT: 0, safeB: 0, audio, get rank() { return Rank; }, mode, extra: $('.vj-extra'), sheet: null, t: 0 };
   let overReady = 0, overTimer = 0, askTimer = 0, last = 0, saving = false, armed = false;
   try { vj.calm = matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { vj.calm = false; }
 
@@ -165,6 +184,18 @@ window.VJ = { create(cfg) {
   const bestNow = () => { const b = cfg.best ? cfg.best() : null; return b == null ? Rank.best : b; };
   function bestLabel() { const b = bestNow(); bestEl.textContent = b > 0 ? 'Recorde ' + b : ''; $('.vj-rec').textContent = b > 0 ? 'Recorde ' + b : ''; }
   vj.refreshBest = bestLabel;
+  function segSync() {
+    if (!modes) return;
+    $$('.vj-mseg button').forEach(b => b.setAttribute('aria-checked', b.dataset.m === mode ? 'true' : 'false'));
+    $$('.vj-rseg button').forEach(b => b.setAttribute('aria-checked', b.dataset.m === view ? 'true' : 'false'));
+    $('.vj-mnote').textContent = modeOf(mode).note || '';
+  }
+  function setMode(id) {
+    if (!ranks[id] || vj.state !== 'start') return;
+    mode = vj.mode = view = id; Rank = ranks[id];
+    try { localStorage.setItem(cfg.rank.prefix + 'modo', id); } catch (e) {}
+    segSync(); bestLabel(); if (cfg.onMode) cfg.onMode(id);
+  }
 
   vj.setScore = function (n) {
     vj.score = n; scoreEl.textContent = n;
@@ -204,11 +235,12 @@ window.VJ = { create(cfg) {
     o = o || {}; vj.state = 'over'; vj.score = score; hud.classList.remove('on'); vj.hint(null);
     /* o.casual: partida fora do ranking; o jogo informa se foi recorde (o.rec) e qual é o recorde do modo (o.best) */
     const casual = !!o.casual, rec = casual ? !!o.rec : score > 0 && score > Rank.best; if (rec && !casual) Rank.setBest(score);
+    const tag = o.tag || (modes ? 'modo ' + modeOf(mode).label.toLowerCase() : '');
     overReady = Infinity;
     overTimer = setTimeout(() => {
       const lb = $('.vj-over .vj-label'); lb.textContent = rec ? 'Novo recorde' : 'Fim de jogo'; lb.classList.toggle('rec', rec);
       $('.vj-over .vj-final').textContent = score;
-      $('.vj-over .vj-unit').textContent = unit(score) + (rec ? '' : ' · recorde ' + (casual ? o.best : Rank.best)) + (casual && o.tag ? ' · ' + o.tag : '');
+      $('.vj-over .vj-unit').textContent = unit(score) + (rec ? '' : ' · recorde ' + (casual ? o.best : Rank.best)) + (tag ? ' · ' + tag : '');
       $('.vj-msg').textContent = o.msg || '';
       show('over'); overReady = performance.now() + 450;
       if (rec) { audio.record(); if (!casual) askTimer = setTimeout(askName, 900); }
@@ -233,32 +265,37 @@ window.VJ = { create(cfg) {
     const end = () => { if (!d) return; const close = d.on && (d.dy > 90 || d.dy / Math.max(1, performance.now() - d.t) > 0.5); sh.style.transition = veil.style.transition = ''; sh.style.transform = ''; veil.style.opacity = ''; d = null; if (close) closeSheet(); };
     sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
   });
-  function renderRank() {
-    const rows = Rank.rows, st = Rank.state, list = $('.vj-list');
-    $('.vj-sub').textContent = st === 'loading' ? 'Carregando…' : st === 'offline' ? 'Sem conexão: mostrando só este aparelho' : st === 'local' ? 'Ranking deste aparelho' : 'Todos os jogadores' + (rows && rows.length ? ' · ' + rows.length : '');
+  function renderRank(toMe) {
+    const R = modes ? ranks[view] : Rank, rows = R.rows, st = R.state, list = $('.vj-list'), n = rows && rows.length ? ' · ' + rows.length : '';
+    $('.vj-sub').textContent = st === 'local' ? 'Neste aparelho' + n : !rows ? 'Carregando…' : st === 'offline' ? 'Sem conexão · última lista' : st === 'loading' ? 'Atualizando…' : st === 'saving' ? 'Salvando…' : 'Todos os jogadores' + n;
     if (!rows) { list.innerHTML = '<li class="vj-empty">Carregando…</li>'; return; }
     if (!rows.length) { list.innerHTML = '<li class="vj-empty">Ninguém pontuou ainda.<br>O primeiro lugar está vago.</li>'; return; }
+    /* só redesenha quando a lista muda, para não perder a rolagem numa atualização */
+    const sig = (modes ? view : '') + '|' + rows.map(r => r.n + ':' + r.s + (r.me ? '*' : '')).join(',');
+    if (sig === list.dataset.sig && !toMe) return; list.dataset.sig = sig; const keepY = list.scrollTop;
     list.innerHTML = rows.map((r, i) => '<li' + (r.me ? ' class="me"' : '') + '><span class="p">' + (i + 1) + '</span><span class="n">' + esc(r.n) + '</span><span class="s">' + r.s + '</span></li>').join('');
-    const mi = rows.findIndex(r => r.me); list.scrollTop = mi > 0 ? Math.max(0, mi * 51 - list.clientHeight / 2 + 25) : 0;
+    const me = toMe ? list.querySelector('.me') : null; list.scrollTop = me ? Math.max(0, me.offsetTop - list.offsetTop - list.clientHeight / 2 + 26) : toMe ? 0 : keepY;
   }
-  function openRank() { audio.ui(); renderRank(); openSheet(rankSheet); const p = Rank.refresh(); if (p && p.then) p.then(() => { if (vj.sheet === rankSheet) renderRank(); }); }
+  function freshen() { const R = modes ? ranks[view] : Rank, p = R.refresh(); if (p && p.then) p.then(() => { if (vj.sheet === rankSheet) renderRank(); }); }
+  function openRank() { audio.ui(); if (modes) { view = mode; segSync(); } renderRank(true); openSheet(rankSheet); freshen(); }
   function askName() {
     if (vj.state !== 'over') return;
-    $('.vj-nscore').textContent = vj.score; $('.vj-nunit').textContent = unit(vj.score); nmEl.value = Rank.name;
+    $('.vj-nscore').textContent = vj.score; $('.vj-nunit').textContent = unit(vj.score); nmEl.value = Rank.name || mainRank.name;
     $('.vj-note').textContent = ''; openSheet(nameSheet);
   }
-  async function saveName() {
-    if (saving) return; saving = true; const b = $('.vj-save'); b.disabled = true; b.textContent = 'Salvando…';
-    try { await Rank.save(nmEl.value, vj.score); } catch (e) {}
-    saving = false; b.disabled = false; b.textContent = 'Salvar';
-    closeSheet(); renderRank(); openSheet(rankSheet);
-    const i = (Rank.rows || []).findIndex(r => r.me);
-    if (i >= 0 && Rank.state === 'live') $('.vj-over .vj-unit').textContent = unit(vj.score) + ' · ' + (i + 1) + 'º no ranking';
+  /* salvar não espera a rede: a lista abre já com o nome e a confirmação chega depois */
+  function saveName() {
+    if (saving) return; saving = true; const R = Rank, score = vj.score;
+    const place = () => { const i = (R.rows || []).findIndex(r => r.me); if (i >= 0 && vj.state === 'over' && vj.score === score) $('.vj-over .vj-unit').textContent = unit(score) + ' · ' + (i + 1) + 'º ' + (R.web ? 'no ranking' : 'neste aparelho'); };
+    const p = R.save(nmEl.value, score); if (!mainRank.name) mainRank.name = R.name;
+    if (modes) { view = mode; segSync(); }
+    closeSheet(); renderRank(true); openSheet(rankSheet); place();
+    p.then(() => { saving = false; place(); if (vj.sheet === rankSheet) renderRank(true); }, () => { saving = false; });
   }
 
   /* ----- entrada da casca ----- */
   const tap = (sel, fn) => $$(sel).forEach(b => b.addEventListener('click', e => { e.stopPropagation(); fn(e); }));
-  scr.start.addEventListener('click', e => { if (e.target.closest('.vj-tools,.vj-extra,.vj-by')) return; if (vj.state === 'start' && !vj.sheet) vj.start(); });
+  scr.start.addEventListener('click', e => { if (e.target.closest('.vj-tools,.vj-extra,.vj-by,.vj-modes')) return; if (vj.state === 'start' && !vj.sheet) vj.start(); });
   tap('.vj-again', () => { if (performance.now() >= overReady) vj.start(); });
   tap('.vj-home', () => { audio.ui(); vj.home(); });
   tap('.vj-quit', () => { audio.ui(); vj.home(); });
@@ -268,6 +305,8 @@ window.VJ = { create(cfg) {
   tap('.vj-close', () => { audio.ui(); closeSheet(); });
   tap('.vj-snd', () => { audio.on = !audio.on; audio.save(); audio.init(); if (audio.on) audio.ui(); sndLabel(); });
   tap('.vj-save', saveName);
+  tap('.vj-mseg button', e => { audio.init(); audio.ui(); setMode(e.currentTarget.dataset.m); });
+  tap('.vj-rseg button', e => { audio.ui(); view = e.currentTarget.dataset.m; segSync(); renderRank(true); freshen(); });
   tap('.vj-skip', closeSheet);
   veil.addEventListener('click', () => { if (vj.sheet === rankSheet) closeSheet(); });
   nmEl.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); saveName(); } });
@@ -315,7 +354,8 @@ window.VJ = { create(cfg) {
     cfg.draw(ctx);
   }
 
-  Rank.init(); sndLabel(); bestLabel(); show('start'); rankSheet.inert = nameSheet.inert = true;
+  if (modes) { const seen = []; modes.forEach(m => { const r = ranks[m.id]; if (seen.indexOf(r) < 0) { seen.push(r); r.init(); } }); segSync(); } else Rank.init();
+  sndLabel(); bestLabel(); show('start'); rankSheet.inert = nameSheet.inert = true;
   resize();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
   requestAnimationFrame(loop);

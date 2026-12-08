@@ -239,12 +239,12 @@ export const portfolio: {
   {
     slug: 'abducao',
     titulo: 'Abdução',
-    descricao: 'Jogo de voo com disco voador, com ranking online',
+    descricao: 'Jogo de voo com disco voador sobre São Thomé das Letras, com ranking online',
     categoria: 'solucoes',
     arte: 'abducao',
     sobre: [
-      'Você pilota um disco voador: cada toque dá um impulso para cima, e o desafio é passar pelos vãos entre os pilares de pedra sem encostar.',
-      'Dá para escolher o piloto entre o ET de Varginha, o Chupa-cabra, o Saci, o Curupira e o Lobisomem. Abre direto no navegador, sem instalar nada.',
+      'Você pilota um disco voador sobre São Thomé das Letras: cada toque dá um impulso para cima, e o desafio é passar pelos vãos entre os pilares de quartzito sem encostar. A cada dez vãos aparece um ponto da cidade, da Igreja Matriz à Pedra da Bruxa.',
+      'Dá para escolher o piloto entre o ET de Varginha, o Chupa-cabra, o Saci, o Curupira e o Lobisomem, e jogar no modo fácil ou no difícil. Abre direto no navegador, sem instalar nada.',
     ],
     entregas: ['Jogo completo para celular e computador', 'Ranking online entre todos os jogadores', 'Cinco pilotos do folclore brasileiro para escolher'],
     link: '/jogos/abducao/',

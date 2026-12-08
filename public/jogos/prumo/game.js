@@ -48,7 +48,8 @@ function spawnCur() {
   G.cur = { x: G.dir > 0 ? -top.w * 0.5 : W - top.w * 0.5, w: top.w, dir: G.dir, i: G.n + 1 };
   G.lock = G.n === 0 ? 0.35 : LOCK;
 }
-const speed = () => Math.min(160 + 5 * G.n, 360) * clamp(W / 300, 1, 1.25);
+let easy = false; // fácil: laje mais lenta e encaixe mais folgado; difícil é a regra do ranking online
+const speed = () => Math.min(160 + 5 * G.n, 360) * clamp(W / 300, 1, 1.25) * (easy ? 0.68 : 1);
 function spawnPiece(x, wy, w, vx, i) {
   let p = null; for (const q of pieces) if (!q.on) { p = q; break; } if (!p) p = pieces[0];
   p.on = true; p.x = x; p.wy = wy; p.w = w; p.vx = vx; p.vy = 50; p.rot = 0; p.vr = (vx > 0 ? 1 : -1) * (1.2 + rnd() * 2.2); p.i = i; p.age = 0; p.hit = false;
@@ -62,7 +63,7 @@ function msgFor(s) { let m = MSGS[0][1]; for (const e of MSGS) if (s >= e[0]) m 
 
 function drop() {
   if (vj.state !== 'play' || G.lock > 0 || !G.cur) return;
-  const top = G.slabs[G.n], c = G.cur, dx = c.x - top.x, tol = G.n < 5 ? 9 : 6, lvl = (G.n + 2) * SH;
+  const top = G.slabs[G.n], c = G.cur, dx = c.x - top.x, tol = easy ? (G.n < 5 ? 18 : 13) : G.n < 5 ? 9 : 6, lvl = (G.n + 2) * SH;
   let nx, nw, perfect = false, bonus = 0;
   if (Math.abs(dx) <= tol) {
     perfect = true; G.streak++; nx = top.x; nw = c.w;
@@ -328,11 +329,13 @@ let vj = null;
 vj = VJ.create({
   title: 'Prumo', tagline: 'Erga o prédio andar por andar. Solte cada laje no prumo.', accent: ACC, unit: ['andar', 'andares'],
   rank: { url: 'https://script.google.com/macros/s/AKfycbwt3vHhHNXw-QENhINZwur2GnmpcLSSYLxUJ2U4cj8dDar7cq7BlskBKsBCce4ktAyt8g/exec', jogo: 'empilhar', prefix: 'empilhar_', uidKey: 'jogos_uid' },
+  modes: [{ id: 'facil', label: 'Fácil', note: 'Laje lenta · encaixe folgado' }, { id: 'dificil', label: 'Difícil', note: 'Laje rápida · ranking online', ranked: true }],
+  onMode(m) { easy = m === 'facil'; },
   resize, update, draw,
   onStart() { newTower(); G.flash = 0; if (vj.rank.best === 0) vj.hint('Toque para soltar a laje'); },
   onHome() { demoTower(); },
 });
-A = vj.audio;
+A = vj.audio; easy = vj.mode === 'facil';
 resize(vj.w, vj.h); demoTower();
 vj.canvas.addEventListener('pointerdown', e => { e.preventDefault(); if (vj.state === 'play') { drop(); if (G.n >= 2) vj.hint(null); } });
 document.addEventListener('keydown', e => {
