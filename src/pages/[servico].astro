@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Trail from '../components/Trail.astro';
+import PixelArt from '../components/PixelArt.astro';
+import Faq from '../components/Faq.astro';
+import { empresa, paginas, portfolio, servicos, wa } from '../content/site';
+
+export function getStaticPaths() {
+  return paginas.map((p, i) => ({ params: { servico: p.slug }, props: { i } }));
+}
+const { i } = Astro.props;
+const p = paginas[i];
+const servico = servicos.find((s) => s.id === p.categoria);
+const trabalhos = p.trabalhos.map((slug) => portfolio.find((t) => t.slug === slug)).filter((t) => !!t);
+const outras = paginas.filter((o) => o.slug !== p.slug);
+const url = `${empresa.url}/${p.slug}/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: p.titulo,
+    serviceType: p.titulo,
+    description: p.descricao,
+    url,
+    provider: { '@id': `${empresa.url}/#empresa` },
+    areaServed: { '@type': 'City', name: `${empresa.cidade}, ${empresa.uf}` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${empresa.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Serviços', item: `${empresa.url}/#servicos` },
+      { '@type': 'ListItem', position: 3, name: p.titulo, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: p.duvidas.map((f) => ({ '@type': 'Question', name: f.pergunta, acceptedAnswer: { '@type': 'Answer', text: f.resposta } })),
+  },
+];
+---
+<Base title={p.tituloSeo} description={p.descricao} schema={schema}>
+  <section class="page-head">
+    <Trail n={7} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">/</span><a href="/#servicos">Serviços</a><span aria-hidden="true">/</span><span aria-current="page">{p.titulo}</span>
+      </nav>
+      <p class="eyebrow">{servico?.titulo} · {empresa.cidade}, {empresa.uf}</p>
+      <h1 class:list={['h1', p.titulo.split(' ').some((w) => w.length > 11) && 'h1--long']}>{p.titulo}</h1>
+      <p class="lead">{p.intro}</p>
+      <div class="hero__cta">
+        <a class="btn" href={wa(p.mensagem)} target="_blank" rel="noopener">{p.cta} <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="case">
+        <div class="case__art" data-reveal>
+          <span class="work__in"><PixelArt nome={p.arte} /></span>
+        </div>
+        <div class="case__body" data-reveal style="--r:1">
+          <div>
+            <h2 class="h3" style="margin-bottom:14px">O que você recebe</h2>
+            <ul class="rules">{p.inclui.map((e) => <li>{e}</li>)}</ul>
+          </div>
+          <div class="case__actions">
+            <a class="btn" href={wa(p.mensagem)} target="_blank" rel="noopener">{p.cta} <Arrow /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Passo a passo</p>
+        <h2 class="h2">Como funciona</h2>
+      </div>
+      <ol class="steps" style={`--cols:${p.passos.length}`}>
+        {p.passos.map((s, n) => (
+          <li class="step" data-reveal style={`--r:${n}`}>
+            <span class="step__n" aria-hidden="true">{s.numero}</span>
+            <h3 class="h3">{s.titulo}</h3>
+            <p class="muted">{s.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Dúvidas</p>
+        <h2 class="h2">Antes de pedir</h2>
+      </div>
+      <Faq itens={p.duvidas} />
+      <div class="after" data-reveal>
+        <a class="btn" href={wa(p.mensagem)} target="_blank" rel="noopener">{p.cta} <Arrow /></a>
+        {trabalhos.map((t) => <a class="link" href={`/trabalhos/${t!.slug}/`}>Ver no portfólio: {t!.titulo} <Arrow /></a>)}
+      </div>
+      <nav class="pager" aria-label="Outros serviços">
+        {outras.map((o) => <a class="link" href={`/${o.slug}/`}>{o.titulo} <Arrow /></a>)}
+      </nav>
+    </div>
+  </section>
+</Base>

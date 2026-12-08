@@ -99,6 +99,8 @@ export const portfolio: {
   entregas: string[];
   link?: string;
   rotuloLink?: string;
+  /** true = o cartão descreve um serviço, não um trabalho já entregue (muda os títulos da página). */
+  servico?: boolean;
 }[] = [
   {
     slug: 'cabine',
@@ -126,6 +128,7 @@ export const portfolio: {
     descricao: 'Páginas sob medida para o comércio local',
     categoria: 'solucoes',
     arte: 'site',
+    servico: true,
     sobre: ['Páginas de apresentação feitas sob medida para negócios locais. Cada uma é publicada com um link próprio, pronto para mandar no WhatsApp e colocar no Instagram.'],
     entregas: ['Site de uma página com a cara do negócio', 'Pensado primeiro para o celular', 'Publicado e com link para compartilhar'],
   },
@@ -153,6 +156,7 @@ export const portfolio: {
     descricao: 'Sua marca desenhada em vetor',
     categoria: 'design',
     arte: 'logomarca',
+    servico: true,
     sobre: ['Criação de logomarca em vetor: nítida no cartão, na fachada e na tela. Também redesenhamos em vetor a logo que você só tem em foto ou print.'],
     entregas: ['Logomarca em vetor', 'Versões para fundo claro e escuro', 'Arquivos prontos para redes sociais e impressão'],
   },
@@ -162,6 +166,7 @@ export const portfolio: {
     descricao: 'Convites para imprimir e para enviar',
     categoria: 'design',
     arte: 'convite',
+    servico: true,
     sobre: ['Convites sob medida para casamento, aniversário, formatura e evento, prontos para imprimir ou mandar pelo WhatsApp.'],
     entregas: ['Arte exclusiva', 'Arquivo para gráfica', 'Versão digital para compartilhar'],
   },
@@ -171,6 +176,7 @@ export const portfolio: {
     descricao: 'Fotografia de pessoas, produtos e eventos',
     categoria: 'foto-video',
     arte: 'camera',
+    servico: true,
     sobre: ['Fotografia para vender, lembrar e divulgar: pessoas, produtos e eventos, com tratamento das imagens.'],
     entregas: ['Sessão de fotos', 'Imagens tratadas', 'Entrega digital'],
   },
@@ -180,6 +186,7 @@ export const portfolio: {
     descricao: 'Filmagem e edição',
     categoria: 'foto-video',
     arte: 'video',
+    servico: true,
     sobre: ['Filmagem e edição de eventos e de vídeos para divulgação, do roteiro ao arquivo final.'],
     entregas: ['Filmagem', 'Edição', 'Vídeo pronto para as redes'],
   },
@@ -233,6 +240,164 @@ export const portfolio: {
     entregas: ['Jogo completo para celular', 'Publicação com link para compartilhar'],
     link: 'https://mauriciopav1809-debug.github.io/abducao-sao-thome/',
     rotuloLink: 'Jogar agora',
+  },
+];
+
+/**
+ * PÁGINAS DE SERVIÇO
+ * Cada item vira uma página própria em  /<slug>/ , feita para quem procura o serviço no Google.
+ *  - item:      nome igual ao da lista de serviços acima; faz o item da home virar link para a página
+ *  - arte:      ilustração em pixel de  src/content/ilustracoes.ts
+ *  - trabalhos: slugs do portfólio mostrados no fim da página
+ * Não escreva preço nem prazo que você não cumpre: o que está aqui é promessa pública.
+ */
+export const paginas: {
+  slug: string;
+  item: string;
+  categoria: string;
+  titulo: string;
+  tituloSeo: string;
+  descricao: string;
+  intro: string;
+  arte: string;
+  inclui: string[];
+  passos: { numero: string; titulo: string; texto: string }[];
+  duvidas: { pergunta: string; resposta: string }[];
+  cta: string;
+  mensagem: string;
+  trabalhos: string[];
+}[] = [
+  {
+    slug: 'vetorizacao-de-logomarca',
+    item: 'Vetorização',
+    categoria: 'design',
+    titulo: 'Vetorização de logomarca',
+    tituloSeo: 'Vetorização de logomarca · Três Corações, MG e online',
+    descricao:
+      'Sua logo só existe em foto, print ou imagem borrada? A Vetor redesenha em vetor, pronta para gráfica, fachada, bordado e redes sociais. Orçamento pelo WhatsApp.',
+    intro:
+      'Você manda a imagem que tem, mesmo que seja uma foto do cartão ou um print do Instagram. A logo volta redesenhada em vetor, nítida em qualquer tamanho.',
+    arte: 'logomarca',
+    inclui: [
+      'Logo redesenhada traço a traço, fiel à original',
+      'Arquivos em vetor (SVG e PDF) para gráfica, fachada e bordado',
+      'Imagens em PNG com fundo transparente para redes sociais',
+      'Versões para fundo claro e para fundo escuro',
+    ],
+    passos: [
+      { numero: '01', titulo: 'Mande a imagem', texto: 'Pelo WhatsApp, do jeito que você tiver: foto, print ou arquivo antigo.' },
+      { numero: '02', titulo: 'Receba o orçamento', texto: 'Você recebe valor e prazo por escrito, antes de qualquer trabalho.' },
+      { numero: '03', titulo: 'Confira a prévia', texto: 'A logo redesenhada vai para você conferir e pedir ajuste.' },
+      { numero: '04', titulo: 'Receba os arquivos', texto: 'Aprovou, os arquivos chegam pelo WhatsApp.' },
+    ],
+    duvidas: [
+      { pergunta: 'O que é vetorizar uma logo?', resposta: 'É redesenhar a logo com linhas e formas, em vez de pontos de imagem. Uma logo em vetor pode ser ampliada para uma fachada ou um banner sem borrar nem serrilhar.' },
+      { pergunta: 'Por que a gráfica pede a logo em vetor?', resposta: 'Porque a imagem comum perde qualidade quando aumenta. Para imprimir lona, adesivo, uniforme ou brinde, a gráfica precisa do arquivo em vetor.' },
+      { pergunta: 'Preciso estar em Três Corações?', resposta: 'Não. A vetorização é feita à distância, para qualquer cidade. Tudo acontece pelo WhatsApp.' },
+      { pergunta: 'A logo vai ficar igual à minha?', resposta: 'Sim. A vetorização mantém o desenho. Se você quiser aproveitar para corrigir ou modernizar algum detalhe, é só pedir no orçamento.' },
+    ],
+    cta: 'Mandar minha logo',
+    mensagem: 'Olá! Vim pelo site e quero VETORIZAR minha logo. Vou mandar a imagem que tenho.',
+    trabalhos: ['logomarca'],
+  },
+  {
+    slug: 'logomarca-tres-coracoes',
+    item: 'Logomarcas',
+    categoria: 'design',
+    titulo: 'Criação de logomarca',
+    tituloSeo: 'Criação de logomarca em Três Corações, MG',
+    descricao:
+      'Logomarca para o seu negócio em Três Corações, MG: desenhada em vetor, com versões para fachada, cartão e redes sociais. Orçamento pelo WhatsApp.',
+    intro:
+      'Uma marca para o seu negócio ser reconhecido na fachada, no cartão, no uniforme e no Instagram. Desenhada em vetor desde o primeiro traço.',
+    arte: 'logomarca',
+    inclui: [
+      'Logomarca original, desenhada para o seu negócio',
+      'Versões para fundo claro e para fundo escuro',
+      'Arquivos em vetor para gráfica e fachada',
+      'Imagens prontas para foto de perfil e redes sociais',
+    ],
+    passos: [
+      { numero: '01', titulo: 'Conte sobre o negócio', texto: 'O que você faz, para quem vende e que referências você gosta.' },
+      { numero: '02', titulo: 'Receba a proposta', texto: 'Valor e prazo por escrito, sem compromisso.' },
+      { numero: '03', titulo: 'Veja o desenho', texto: 'Você recebe a proposta de marca e pede os ajustes.' },
+      { numero: '04', titulo: 'Receba os arquivos', texto: 'Aprovou, chegam todos os arquivos, prontos para usar.' },
+    ],
+    duvidas: [
+      { pergunta: 'O que eu preciso mandar para começar?', resposta: 'O nome do negócio, o que ele faz e para quem vende. Se tiver cores ou marcas de que gosta, mande junto: ajuda a acertar de primeira.' },
+      { pergunta: 'Em que formato recebo a logomarca?', resposta: 'Em vetor, que pode ser ampliado sem perder qualidade, e também em imagem pronta para redes sociais e impressão.' },
+      { pergunta: 'Já tenho uma logo, mas só em imagem. Preciso criar outra?', resposta: 'Não. Nesse caso basta vetorizar a que você já tem, que sai mais rápido e mais barato do que criar uma nova.' },
+      { pergunta: 'Vocês fazem cartão, adesivo e fachada com a marca?', resposta: 'Sim. Com a logomarca pronta, a Vetor desenha as peças que você for usar: cartão, folder, adesivo e arte para fachada.' },
+    ],
+    cta: 'Orçar minha logomarca',
+    mensagem: 'Olá! Vim pelo site e quero um orçamento de LOGOMARCA para o meu negócio.',
+    trabalhos: ['logomarca'],
+  },
+  {
+    slug: 'convites-de-casamento',
+    item: 'Convites',
+    categoria: 'design',
+    titulo: 'Convite de casamento',
+    tituloSeo: 'Convite de casamento digital e impresso · Três Corações, MG',
+    descricao:
+      'Convite de casamento com arte exclusiva, em versão digital para o WhatsApp e arquivo pronto para a gráfica. Feito em Três Corações, MG. Orçamento pelo WhatsApp.',
+    intro:
+      'O convite é a primeira coisa que o convidado vê do casamento. A Vetor desenha uma arte só de vocês, para mandar pelo WhatsApp e para imprimir.',
+    arte: 'convite',
+    inclui: [
+      'Arte exclusiva, feita para o casal',
+      'Versão digital para enviar pelo WhatsApp',
+      'Arquivo pronto para a gráfica imprimir',
+      'Ajustes de texto antes da aprovação',
+    ],
+    passos: [
+      { numero: '01', titulo: 'Mande os dados', texto: 'Nomes, data, local e o estilo que vocês imaginam.' },
+      { numero: '02', titulo: 'Receba a proposta', texto: 'Valor e prazo por escrito, sem compromisso.' },
+      { numero: '03', titulo: 'Aprove a arte', texto: 'Vocês veem o convite, conferem cada informação e pedem os ajustes.' },
+      { numero: '04', titulo: 'Receba os arquivos', texto: 'O convite digital e o arquivo da gráfica chegam prontos.' },
+    ],
+    duvidas: [
+      { pergunta: 'Com quanto tempo de antecedência devo pedir?', resposta: 'Quanto antes, melhor. Convite costuma ser enviado alguns meses antes da festa, e é bom ter folga para revisar os textos com calma. O prazo de entrega vai escrito no orçamento.' },
+      { pergunta: 'Vocês imprimem o convite?', resposta: 'A Vetor entrega o arquivo pronto para impressão, que você leva à gráfica de sua preferência. Se precisar de indicação, é só pedir.' },
+      { pergunta: 'Dá para fazer só o convite digital?', resposta: 'Sim. Muitos casais enviam só pelo WhatsApp. O convite digital é feito no tamanho certo para a tela do celular.' },
+      { pergunta: 'Fazem convite de aniversário, formatura e evento?', resposta: 'Sim. O processo é o mesmo para qualquer ocasião.' },
+    ],
+    cta: 'Orçar meu convite',
+    mensagem: 'Olá! Vim pelo site e quero um orçamento de CONVITE DE CASAMENTO.',
+    trabalhos: ['convite'],
+  },
+  {
+    slug: 'cronometragem-de-provas-hipicas',
+    item: 'Cronometragem de provas',
+    categoria: 'solucoes',
+    titulo: 'Cronometragem de provas hípicas',
+    tituloSeo: 'Cronometragem de provas hípicas e cross country · Sul de Minas',
+    descricao:
+      'Cronometragem de provas hípicas e de cross country no Sul de Minas, com sistema próprio que funciona sem internet e placar ao vivo no celular do público.',
+    intro:
+      'Um sistema próprio controla vários conjuntos em pista ao mesmo tempo e calcula tempo e penalidades na hora. O público acompanha a classificação pelo celular.',
+    arte: 'cronometro',
+    inclui: [
+      'Cronometragem de vários competidores ao mesmo tempo',
+      'Paradas, tempo concedido, tempo limite e penalidades já calculados',
+      'Funciona sem internet, no local da prova',
+      'Placar ao vivo para o público, onde houver internet',
+    ],
+    passos: [
+      { numero: '01', titulo: 'Conte sobre a prova', texto: 'Data, local, modalidade e número estimado de conjuntos.' },
+      { numero: '02', titulo: 'Receba a proposta', texto: 'Valor e o que será entregue, por escrito.' },
+      { numero: '03', titulo: 'No dia da prova', texto: 'A cronometragem roda na pista, com as regras já configuradas.' },
+      { numero: '04', titulo: 'Resultado na hora', texto: 'A classificação sai ao fim de cada série, pronta para divulgar.' },
+    ],
+    duvidas: [
+      { pergunta: 'O local da prova não tem internet. Funciona?', resposta: 'Funciona. O cronômetro roda sem internet. Para o placar ao vivo é preciso conexão, e a Vetor pode levar uma Starlink para o evento.' },
+      { pergunta: 'Para quais provas serve?', resposta: 'O sistema foi feito para o cross country do hipismo. Para outras modalidades, conte como é a prova: dá para avaliar e adaptar.' },
+      { pergunta: 'Vocês atendem fora de Três Corações?', resposta: 'Sim, em provas no Sul de Minas. Para outras regiões, consulte pelo WhatsApp.' },
+      { pergunta: 'O público consegue ver o resultado?', resposta: 'Sim. O placar abre no navegador do celular, por um link ou QR code divulgado no evento, sem instalar nada.' },
+    ],
+    cta: 'Orçar cronometragem',
+    mensagem: 'Olá! Vim pelo site e quero um orçamento de CRONOMETRAGEM para uma prova.',
+    trabalhos: ['cronometragem-de-provas', 'resultados-ao-vivo'],
   },
 ];
 

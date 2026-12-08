@@ -7,7 +7,10 @@ import Figs from '../components/Figs.astro';
 import PixelArt from '../components/PixelArt.astro';
 import Faq from '../components/Faq.astro';
 import StarlinkCard from '../components/StarlinkCard.astro';
-import { conceito, depoimentos, faq, hero, mensagens, orcamento, portfolio, servicos, starlink, wa } from '../content/site';
+import { conceito, depoimentos, empresa, faq, hero, mensagens, orcamento, paginas, portfolio, servicos, starlink, wa } from '../content/site';
+
+const paginaDe: Record<string, string> = Object.fromEntries(paginas.map((p) => [p.item, `/${p.slug}/`]));
+paginaDe['Aluguel de Starlink'] = '/starlink/';
 
 const nomes: Record<string, string> = Object.fromEntries(servicos.map((s) => [s.id, s.titulo]));
 const faqSchema = {
@@ -48,7 +51,7 @@ const faqSchema = {
             <span class="service__n" aria-hidden="true">{s.numero}</span>
             <h3 class="h3">{s.titulo}</h3>
             <p class="muted">{s.resumo}</p>
-            <ul class="service__list">{s.itens.map((it) => <li>{it}</li>)}</ul>
+            <ul class="service__list">{s.itens.map((it) => <li>{paginaDe[it] ? <a href={paginaDe[it]}>{it}</a> : it}</li>)}</ul>
             <a class="btn" href={wa(s.mensagem)} target="_blank" rel="noopener">{s.cta} <Arrow /></a>
           </article>
         ))}
@@ -90,7 +93,7 @@ const faqSchema = {
       </ul>
       <div class="after" data-reveal>
         <a class="btn" href={wa(mensagens.portfolio)} target="_blank" rel="noopener">Quero um trabalho assim <Arrow /></a>
-        <a class="link" href="https://instagram.com/vetor.solutions" target="_blank" rel="noopener">Ver mais no Instagram <Arrow /></a>
+        <a class="link" href={`https://instagram.com/${empresa.instagram}`} target="_blank" rel="noopener">Ver mais no Instagram <Arrow /></a>
       </div>
     </div>
   </section>
