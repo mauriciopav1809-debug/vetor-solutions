@@ -122,6 +122,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .manual{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
 .manual li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
 .manual li::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12l3 3 7-7' stroke='%23fffdf7' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#20251a;margin:10px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,30px);opacity:0;background:var(--olive);color:#fffdf7;padding:10px 16px;border-radius:20px;font-size:14px;transition:.3s;z-index:40;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .previa{position:fixed;left:0;right:0;bottom:4px;white-space:nowrap;overflow:hidden;text-align:center;font-size:11px;color:var(--soft);opacity:.85;padding:0 12px;pointer-events:none}
@@ -242,7 +244,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     <button type="button" class="voltar" id="voltar" aria-label="Página anterior">‹ voltar</button>
     <button type="button" class="virar" id="virar" aria-label="Próxima página"><span>vire aqui</span></button>
   </div>
-  <div class="barra"><div class="pontos" id="pontos"></div><button type="button" class="musica" id="musica" aria-label="Música"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l11-2v11.5a2.5 2.5 0 1 1-1.5-2.3V7.3L10.5 8.7v9.8A2.5 2.5 0 1 1 9 17.5z"/></svg></button></div>
+  <div class="barra"><div class="pontos" id="pontos"></div><button type="button" class="musica" id="musica" data-abre="musica" aria-label="Nossa música"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l11-2v11.5a2.5 2.5 0 1 1-1.5-2.3V7.3L10.5 8.7v9.8A2.5 2.5 0 1 1 9 17.5z"/></svg></button></div>
 </div>
 
 <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir o convite">
@@ -316,6 +318,14 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
   <p class="peq ex">Regras de exemplo: os noivos escolhem as definitivas.</p>
 </div>
 
+<div class="sheet" id="s-musica" role="dialog" aria-label="Nossa música"><button class="fechar" aria-label="Fechar">×</button>
+  <h2>Nossa música</h2>
+  <p><b>Aliança</b> · Tribalistas</p>
+  <div class="video" id="video"></div>
+  <a class="btn sec" href="https://www.youtube.com/watch?v=moINq-uxPtY" target="_blank" rel="noopener">Ouvir no YouTube</a>
+  <p class="peq">A música toca enquanto esta janela estiver aberta.</p>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 <p class="previa">Prévia · itens sublinhados são exemplos</p>
 
@@ -382,14 +392,16 @@ $('agenda').href=gcal;$('agenda2').href=gcal;
 const fundo=$('fundo');
 let origem=null;
 document.querySelectorAll('.sheet').forEach(s=>{s.inert=true;s.setAttribute('aria-modal','true')});
-const fechar=()=>{const a=document.querySelectorAll('.sheet.on');if(!a.length)return;a.forEach(s=>{s.classList.remove('on');s.inert=true});fundo.classList.remove('on');$('stage').inert=false;if(origem)origem.focus();origem=null};
-document.querySelectorAll('[data-abre]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const s=$('s-'+b.dataset.abre);origem=b;s.inert=false;$('stage').inert=true;s.scrollTop=0;s.classList.add('on');fundo.classList.add('on');setTimeout(()=>s.querySelector('.fechar').focus(),60)}));
+const VID='moINq-uxPtY';let player=null;
+const yt=c=>{if(player)player.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:[]}),'*')};
+const tocar=()=>{if(player){yt('playVideo');return}player=document.createElement('iframe');player.title='Aliança, Tribalistas';player.allow='autoplay; encrypted-media; picture-in-picture';player.referrerPolicy='strict-origin-when-cross-origin';player.src='https://www.youtube-nocookie.com/embed/'+VID+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);$('video').appendChild(player)};
+const fechar=()=>{const a=document.querySelectorAll('.sheet.on');if(!a.length)return;yt('pauseVideo');a.forEach(s=>{s.classList.remove('on');s.inert=true});fundo.classList.remove('on');$('stage').inert=false;if(origem)origem.focus();origem=null};
+document.querySelectorAll('[data-abre]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const s=$('s-'+b.dataset.abre);origem=b;s.inert=false;$('stage').inert=true;s.scrollTop=0;s.classList.add('on');fundo.classList.add('on');setTimeout(()=>s.querySelector('.fechar').focus(),60);if(b.dataset.abre==='musica')tocar()}));
 fundo.addEventListener('click',fechar);
 document.querySelectorAll('.fechar').forEach(b=>b.addEventListener('click',fechar));
 
 const toastEl=$('toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2800)};
-$('musica').addEventListener('click',()=>toast('A música entra quando os noivos escolherem a canção.'));
 
 const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
 const crc=s=>{let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
