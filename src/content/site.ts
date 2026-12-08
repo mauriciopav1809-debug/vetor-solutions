@@ -452,7 +452,7 @@ export const starlink = {
     'Do 8º dia em diante, o equipamento sai mais barato por dia.',
     'Até 60 dias pelo site. Para mais tempo, consulte.',
     'Retirada em Três Corações, MG.',
-    'Caução de R$ 200 na retirada, devolvida na devolução.',
+    'Caução de R$ 200 na retirada, devolvida quando você entrega o equipamento.',
     'Termo de responsabilidade assinado.',
   ],
   cta: 'Reservar pelo WhatsApp',
@@ -462,6 +462,7 @@ export const starlink = {
   mensagem: 'Olá! Quero reservar o Starlink Mini por {dias} dias, no plano {plano} (total de {total}). Tem disponibilidade?',
   /** Dúvidas mostradas só na página do Starlink, junto com as do FAQ que falam dele. */
   duvidas: [
+    { pergunta: 'Como funciona a caução?', resposta: 'São R$ 200, pagos na retirada. Você recebe o valor de volta quando devolve o equipamento em bom estado.' },
     { pergunta: 'Precisa de internet ou sinal de celular no local?', resposta: 'Não. O Starlink Mini recebe a internet por satélite. Precisa só de energia e de vista livre para o céu.' },
     { pergunta: 'Posso alugar por mais de 30 dias?', resposta: 'Pode. A cada 30 dias entra mais uma mensalidade do plano, e a calculadora já mostra o total.' },
   ],
