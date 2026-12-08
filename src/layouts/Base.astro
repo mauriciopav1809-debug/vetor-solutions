@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Fab from '../components/Fab.astro';
+import { empresa, seo, servicos, starlink } from '../content/site';
+
+interface Props { title?: string; description?: string; intro?: boolean; schema?: object[] }
+const { title = seo.titulo, description = seo.descricao, intro = false, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, empresa.url).href;
+const og = new URL('/og.png', empresa.url).href;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${empresa.url}/#empresa`,
+  name: empresa.nome,
+  slogan: empresa.slogan,
+  description: seo.descricao,
+  url: empresa.url,
+  image: og,
+  logo: new URL('/icon-512.png', empresa.url).href,
+  telephone: `+${empresa.whatsapp}`,
+  address: { '@type': 'PostalAddress', addressLocality: empresa.cidade, addressRegion: empresa.uf, addressCountry: 'BR' },
+  areaServed: { '@type': 'City', name: `${empresa.cidade}, ${empresa.uf}` },
+  sameAs: [`https://www.instagram.com/${empresa.instagram}/`],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${empresa.whatsapp}`, availableLanguage: 'Portuguese' },
+  makesOffer: [
+    ...servicos.flatMap((s) => s.itens).map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+    { '@type': 'Offer', price: starlink.diaria, priceCurrency: 'BRL', itemOffered: { '@type': 'Service', name: 'Aluguel de Starlink Mini (diária)' } },
+  ],
+};
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: empresa.nome, url: empresa.url, inLanguage: 'pt-BR' };
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#DB3833" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/silkscreen-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={empresa.nome} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo Vetor Solutions: cursor de pixel ao lado da palavra VETOR em vermelho" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="geo.region" content="BR-MG" />
+    <meta name="geo.placename" content={empresa.cidade} />
+    <script is:inline define:vars={{ intro }}>
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        if (intro && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('vs-intro')) {
+          d.classList.add('intro');
+          sessionStorage.setItem('vs-intro', '1');
+        }
+      } catch (e) {}
+    </script>
+    {[business, site, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+    <Fab />
+    <script>
+      import '../scripts/ui.ts';
+    </script>
+  </body>
+</html>

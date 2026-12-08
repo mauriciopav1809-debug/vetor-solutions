@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import { empresa, menu, mensagens, wa } from '../content/site';
+---
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <Logo tone="dark" />
+        <p class="muted" style="margin-top:24px;max-width:22em">{empresa.slogan} Design, foto e vídeo e soluções em {empresa.cidade}, {empresa.uf}.</p>
+      </div>
+      <div>
+        <p class="footer__label">Contato</p>
+        <ul class="footer__list">
+          <li><a href={wa(mensagens.geral)} target="_blank" rel="noopener">WhatsApp {empresa.whatsappExibicao}</a></li>
+          <li><a href={`https://instagram.com/${empresa.instagram}`} target="_blank" rel="noopener">Instagram @{empresa.instagram}</a></li>
+          <li><span style="display:inline-block;padding:10px 0">{empresa.cidade}, {empresa.uf}</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__label">Site</p>
+        <ul class="footer__list">
+          {menu.map((m) => <li><a href={m.href}>{m.rotulo}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="footer__end"><span>© {new Date().getFullYear()} {empresa.nome}</span><span>{empresa.cidade} · {empresa.uf}</span></p>
+  </div>
+</footer>

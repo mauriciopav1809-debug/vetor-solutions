@@ -1,0 +1,32 @@
+---
+import Arrow from './Arrow.astro';
+import { reais, starlink as s, wa } from '../content/site';
+interface Props { level?: 'h1' | 'h2'; more?: boolean }
+const { level = 'h2', more = false } = Astro.props;
+const H = level;
+const total = s.diaria * s.minimoDias;
+const msg = (d: number) => s.mensagem.replace('{dias}', String(d)).replace('{total}', reais(s.diaria * d));
+---
+<div class="star" data-reveal>
+  <div class="star__a on-red">
+    <H class="h2">{s.titulo}</H>
+    <p class="star__call">{s.chamada}</p>
+    <p class="star__price">{reais(s.diaria)}<small>/dia</small></p>
+  </div>
+  <div class="star__b">
+    <div class="calc" data-calc data-diaria={s.diaria} data-min={s.minimoDias} data-msg={s.mensagem}>
+      <span class="calc__label" id="calc-label">Quantos dias?</span>
+      <div class="calc__row" role="group" aria-labelledby="calc-label">
+        <button class="calc__btn" type="button" data-calc-dec aria-label="Menos um dia" disabled>−</button>
+        <output class="calc__val" data-calc-days aria-live="polite">{s.minimoDias} dias</output>
+        <button class="calc__btn" type="button" data-calc-inc aria-label="Mais um dia">+</button>
+      </div>
+      <p class="calc__total"><span class="calc__label">Total</span><b data-calc-total>{reais(total)}</b></p>
+    </div>
+    <ul class="rules">
+      {s.regras.map((r) => <li>{r}</li>)}
+    </ul>
+    <a class="btn" href={wa(msg(s.minimoDias))} target="_blank" rel="noopener" data-calc-link>{s.cta} <Arrow /></a>
+    {more && <a class="link" href="/starlink/" style="align-self:flex-start">Como funciona o aluguel <Arrow /></a>}
+  </div>
+</div>

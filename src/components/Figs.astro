@@ -1,0 +1,62 @@
+---
+/* "Do pixel ao vetor": a construção da logo no grid, em três figuras. */
+import { COLORS, LETTERS, SOLUTIONS, V_POINTS, cursorPath } from '../lib/logo';
+import { conceito } from '../content/site';
+
+const grid = (x0: number, y0: number, x1: number, y1: number) => {
+  let d = '';
+  for (let x = x0; x <= x1; x++) d += `M${x} ${y0}V${y1}`;
+  for (let y = y0; y <= y1; y++) d += `M${x0} ${y}H${x1}`;
+  return d;
+};
+const anchors = V_POINTS.map(([x, y]) => ({ x: x - 0.6, y: y - 0.6 }));
+const [p1, p2, p3] = conceito.passos;
+---
+<div class="figs">
+  <figure class="fig" data-reveal style="--r:0">
+    <svg viewBox="-6 -3 24 25" role="img" aria-label="Cursor original do Windows desenhado em pixels sobre um grid">
+      <path class="grid-line" d={grid(-6, -3, 18, 22)} />
+      <g shape-rendering="crispEdges">
+        <path d={cursorPath('W', 0, 0)} fill={COLORS.paper} />
+        <path d={cursorPath('B', 0, 0)} fill={COLORS.ink} />
+      </g>
+    </svg>
+    <figcaption><span class="fig__n">{p1.numero}</span><span class="fig__t">{p1.titulo}</span><p class="muted">{p1.texto}</p></figcaption>
+  </figure>
+
+  <figure class="fig" data-reveal style="--r:1">
+    <svg viewBox="-7 -5 30 28" role="img" aria-label="Letra V em vetor com pontos de âncora: só linhas horizontais, verticais e a 45 graus">
+      <path class="grid-line" d={grid(-7, -5, 23, 23)} />
+      <path d={LETTERS.V} fill={COLORS.red} />
+      <g fill={COLORS.paper} stroke={COLORS.ink} stroke-width="0.3">
+        {anchors.map((a) => <rect x={a.x} y={a.y} width="1.2" height="1.2" />)}
+      </g>
+      <g aria-hidden="true">
+        <text x="2" y="-1.6" text-anchor="middle">0°</text>
+        <text x="-3.4" y="6" text-anchor="middle">90°</text>
+        <text x="-0.2" y="17.4" text-anchor="middle">45°</text>
+      </g>
+    </svg>
+    <figcaption><span class="fig__n">{p2.numero}</span><span class="fig__t">{p2.titulo}</span><p class="muted">{p2.texto}</p></figcaption>
+  </figure>
+
+  <figure class="fig" data-reveal style="--r:2">
+    <svg viewBox="-20 -9 120 42" role="img" aria-label="Logo Vetor Solutions completa no grid, com as medidas: letras de 16 por 18 e espaço de 3">
+      <path class="grid-line" d={grid(-20, -9, 100, 33)} />
+      <path d={Object.values(LETTERS).join('')} fill={COLORS.red} fill-rule="evenodd" />
+      <path d={SOLUTIONS} fill={COLORS.ink} />
+      <g shape-rendering="crispEdges">
+        <path d={cursorPath('W')} fill={COLORS.paper} />
+        <path d={cursorPath('B')} fill={COLORS.ink} />
+      </g>
+      <g aria-hidden="true">
+        <path class="dim" d="M0 -3.6V-2.4M0 -3H16M16 -3.6V-2.4M16 -3H19M19 -3.6V-2.4M95 0H96.2M95.6 0V18M95 18H96.2M0 29.4V30.6M0 30H92M92 29.4V30.6" />
+        <text x="8" y="-4.4" text-anchor="middle">16</text>
+        <text x="17.5" y="-4.4" text-anchor="middle">3</text>
+        <text x="97" y="9.9">18</text>
+        <text x="8" y="28.6" text-anchor="middle">92</text>
+      </g>
+    </svg>
+    <figcaption><span class="fig__n">{p3.numero}</span><span class="fig__t">{p3.titulo}</span><p class="muted">{p3.texto}</p></figcaption>
+  </figure>
+</div>

@@ -1,0 +1,9 @@
+---
+/* Trilha de pixels: escada de quadrados a 45° em Cinza Pixel. Sempre atrás do conteúdo. */
+interface Props { n?: number }
+const { n = 9 } = Astro.props;
+const cells = Array.from({ length: n }, (_, i) => i);
+---
+<svg class="trail" viewBox={`0 0 ${n} ${n}`} aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+  {cells.map((i) => <rect x={i} y={n - 1 - i} width="1" height="1" />)}
+</svg>

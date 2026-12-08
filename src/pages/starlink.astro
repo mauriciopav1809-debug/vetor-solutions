@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Trail from '../components/Trail.astro';
+import Faq from '../components/Faq.astro';
+import StarlinkCard from '../components/StarlinkCard.astro';
+import { empresa, faq, reais, starlink as s, wa } from '../content/site';
+
+const title = `Aluguel de Starlink Mini em ${empresa.cidade}, ${empresa.uf} · ${reais(s.diaria)}/dia · Vetor Solutions`;
+const description = `Alugue o Starlink Mini em ${empresa.cidade}, ${empresa.uf}: ${reais(s.diaria)} por dia, mínimo de ${s.minimoDias} dias. Internet via satélite para sítio, viagem, camping e evento. Reserve pelo WhatsApp.`;
+const duvidas = faq.filter((f) => /starlink/i.test(f.pergunta + f.resposta));
+const msg = s.mensagem.replace('{dias}', String(s.minimoDias)).replace('{total}', reais(s.diaria * s.minimoDias));
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Aluguel de Starlink Mini',
+    serviceType: 'Aluguel de equipamento de internet via satélite',
+    description,
+    provider: { '@id': `${empresa.url}/#empresa` },
+    areaServed: { '@type': 'City', name: `${empresa.cidade}, ${empresa.uf}` },
+    offers: { '@type': 'Offer', price: s.diaria, priceCurrency: 'BRL', description: `Diária. Mínimo de ${s.minimoDias} dias.`, url: `${empresa.url}/starlink/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${empresa.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Starlink', item: `${empresa.url}/starlink/` },
+    ],
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <section class="page-head">
+    <Trail n={7} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Starlink</span></nav>
+      <h1 class="h1">Aluguel de Starlink Mini</h1>
+      <p class="lead">{s.texto} Retirada em {empresa.cidade}, {empresa.uf}.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap"><StarlinkCard /></div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Para quem é</p>
+        <h2 class="h2">Onde o sinal não chega</h2>
+      </div>
+      <ul class="tags">{s.publico.map((p, i) => <li class="tag" data-reveal style={`--r:${i}`}>{p}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section on-dark">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Passo a passo</p>
+        <h2 class="h2">Como funciona</h2>
+      </div>
+      <ol class="steps" style="--cols:4">
+        {s.comoFunciona.map((p, i) => (
+          <li class="step" data-reveal style={`--r:${i}`}>
+            <span class="step__n" aria-hidden="true">{p.numero}</span>
+            <h3 class="h3">{p.titulo}</h3>
+            <p class="muted">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Dúvidas</p>
+        <h2 class="h2">Antes de reservar</h2>
+      </div>
+      <Faq itens={duvidas} />
+      <div class="after" data-reveal>
+        <a class="btn" href={wa(msg)} target="_blank" rel="noopener">{s.cta} <Arrow /></a>
+        <a class="link" href="/#servicos">Ver todos os serviços <Arrow /></a>
+      </div>
+    </div>
+  </section>
+</Base>

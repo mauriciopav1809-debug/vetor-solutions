@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Arrow from '../components/Arrow.astro';
+import Trail from '../components/Trail.astro';
+import Figs from '../components/Figs.astro';
+import Faq from '../components/Faq.astro';
+import StarlinkCard from '../components/StarlinkCard.astro';
+import { conceito, depoimentos, faq, hero, mensagens, orcamento, portfolio, servicos, starlink, wa } from '../content/site';
+
+const nomes: Record<string, string> = Object.fromEntries(servicos.map((s) => [s.id, s.titulo]));
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.pergunta, acceptedAnswer: { '@type': 'Answer', text: f.resposta } })),
+};
+---
+<Base intro schema={[faqSchema]}>
+  <!-- HERO -->
+  <section class="hero">
+    <Trail n={9} />
+    <div class="wrap">
+      <div class="hero__logo"><Logo intro /></div>
+      <div class="hero__grid">
+        <h1 class="h1">{hero.titulo}</h1>
+        <div>
+          <p class="lead">{hero.texto}</p>
+          <div class="hero__cta">
+            <a class="btn" href={wa(mensagens.geral)} target="_blank" rel="noopener">{hero.cta} <Arrow /></a>
+            <a class="btn btn--ghost" href="#servicos">{hero.ctaSecundario}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="section" id="servicos" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Serviços</p>
+        <h2 class="h2">O que a Vetor faz</h2>
+      </div>
+      <div class="services">
+        {servicos.map((s, i) => (
+          <article class="service" data-reveal style={`--r:${i}`}>
+            <span class="service__n" aria-hidden="true">{s.numero}</span>
+            <h3 class="h3">{s.titulo}</h3>
+            <p class="muted">{s.resumo}</p>
+            <ul class="service__list">{s.itens.map((it) => <li>{it}</li>)}</ul>
+            <a class="btn" href={wa(s.mensagem)} target="_blank" rel="noopener">{s.cta} <Arrow /></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section class="section" id="portfolio" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Portfólio</p>
+        <h2 class="h2">Trabalhos</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar portfólio por serviço">
+        <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        {servicos.map((s) => <button class="filter" type="button" data-filter={s.id} aria-pressed="false">{s.titulo}</button>)}
+      </div>
+      <ul class="works">
+        {portfolio.map((p, i) => (
+          <li class="work" data-cat={p.categoria} data-reveal style={`--r:${i % 4}`}>
+            <div class="work__in">
+              {p.imagem ? (
+                <img src={p.imagem} alt={p.alt || p.titulo} loading="lazy" decoding="async" width="1200" height="1500" />
+              ) : (
+                <svg class="work__ph" viewBox="0 0 8 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" shape-rendering="crispEdges">
+                  {[0, 1, 2, 3, 4].map((k) => <rect x={k + 2} y={5 - k} width="1" height="1" />)}
+                </svg>
+              )}
+              <p class="work__cap"><b>{p.titulo}</b><span>{nomes[p.categoria]}</span></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="after" data-reveal>
+        <a class="btn" href={wa(mensagens.portfolio)} target="_blank" rel="noopener">Quero um trabalho assim <Arrow /></a>
+        <a class="link" href="https://instagram.com/vetor.solutions" target="_blank" rel="noopener">Ver mais no Instagram <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- A MARCA -->
+  <section class="section on-dark" id="marca">
+    <div class="wrap">
+      <div class="brand__top" data-reveal>
+        <div>
+          <p class="eyebrow">{conceito.rotulo}</p>
+          <h2 class="h2">{conceito.titulo}</h2>
+        </div>
+        <div>{conceito.texto.map((t) => <p class="lead">{t}</p>)}</div>
+      </div>
+      <Figs />
+    </div>
+  </section>
+
+  <!-- STARLINK -->
+  <section class="section" id="starlink">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Aluguel</p>
+        <p class="lead">{starlink.texto}</p>
+      </div>
+      <StarlinkCard more />
+    </div>
+  </section>
+
+  <!-- ORÇAMENTO -->
+  <section class="section" id="orcamento" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Orçamento</p>
+        <h2 class="h2">{orcamento.titulo}</h2>
+      </div>
+      <ol class="steps steps--stair">
+        {orcamento.passos.map((p, i) => (
+          <li class="step" data-reveal style={`--r:${i}`}>
+            <span class="step__n" aria-hidden="true">{p.numero}</span>
+            <h3 class="h3">{p.titulo}</h3>
+            <p class="muted">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="after" data-reveal>
+        <a class="btn" href={wa(mensagens.geral)} target="_blank" rel="noopener">{orcamento.cta} <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS (só aparece quando houver itens em src/content/site.ts) -->
+  {depoimentos.length > 0 && (
+    <section class="section" id="depoimentos" style="padding-top:0">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <p class="eyebrow">Depoimentos</p>
+          <h2 class="h2">Quem já pediu</h2>
+        </div>
+        <div class="quotes">
+          {depoimentos.map((d) => (
+            <blockquote class="quote" data-reveal>
+              <p>{d.texto}</p>
+              <footer>{d.nome} · {d.contexto}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Dúvidas</p>
+        <h2 class="h2">Perguntas frequentes</h2>
+      </div>
+      <Faq itens={faq} />
+    </div>
+  </section>
+</Base>

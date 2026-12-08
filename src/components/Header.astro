@@ -1,0 +1,24 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+import { menu, mensagens, wa } from '../content/site';
+const path = Astro.url.pathname;
+const current = (href: string) => (href === path || href === path.replace(/\/$/, '') + '/' ? 'page' : undefined);
+---
+<header class="header">
+  <div class="wrap header__in">
+    <a class="header__logo" href="/" aria-label="Vetor Solutions, página inicial">
+      <Logo variant="symbol" label="" />
+    </a>
+    <nav class="nav nav--desk" aria-label="Principal">
+      {menu.map((m) => <a href={m.href} aria-current={current(m.href)}>{m.rotulo}</a>)}
+    </nav>
+    <div class="header__actions">
+      <a class="btn btn--sm" href={wa(mensagens.geral)} target="_blank" rel="noopener">Orçamento <Arrow /></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu>Menu</button>
+    </div>
+  </div>
+  <nav class="nav nav--mobile wrap" id="menu-mobile" aria-label="Menu">
+    {menu.map((m) => <a href={m.href} aria-current={current(m.href)}>{m.rotulo}</a>)}
+  </nav>
+</header>

@@ -1,0 +1,58 @@
+---
+/**
+ * Logo Vetor Solutions desenhada a partir da geometria oficial (src/lib/logo.ts).
+ * variant: full (logo completa) | symbol (cursor + V) | avatar (V branco no vermelho)
+ * tone:    light (fundo claro) | dark (fundo escuro) | red (sobre vermelho, tudo branco)
+ * intro:   inclui as camadas da animação de abertura (só no hero)
+ */
+import { AVATAR_V_OFFSET, COLORS, LETTERS, SOLUTIONS, VIEWBOX, V_POINTS, cursorPath, vPixels } from '../lib/logo';
+
+interface Props {
+  variant?: 'full' | 'symbol' | 'avatar';
+  tone?: 'light' | 'dark' | 'red';
+  intro?: boolean;
+  label?: string;
+  class?: string;
+}
+const { variant = 'full', tone = 'light', intro = false, label = 'Vetor Solutions', class: cls } = Astro.props;
+
+const letter = tone === 'red' ? COLORS.paper : COLORS.red;
+const sol = tone === 'light' ? COLORS.ink : COLORS.paper;
+const curB = tone === 'red' ? COLORS.paper : COLORS.ink;
+const pixels = intro ? vPixels() : [];
+const rest = ['E', 'T', 'O', 'R'] as const;
+// Sem rótulo (ex.: dentro de um link que já tem nome), a logo é decorativa.
+const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true', focusable: 'false' };
+---
+
+{variant === 'avatar' ? (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox={VIEWBOX.avatar} class:list={['logo', cls]} {...a11y}>
+    <rect width="34" height="34" fill={COLORS.red} />
+    <path d={LETTERS.V} fill={COLORS.paper} transform={`translate(${AVATAR_V_OFFSET.x} ${AVATAR_V_OFFSET.y})`} />
+  </svg>
+) : (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox={VIEWBOX[variant]}
+    class:list={['logo', intro && 'logo--intro', cls]}
+    {...a11y}
+  >
+    {intro && (
+      <g class="lg-px" fill={letter} shape-rendering="crispEdges" aria-hidden="true">
+        {pixels.map((p) => <rect x={p.x} y={p.y} width="1" height="1" style={`--i:${p.x + p.y}`} />)}
+      </g>
+    )}
+    <path class="lg-v" d={LETTERS.V} fill={letter} />
+    {variant === 'full' && rest.map((k, n) => <path class="lg-l" style={`--n:${n}`} d={LETTERS[k]} fill={letter} fill-rule="evenodd" />)}
+    <g class="lg-cursor" shape-rendering="crispEdges">
+      <path d={cursorPath('W')} fill={COLORS.paper} />
+      <path d={cursorPath('B')} fill={curB} />
+    </g>
+    {variant === 'full' && <path class="lg-sol" d={SOLUTIONS} fill={sol} />}
+    {intro && (
+      <g class="lg-anchors" fill={COLORS.paper} stroke={COLORS.ink} stroke-width="0.3" aria-hidden="true">
+        {V_POINTS.map(([x, y]) => <rect x={x - 0.6} y={y - 0.6} width="1.2" height="1.2" />)}
+      </g>
+    )}
+  </svg>
+)}
