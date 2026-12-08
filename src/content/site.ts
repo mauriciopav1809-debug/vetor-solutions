@@ -31,10 +31,10 @@ export const analytics = { cloudflareToken: '4889d007adde485d92ae0806ef466925' }
 
 /** Mensagem do botão fixo de WhatsApp e dos CTAs gerais. */
 export const mensagens = {
-  geral: 'Olá! Vim pelo site da Vetor Solutions e quero pedir um orçamento.',
-  portfolio: 'Olá! Vi o portfólio no site da Vetor e quero um trabalho parecido.',
+  geral: 'Olá! Vim pelo site da Vetor e quero pedir um orçamento.',
+  portfolio: 'Olá! Vi os trabalhos no site da Vetor e quero pedir um orçamento.',
   /** {trabalho} é trocado pelo nome do trabalho. */
-  trabalho: 'Olá! Vi "{trabalho}" no site da Vetor e quero um projeto assim.',
+  trabalho: 'Olá! Vi "{trabalho}" no site da Vetor e quero um trabalho assim.',
 };
 
 export const hero = {
@@ -53,25 +53,25 @@ export const servicos = [
     resumo: 'Sua marca desenhada em vetor: nítida no cartão, na fachada e na tela.',
     itens: ['Logomarcas', 'Vetorização', 'Convites', 'Folders', 'Cartões', 'Adesivos'],
     cta: 'Orçar design',
-    mensagem: 'Olá! Vim pelo site e quero um orçamento de DESIGN (logomarca, convite, folder, cartão ou adesivo).',
+    mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de design.',
   },
   {
     id: 'foto-video',
     numero: '02',
     titulo: 'Foto e vídeo',
-    resumo: 'Imagem para vender, lembrar e divulgar, do clique à edição final.',
+    resumo: 'Fotos e vídeos de produto, evento e pessoas, já editados.',
     itens: ['Fotografia', 'Filmagem', 'Edição'],
     cta: 'Orçar foto e vídeo',
-    mensagem: 'Olá! Vim pelo site e quero um orçamento de FOTO E VÍDEO.',
+    mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de foto e vídeo.',
   },
   {
     id: 'solucoes',
     numero: '03',
     titulo: 'Soluções',
-    resumo: 'Site, aplicativo, planilha ou internet via satélite: a ferramenta certa para o seu problema.',
-    itens: ['Sites para negócios', 'Aplicativos e sistemas', 'Cronometragem de provas', 'Planilhas Excel sob medida', 'Impressão 3D', 'Aluguel de Starlink'],
+    resumo: 'Site, aplicativo, planilha ou internet via satélite, feitos para o seu caso.',
+    itens: ['Sites para negócios', 'Aplicativos e sistemas', 'Cronometragem de provas', 'Planilhas Excel sob medida', 'Impressão 3D', 'Aluguel de Starlink Mini'],
     cta: 'Orçar soluções',
-    mensagem: 'Olá! Vim pelo site e quero um orçamento de SOLUÇÕES (site, aplicativo, cronometragem, planilha, impressão 3D ou Starlink).',
+    mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de site, aplicativo ou planilha.',
   },
 ];
 
@@ -110,26 +110,26 @@ export const portfolio: {
     arte: 'cabine',
     sobre: [
       'A Cabine é um programa de computador para quem faz o som de um evento: locutor, DJ, igreja, rodeio, prova esportiva. Cada vinheta vira um botão na tela. Um clique e ela toca na hora, sem procurar arquivo.',
-      'Na hora de falar, a música de fundo abaixa sozinha e volta quando você termina. Dá para acionar por botão, pela barra de espaço ou só de falar no microfone.',
+      'Na hora de falar, a música de fundo abaixa sozinha e volta quando você termina. Dá para acionar por botão, pela barra de espaço ou só falando no microfone.',
       'O microfone passa por filtros que seguram a microfonia, o chiado e o estouro da voz. E a mesa comanda a música de fundo, da própria lista ou do Spotify, YouTube Music e Apple Music.',
     ],
     entregas: [
       'Vinhetas em botões, organizadas por abas',
       'Música que abaixa sozinha na locução',
-      'Microfone ao vivo com anti-microfonia',
-      'Fade de entrada e de saída em cada vinheta',
+      'Microfone ao vivo com filtro contra microfonia',
+      'Cada vinheta entra e sai suave, sem corte seco',
       'Mixagem automática entre as músicas',
-      'Substitui o programa de automação de rádio',
+      'Faz o papel de um programa de automação de rádio em eventos',
     ],
   },
   {
     slug: 'sites-para-negocios',
     titulo: 'Sites para negócios',
-    descricao: 'Páginas sob medida para o comércio local',
+    descricao: 'Páginas para o comércio local',
     categoria: 'solucoes',
     arte: 'site',
     servico: true,
-    sobre: ['Páginas de apresentação feitas sob medida para negócios locais. Cada uma é publicada com um link próprio, pronto para mandar no WhatsApp e colocar no Instagram.'],
+    sobre: ['Páginas de apresentação para negócios locais. Cada uma é publicada com um link próprio, pronto para mandar no WhatsApp e colocar no Instagram.'],
     entregas: ['Site de uma página com a cara do negócio', 'Pensado primeiro para o celular', 'Publicado e com link para compartilhar'],
   },
   {
@@ -138,8 +138,8 @@ export const portfolio: {
     descricao: 'App de cronômetro que funciona sem internet',
     categoria: 'solucoes',
     arte: 'cronometro',
-    sobre: ['App de cronometragem para provas de cross country do hipismo. Controla vários competidores em pista ao mesmo tempo, com paradas, tempo concedido, tempo limite e penalidades.', 'Funciona sem internet e pode ser instalado na tela de início do celular.'],
-    entregas: ['App que funciona offline', 'Vários competidores ao mesmo tempo', 'Regras da prova já calculadas'],
+    sobre: ['App de cronometragem para provas de cross country do hipismo. Controla vários competidores em pista ao mesmo tempo, com paradas, tempo concedido, tempo limite e penalidades.', 'Funciona sem internet e pode ser instalado na tela inicial do celular.'],
+    entregas: ['App que funciona sem internet', 'Vários competidores ao mesmo tempo', 'Regras da prova já calculadas'],
   },
   {
     slug: 'resultados-ao-vivo',
@@ -153,11 +153,11 @@ export const portfolio: {
   {
     slug: 'logomarca',
     titulo: 'Logomarca',
-    descricao: 'Sua marca desenhada em vetor',
+    descricao: 'Logo nova ou redesenhada',
     categoria: 'design',
     arte: 'logomarca',
     servico: true,
-    sobre: ['Criação de logomarca em vetor: nítida no cartão, na fachada e na tela. Também redesenhamos em vetor a logo que você só tem em foto ou print.'],
+    sobre: ['Criamos a logomarca do zero ou redesenhamos em vetor a que você só tem em foto ou print.'],
     entregas: ['Logomarca em vetor', 'Versões para fundo claro e escuro', 'Arquivos prontos para redes sociais e impressão'],
   },
   {
@@ -167,7 +167,7 @@ export const portfolio: {
     categoria: 'design',
     arte: 'convite',
     servico: true,
-    sobre: ['Convites sob medida para casamento, aniversário, formatura e evento, prontos para imprimir ou mandar pelo WhatsApp.'],
+    sobre: ['Convites para casamento, aniversário, formatura e outros eventos, prontos para imprimir ou mandar pelo WhatsApp.'],
     entregas: ['Arte exclusiva', 'Arquivo para gráfica', 'Versão digital para compartilhar'],
   },
   {
@@ -177,7 +177,7 @@ export const portfolio: {
     categoria: 'foto-video',
     arte: 'camera',
     servico: true,
-    sobre: ['Fotografia para vender, lembrar e divulgar: pessoas, produtos e eventos, com tratamento das imagens.'],
+    sobre: ['Fotos de pessoas, produtos e eventos, entregues tratadas.'],
     entregas: ['Sessão de fotos', 'Imagens tratadas', 'Entrega digital'],
   },
   {
@@ -206,7 +206,7 @@ export const portfolio: {
     categoria: 'solucoes',
     arte: 'grafico',
     sobre: ['Simulador que calcula uma pontuação de carreira a partir das regras oficiais, compara cenários lado a lado e mostra quanto vale cada escolha.', 'Funciona sem internet, e os dados ficam só no computador de quem usa.'],
-    entregas: ['Cálculo automático pelas regras', 'Comparação de cenários lado a lado', 'Funciona offline'],
+    entregas: ['Cálculo automático pelas regras', 'Comparação de cenários lado a lado', 'Funciona sem internet'],
   },
   {
     slug: 'torre-de-pedra',
@@ -293,11 +293,11 @@ export const paginas: {
     duvidas: [
       { pergunta: 'O que é vetorizar uma logo?', resposta: 'É redesenhar a logo com linhas e formas, em vez de pontos de imagem. Uma logo em vetor pode ser ampliada para uma fachada ou um banner sem borrar nem serrilhar.' },
       { pergunta: 'Por que a gráfica pede a logo em vetor?', resposta: 'Porque a imagem comum perde qualidade quando aumenta. Para imprimir lona, adesivo, uniforme ou brinde, a gráfica precisa do arquivo em vetor.' },
-      { pergunta: 'Preciso estar em Três Corações?', resposta: 'Não. A vetorização é feita à distância, para qualquer cidade. Tudo acontece pelo WhatsApp.' },
+      { pergunta: 'Preciso estar em Três Corações?', resposta: 'Não. A vetorização é feita a distância, para qualquer cidade. Tudo acontece pelo WhatsApp.' },
       { pergunta: 'A logo vai ficar igual à minha?', resposta: 'Sim. A vetorização mantém o desenho. Se você quiser aproveitar para corrigir ou modernizar algum detalhe, é só pedir no orçamento.' },
     ],
     cta: 'Mandar minha logo',
-    mensagem: 'Olá! Vim pelo site e quero VETORIZAR minha logo. Vou mandar a imagem que tenho.',
+    mensagem: 'Olá! Vim pelo site da Vetor e quero vetorizar minha logo. Vou mandar a imagem que tenho.',
     trabalhos: ['logomarca'],
   },
   {
@@ -330,7 +330,7 @@ export const paginas: {
       { pergunta: 'Vocês fazem cartão, adesivo e fachada com a marca?', resposta: 'Sim. Com a logomarca pronta, a Vetor desenha as peças que você for usar: cartão, folder, adesivo e arte para fachada.' },
     ],
     cta: 'Orçar minha logomarca',
-    mensagem: 'Olá! Vim pelo site e quero um orçamento de LOGOMARCA para o meu negócio.',
+    mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de logomarca para o meu negócio.',
     trabalhos: ['logomarca'],
   },
   {
@@ -360,10 +360,10 @@ export const paginas: {
       { pergunta: 'Com quanto tempo de antecedência devo pedir?', resposta: 'Quanto antes, melhor. Convite costuma ser enviado alguns meses antes da festa, e é bom ter folga para revisar os textos com calma. O prazo de entrega vai escrito no orçamento.' },
       { pergunta: 'Vocês imprimem o convite?', resposta: 'A Vetor entrega o arquivo pronto para impressão, que você leva à gráfica de sua preferência. Se precisar de indicação, é só pedir.' },
       { pergunta: 'Dá para fazer só o convite digital?', resposta: 'Sim. Muitos casais enviam só pelo WhatsApp. O convite digital é feito no tamanho certo para a tela do celular.' },
-      { pergunta: 'Fazem convite de aniversário, formatura e evento?', resposta: 'Sim. O processo é o mesmo para qualquer ocasião.' },
+      { pergunta: 'Fazem convite de aniversário, formatura e outros eventos?', resposta: 'Sim. O processo é o mesmo para qualquer ocasião.' },
     ],
     cta: 'Orçar meu convite',
-    mensagem: 'Olá! Vim pelo site e quero um orçamento de CONVITE DE CASAMENTO.',
+    mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de convite de casamento.',
     trabalhos: ['convite'],
   },
   {
@@ -396,29 +396,29 @@ export const paginas: {
       { pergunta: 'O público consegue ver o resultado?', resposta: 'Sim. O placar abre no navegador do celular, por um link ou QR code divulgado no evento, sem instalar nada.' },
     ],
     cta: 'Orçar cronometragem',
-    mensagem: 'Olá! Vim pelo site e quero um orçamento de CRONOMETRAGEM para uma prova.',
+    mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de cronometragem para uma prova.',
     trabalhos: ['cronometragem-de-provas', 'resultados-ao-vivo'],
   },
 ];
 
 export const conceito = {
   rotulo: 'A marca',
-  titulo: 'Do pixel ao vetor.',
+  titulo: 'Como a marca foi desenhada',
   texto: [
-    'O cursor de pixel lembra de onde a tela veio. As letras em vetor mostram para onde ela vai: nítida em qualquer tamanho.',
-    'Na Vetor só existem três direções: horizontal, vertical e 45°. É a regra que mantém cada trabalho limpo, alinhado e sem excesso.',
+    'O cursor em pixel é o começo. As letras em vetor são o resultado: nítidas em qualquer tamanho.',
+    'A logo usa só três direções: horizontal, vertical e 45°. É a regra que mantém o desenho limpo, alinhado e sem excesso.',
   ],
   passos: [
-    { numero: '01', titulo: 'Pixel', texto: 'O cursor original, quadrado por quadrado. O antigo.' },
-    { numero: '02', titulo: 'Três direções', texto: 'Horizontal, vertical e 45°. Nada além disso.' },
-    { numero: '03', titulo: 'Vetor', texto: 'Letras de 16 × 18 num grid exato. O novo.' },
+    { numero: '01', titulo: 'Pixel', texto: 'O cursor original, quadrado por quadrado.' },
+    { numero: '02', titulo: 'Três direções', texto: 'Horizontal, vertical e 45°.' },
+    { numero: '03', titulo: 'Vetor', texto: 'Letras de 16 × 18 numa grade exata.' },
   ],
 };
 
 export const starlink = {
   titulo: 'Starlink Mini',
   chamada: 'Internet via satélite onde o sinal não chega.',
-  texto: 'Alugue o Starlink Mini para sítio, viagem, camping ou evento. Cabe na mochila e liga em minutos.',
+  texto: 'Alugue o Starlink Mini para sítio, evento, obra, camping ou viagem. Cabe na mochila e liga em minutos.',
   minimoDias: 4,
   maximoDias: 60,
   /**
@@ -428,8 +428,8 @@ export const starlink = {
    */
   planos: [
     { id: 'fixo', nome: 'Fixo', uso: 'Para usar parado', descricao: 'Até 100 Mbps, dados ilimitados. Para sítio, camping e evento.', mensalidade: 189 },
-    { id: 'viagem', nome: 'Viagem 100 GB', uso: 'Para usar em movimento', descricao: '100 GB em alta velocidade, na estrada ou em qualquer lugar.', mensalidade: 339 },
-    { id: 'ilimitado', nome: 'Viagem ilimitado', uso: 'Em movimento, sem limite', descricao: 'Dados ilimitados em alta velocidade, em qualquer lugar.', mensalidade: 619 },
+    { id: 'viagem', nome: 'Viagem 100 GB', uso: 'Em movimento, até 100 GB', descricao: '100 GB em alta velocidade, na estrada ou em qualquer lugar.', mensalidade: 339 },
+    { id: 'ilimitado', nome: 'Viagem Ilimitado', uso: 'Em movimento, sem limite', descricao: 'Dados ilimitados em alta velocidade, em qualquer lugar.', mensalidade: 619 },
   ],
   /**
    * EQUIPAMENTO: o seu ganho, cobrado por dia em cima do plano.
@@ -449,7 +449,8 @@ export const starlink = {
   regras: [
     'Mínimo de 4 dias de aluguel.',
     'Plano de internet já incluso no valor.',
-    'Quanto mais dias, menor o valor por dia.',
+    'Do 8º dia em diante, o equipamento sai mais barato por dia.',
+    'Até 60 dias pelo site. Para mais tempo, consulte.',
     'Retirada em Três Corações, MG.',
     'Caução na retirada.',
     'Termo de responsabilidade assinado.',
@@ -457,13 +458,18 @@ export const starlink = {
   cta: 'Reservar pelo WhatsApp',
   /** {dias}, {plano} e {total} são trocados automaticamente pela calculadora. */
   // Opções do campo "Para quê" do mini formulário
-  usos: ['Sítio ou fazenda', 'Evento', 'Obra', 'Camping', 'Outro'],
+  usos: ['Sítio ou fazenda', 'Evento', 'Obra', 'Camping', 'Viagem', 'Outro'],
   mensagem: 'Olá! Quero reservar o Starlink Mini por {dias} dias, no plano {plano} (total de {total}). Tem disponibilidade?',
+  /** Dúvidas mostradas só na página do Starlink, junto com as do FAQ que falam dele. */
+  duvidas: [
+    { pergunta: 'Precisa de internet ou sinal de celular no local?', resposta: 'Não. O Starlink Mini recebe a internet por satélite. Precisa só de energia e de vista livre para o céu.' },
+    { pergunta: 'Posso alugar por mais de 30 dias?', resposta: 'Pode. A cada 30 dias entra mais uma mensalidade do plano, e a calculadora já mostra o total.' },
+  ],
   comoFunciona: [
     { numero: '01', titulo: 'Reserve', texto: 'Chame no WhatsApp com as datas. Confirmamos a disponibilidade.' },
     { numero: '02', titulo: 'Retire', texto: 'Retire em Três Corações com caução e termo de responsabilidade.' },
-    { numero: '03', titulo: 'Conecte', texto: 'Ligue na energia, aponte para o céu e use.' },
-    { numero: '04', titulo: 'Devolva', texto: 'Devolva no fim do período e a caução é liberada.' },
+    { numero: '03', titulo: 'Conecte', texto: 'Ligue na tomada, deixe a antena com vista para o céu e use.' },
+    { numero: '04', titulo: 'Devolva', texto: 'Devolva no fim do período e receba a caução de volta.' },
   ],
 };
 
@@ -491,7 +497,7 @@ export const faq = [
   {
     pergunta: 'Vocês atendem fora de Três Corações?',
     resposta:
-      'Sim. Design e planilhas são feitos à distância, para qualquer cidade. Foto, vídeo e a retirada do Starlink acontecem em Três Corações e região.',
+      'Sim. Fazemos design e planilhas a distância, para qualquer cidade. Foto, vídeo e a retirada do Starlink são em Três Corações e região.',
   },
   {
     pergunta: 'Em que formato recebo minha logomarca?',
@@ -505,11 +511,11 @@ export const faq = [
   {
     pergunta: 'Como funciona o aluguel do Starlink Mini?',
     resposta:
-      'Você escolhe o plano de internet e a quantidade de dias, com mínimo de 4. O valor já inclui o plano, e quanto mais dias, menor o valor por dia. A retirada é feita com caução e termo de responsabilidade.',
+      'Você escolhe o plano de internet e a quantidade de dias, com mínimo de 4. O valor já inclui o plano de internet. A retirada é feita com caução e termo de responsabilidade.',
   },
   {
     pergunta: 'Vocês vetorizam uma logo que só tenho em foto ou print?',
-    resposta: 'Sim. Mande a imagem que você tem e ela é redesenhada em vetor, pronta para qualquer tamanho.',
+    resposta: 'Sim. Mande a imagem que você tem. Redesenhamos em vetor, pronta para qualquer tamanho.',
   },
 ];
 

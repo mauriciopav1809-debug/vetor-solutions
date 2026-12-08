@@ -48,7 +48,7 @@ filters.forEach((btn) =>
 const fromUrl = new URLSearchParams(location.search).get('o');
 if (fromUrl && /^[a-z0-9-]{1,24}$/.test(fromUrl)) sessionStorage.setItem('origem', fromUrl);
 const origem = sessionStorage.getItem('origem');
-const marca = origem ? ` [origem: ${origem}]` : '';
+const marca = origem ? ` (${origem})` : '';
 const withOrigin = (text: string) => (marca && !text.endsWith(marca) ? text + marca : text);
 if (origem)
   document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]').forEach((a) => {
@@ -87,10 +87,10 @@ document.querySelectorAll<HTMLElement>('[data-calc]').forEach((calc) => {
     $('[data-calc-desc]').textContent = plano.descricao;
     $('[data-calc-days]').textContent = `${days} dias`;
     $('[data-calc-total]').textContent = reais(total);
-    $('[data-calc-note]').textContent = `Sai a ${reais(total / days)} por dia, com a internet inclusa.`;
+    $('[data-calc-note]').textContent = `Sai a cerca de ${reais(total / days)} por dia, com a internet inclusa.`;
     $('[data-calc-buy]').textContent =
       comprar > total
-        ? `Comprar o seu custaria ${reais(comprar)} (kit + plano). Alugando, você economiza ${reais(comprar - total)}.`
+        ? `Comprar o seu custaria ${reais(comprar)} (kit + plano). Alugando, você gasta ${reais(comprar - total)} a menos.`
         : `Para esse período, comprar o seu sai por ${reais(comprar)} (kit + plano).`;
     dec.disabled = days <= cfg.min;
     inc.disabled = days >= cfg.max;

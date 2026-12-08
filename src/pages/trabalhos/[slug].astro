@@ -15,7 +15,12 @@ const next = portfolio[(i + 1) % portfolio.length];
 const servico = servicos.find((s) => s.id === p.categoria);
 const pagina = paginas.find((pg) => pg.trabalhos.includes(p.slug));
 const title = `${p.titulo} · Portfólio · ${empresa.nome}`;
-const description = `${p.descricao}. ${p.sobre[0]}`.slice(0, 158);
+// Description: corta na última frase inteira que cabe em 155 caracteres.
+const bruto = `${p.descricao}. ${p.sobre[0]}`;
+const frases = bruto.match(/[^.!?]+[.!?]+/g) ?? [bruto];
+let description = '';
+for (const f of frases) { if ((description + f).length > 155) break; description += f; }
+description = (description || bruto.slice(0, 152).replace(/\s+\S*$/, '') + '...').trim();
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -60,7 +65,7 @@ const schema = [
           </div>
           <div class="case__actions">
             {p.link && <a class="btn" href={p.link} target="_blank" rel="noopener">{p.rotuloLink || 'Abrir'} <Arrow /></a>}
-            <a class:list={['btn', p.link && 'btn--ghost']} href={wa(mensagens.trabalho.replace('{trabalho}', p.titulo))} target="_blank" rel="noopener">Quero um projeto assim <Arrow /></a>
+            <a class:list={['btn', p.link && 'btn--ghost']} href={wa(mensagens.trabalho.replace('{trabalho}', p.titulo))} target="_blank" rel="noopener">Quero um trabalho assim <Arrow /></a>
             {pagina && <a class="link" href={`/${pagina.slug}/`}>Como funciona: {pagina.titulo} <Arrow /></a>}
           </div>
         </div>

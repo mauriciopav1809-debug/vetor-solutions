@@ -10,7 +10,7 @@ import StarlinkCard from '../components/StarlinkCard.astro';
 import { conceito, depoimentos, empresa, faq, hero, mensagens, orcamento, paginas, portfolio, servicos, starlink, wa } from '../content/site';
 
 const paginaDe: Record<string, string> = Object.fromEntries(paginas.map((p) => [p.item, `/${p.slug}/`]));
-paginaDe['Aluguel de Starlink'] = '/starlink/';
+paginaDe['Aluguel de Starlink Mini'] = '/starlink/';
 
 const nomes: Record<string, string> = Object.fromEntries(servicos.map((s) => [s.id, s.titulo]));
 const faqSchema = {

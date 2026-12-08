@@ -14,7 +14,7 @@ const [p1, p2, p3] = conceito.passos;
 ---
 <div class="figs">
   <figure class="fig" data-reveal style="--r:0">
-    <svg viewBox="-6 -3 24 25" role="img" aria-label="Cursor original do Windows desenhado em pixels sobre um grid">
+    <svg viewBox="-6 -3 24 25" role="img" aria-label="Cursor original do Windows desenhado em pixels sobre uma grade">
       <path class="grid-line" d={grid(-6, -3, 18, 22)} />
       <g shape-rendering="crispEdges">
         <path d={cursorPath('W', 0, 0)} fill={COLORS.paper} />
@@ -41,7 +41,7 @@ const [p1, p2, p3] = conceito.passos;
   </figure>
 
   <figure class="fig" data-reveal style="--r:2">
-    <svg viewBox="-20 -9 120 42" role="img" aria-label="Logo Vetor Solutions completa no grid, com as medidas: letras de 16 por 18 e espaço de 3">
+    <svg viewBox="-20 -9 120 42" role="img" aria-label="Logo Vetor Solutions completa na grade, com as medidas: letras de 16 por 18 e espaço de 3">
       <path class="grid-line" d={grid(-20, -9, 100, 33)} />
       <path d={Object.values(LETTERS).join('')} fill={COLORS.red} fill-rule="evenodd" />
       <path d={SOLUTIONS} fill={COLORS.ink} />
