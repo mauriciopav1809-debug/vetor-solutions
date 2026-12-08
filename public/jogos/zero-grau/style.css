@@ -1,4 +1,4 @@
-/* Trem Bão: interface. Segue a linguagem dos outros jogos da Vetor (fundo escuro, texto osso, fonte Outfit). */
+/* Zero Grau: interface. Segue a linguagem dos outros jogos da Vetor (fundo escuro, texto osso, fonte Outfit). */
 @font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url('../comum/outfit-latin-wght-normal.woff2') format('woff2')}
 :root{--ink:#12141B;--panel:#1B1E28;--panel2:#242836;--bone:#F2EEE6;--mute:#B9B4AA;--line:rgba(242,238,230,.13);--gold:#FFC46B;--red:#DB3833;--green:#7BD88F;--ease:cubic-bezier(.22,1,.36,1);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -100,3 +100,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .tb-light{background:var(--bone);color:#141414}
 .tb-light b{position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #0B0C11}
 .tb-card .tb-gobtn{animation:none}
+.tb-srv{margin:-2px 0 0;font-size:12px;letter-spacing:.08em;color:var(--mute)}
+.tb-srv b{display:inline-block;font-weight:650;color:var(--bone);transition:opacity .3s,transform .3s var(--ease)}
+.tb-srv b.out{opacity:0;transform:translateY(5px)}

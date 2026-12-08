@@ -1,4 +1,4 @@
-/* Trem Bão: restaurante de estação que viaja de cidade em cidade.
+/* Zero Grau: restaurante de pinguins, numa estação, que viaja de cidade em cidade.
    Um arquivo só: regras, desenho em canvas 2D, loja e gravação no aparelho (localStorage). */
 (function () {
 'use strict';
@@ -815,6 +815,15 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 window.addEventListener('pagehide', save);
 window.addEventListener('resize', resize);
 if (window.ResizeObserver) new ResizeObserver(resize).observe(frame);
+
+/* brincadeira da tela inicial: o "servidor" vai trocando de nome */
+const SERVERS = ['Zero Grau', 'Avalanche', 'Boreal', 'Aurora Boreal', 'Altitude', 'Deu Branco', 'Estalactite', 'Abominável', 'Friaca', 'Glacial', 'Granizo', 'Nevasca', 'Inverno', 'Geleira', 'Polo Sul', 'Freezer', 'Frapê'];
+let srvI = 0;
+setInterval(() => {
+  const el = $('srv'); if (!el || $('start').hidden || document.hidden) return;
+  el.classList.add('out');
+  setTimeout(() => { srvI = (srvI + 1 + Math.floor(Math.random() * (SERVERS.length - 1))) % SERVERS.length; el.textContent = SERVERS[srvI]; el.classList.remove('out'); }, 300);
+}, 2200);
 
 load(); resetWorld(); resize();
 if (S.started) $('btnPlay').textContent = 'Continuar';

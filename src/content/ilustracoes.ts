@@ -98,7 +98,7 @@ export const ilustracoes: Record<string, string[]> = {
     'GGGGGGGGGGGGGGGG',
     'GGGGGGGGGGGGGGGG',
   ],
-  // Trem Bão: a tampa do prato fumegando sobre os trilhos
+  // Zero Grau: a tampa do prato fumegando sobre os trilhos
   trem: [
     '................',
     '.....W...W......',
