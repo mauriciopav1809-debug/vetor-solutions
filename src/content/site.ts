@@ -113,7 +113,7 @@ export const portfolio: {
     sobre: [
       'Um convite de casamento que abre como um livro no celular. O convidado toca no lacre, o envelope se abre e as páginas viram com o dedo, com música de fundo.',
       'Dentro do convite ficam o save the date, a foto do casal, o calendário com o dia marcado e a contagem regressiva. Na barra de baixo, o convidado acha como chegar, a lista de presentes com Pix, a confirmação de presença, o dress code e o manual do convidado.',
-      'Cada convidado pode receber o próprio link, e o convite é enviado pelo WhatsApp, sem instalar nada. O exemplo ao lado usa nomes, data e local fictícios: cada casal recebe um visual próprio.',
+      'Cada convidado pode receber o próprio link, e o convite é enviado pelo WhatsApp, sem instalar nada. As imagens mostram um exemplo com nomes, data e local fictícios. O link abre uma demonstração no estilo pixel da Vetor, que funciona como o convite de verdade: o design final é exclusivo de cada casal.',
     ],
     entregas: [
       'Páginas que viram com o dedo, como um livro',
@@ -124,7 +124,7 @@ export const portfolio: {
       'Link pronto para mandar pelo WhatsApp',
     ],
     link: '/convites/exemplo/',
-    rotuloLink: 'Abrir o exemplo',
+    rotuloLink: 'Abrir a demonstração',
   },
   {
     slug: 'identidade-visual',
