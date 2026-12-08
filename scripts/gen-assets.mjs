@@ -39,7 +39,8 @@ writeFileSync(
 );
 
 // Open Graph 1200 × 630: logo centralizada no papel, trilha de pixels no canto
-const S = 6.5;
+// A logo cabe inteira no quadrado central de 630 px: o WhatsApp recorta a prévia nesse quadrado.
+const S = 4.8;
 const lx = (1200 - 111 * S) / 2 + 17 * S;
 const ly = (630 - 30 * S) / 2 + 2 * S;
 const trail = [0, 1, 2, 3].map((i) => `<rect x="${960 + 60 * i}" y="${570 - 60 * i}" width="60" height="60" fill="${COLORS.pixel}"/>`).join('');
@@ -47,7 +48,7 @@ const og = svg(
   'viewBox="0 0 1200 630" width="1200" height="630"',
   `<rect width="1200" height="630" fill="${COLORS.paper}"/>${trail}<g transform="translate(${lx} ${ly}) scale(${S})">${letters}${cursor(-15, 0)}<path d="${SOLUTIONS}" fill="${COLORS.ink}"/></g>`,
 );
-writeFileSync(out('og.png'), await sharp(Buffer.from(og)).png({ compressionLevel: 9, palette: true }).toBuffer());
+writeFileSync(out('og-v2.png'), await sharp(Buffer.from(og)).png({ compressionLevel: 9, palette: true }).toBuffer());
 
 writeFileSync(
   out('manifest.webmanifest'),

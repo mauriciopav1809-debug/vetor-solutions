@@ -8,7 +8,7 @@ import { analytics, empresa, seo, servicos, starlink, totalStarlink } from '../c
 interface Props { title?: string; description?: string; intro?: boolean; schema?: object[] }
 const { title = seo.titulo, description = seo.descricao, intro = false, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, empresa.url).href;
-const og = new URL('/og.png', empresa.url).href;
+const og = new URL('/og-v2.png', empresa.url).href;
 
 const business = {
   '@context': 'https://schema.org',
