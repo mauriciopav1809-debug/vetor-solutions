@@ -43,48 +43,50 @@ filters.forEach((btn) =>
   }),
 );
 
-// Calculadora do Starlink: atualiza total e a mensagem do WhatsApp
+// Calculadora do Starlink: plano + dias. Mesma conta de totalStarlink() em src/content/site.ts
 document.querySelectorAll<HTMLElement>('[data-calc]').forEach((calc) => {
-  const diaria = Number(calc.dataset.diaria);
-  const min = Number(calc.dataset.min);
-  const max = Number(calc.dataset.max) || 60;
-  const faixas: { ate: number; valor: number }[] = JSON.parse(calc.dataset.faixas || '[]');
-  const tpl = calc.dataset.msg!;
+  const cfg = JSON.parse(calc.dataset.config!) as {
+    min: number; max: number; ciclo: number; kit: number; msg: string;
+    planos: { id: string; nome: string; descricao: string; mensalidade: number }[];
+    equip: { ate: number; valor: number }[];
+  };
   const scope = calc.parentElement!;
-  const daysEl = calc.querySelector('[data-calc-days]')!;
-  const totalEl = calc.querySelector('[data-calc-total]')!;
-  const noteEl = calc.querySelector('[data-calc-note]');
+  const $ = (sel: string) => calc.querySelector<HTMLElement>(sel)!;
   const dec = calc.querySelector<HTMLButtonElement>('[data-calc-dec]')!;
   const inc = calc.querySelector<HTMLButtonElement>('[data-calc-inc]')!;
   const link = scope.querySelector<HTMLAnchorElement>('[data-calc-link]');
+  const radios = calc.querySelectorAll<HTMLInputElement>('input[name="plano"]');
   const reais = (v: number) => `R$ ${Math.round(v).toLocaleString('pt-BR')}`;
-  // Preço progressivo: mesma conta de totalStarlink() em src/content/site.ts
-  const totalDe = (dias: number) => {
-    let total = diaria * Math.min(dias, min);
-    let de = min;
-    for (const f of faixas) {
-      if (dias <= de) break;
-      total += (Math.min(dias, f.ate) - de) * f.valor;
+  let days = cfg.min;
+  const render = () => {
+    const id = [...radios].find((r) => r.checked)?.value;
+    const plano = cfg.planos.find((p) => p.id === id) ?? cfg.planos[0];
+    const ciclos = Math.ceil(days / cfg.ciclo);
+    let total = plano.mensalidade * ciclos;
+    let de = 0;
+    for (const f of cfg.equip) {
+      if (days <= de) break;
+      total += (Math.min(days, f.ate) - de) * f.valor;
       de = f.ate;
     }
-    return total;
-  };
-  let days = min;
-  const render = () => {
-    const total = totalDe(days);
-    const economia = diaria * days - total;
-    daysEl.textContent = `${days} dias`;
-    totalEl.textContent = reais(total);
-    if (noteEl)
-      noteEl.textContent = economia > 0 ? `Sai a ${reais(total / days)} por dia. Você economiza ${reais(economia)}.` : `${reais(diaria)} por dia`;
-    dec.disabled = days <= min;
-    inc.disabled = days >= max;
+    const comprar = cfg.kit + plano.mensalidade * ciclos;
+    $('[data-calc-desc]').textContent = plano.descricao;
+    $('[data-calc-days]').textContent = `${days} dias`;
+    $('[data-calc-total]').textContent = reais(total);
+    $('[data-calc-note]').textContent = `Sai a ${reais(total / days)} por dia, com a internet inclusa.`;
+    $('[data-calc-buy]').textContent =
+      comprar > total
+        ? `Comprar o seu custaria ${reais(comprar)} (kit + plano). Alugando, você economiza ${reais(comprar - total)}.`
+        : `Para esse período, comprar o seu sai por ${reais(comprar)} (kit + plano).`;
+    dec.disabled = days <= cfg.min;
+    inc.disabled = days >= cfg.max;
     if (link) {
       const u = new URL(link.href);
-      u.searchParams.set('text', tpl.replace('{dias}', String(days)).replace('{total}', reais(total)));
+      u.searchParams.set('text', cfg.msg.replace('{dias}', String(days)).replace('{plano}', plano.nome).replace('{total}', reais(total)));
       link.href = u.href;
     }
   };
-  dec.addEventListener('click', () => { days = Math.max(min, days - 1); render(); });
-  inc.addEventListener('click', () => { days = Math.min(max, days + 1); render(); });
+  dec.addEventListener('click', () => { days = Math.max(cfg.min, days - 1); render(); });
+  inc.addEventListener('click', () => { days = Math.min(cfg.max, days + 1); render(); });
+  radios.forEach((r) => r.addEventListener('change', render));
 });

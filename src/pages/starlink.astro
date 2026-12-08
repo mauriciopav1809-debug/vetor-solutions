@@ -4,12 +4,13 @@ import Arrow from '../components/Arrow.astro';
 import Trail from '../components/Trail.astro';
 import Faq from '../components/Faq.astro';
 import StarlinkCard from '../components/StarlinkCard.astro';
-import { empresa, faq, reais, starlink as s, totalStarlink, wa } from '../content/site';
+import { comprarStarlink, empresa, faq, reais, starlink as s, totalStarlink, wa } from '../content/site';
 
-const title = `Aluguel de Starlink Mini em ${empresa.cidade}, ${empresa.uf} · ${reais(s.diaria)}/dia · Vetor Solutions`;
-const description = `Alugue o Starlink Mini em ${empresa.cidade}, ${empresa.uf}: ${reais(s.diaria)} por dia, mínimo de ${s.minimoDias} dias. Internet via satélite para sítio, viagem, camping e evento. Reserve pelo WhatsApp.`;
+const title = `Aluguel de Starlink Mini em ${empresa.cidade}, ${empresa.uf} · a partir de ${reais(totalStarlink(s.minimoDias))} · Vetor Solutions`;
+const description = `Alugue o Starlink Mini em ${empresa.cidade}, ${empresa.uf}: a partir de ${reais(totalStarlink(s.minimoDias))} por ${s.minimoDias} dias, com a internet inclusa. Via satélite, para sítio, viagem, camping e evento. Reserve pelo WhatsApp.`;
 const duvidas = faq.filter((f) => /starlink/i.test(f.pergunta + f.resposta));
-const msg = s.mensagem.replace('{dias}', String(s.minimoDias)).replace('{total}', reais(totalStarlink(s.minimoDias)));
+const msg = s.mensagem.replace('{dias}', String(s.minimoDias)).replace('{plano}', s.planos[0].nome).replace('{total}', reais(totalStarlink(s.minimoDias)));
+const ex = 7; // dias usados no comparativo alugar x comprar
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -19,7 +20,7 @@ const schema = [
     description,
     provider: { '@id': `${empresa.url}/#empresa` },
     areaServed: { '@type': 'City', name: `${empresa.cidade}, ${empresa.uf}` },
-    offers: { '@type': 'Offer', price: s.diaria, priceCurrency: 'BRL', description: `Diária. Mínimo de ${s.minimoDias} dias.`, url: `${empresa.url}/starlink/` },
+    offers: { '@type': 'Offer', price: totalStarlink(s.minimoDias), priceCurrency: 'BRL', description: `${s.minimoDias} dias no plano ${s.planos[0].nome}, internet inclusa.`, url: `${empresa.url}/starlink/` },
   },
   {
     '@context': 'https://schema.org',
@@ -51,15 +52,52 @@ const schema = [
         <p class="eyebrow">Tabela</p>
         <h2 class="h2">Mais dias, diária menor</h2>
       </div>
-      <ul class="prices">
-        {s.exemplos.map((d, i) => (
-          <li class="price" data-reveal style={`--r:${i}`}>
-            <span class="price__d">{d} dias</span>
-            <span class="price__t">{reais(totalStarlink(d))}</span>
-            <span class="muted">{reais(totalStarlink(d) / d)} por dia</span>
-          </li>
-        ))}
-      </ul>
+      <div class="ptable" data-reveal>
+        <table>
+          <caption class="sr">Preço do aluguel por plano e quantidade de dias, com a internet inclusa</caption>
+          <thead>
+            <tr><th scope="col">Plano</th>{s.exemplos.map((d) => <th scope="col">{d} dias</th>)}</tr>
+          </thead>
+          <tbody>
+            {s.planos.map((pl) => (
+              <tr>
+                <th scope="row"><b>{pl.nome}</b><span>{pl.uso}</span></th>
+                {s.exemplos.map((d) => <td><b>{reais(totalStarlink(d, pl.id))}</b><span>{reais(totalStarlink(d, pl.id) / d)}/dia</span></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:16px">Valores com o plano de internet incluso. Acima de {s.cicloDias} dias entra mais um mês de plano.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Na ponta do lápis</p>
+        <h2 class="h2">Alugar ou comprar?</h2>
+      </div>
+      <div class="versus">
+        <div class="versus__box" data-reveal>
+          <p class="calc__label">Comprar o seu</p>
+          <p class="versus__n">{reais(comprarStarlink(ex))}</p>
+          <ul class="rules">
+            <li>Kit Starlink Mini: {reais(s.kitPreco)}</li>
+            <li>Plano {s.planos[0].nome}: {reais(s.planos[0].mensalidade)} por mês</li>
+            <li>A mensalidade continua, usando ou não.</li>
+          </ul>
+        </div>
+        <div class="versus__box versus__box--win" data-reveal style="--r:1">
+          <p class="calc__label">Alugar {ex} dias</p>
+          <p class="versus__n">{reais(totalStarlink(ex))}</p>
+          <ul class="rules">
+            <li>Equipamento e internet inclusos.</li>
+            <li>Você paga só pelos dias que usa.</li>
+            <li>Economia de {reais(comprarStarlink(ex) - totalStarlink(ex))} nessa viagem.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 

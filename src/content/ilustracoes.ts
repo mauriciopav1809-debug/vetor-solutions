@@ -6,6 +6,29 @@
  * Para criar um novo, copie um bloco, mude o nome e redesenhe.
  */
 export const ilustracoes: Record<string, string[]> = {
+  // Cabine: os botões de vinheta, um tocando, e o volume
+  cabine: [
+    '................',
+    '.KKKK.GGGG.GGGG.',
+    '................',
+    '.KKKK.KKKK.KKKK.',
+    '.KKKK.KKKK.KKKK.',
+    '.KKKK.KKKK.KKKK.',
+    '................',
+    '.KKKK.RRRR.KKKK.',
+    '.KKKK.RRRR.KKKK.',
+    '.KKKK.RRRR.KKKK.',
+    '................',
+    '.KKKK.KKKK.KKKK.',
+    '.KKKK.KKKK.KKKK.',
+    '.KKKK.KKKK.KKKK.',
+    '................',
+    '.........KK.....',
+    '.GGGGGGGGKKGGGG.',
+    '.........KK.....',
+    '................',
+    '................',
+  ],
   // Torre de Pedra: blocos empilhados, o próximo caindo
   torre: [
     '................',

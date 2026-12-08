@@ -101,6 +101,26 @@ export const portfolio: {
   rotuloLink?: string;
 }[] = [
   {
+    slug: 'cabine',
+    titulo: 'Cabine',
+    descricao: 'Mesa de vinhetas e locução para eventos',
+    categoria: 'solucoes',
+    arte: 'cabine',
+    sobre: [
+      'A Cabine é um programa de computador para quem faz o som de um evento: locutor, DJ, igreja, rodeio, prova esportiva. Cada vinheta vira um botão na tela. Um clique e ela toca na hora, sem procurar arquivo.',
+      'Na hora de falar, a música de fundo abaixa sozinha e volta quando você termina. Dá para acionar por botão, pela barra de espaço ou só de falar no microfone.',
+      'O microfone passa por filtros que seguram a microfonia, o chiado e o estouro da voz. E a mesa comanda a música de fundo, da própria lista ou do Spotify, YouTube Music e Apple Music.',
+    ],
+    entregas: [
+      'Vinhetas em botões, organizadas por abas',
+      'Música que abaixa sozinha na locução',
+      'Microfone ao vivo com anti-microfonia',
+      'Fade de entrada e de saída em cada vinheta',
+      'Mixagem automática entre as músicas',
+      'Substitui o programa de automação de rádio',
+    ],
+  },
+  {
     slug: 'torre-de-pedra',
     titulo: 'Torre de Pedra',
     descricao: 'Jogo de celular com ranking online',
@@ -234,32 +254,44 @@ export const starlink = {
   titulo: 'Starlink Mini',
   chamada: 'Internet via satélite onde o sinal não chega.',
   texto: 'Alugue o Starlink Mini para sítio, viagem, camping ou evento. Cabe na mochila e liga em minutos.',
-  diaria: 85, // R$ por dia, dentro do período mínimo
   minimoDias: 4,
-  /**
-   * PREÇO PROGRESSIVO: depois do mínimo, cada dia a mais custa menos.
-   * Leia assim: do dia 5 ao 7, cada dia extra custa R$ 60; do 8 ao 14, R$ 45; do 15 em diante, R$ 35.
-   * O total nunca diminui quando o cliente soma um dia. Para preço fixo, deixe a lista vazia: []
-   */
-  diasExtras: [
-    { ate: 7, valor: 60 },
-    { ate: 14, valor: 45 },
-    { ate: 999, valor: 35 },
-  ],
   maximoDias: 60,
+  /**
+   * PLANOS: o cliente escolhe o plano de internet. "mensalidade" é o que a Starlink cobra de você por mês
+   * (confira na sua conta Starlink e atualize aqui quando houver reajuste).
+   * O aluguel sempre cobre a mensalidade inteira do plano, então você nunca sai no prejuízo.
+   */
+  planos: [
+    { id: 'fixo', nome: 'Fixo', uso: 'Para usar parado', descricao: 'Até 100 Mbps, dados ilimitados. Para sítio, camping e evento.', mensalidade: 189 },
+    { id: 'viagem', nome: 'Viagem 100 GB', uso: 'Para usar em movimento', descricao: '100 GB em alta velocidade, na estrada ou em qualquer lugar.', mensalidade: 339 },
+    { id: 'ilimitado', nome: 'Viagem ilimitado', uso: 'Em movimento, sem limite', descricao: 'Dados ilimitados em alta velocidade, em qualquer lugar.', mensalidade: 619 },
+  ],
+  /**
+   * EQUIPAMENTO: o seu ganho, cobrado por dia em cima do plano.
+   * Leia assim: do dia 1 ao 7, R$ 25 por dia; do dia 8 em diante, R$ 15 por dia.
+   */
+  equipamento: [
+    { ate: 7, valor: 25 },
+    { ate: 999, valor: 15 },
+  ],
+  /** A Starlink cobra o plano por mês cheio: a cada 30 dias de aluguel entra mais uma mensalidade. */
+  cicloDias: 30,
+  /** Preço do kit Starlink Mini para quem compra, usado no comparativo "alugar ou comprar". Confira o valor atual. */
+  kitPreco: 1199,
   /** Exemplos mostrados na tabela da página do Starlink. */
   exemplos: [4, 7, 14, 30],
   publico: ['Sítio', 'Viagem', 'Camping', 'Evento'],
   regras: [
     'Mínimo de 4 dias de aluguel.',
+    'Plano de internet já incluso no valor.',
     'Quanto mais dias, menor o valor por dia.',
     'Retirada em Três Corações, MG.',
     'Caução na retirada.',
     'Termo de responsabilidade assinado.',
   ],
   cta: 'Reservar pelo WhatsApp',
-  /** {dias} e {total} são trocados automaticamente pela calculadora. */
-  mensagem: 'Olá! Quero reservar o Starlink Mini por {dias} dias (total de {total}). Tem disponibilidade?',
+  /** {dias}, {plano} e {total} são trocados automaticamente pela calculadora. */
+  mensagem: 'Olá! Quero reservar o Starlink Mini por {dias} dias, no plano {plano} (total de {total}). Tem disponibilidade?',
   comoFunciona: [
     { numero: '01', titulo: 'Reserve', texto: 'Chame no WhatsApp com as datas. Confirmamos a disponibilidade.' },
     { numero: '02', titulo: 'Retire', texto: 'Retire em Três Corações com caução e termo de responsabilidade.' },
@@ -306,7 +338,7 @@ export const faq = [
   {
     pergunta: 'Como funciona o aluguel do Starlink Mini?',
     resposta:
-      'A diária é de R$ 85, com mínimo de 4 dias (R$ 340). A partir do quinto dia, cada dia a mais custa menos. A retirada é feita com caução e termo de responsabilidade.',
+      'Você escolhe o plano de internet e a quantidade de dias, com mínimo de 4. O valor já inclui o plano, e quanto mais dias, menor o valor por dia. A retirada é feita com caução e termo de responsabilidade.',
   },
   {
     pergunta: 'Vocês vetorizam uma logo que só tenho em foto ou print?',
@@ -329,14 +361,21 @@ export const wa = (mensagem: string) =>
 
 export const reais = (valor: number) => `R$ ${Math.round(valor).toLocaleString('pt-BR')}`;
 
-/** Total do aluguel do Starlink para uma quantidade de dias, com o preço progressivo. */
-export function totalStarlink(dias: number): number {
-  let total = starlink.diaria * Math.min(dias, starlink.minimoDias);
-  let de = starlink.minimoDias;
-  for (const faixa of starlink.diasExtras) {
+/** Total do aluguel do Starlink: mensalidade do plano (por ciclo de 30 dias) + equipamento por dia. */
+export function totalStarlink(dias: number, planoId: string = starlink.planos[0].id): number {
+  const plano = starlink.planos.find((p) => p.id === planoId) ?? starlink.planos[0];
+  let total = plano.mensalidade * Math.ceil(dias / starlink.cicloDias);
+  let de = 0;
+  for (const faixa of starlink.equipamento) {
     if (dias <= de) break;
     total += (Math.min(dias, faixa.ate) - de) * faixa.valor;
     de = faixa.ate;
   }
   return total;
+}
+
+/** Quanto custa comprar o kit e pagar o mesmo plano pelo mesmo período. */
+export function comprarStarlink(dias: number, planoId: string = starlink.planos[0].id): number {
+  const plano = starlink.planos.find((p) => p.id === planoId) ?? starlink.planos[0];
+  return starlink.kitPreco + plano.mensalidade * Math.ceil(dias / starlink.cicloDias);
 }
