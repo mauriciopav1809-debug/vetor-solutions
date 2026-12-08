@@ -1491,3 +1491,12 @@ html.intro .logo--intro .lg-sol {
 .faq details[open] p {
   animation: menu-in 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+/* imagem real na página de trabalho: ocupa o quadro 4:5 como no card */
+.case__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
