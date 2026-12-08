@@ -90,7 +90,10 @@ const html = j => `<!DOCTYPE html>
 <meta property="og:image" content="${SITE}/jogos/${j.slug}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="${j.ogTitulo}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/jogos/${j.slug}/og.png">
 <meta name="theme-color" content="${j.tema}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">

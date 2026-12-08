@@ -123,12 +123,12 @@ function makeAudio(key) {
 
 window.VJ = { create(cfg) {
   const audio = makeAudio(cfg.rank.prefix + 'snd');
-  /* cfg.modes: cada modo tem o próprio recorde e o próprio ranking. Só o modo `ranked` usa o ranking online;
-     os outros guardam o ranking neste aparelho (o servidor só conhece o placar do modo principal). */
+  /* cfg.modes: cada modo tem o próprio recorde e o próprio ranking. O modo `ranked` usa cfg.rank;
+     os outros usam o placar online de `rank: { url, jogo }` ou, sem isso, um ranking guardado neste aparelho. */
   const modes = cfg.modes || null, ranks = {}, mainRank = makeRank(cfg.rank);
   let mode = null;
   if (modes) {
-    modes.forEach(m => { ranks[m.id] = m.ranked ? mainRank : makeRank({ url: '', prefix: cfg.rank.prefix + m.id + '_', uidKey: cfg.rank.uidKey }); });
+    modes.forEach(m => { ranks[m.id] = m.ranked ? mainRank : makeRank({ url: (m.rank && m.rank.url) || '', jogo: m.rank && m.rank.jogo, prefix: cfg.rank.prefix + m.id + '_', uidKey: cfg.rank.uidKey }); });
     try { mode = localStorage.getItem(cfg.rank.prefix + 'modo'); } catch (e) {}
     if (!ranks[mode]) mode = modes[0].id;
   }
