@@ -120,26 +120,33 @@ window.VJ = { create(cfg) {
   document.documentElement.style.setProperty('--accent', cfg.accent);
 
   /* ----- marcação ----- */
+  const IC = {
+    rank: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>',
+    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 10v9.5h11V10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    snd: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.75h3l4.5-3.75v12l-4.5-3.75h-3z"/><path class="on" d="M15.5 9.2a4.2 4.2 0 0 1 0 5.6M18.2 6.8a8 8 0 0 1 0 10.4"/><path class="off" d="m16 9.7 4.6 4.6m0-4.6L16 14.3"/></g></svg>',
+  };
+  const T_RANK = '<button type="button" class="vj-tool vj-openrank">' + IC.rank + '<span>Ranking</span></button>';
+  const T_SND = '<button type="button" class="vj-tool vj-ico vj-snd">' + IC.snd + '</button>';
   const frame = el('div', 'vj-frame');
   frame.innerHTML =
-    '<canvas class="vj-canvas"></canvas>' +
+    '<canvas class="vj-canvas"></canvas><div class="vj-fx"></div>' +
     '<div class="vj-hud"><div class="vj-score" role="status" aria-live="off">0</div><div class="vj-best"></div>' +
     '<button type="button" class="vj-pausebtn" aria-label="Pausar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1.2" fill="currentColor"/><rect x="9.6" y="2" width="3.4" height="12" rx="1.2" fill="currentColor"/></svg></button></div>' +
     '<div class="vj-hint"></div>' +
     '<section class="vj-scr vj-start on" aria-label="Início"><div class="vj-top"><div class="vj-kicker">Vetor Jogos</div><h1>' + esc(cfg.title) + '</h1><p class="vj-tag">' + esc(cfg.tagline) + '</p></div>' +
     '<div class="vj-extra"></div>' +
-    '<div class="vj-bottom"><button type="button" class="vj-btn vj-go">Toque para começar</button>' +
-    '<div class="vj-links"><span class="vj-rec"></span><button type="button" class="vj-openrank">Ranking</button><button type="button" class="vj-snd"></button></div>' +
-    '<a class="vj-by" href="/">Um jogo da Vetor Solutions</a></div></section>' +
+    '<div class="vj-bottom"><div class="vj-rec"></div><button type="button" class="vj-go">Toque para começar</button>' +
+    '<div class="vj-tools">' + T_RANK + T_SND + '</div>' +
+    '<a class="vj-by" href="/">Vetor Solutions</a></div></section>' +
     '<section class="vj-scr vj-over" aria-label="Fim de jogo"><div class="vj-mid"><div class="vj-label"></div><div class="vj-final">0</div><div class="vj-unit"></div><div class="vj-msg"></div></div>' +
-    '<div class="vj-bottom"><button type="button" class="vj-btn vj-again">Jogar de novo</button><div class="vj-links"><button type="button" class="vj-openrank">Ranking</button><button type="button" class="vj-home">Início</button></div></div></section>' +
+    '<div class="vj-bottom"><button type="button" class="vj-btn vj-again">Jogar de novo</button><div class="vj-tools">' + T_RANK + '<button type="button" class="vj-tool vj-ico vj-home" aria-label="Tela inicial">' + IC.home + '</button>' + T_SND + '</div></div></section>' +
     '<section class="vj-scr vj-pause" aria-label="Pausa"><div class="vj-mid"><div class="vj-label">Pausado</div><div class="vj-final vj-pscore">0</div><div class="vj-unit vj-punit"></div></div>' +
-    '<div class="vj-bottom"><button type="button" class="vj-btn vj-resume">Continuar</button><div class="vj-links"><button type="button" class="vj-snd"></button><button type="button" class="vj-quit">Sair da partida</button></div></div></section>' +
+    '<div class="vj-bottom"><button type="button" class="vj-btn vj-resume">Continuar</button><div class="vj-tools"><button type="button" class="vj-tool vj-quit">' + IC.home + '<span>Sair</span></button>' + T_SND + '</div></div></section>' +
     '<div class="vj-veil"></div>' +
     '<div class="vj-sheet vj-rank" role="dialog" aria-label="Ranking"><h2>Ranking</h2><p class="vj-sub"></p><ol class="vj-list"></ol><button type="button" class="vj-ghost vj-close">Fechar</button></div>' +
     '<div class="vj-sheet vj-name" role="dialog" aria-label="Novo recorde"><div class="vj-label rec">Novo recorde</div><div class="vj-final vj-nscore">0</div><div class="vj-unit vj-nunit"></div>' +
-    '<div class="vj-field"><label for="vj-nm">Seu nome no ranking</label><input id="vj-nm" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="SEU NOME"></div>' +
-    '<button type="button" class="vj-btn vj-save">Salvar</button><div class="vj-links"><button type="button" class="vj-skip">Agora não</button></div><p class="vj-note"></p></div>';
+    '<div class="vj-field"><input id="vj-nm" aria-label="Seu nome no ranking" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="SEU NOME"></div>' +
+    '<button type="button" class="vj-btn vj-save">Salvar</button><button type="button" class="vj-skip">Agora não</button><p class="vj-note"></p></div>';
   const probe = el('div', 'vj-probe');
   document.body.append(frame, probe);
   const $ = s => frame.querySelector(s), $$ = s => Array.from(frame.querySelectorAll(s));
@@ -149,11 +156,15 @@ window.VJ = { create(cfg) {
   const veil = $('.vj-veil'), rankSheet = $('.vj-rank'), nameSheet = $('.vj-name'), nmEl = $('#vj-nm');
 
   const vj = { state: 'start', score: 0, canvas, ctx, w: 300, h: 600, dpr: 1, safeT: 0, safeB: 0, audio, rank: Rank, extra: $('.vj-extra'), sheet: null, t: 0 };
-  let overReady = 0, overTimer = 0, askTimer = 0, last = 0, saving = false;
+  let overReady = 0, overTimer = 0, askTimer = 0, last = 0, saving = false, armed = false;
+  try { vj.calm = matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { vj.calm = false; }
 
   function show(name) { for (const k in scr) { const on = k === name; scr[k].classList.toggle('on', on); scr[k].inert = !on; } }
-  function sndLabel() { $$('.vj-snd').forEach(b => { b.textContent = audio.on ? 'Som ligado' : 'Som desligado'; b.setAttribute('aria-pressed', audio.on ? 'true' : 'false'); }); }
-  function bestLabel() { bestEl.textContent = 'Recorde ' + Rank.best; $('.vj-rec').textContent = Rank.best > 0 ? 'Recorde ' + Rank.best : 'Sem recorde ainda'; }
+  function sndLabel() { $$('.vj-snd').forEach(b => { b.classList.toggle('muted', !audio.on); b.setAttribute('aria-label', audio.on ? 'Som ligado' : 'Som desligado'); b.setAttribute('aria-pressed', audio.on ? 'true' : 'false'); }); }
+  /* cfg.best, quando existe, troca o recorde mostrado (modo de jogo que não vale ranking) */
+  const bestNow = () => { const b = cfg.best ? cfg.best() : null; return b == null ? Rank.best : b; };
+  function bestLabel() { const b = bestNow(); bestEl.textContent = b > 0 ? 'Recorde ' + b : ''; $('.vj-rec').textContent = b > 0 ? 'Recorde ' + b : ''; }
+  vj.refreshBest = bestLabel;
 
   vj.setScore = function (n) {
     vj.score = n; scoreEl.textContent = n;
@@ -171,43 +182,64 @@ window.VJ = { create(cfg) {
     cfg.onStart();
   };
   vj.pause = function () {
+    if (armed) { armed = false; vj.hint(null); show('pause'); hud.classList.remove('on'); return; }
     if (vj.state !== 'play') return;
     vj.state = 'pause'; $('.vj-pscore').textContent = vj.score; $('.vj-punit').textContent = unit(vj.score);
     show('pause'); hud.classList.remove('on'); if (cfg.onPause) cfg.onPause();
   };
+  /* com cfg.resumeTap a cena volta congelada e só anda no primeiro toque (que já vale como jogada) */
+  function go() { armed = false; vj.state = 'play'; show(null); hud.classList.add('on'); vj.hint(null); last = 0; audio.init(); if (cfg.onResume) cfg.onResume(); }
   vj.resume = function () {
-    if (vj.state !== 'pause') return;
-    vj.state = 'play'; show(null); hud.classList.add('on'); last = 0; audio.init(); if (cfg.onResume) cfg.onResume();
+    if (vj.state !== 'pause' || armed) return;
+    if (!cfg.resumeTap) { go(); return; }
+    armed = true; show(null); hud.classList.add('on'); audio.init(); vj.hint(matchMedia('(pointer:coarse)').matches ? 'Toque para continuar' : 'Clique ou aperte espaço para continuar');
   };
+  canvas.addEventListener('pointerdown', () => { if (armed) go(); });
   vj.home = function () {
     clearTimeout(overTimer); clearTimeout(askTimer); closeSheet();
-    vj.state = 'start'; hud.classList.remove('on'); vj.hint(null); bestLabel(); show('start'); if (cfg.onHome) cfg.onHome();
+    armed = false; vj.state = 'start'; hud.classList.remove('on'); vj.hint(null); bestLabel(); show('start'); if (cfg.onHome) cfg.onHome();
   };
   /* fim da partida: o jogo anima a queda e a casca mostra o resultado depois de `delay` ms */
   vj.over = function (score, o) {
     o = o || {}; vj.state = 'over'; vj.score = score; hud.classList.remove('on'); vj.hint(null);
-    const rec = score > 0 && score > Rank.best; if (rec) Rank.setBest(score);
+    /* o.casual: partida fora do ranking; o jogo informa se foi recorde (o.rec) e qual é o recorde do modo (o.best) */
+    const casual = !!o.casual, rec = casual ? !!o.rec : score > 0 && score > Rank.best; if (rec && !casual) Rank.setBest(score);
     overReady = Infinity;
     overTimer = setTimeout(() => {
       const lb = $('.vj-over .vj-label'); lb.textContent = rec ? 'Novo recorde' : 'Fim de jogo'; lb.classList.toggle('rec', rec);
       $('.vj-over .vj-final').textContent = score;
-      $('.vj-over .vj-unit').textContent = unit(score) + (rec ? '' : ' · recorde ' + Rank.best);
+      $('.vj-over .vj-unit').textContent = unit(score) + (rec ? '' : ' · recorde ' + (casual ? o.best : Rank.best)) + (casual && o.tag ? ' · ' + o.tag : '');
       $('.vj-msg').textContent = o.msg || '';
       show('over'); overReady = performance.now() + 450;
-      if (rec) { audio.record(); askTimer = setTimeout(askName, 900); }
+      if (rec) { audio.record(); if (!casual) askTimer = setTimeout(askName, 900); }
     }, o.delay == null ? 900 : o.delay);
   };
 
   /* ----- folhas ----- */
-  function openSheet(s) { vj.sheet = s; veil.classList.add('on'); s.classList.add('on'); rankSheet.inert = s !== rankSheet; nameSheet.inert = s !== nameSheet; }
-  function closeSheet() { if (!vj.sheet) return; vj.sheet.classList.remove('on'); veil.classList.remove('on'); vj.sheet = null; rankSheet.inert = nameSheet.inert = true; try { nmEl.blur(); } catch (e) {} }
+  function openSheet(s) { vj.sheet = s; frame.classList.toggle('naming', s === nameSheet); s.style.transform = ''; lift(); veil.classList.add('on'); s.classList.add('on'); rankSheet.inert = s !== rankSheet; nameSheet.inert = s !== nameSheet; }
+  function closeSheet() { if (!vj.sheet) return; frame.classList.remove('naming'); vj.sheet.style.transform = ''; vj.sheet.classList.remove('on'); veil.classList.remove('on'); vj.sheet = null; rankSheet.inert = nameSheet.inert = true; try { nmEl.blur(); } catch (e) {} }
+  /* a folha de nome sobe junto com o teclado do celular */
+  function lift() { const vv = window.visualViewport; nameSheet.style.bottom = vv ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) + 'px' : ''; }
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', lift); window.visualViewport.addEventListener('scroll', lift); }
+  /* as folhas descem com o dedo: fecham passando de 90 px ou num gesto rápido */
+  [rankSheet, nameSheet].forEach(sh => {
+    let d = null;
+    sh.addEventListener('pointerdown', e => { if (vj.sheet !== sh || e.target.closest('button,input')) return; const li = e.target.closest('.vj-list'); if (li && li.scrollTop > 0) return; d = { y: e.clientY, t: performance.now(), dy: 0, on: false }; });
+    sh.addEventListener('pointermove', e => {
+      if (!d) return; d.dy = e.clientY - d.y;
+      if (!d.on) { if (d.dy > 8) { d.on = true; sh.style.transition = veil.style.transition = 'none'; try { sh.setPointerCapture(e.pointerId); } catch (x) {} } else if (d.dy < -8) { d = null; return; } else return; }
+      sh.style.transform = 'translateY(' + Math.max(0, d.dy) + 'px)'; veil.style.opacity = String(clamp(1 - d.dy / (sh.offsetHeight || 400), 0, 1));
+    });
+    const end = () => { if (!d) return; const close = d.on && (d.dy > 90 || d.dy / Math.max(1, performance.now() - d.t) > 0.5); sh.style.transition = veil.style.transition = ''; sh.style.transform = ''; veil.style.opacity = ''; d = null; if (close) closeSheet(); };
+    sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
+  });
   function renderRank() {
     const rows = Rank.rows, st = Rank.state, list = $('.vj-list');
     $('.vj-sub').textContent = st === 'loading' ? 'Carregando…' : st === 'offline' ? 'Sem conexão: mostrando só este aparelho' : st === 'local' ? 'Ranking deste aparelho' : 'Todos os jogadores' + (rows && rows.length ? ' · ' + rows.length : '');
     if (!rows) { list.innerHTML = '<li class="vj-empty">Carregando…</li>'; return; }
     if (!rows.length) { list.innerHTML = '<li class="vj-empty">Ninguém pontuou ainda.<br>O primeiro lugar está vago.</li>'; return; }
     list.innerHTML = rows.map((r, i) => '<li' + (r.me ? ' class="me"' : '') + '><span class="p">' + (i + 1) + '</span><span class="n">' + esc(r.n) + '</span><span class="s">' + r.s + '</span></li>').join('');
-    const me = list.querySelector('.me'); if (me) me.scrollIntoView({ block: 'center' });
+    const mi = rows.findIndex(r => r.me); list.scrollTop = mi > 0 ? Math.max(0, mi * 51 - list.clientHeight / 2 + 25) : 0;
   }
   function openRank() { audio.ui(); renderRank(); openSheet(rankSheet); const p = Rank.refresh(); if (p && p.then) p.then(() => { if (vj.sheet === rankSheet) renderRank(); }); }
   function askName() {
@@ -226,7 +258,7 @@ window.VJ = { create(cfg) {
 
   /* ----- entrada da casca ----- */
   const tap = (sel, fn) => $$(sel).forEach(b => b.addEventListener('click', e => { e.stopPropagation(); fn(e); }));
-  scr.start.addEventListener('click', e => { if (e.target.closest('.vj-links,.vj-extra,.vj-by')) return; if (vj.state === 'start' && !vj.sheet) vj.start(); });
+  scr.start.addEventListener('click', e => { if (e.target.closest('.vj-tools,.vj-extra,.vj-by')) return; if (vj.state === 'start' && !vj.sheet) vj.start(); });
   tap('.vj-again', () => { if (performance.now() >= overReady) vj.start(); });
   tap('.vj-home', () => { audio.ui(); vj.home(); });
   tap('.vj-quit', () => { audio.ui(); vj.home(); });
@@ -246,6 +278,7 @@ window.VJ = { create(cfg) {
     if (k === 'm' || k === 'M') { audio.on = !audio.on; audio.save(); sndLabel(); return; }
     if (vj.state === 'play') { if (k === 'Escape' || k === 'p' || k === 'P') { e.preventDefault(); vj.pause(); } return; }
     if (e.target.tagName === 'BUTTON' && (k === 'Enter' || k === ' ')) return;
+    if (armed) { if (k === 'Escape' || k === 'p' || k === 'P') { e.preventDefault(); vj.pause(); } else if (k === 'Enter' || k === ' ' || /^(Arrow|Key[WASD])/.test(e.code || '')) { e.preventDefault(); go(); } return; }
     if (vj.state === 'pause') { if (k === 'Escape' || k === 'p' || k === 'P' || k === 'Enter' || k === ' ') { e.preventDefault(); vj.resume(); } return; }
     if (k === 'r' || k === 'R') { openRank(); return; }
     if (k === 'Enter' || k === ' ') {
@@ -267,6 +300,9 @@ window.VJ = { create(cfg) {
     const dpr = clamp(window.devicePixelRatio || 1, 1, 2.5);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     try { const cs = getComputedStyle(probe); vj.safeT = parseFloat(cs.paddingTop) || 0; vj.safeB = parseFloat(cs.paddingBottom) || 0; } catch (e) {}
+    /* faixa livre da tela inicial, entre o texto de cima e os controles de baixo */
+    const ex = vj.extra, lo = ex.childElementCount ? ex : $('.vj-start .vj-bottom'), tp = $('.vj-top');
+    vj.free = { top: tp.offsetTop + tp.offsetHeight, bottom: lo.offsetTop };
     vj.w = w; vj.h = h; vj.dpr = dpr; cfg.resize(w, h);
   }
   window.addEventListener('resize', resize);

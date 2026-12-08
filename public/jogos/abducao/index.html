@@ -28,12 +28,15 @@
 <link rel="preload" href="../comum/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comum/vj.css">
 <style>
-.vj-start{justify-content:flex-start}.vj-extra.ab-pick{margin-top:auto;margin-bottom:18px;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:default}
-.ab-name{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 12px rgba(8,9,14,.8)}
-.ab-row{display:flex;gap:8px}
-.ab-row button{width:44px;height:44px;border-radius:22px;opacity:.6;box-shadow:0 0 0 1.5px rgba(242,238,230,.2);transition:transform .25s var(--ease),opacity .2s,box-shadow .2s}
-.ab-row button[aria-checked="true"]{opacity:1;transform:scale(1.1);box-shadow:0 0 0 2px var(--accent)}
-.ab-row canvas{display:block;width:44px;height:44px;border-radius:22px}
+.vj-start{justify-content:flex-start}.vj-extra.ab-pick{margin-top:auto;margin-bottom:22px;display:flex;flex-direction:column;align-items:center;gap:14px;cursor:default}
+.ab-name{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 12px rgba(8,9,14,.8)}
+.ab-name b{font-weight:600;color:var(--accent)}
+.ab-row{display:flex;gap:10px;padding:7px;border-radius:30px;background:rgba(242,238,230,.06);box-shadow:inset 0 0 0 1px rgba(242,238,230,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ab-row button{width:48px;height:48px;border-radius:24px;opacity:.8;filter:saturate(.55);transition:transform .3s var(--spring),opacity .2s,box-shadow .2s}
+.ab-row button[aria-checked="true"]{opacity:1;filter:none;transform:scale(1.08);box-shadow:0 0 0 2px var(--accent),0 0 18px rgba(185,245,140,.35)}
+.ab-row canvas{display:block;width:100%;height:100%;border-radius:50%}
+.ab-row{gap:8px}
+@media (max-width:350px){.ab-row button{width:44px;height:44px}.ab-row{gap:6px;padding:6px}}
 </style>
 </head>
 <body>
