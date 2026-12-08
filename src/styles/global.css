@@ -609,6 +609,9 @@ html.intro .logo--intro .lg-sol {
 }
 .work__frame {
   display: block;
+}
+.work:hover .work__frame,
+.work__link:focus-visible .work__frame {
   background: var(--red);
 }
 .work__in {
@@ -1170,6 +1173,48 @@ html.intro .logo--intro .lg-sol {
 }
 .section--tight {
   padding-block: clamp(48px, 8vw, 88px);
+}
+
+/* ---------- página de trabalho ---------- */
+.case {
+  display: grid;
+  gap: 32px;
+}
+.case__art {
+  background: var(--red);
+  max-width: 440px;
+}
+.case__art .work__in {
+  transform: translate(-8px, -8px);
+}
+.case__body {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.case__body p + p {
+  margin-top: 14px;
+}
+.case__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 4px solid var(--ink);
+  padding-top: 20px;
+  margin-top: clamp(48px, 8vw, 88px);
+}
+@media (min-width: 860px) {
+  .case {
+    grid-template-columns: minmax(0, 440px) 1fr;
+    gap: 64px;
+    align-items: start;
+  }
 }
 
 /* ---------- revelação no scroll: entra a 45°, em passos ---------- */

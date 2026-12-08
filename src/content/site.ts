@@ -23,10 +23,18 @@ export const seo = {
     'Logomarcas, vetorização, convites, fotografia, filmagem, planilhas Excel sob medida, impressão 3D e aluguel de Starlink Mini em Três Corações, MG. Peça seu orçamento pelo WhatsApp.',
 };
 
+/**
+ * CONTADOR DE ACESSOS (Cloudflare Web Analytics: gratuito, sem cookies, invisível no site).
+ * Cole aqui o token do site criado em dash.cloudflare.com > Web Analytics. Vazio = desligado.
+ */
+export const analytics = { cloudflareToken: '' };
+
 /** Mensagem do botão fixo de WhatsApp e dos CTAs gerais. */
 export const mensagens = {
   geral: 'Olá! Vim pelo site da Vetor Solutions e quero pedir um orçamento.',
   portfolio: 'Olá! Vi o portfólio no site da Vetor e quero um trabalho parecido.',
+  /** {trabalho} é trocado pelo nome do trabalho. */
+  trabalho: 'Olá! Vi "{trabalho}" no site da Vetor e quero um projeto assim.',
 };
 
 export const hero = {
@@ -69,35 +77,143 @@ export const servicos = [
 
 /**
  * PORTFÓLIO
- * Cada item pode ter:
- *  - arte:   nome de uma ilustração em pixel de  src/content/ilustracoes.ts
- *  - imagem: foto ou arte real. Coloque o arquivo em  public/portfolio/  (4:5, ex.: 1200 × 1500 px)
- *            e preencha  imagem: '/portfolio/arquivo.jpg'  e o  alt  (descrição da imagem).
- *  - link:   endereço para abrir ao clicar (opcional).
- * Sem arte e sem imagem, o item aparece como placeholder.
+ * Cada item vira um cartão na home e uma página própria em  /trabalhos/<slug>/ .
+ *  - slug:      endereço da página (só letras minúsculas e hífen)
+ *  - arte:      nome de uma ilustração em pixel de  src/content/ilustracoes.ts
+ *  - imagem:    foto ou arte real (opcional). Coloque o arquivo em  public/portfolio/  (4:5, ex.: 1200 × 1500 px)
+ *               e preencha  imagem: '/portfolio/arquivo.jpg'  e o  alt . Ela substitui a ilustração.
+ *  - sobre:     parágrafos da página do trabalho
+ *  - entregas:  lista "o que foi entregue"
+ *  - link / rotuloLink: botão para abrir o trabalho (opcional)
  * categoria: 'design' | 'foto-video' | 'solucoes'
  */
 export const portfolio: {
+  slug: string;
   titulo: string;
-  descricao?: string;
+  descricao: string;
   categoria: string;
-  arte?: string;
+  arte: string;
   imagem?: string;
   alt?: string;
+  sobre: string[];
+  entregas: string[];
   link?: string;
+  rotuloLink?: string;
 }[] = [
-  { titulo: 'Torre de Pedra', descricao: 'Jogo de celular com ranking online', categoria: 'solucoes', arte: 'torre', link: 'https://mauriciopav1809-debug.github.io/torre-de-pedra/' },
-  { titulo: 'Cobra Mística', descricao: 'Jogo de celular com ranking online', categoria: 'solucoes', arte: 'cobra', link: 'https://mauriciopav1809-debug.github.io/cobra-mistica/' },
-  { titulo: 'Abdução em São Thomé', descricao: 'Jogo de celular', categoria: 'solucoes', arte: 'abducao', link: 'https://mauriciopav1809-debug.github.io/abducao-sao-thome/' },
-  { titulo: 'Sites para negócios', descricao: 'Páginas sob medida para o comércio local', categoria: 'solucoes', arte: 'site' },
-  { titulo: 'Cronometragem de provas', descricao: 'App de cronômetro que funciona sem internet', categoria: 'solucoes', arte: 'cronometro' },
-  { titulo: 'Resultados ao vivo', descricao: 'Placar de competição em tempo real', categoria: 'solucoes', arte: 'podio' },
-  { titulo: 'Simulador de carreira', descricao: 'Compara cenários e mostra o resultado', categoria: 'solucoes', arte: 'grafico' },
-  { titulo: 'Painel de demandas', descricao: 'Quadro de tarefas ligado a planilha', categoria: 'solucoes', arte: 'painel' },
-  { titulo: 'Logomarca', categoria: 'design' },
-  { titulo: 'Convite', categoria: 'design' },
-  { titulo: 'Ensaio fotográfico', categoria: 'foto-video' },
-  { titulo: 'Vídeo de evento', categoria: 'foto-video' },
+  {
+    slug: 'torre-de-pedra',
+    titulo: 'Torre de Pedra',
+    descricao: 'Jogo de celular com ranking online',
+    categoria: 'solucoes',
+    arte: 'torre',
+    sobre: ['Jogo casual de celular com ranking online, ambientado em São Thomé das Letras, MG. Abre direto no navegador, sem instalar nada.'],
+    entregas: ['Jogo completo para celular', 'Ranking online', 'Publicação com link para compartilhar'],
+    link: 'https://mauriciopav1809-debug.github.io/torre-de-pedra/',
+    rotuloLink: 'Jogar agora',
+  },
+  {
+    slug: 'cobra-mistica',
+    titulo: 'Cobra Mística',
+    descricao: 'Jogo de celular com ranking online',
+    categoria: 'solucoes',
+    arte: 'cobra',
+    sobre: ['Jogo casual de celular com ranking online, ambientado em São Thomé das Letras, MG. Abre direto no navegador, sem instalar nada.'],
+    entregas: ['Jogo completo para celular', 'Ranking online', 'Publicação com link para compartilhar'],
+    link: 'https://mauriciopav1809-debug.github.io/cobra-mistica/',
+    rotuloLink: 'Jogar agora',
+  },
+  {
+    slug: 'abducao-em-sao-thome',
+    titulo: 'Abdução em São Thomé',
+    descricao: 'Jogo de celular',
+    categoria: 'solucoes',
+    arte: 'abducao',
+    sobre: ['Jogo casual de celular com o clima de São Thomé das Letras, MG. Abre direto no navegador, sem instalar nada.'],
+    entregas: ['Jogo completo para celular', 'Publicação com link para compartilhar'],
+    link: 'https://mauriciopav1809-debug.github.io/abducao-sao-thome/',
+    rotuloLink: 'Jogar agora',
+  },
+  {
+    slug: 'sites-para-negocios',
+    titulo: 'Sites para negócios',
+    descricao: 'Páginas sob medida para o comércio local',
+    categoria: 'solucoes',
+    arte: 'site',
+    sobre: ['Páginas de apresentação feitas sob medida para negócios locais. Cada uma é publicada com um link próprio, pronto para mandar no WhatsApp e colocar no Instagram.'],
+    entregas: ['Site de uma página com a cara do negócio', 'Pensado primeiro para o celular', 'Publicado e com link para compartilhar'],
+  },
+  {
+    slug: 'cronometragem-de-provas',
+    titulo: 'Cronometragem de provas',
+    descricao: 'App de cronômetro que funciona sem internet',
+    categoria: 'solucoes',
+    arte: 'cronometro',
+    sobre: ['App de cronometragem para provas de cross country do hipismo. Controla vários competidores em pista ao mesmo tempo, com paradas, tempo concedido, tempo limite e penalidades.', 'Funciona sem internet e pode ser instalado na tela de início do celular.'],
+    entregas: ['App que funciona offline', 'Vários competidores ao mesmo tempo', 'Regras da prova já calculadas'],
+  },
+  {
+    slug: 'resultados-ao-vivo',
+    titulo: 'Resultados ao vivo',
+    descricao: 'Placar de competição em tempo real',
+    categoria: 'solucoes',
+    arte: 'podio',
+    sobre: ['Página de resultados que se atualiza durante a competição, para o público acompanhar a classificação pelo celular.'],
+    entregas: ['Placar que atualiza sozinho', 'Feito para abrir no celular', 'Link para divulgar no evento'],
+  },
+  {
+    slug: 'simulador-de-carreira',
+    titulo: 'Simulador de carreira',
+    descricao: 'Compara cenários e mostra o resultado',
+    categoria: 'solucoes',
+    arte: 'grafico',
+    sobre: ['Simulador que calcula uma pontuação de carreira a partir das regras oficiais, compara cenários lado a lado e mostra quanto vale cada escolha.', 'Funciona sem internet, e os dados ficam só no computador de quem usa.'],
+    entregas: ['Cálculo automático pelas regras', 'Comparação de cenários lado a lado', 'Funciona offline'],
+  },
+  {
+    slug: 'painel-de-demandas',
+    titulo: 'Painel de demandas',
+    descricao: 'Quadro de tarefas ligado a planilha',
+    categoria: 'solucoes',
+    arte: 'painel',
+    sobre: ['Painel de trabalho para uma equipe, com quadro de demandas ligado a uma planilha Google. Cada pedido entra, anda e fecha no mesmo lugar.'],
+    entregas: ['Painel único para a equipe', 'Quadro de demandas', 'Dados em planilha Google'],
+  },
+  {
+    slug: 'logomarca',
+    titulo: 'Logomarca',
+    descricao: 'Sua marca desenhada em vetor',
+    categoria: 'design',
+    arte: 'logomarca',
+    sobre: ['Criação de logomarca em vetor: nítida no cartão, na fachada e na tela. Também redesenhamos em vetor a logo que você só tem em foto ou print.'],
+    entregas: ['Logomarca em vetor', 'Versões para fundo claro e escuro', 'Arquivos prontos para redes sociais e impressão'],
+  },
+  {
+    slug: 'convite',
+    titulo: 'Convite',
+    descricao: 'Convites para imprimir e para enviar',
+    categoria: 'design',
+    arte: 'convite',
+    sobre: ['Convites sob medida para casamento, aniversário, formatura e evento, prontos para imprimir ou mandar pelo WhatsApp.'],
+    entregas: ['Arte exclusiva', 'Arquivo para gráfica', 'Versão digital para compartilhar'],
+  },
+  {
+    slug: 'ensaio-fotografico',
+    titulo: 'Ensaio fotográfico',
+    descricao: 'Fotografia de pessoas, produtos e eventos',
+    categoria: 'foto-video',
+    arte: 'camera',
+    sobre: ['Fotografia para vender, lembrar e divulgar: pessoas, produtos e eventos, com tratamento das imagens.'],
+    entregas: ['Sessão de fotos', 'Imagens tratadas', 'Entrega digital'],
+  },
+  {
+    slug: 'video-de-evento',
+    titulo: 'Vídeo de evento',
+    descricao: 'Filmagem e edição',
+    categoria: 'foto-video',
+    arte: 'video',
+    sobre: ['Filmagem e edição de eventos e de vídeos para divulgação, do roteiro ao arquivo final.'],
+    entregas: ['Filmagem', 'Edição', 'Vídeo pronto para as redes'],
+  },
 ];
 
 export const conceito = {

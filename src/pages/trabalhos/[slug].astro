@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Trail from '../../components/Trail.astro';
+import PixelArt from '../../components/PixelArt.astro';
+import { empresa, mensagens, portfolio, servicos, wa } from '../../content/site';
+
+export function getStaticPaths() {
+  return portfolio.map((p, i) => ({ params: { slug: p.slug }, props: { i } }));
+}
+const { i } = Astro.props;
+const p = portfolio[i];
+const prev = portfolio[(i - 1 + portfolio.length) % portfolio.length];
+const next = portfolio[(i + 1) % portfolio.length];
+const servico = servicos.find((s) => s.id === p.categoria);
+const title = `${p.titulo} · Portfólio · ${empresa.nome}`;
+const description = `${p.descricao}. ${p.sobre[0]}`.slice(0, 158);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${empresa.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Portfólio', item: `${empresa.url}/#portfolio` },
+      { '@type': 'ListItem', position: 3, name: p.titulo, item: `${empresa.url}/trabalhos/${p.slug}/` },
+    ],
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <section class="page-head">
+    <Trail n={7} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">/</span><a href="/#portfolio">Portfólio</a><span aria-hidden="true">/</span><span aria-current="page">{p.titulo}</span>
+      </nav>
+      <p class="eyebrow">{servico?.titulo}</p>
+      <h1 class="h1">{p.titulo}</h1>
+      <p class="lead">{p.descricao}.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="case">
+        <div class="case__art" data-reveal>
+          <span class="work__in">
+            {p.imagem ? <img src={p.imagem} alt={p.alt || p.titulo} width="1200" height="1500" /> : <PixelArt nome={p.arte} />}
+          </span>
+        </div>
+        <div class="case__body" data-reveal style="--r:1">
+          <div>
+            <h2 class="h3" style="margin-bottom:14px">O trabalho</h2>
+            {p.sobre.map((t) => <p>{t}</p>)}
+          </div>
+          <div>
+            <h2 class="h3" style="margin-bottom:14px">O que foi entregue</h2>
+            <ul class="rules">{p.entregas.map((e) => <li>{e}</li>)}</ul>
+          </div>
+          <div class="case__actions">
+            {p.link && <a class="btn" href={p.link} target="_blank" rel="noopener">{p.rotuloLink || 'Abrir'} <Arrow /></a>}
+            <a class:list={['btn', p.link && 'btn--ghost']} href={wa(mensagens.trabalho.replace('{trabalho}', p.titulo))} target="_blank" rel="noopener">Quero um projeto assim <Arrow /></a>
+          </div>
+        </div>
+      </div>
+      <nav class="pager" aria-label="Outros trabalhos">
+        <a class="link" href={`/trabalhos/${prev.slug}/`}>Anterior: {prev.titulo}</a>
+        <a class="link" href={`/trabalhos/${next.slug}/`}>Próximo: {next.titulo} <Arrow /></a>
+      </nav>
+    </div>
+  </section>
+</Base>
