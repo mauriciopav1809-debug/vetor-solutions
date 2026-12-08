@@ -109,11 +109,11 @@ export const portfolio: {
     categoria: 'design',
     arte: 'convite',
     imagem: '/portfolio/convite-interativo.jpg',
-    alt: 'Convite de casamento digital aberto no celular: o envelope com lacre e a página Save the Date',
+    alt: 'Exemplo de convite de casamento digital aberto no celular: o envelope com lacre e a página Save the Date',
     sobre: [
       'Um convite de casamento que abre como um livro no celular. O convidado toca no lacre, o envelope se abre e as páginas viram com o dedo, com música de fundo.',
       'Dentro do convite ficam o save the date, a foto do casal, o calendário com o dia marcado e a contagem regressiva. Na barra de baixo, o convidado acha como chegar, a lista de presentes com Pix, a confirmação de presença, o dress code e o manual do convidado.',
-      'Cada convidado pode receber o próprio link, e o convite é enviado pelo WhatsApp, sem instalar nada.',
+      'Cada convidado pode receber o próprio link, e o convite é enviado pelo WhatsApp, sem instalar nada. O exemplo ao lado usa nomes, data e local fictícios: cada casal recebe um visual próprio.',
     ],
     entregas: [
       'Páginas que viram com o dedo, como um livro',
@@ -123,8 +123,8 @@ export const portfolio: {
       'Dress code e manual do convidado',
       'Link pronto para mandar pelo WhatsApp',
     ],
-    link: '/convites/rafaela-e-mateus/',
-    rotuloLink: 'Abrir o convite',
+    link: '/convites/exemplo/',
+    rotuloLink: 'Abrir o exemplo',
   },
   {
     slug: 'identidade-visual',
