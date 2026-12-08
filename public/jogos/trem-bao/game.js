@@ -668,7 +668,7 @@ function hud() {
   $('goalBar').style.width = clamp(S.stars / g * 100, 0, 100) + '%';
   $('goalBar').parentNode.classList.toggle('done', done);
   $('goalTxt').textContent = '★ ' + fmt(S.stars) + '/' + g;
-  $('combo').textContent = S.combo >= 3 ? 'sequência ×' + S.combo : '';
+  $('combo').textContent = S.combo >= 3 ? '×' + S.combo + ' seguidos' : '';
   const m = $('money'); m.textContent = money$(S.money);
   if (S.money > lastMoney && lastMoney >= 0) { m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); }
   lastMoney = S.money;
