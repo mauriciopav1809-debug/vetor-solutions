@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zero Grau · restaurante de pinguins que nunca para | Vetor Solutions</title>
+<meta name="description" content="Receba os clientes, anote os pedidos, sirva as mesas e contrate a equipe. Quando a estação ficar pequena, o restaurante embarca para a próxima cidade. Jogo de navegador feito pela Vetor Solutions.">
+<link rel="canonical" href="https://vetorsolutions.dev.br/jogos/zero-grau/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vetor Solutions">
+<meta property="og:title" content="Zero Grau: o restaurante de pinguins que viaja de estação em estação">
+<meta property="og:description" content="Atenda, contrate, amplie e embarque para a próxima cidade. A linha não tem fim.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/jogos/zero-grau/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/jogos/zero-grau/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12141B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zero Grau">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="preload" href="../comum/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<noscript>Este jogo precisa de JavaScript para funcionar.</noscript>
+<div class="tb-frame" id="frame">
+  <canvas class="tb-canvas" id="cv" aria-label="Salão do restaurante"></canvas>
+
+  <header class="tb-hud" id="hud">
+    <button class="tb-ic" id="btnMenu" aria-label="Pausar e abrir o menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg></button>
+    <div class="tb-st">
+      <div class="tb-st-name" id="stName">Três Corações</div>
+      <div class="tb-goal" role="progressbar" aria-label="Renome na estação"><i id="goalBar"></i></div>
+      <div class="tb-st-sub"><span id="goalTxt">★ 0/150</span><span class="tb-day" id="dayTxt">Dia 1</span><span class="tb-combo" id="combo"></span></div>
+    </div>
+    <div class="tb-money" id="money" aria-label="Dinheiro">R$ 0</div>
+  </header>
+
+  <div class="tb-hint" id="hint" aria-live="polite"></div>
+  <div class="tb-toast" id="toast" role="status"></div>
+
+  <div class="tb-bottom">
+    <button class="tb-btn tb-shopbtn" id="btnShop">Loja<b id="shopDot" hidden></b></button>
+    <button class="tb-btn tb-gobtn" id="btnGo" hidden>Embarcar</button>
+  </div>
+
+  <section class="tb-sheet" id="sheet" aria-label="Loja" hidden>
+    <div class="tb-sheet-head">
+      <div class="tb-tabs" role="tablist">
+        <button data-tab="equipe" role="tab">Equipe</button>
+        <button data-tab="melhorias" role="tab">Melhorias</button>
+        <button data-tab="enfeites" role="tab">Enfeites</button>
+        <button data-tab="viagem" role="tab">Viagem</button>
+      </div>
+      <button class="tb-ic" id="btnCloseShop" aria-label="Fechar a loja"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="tb-sheet-wallet"><span id="sheetMoney"></span><span id="sheetSelos"></span></div>
+    <div class="tb-list" id="list"></div>
+  </section>
+
+  <section class="tb-modal on" id="start" aria-label="Início">
+    <div class="tb-card tb-start">
+      <div class="tb-kicker">Vetor Jogos</div>
+      <h1>Zero Grau</h1>
+      <p class="tb-srv" aria-hidden="true">servidor <b id="srv">Zero Grau</b></p>
+      <p class="tb-tag">Um restaurante de pinguins que viaja de estação em estação. A linha não tem fim.</p>
+      <ol class="tb-how">
+        <li><b>Ande</b> arrastando o dedo em qualquer lugar da tela, ou com as setas ou WASD.</li>
+        <li><b>Fique ao lado</b> da fila, da mesa, da chapa: a tarefa se faz sozinha.</li>
+        <li><b>Entre um dia e outro</b>, contrate e amplie. Batida a meta, embarque para a próxima cidade.</li>
+      </ol>
+      <button class="tb-btn tb-primary" id="btnPlay">Jogar</button>
+      <a class="tb-by" href="/">Vetor Solutions</a>
+    </div>
+  </section>
+
+  <section class="tb-modal" id="menu" aria-label="Pausa" hidden>
+    <div class="tb-card">
+      <div class="tb-kicker">Pausa</div>
+      <h2 id="menuTitle">Zero Grau</h2>
+      <p class="tb-tag" id="menuStats"></p>
+      <button class="tb-btn tb-primary" id="btnResume">Continuar</button>
+      <button class="tb-btn" id="btnSound">Som ligado</button>
+      <a class="tb-btn" href="/">Voltar ao site da Vetor</a>
+      <button class="tb-btn tb-danger" id="btnReset">Recomeçar do zero</button>
+      <a class="tb-by" href="/">Vetor Solutions</a>
+    </div>
+  </section>
+
+  <section class="tb-modal" id="dayEnd" aria-label="Fim do dia" hidden>
+    <div class="tb-card">
+      <div class="tb-kicker">Fim do expediente</div>
+      <h2 id="deTitle">Dia 1 encerrado</h2>
+      <div class="tb-rows" id="deRows"></div>
+      <p class="tb-tag" id="deTip"></p>
+      <button class="tb-btn tb-primary" id="btnDeNext">Abrir o dia 2</button>
+      <button class="tb-btn tb-light" id="btnDeShop">Loja</button>
+      <button class="tb-btn tb-gobtn" id="btnDeGo" hidden>Embarcar</button>
+    </div>
+  </section>
+
+  <section class="tb-modal" id="arrive" aria-label="Nova estação" hidden>
+    <div class="tb-card">
+      <div class="tb-kicker" id="arrKicker">Próxima parada</div>
+      <h2 id="arrName"></h2>
+      <p class="tb-tag" id="arrMod"></p>
+      <p class="tb-selos" id="arrSelos"></p>
+      <button class="tb-btn tb-primary" id="btnArrive">Abrir o restaurante</button>
+    </div>
+  </section>
+</div>
+<script src="./game.js"></script>
+</body>
+</html>

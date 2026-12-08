@@ -241,6 +241,20 @@ export const portfolio: {
     link: 'https://mauriciopav1809-debug.github.io/abducao-sao-thome/',
     rotuloLink: 'Jogar agora',
   },
+  {
+    slug: 'zero-grau',
+    titulo: 'Zero Grau',
+    descricao: 'Jogo de restaurante com pinguins, que cresce sem parar de estação em estação',
+    categoria: 'solucoes',
+    arte: 'trem',
+    sobre: [
+      'Você é um pinguim que cuida de um restaurante de estação: recebe quem chega, leva à mesa, anota o pedido, prepara, serve e limpa. Basta ficar ao lado de cada posto que a tarefa se faz. Com o dinheiro, contrata a equipe, que passa a trabalhar sozinha, e amplia o salão.',
+      'Batida a meta de renome, o restaurante embarca para a próxima cidade, onde tudo custa e rende mais. A linha não tem fim, e o progresso fica salvo no aparelho.',
+    ],
+    entregas: ['Jogo completo para celular e computador', 'Progresso salvo no próprio aparelho', 'Estações geradas sem fim, cada uma com sua regra'],
+    link: '/jogos/zero-grau/',
+    rotuloLink: 'Jogar agora',
+  },
 ];
 
 /**
