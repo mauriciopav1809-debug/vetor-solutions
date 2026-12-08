@@ -250,6 +250,20 @@ export const portfolio: {
     link: '/jogos/abducao/',
     rotuloLink: 'Jogar agora',
   },
+  {
+    slug: 'trem-bao',
+    titulo: 'Trem Bão',
+    descricao: 'Jogo de restaurante que cresce sem parar, de estação em estação',
+    categoria: 'solucoes',
+    arte: 'trem',
+    sobre: [
+      'Você cuida de um restaurante de estação: recebe quem chega, leva à mesa, anota o pedido, prepara, serve e limpa. Basta ficar ao lado de cada posto que a tarefa se faz. Com o dinheiro, contrata a equipe, que passa a trabalhar sozinha, e amplia o salão.',
+      'Batida a meta de renome, o restaurante embarca para a próxima cidade, onde tudo custa e rende mais. A linha não tem fim, e o progresso fica salvo no aparelho.',
+    ],
+    entregas: ['Jogo completo para celular e computador', 'Progresso salvo no próprio aparelho', 'Estações geradas sem fim, cada uma com sua regra'],
+    link: '/jogos/trem-bao/',
+    rotuloLink: 'Jogar agora',
+  },
 ];
 
 /**
