@@ -100,7 +100,7 @@ const goal = () => 150 + 50 * S.n;
 const selosGain = () => 3 + Math.floor(S.n / 2) + clamp(Math.floor((S.stars - goal()) / (goal() * .5)), 0, 6);
 let ST = station(0);
 const mod = k => ST.mod[k] || 1;
-const price = () => 10 * scale() * Math.pow(1.5, S.up.menu) * (1 + .2 * S.perks.fama) * mod('pay');
+const price = () => 17 * scale() * Math.pow(1.5, S.up.menu) * (1 + .2 * S.perks.fama) * mod('pay');
 const patMul = () => (1 + .2 * S.up.lounge) * (1 + .06 * S.perks.calma) * mod('pat');
 const nTables = () => 2 + S.up.tables;
 const roomH = () => nTables() > 4 ? 12.4 : 9.8;
@@ -117,7 +117,7 @@ let tables = [], custs = [], queue = [], staff = [], floats = [];
 let K = { pending: 0, ready: 0, prog: 0, busy: false };
 let P = { x: 5, y: 4, vx: 0, vy: 0, ph: 0, tickets: 0, carry: 0, lead: null, act: null, prog: 0, face: 1 };
 let spawnT = 0, hostT = 0, viewH = 9.8, time = 0, cid = 0;
-const DAY_LEN = 90;
+const DAY_LEN = 55;
 let phase = 'open', dayT = 0, closeT = 0, D = newDay(), movedOnce = false;
 function newDay() { return { served: 0, lost: 0, money: 0, tips: 0, stars: 0, bonus: 0 }; }
 const dayFrac = () => phase === 'open' ? dayT / DAY_LEN : 1;
@@ -732,7 +732,7 @@ function dayShop(t) { $('dayEnd').hidden = true; openShop(t); }
 function nextDay() { $('dayEnd').hidden = true; startDay(); last = 0; }
 function openMenu() {
   $('menuTitle').textContent = ST.nome;
-  $('menuStats').textContent = (S.n + 1) + 'ª estação da linha · ' + fmt(S.total.served) + ' clientes atendidos' + (S.total.lost ? ' · ' + fmt(S.total.lost) + ' foram embora' : '');
+  $('menuStats').textContent = (S.n + 1) + 'ª estação da linha · ' + fmt(S.total.served) + ' clientes atendidos' + (S.total.lost ? ' · ' + fmt(S.total.lost) + ' foram embora' : '') + '. O jogo salva sozinho neste aparelho; ao voltar, você continua do começo do dia em que parou.';
   $('btnSound').textContent = S.mute ? 'Som desligado' : 'Som ligado';
   resetArm = 0; $('btnReset').textContent = 'Recomeçar do zero';
   $('sheet').hidden = true; $('menu').hidden = false; save();
@@ -783,6 +783,8 @@ $('btnGo').addEventListener('click', () => openShop('viagem'));
 $('btnCloseShop').addEventListener('click', closeShop);
 $('btnMenu').addEventListener('click', openMenu);
 $('btnResume').addEventListener('click', closeMenu);
+$('btnSave').addEventListener('click', () => { save(); closeMenu(); toast('Progresso salvo neste aparelho'); });
+$('btnEnd').addEventListener('click', () => { if (phase !== 'open' || !running()) return; phase = 'closing'; closeT = 0; hudDirty = true; toast('Portas fechadas. Atenda quem ainda está na casa.'); sfx.whistle(); });
 $('btnSound').addEventListener('click', () => { S.mute = !S.mute; $('btnSound').textContent = S.mute ? 'Som desligado' : 'Som ligado'; if (!S.mute) { audio(); sfx.tick(); } save(); });
 $('btnReset').addEventListener('click', () => {
   if (Date.now() - resetArm > 4000) { resetArm = Date.now(); $('btnReset').textContent = 'Toque de novo para apagar tudo'; return; }
@@ -799,6 +801,7 @@ let last = 0, saveT = 0, dayStr = '';
 function tickUI(dt) {
   hud();
   const left = Math.max(0, Math.ceil(DAY_LEN - dayT)), ds = 'Dia ' + (phase === 'closed' ? S.day - 1 : S.day) + (phase === 'open' ? ' · ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) : phase === 'closing' ? ' · fechando' : ' · encerrado');
+  $('btnEnd').hidden = phase !== 'open';
   if (ds !== dayStr) { dayStr = ds; $('dayTxt').textContent = ds; $('dayTxt').classList.toggle('end', phase !== 'open' || left <= 10); }
   const h = running() ? hintNow() : null; hintCur = h;
   const txt = h ? h.txt : '';

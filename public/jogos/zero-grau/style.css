@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .tb-bottom>*{pointer-events:auto}
 .tb-btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:17px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);font-weight:650;font-size:16px;color:var(--bone);text-decoration:none;transition:transform .12s}
 .tb-btn:active{transform:scale(.97)}
-.tb-shopbtn{min-width:150px;background:var(--bone);color:#141414;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tb-shopbtn{min-width:104px;background:var(--bone);color:#141414;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .tb-shopbtn b{position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--ink);animation:tbpulse 1.2s infinite}
 @keyframes tbpulse{50%{transform:scale(1.25)}}
 .tb-gobtn{background:var(--green);color:#0E1A12;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:tbglow 1.6s infinite}
@@ -103,3 +103,5 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .tb-srv{margin:-2px 0 0;font-size:12px;letter-spacing:.08em;color:var(--mute)}
 .tb-srv b{display:inline-block;font-weight:650;color:var(--bone);transition:opacity .3s,transform .3s var(--ease)}
 .tb-srv b.out{opacity:0;transform:translateY(5px)}
+.tb-bottom .tb-btn{padding:0 16px;font-size:15px;white-space:nowrap}
+.tb-endbtn{box-shadow:inset 0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.4)}
