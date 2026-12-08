@@ -52,6 +52,7 @@ button{font:inherit;color:inherit}
 .serif{font-family:"Cormorant Garamond",serif}
 .nomes{font-size:clamp(40px,12vw,58px);margin:.2em 0}
 .peq{font-size:13px;letter-spacing:.06em;color:var(--soft)}
+.carimbo{position:absolute;top:13%;left:7%;z-index:2;transform:rotate(-16deg);font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(22px,6.5vw,30px);letter-spacing:.18em;color:rgba(178,34,34,.82);border:3px double rgba(178,34,34,.82);border-radius:6px;padding:2px 10px 0 14px;mix-blend-mode:multiply;pointer-events:none;-webkit-mask:repeating-linear-gradient(115deg,#000 0 3px,rgba(0,0,0,.72) 3px 5px);mask:repeating-linear-gradient(115deg,#000 0 3px,rgba(0,0,0,.72) 3px 5px)}
 .mono{width:72px;height:72px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:"Great Vibes",cursive;font-size:22px;margin-bottom:6px}
 .std1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(46px,13vw,64px);letter-spacing:.04em;line-height:.95;color:var(--olive)}
 .std2{font-size:clamp(34px,10vw,46px);margin:-.1em 0 .1em}
@@ -145,7 +146,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .previa{position:fixed;left:0;right:0;bottom:4px;white-space:nowrap;overflow:hidden;text-align:center;font-size:11px;color:var(--soft);opacity:.85;padding:0 12px;pointer-events:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .previa{color:#b9c0ad}}
 :root[data-theme=dark] .previa{color:#b9c0ad}
-@media(max-height:720px){.page{padding:10% 9%}.formal{font-size:15px}.formal .pais{font-size:13px;margin:.4em 0 0}.formal h3{font-size:32px}.linha{margin:.45em auto}.nomes{font-size:clamp(36px,11vw,50px)}.icones{gap:10px 8px;margin-top:8px}.icones i{width:52px;height:52px}}
+@media(max-height:720px){.carimbo{top:6%;left:5%}.page{padding:10% 9%}.formal{font-size:15px}.formal .pais{font-size:13px;margin:.4em 0 0}.formal h3{font-size:32px}.linha{margin:.45em auto}.nomes{font-size:clamp(36px,11vw,50px)}.icones{gap:10px 8px;margin-top:8px}.icones i{width:52px;height:52px}}
 @media(max-height:600px){.formal{font-size:13.5px}.formal .pais{font-size:12px}.formal h3{font-size:27px}.peq{font-size:11.5px}.icones button{font-size:12px}.icones i{width:44px;height:44px}.icones svg{width:22px;height:22px}.std1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){.page,.aba,.env,.envelope,.book,.sheet{transition:none}}
 </style>
@@ -189,6 +190,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
   <div class="book" id="book" aria-live="polite">
 
     <section class="page" aria-label="Capa">
+      <div class="carimbo" aria-label="Prévia">PRÉVIA</div>
       <svg class="ramo r1" viewBox="0 0 300 200"><use href="#ramo"/></svg>
       <svg class="ramo r2" viewBox="0 0 300 200"><use href="#ramo"/></svg>
       <div class="mono">R&amp;M</div>
@@ -212,8 +214,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
       <svg class="ramo r2" viewBox="0 0 300 200" style="width:30%;bottom:-9%"><use href="#ramo"/></svg>
       <p class="peq">COM A BÊNÇÃO DE SEUS PAIS</p>
       <div class="pais">
-        <div><span class="ex">Nome do pai da noiva</span><br><span class="ex">Nome da mãe da noiva</span></div>
-        <div><span class="ex">Nome do pai do noivo</span><br><span class="ex">Nome da mãe do noivo</span></div>
+        <div><span class="ex">Maj Dacson Clemente</span><br><span class="ex">Sgt Raul Pinheiro</span></div>
+        <div><span class="ex">Cap Hugo Nascimento</span><br><span class="ex">Sgt Yuri Ferreira</span></div>
       </div>
       <h3 class="script">Rafaela &amp; Mateus</h3>
       <p>convidam para a cerimônia do seu casamento</p>
@@ -221,7 +223,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
       <p style="font-size:22px;font-weight:600;letter-spacing:.06em">20 | 03 | 2027</p>
       <p>sábado, às <span class="ex">16h00</span></p>
       <div class="linha"></div>
-      <p><span class="ex">Nome do local da cerimônia</span><br><span class="peq ex">Cidade, MG</span></p>
+      <p><span class="ex">Praça Cavalo Bororó</span><br><span class="peq ex">Seção de Equitação · ESA · Três Corações, MG</span></p>
     </section>
 
     <section class="page" aria-label="Calendário">
@@ -276,10 +278,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 
 <div class="sheet" id="s-chegar" role="dialog" aria-label="Como chegar"><button class="fechar" aria-label="Fechar">×</button>
   <h2>Como chegar</h2>
-  <p><b class="ex">Nome do local da cerimônia</b><br><span class="ex">Endereço completo, Cidade, MG</span></p>
+  <p><b class="ex">Praça Cavalo Bororó</b><br><span class="ex">Seção de Equitação · Escola de Sargentos das Armas, Três Corações, MG</span></p>
   <p>Cerimônia às <span class="ex">16h00</span>. Chegue com 30 minutos de antecedência.</p>
   <p><span class="ex">Estacionamento gratuito no local.</span></p>
-  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C3%AAs+Cora%C3%A7%C3%B5es+MG" target="_blank" rel="noopener">Abrir no mapa</a>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Escola+de+Sargentos+das+Armas+Tr%C3%AAs+Cora%C3%A7%C3%B5es" target="_blank" rel="noopener">Abrir no mapa</a>
   <a class="btn sec" id="agenda2" target="_blank" rel="noopener">Salvar na agenda</a>
 </div>
 
