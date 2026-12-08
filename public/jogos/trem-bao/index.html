@@ -38,7 +38,7 @@
     <div class="tb-st">
       <div class="tb-st-name" id="stName">Três Corações</div>
       <div class="tb-goal" role="progressbar" aria-label="Renome na estação"><i id="goalBar"></i></div>
-      <div class="tb-st-sub"><span id="goalTxt">★ 0/150</span><span class="tb-combo" id="combo"></span></div>
+      <div class="tb-st-sub"><span id="goalTxt">★ 0/150</span><span class="tb-day" id="dayTxt">Dia 1</span><span class="tb-combo" id="combo"></span></div>
     </div>
     <div class="tb-money" id="money" aria-label="Dinheiro">R$ 0</div>
   </header>
@@ -71,9 +71,9 @@
       <h1>Trem Bão</h1>
       <p class="tb-tag">Um restaurante que viaja de estação em estação. A linha não tem fim.</p>
       <ol class="tb-how">
-        <li><b>Ande</b> arrastando o dedo na tela, ou com as setas ou WASD.</li>
+        <li><b>Ande</b> arrastando o dedo em qualquer lugar da tela, ou com as setas ou WASD.</li>
         <li><b>Fique ao lado</b> da fila, da mesa, da chapa: a tarefa se faz sozinha.</li>
-        <li><b>Contrate, amplie</b> e, batida a meta, embarque para a próxima cidade.</li>
+        <li><b>Entre um dia e outro</b>, contrate e amplie. Batida a meta, embarque para a próxima cidade.</li>
       </ol>
       <button class="tb-btn tb-primary" id="btnPlay">Jogar</button>
       <a class="tb-by" href="/">Vetor Solutions</a>
@@ -90,6 +90,18 @@
       <a class="tb-btn" href="/">Voltar ao site da Vetor</a>
       <button class="tb-btn tb-danger" id="btnReset">Recomeçar do zero</button>
       <a class="tb-by" href="/">Vetor Solutions</a>
+    </div>
+  </section>
+
+  <section class="tb-modal" id="dayEnd" aria-label="Fim do dia" hidden>
+    <div class="tb-card">
+      <div class="tb-kicker">Fim do expediente</div>
+      <h2 id="deTitle">Dia 1 encerrado</h2>
+      <div class="tb-rows" id="deRows"></div>
+      <p class="tb-tag" id="deTip"></p>
+      <button class="tb-btn tb-primary" id="btnDeNext">Abrir o dia 2</button>
+      <button class="tb-btn tb-light" id="btnDeShop">Loja</button>
+      <button class="tb-btn tb-gobtn" id="btnDeGo" hidden>Embarcar</button>
     </div>
   </section>
 
