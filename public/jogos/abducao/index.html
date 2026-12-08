@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Abdução em São Thomé · jogo do disco voador | Vetor Solutions</title>
+<meta name="description" content="Pilote um disco voador sobre São Thomé das Letras: um toque por impulso, vãos entre pilares de quartzito e os pontos da cidade pelo caminho, da Igreja Matriz à Pedra da Bruxa. Modo fácil e difícil, com ranking online. Jogo de navegador feito pela Vetor Solutions.">
+<link rel="canonical" href="https://vetorsolutions.dev.br/jogos/abducao/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vetor Solutions">
+<meta property="og:title" content="Abdução em São Thomé: pilote o disco voador">
+<meta property="og:description" content="Um toque, um impulso. Sobrevoe São Thomé das Letras e veja até onde o disco chega.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/jogos/abducao/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/jogos/abducao/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Abdução em São Thomé: pilote o disco voador">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vetorsolutions.dev.br/jogos/abducao/og.png">
+<meta name="theme-color" content="#090D1C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abdução">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="preload" href="../comum/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comum/vj.css">
+<style>
+.vj-start{justify-content:flex-start}.vj-extra.ab-pick{margin-top:auto;margin-bottom:22px;display:flex;flex-direction:column;align-items:center;gap:14px;cursor:default}
+.ab-name{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 12px rgba(8,9,14,.8)}
+.ab-name b{font-weight:600;color:var(--accent)}
+.ab-row{display:flex;gap:10px;padding:7px;border-radius:30px;background:rgba(242,238,230,.06);box-shadow:inset 0 0 0 1px rgba(242,238,230,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ab-row button{width:48px;height:48px;border-radius:24px;opacity:.8;filter:saturate(.55);transition:transform .3s var(--spring),opacity .2s,box-shadow .2s}
+.ab-row button[aria-checked="true"]{opacity:1;filter:none;transform:scale(1.08);box-shadow:0 0 0 2px var(--accent),0 0 18px rgba(185,245,140,.35)}
+.ab-row canvas{display:block;width:100%;height:100%;border-radius:50%}
+.ab-row{gap:8px}
+@media (max-width:350px){.ab-row button{width:44px;height:44px}.ab-row{gap:6px;padding:6px}}
+@media (max-height:620px){.vj-extra.ab-pick{margin-bottom:10px;gap:9px}}
+</style>
+</head>
+<body>
+<noscript>Este jogo precisa de JavaScript para funcionar.</noscript>
+<script src="../comum/vj.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
