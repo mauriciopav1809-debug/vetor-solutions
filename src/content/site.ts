@@ -452,7 +452,7 @@ export const starlink = {
     'Do 8º dia em diante, o equipamento sai mais barato por dia.',
     'Até 60 dias pelo site. Para mais tempo, consulte.',
     'Retirada em Três Corações, MG.',
-    'Caução na retirada.',
+    'Caução de R$ 200 na retirada, devolvida na devolução.',
     'Termo de responsabilidade assinado.',
   ],
   cta: 'Reservar pelo WhatsApp',
@@ -467,7 +467,7 @@ export const starlink = {
   ],
   comoFunciona: [
     { numero: '01', titulo: 'Reserve', texto: 'Chame no WhatsApp com as datas. Confirmamos a disponibilidade.' },
-    { numero: '02', titulo: 'Retire', texto: 'Retire em Três Corações com caução e termo de responsabilidade.' },
+    { numero: '02', titulo: 'Retire', texto: 'Retire em Três Corações, com caução de R$ 200 e termo de responsabilidade.' },
     { numero: '03', titulo: 'Conecte', texto: 'Ligue na tomada, deixe a antena com vista para o céu e use.' },
     { numero: '04', titulo: 'Devolva', texto: 'Devolva no fim do período e receba a caução de volta.' },
   ],
@@ -511,7 +511,7 @@ export const faq = [
   {
     pergunta: 'Como funciona o aluguel do Starlink Mini?',
     resposta:
-      'Você escolhe o plano de internet e a quantidade de dias, com mínimo de 4. O valor já inclui o plano de internet. A retirada é feita com caução e termo de responsabilidade.',
+      'Você escolhe o plano de internet e a quantidade de dias, com mínimo de 4. O valor já inclui o plano de internet. A retirada é feita com caução de R$ 200, devolvida quando você entrega o equipamento, e termo de responsabilidade.',
   },
   {
     pergunta: 'Vocês vetorizam uma logo que só tenho em foto ou print?',
