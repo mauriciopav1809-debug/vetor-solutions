@@ -38,37 +38,47 @@ body{font-variant-numeric:lining-nums;margin:0;background:var(--table);color:var
 button{font:inherit;color:inherit}
 .stage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 16px 26px}
 .barra{display:flex;align-items:center;gap:16px;min-height:44px}
-.book{position:relative;width:min(92vw,420px,calc((100svh - 128px)*9/16));aspect-ratio:9/16;perspective:1800px;opacity:0;transform:scale(.94);transition:opacity .7s .35s,transform .7s .35s}
-.aberto .book{opacity:1;transform:none}
+.palco{position:relative;width:360px;height:640px;opacity:0;transition:opacity .7s .35s}
+.aberto .palco{opacity:1}
+.book{position:absolute;left:0;top:0;width:360px;height:640px;perspective:2200px;transform-origin:0 0;transform:scale(var(--s,1))}
+.book.duplo{width:720px}
+.duplo .page{inset:auto;top:0;width:360px;height:640px;transition:none}
+.duplo .page.esq{left:0;transform-origin:right center;border-radius:10px 3px 3px 10px}
+.duplo .page.esq::before{border-left:0;border-right:6px solid rgba(91,107,58,.08)}
+.duplo .page.dir{left:360px;transform-origin:left center;border-radius:3px 10px 10px 3px}
+.duplo .page.fora{visibility:hidden}
+.book.duplo::after{content:"";position:absolute;left:346px;top:0;width:28px;height:640px;background:linear-gradient(90deg,transparent,rgba(60,60,30,.12) 42%,rgba(60,60,30,.22) 50%,rgba(60,60,30,.12) 58%,transparent);z-index:40;pointer-events:none}
 .page{position:absolute;inset:0;background:linear-gradient(160deg,var(--paper),var(--paper2));border-radius:4px 10px 10px 4px;box-shadow:0 1px 2px rgba(40,40,20,.15),0 18px 40px -18px rgba(40,45,20,.45);overflow:hidden;transform-origin:left center;transition:transform .85s cubic-bezier(.35,.7,.2,1),opacity .85s;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12% 10%}
 .page::before{content:"";position:absolute;inset:0;border-left:6px solid rgba(91,107,58,.08);pointer-events:none}
 .page.passou{transform:rotateY(-110deg);opacity:0;pointer-events:none}
 .page.oculta{visibility:hidden}
-.ramo{position:absolute;pointer-events:none}
-.r1{top:-4%;right:-10%;width:62%;transform:rotate(8deg)}
-.r2{bottom:-6%;left:-12%;width:66%;transform:rotate(180deg) scaleX(-1)}
-.r3{top:-5%;left:-12%;width:52%;transform:scaleX(-1) rotate(-6deg)}
-.r4{bottom:-4%;right:-10%;width:50%;transform:rotate(172deg)}
+.ramo{position:absolute;pointer-events:none;height:auto;mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none}
+.r1{top:-2%;right:-24%;width:84%;transform:rotate(180deg)}
+.r2{bottom:-3%;left:-26%;width:86%}
+.r3{top:-2%;left:-24%;width:84%;transform:scaleY(-1)}
+.r4{bottom:-3%;right:-26%;width:86%;transform:scaleX(-1)}
+.formal .r2{width:44%;bottom:-6%}
+.formal .ramo,.page[aria-label="Informações"] .ramo,.page[aria-label="Calendário"] .ramo{width:64%}
+.page[aria-label="Foto do casal"] .ramo{width:70%}
 .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--olive);line-height:1}
 .serif{font-family:"Cormorant Garamond",serif}
-.nomes{font-size:clamp(40px,12vw,58px);margin:.2em 0}
+.nomes{font-size:47px;margin:.2em 0}
 .peq{font-size:13px;letter-spacing:.06em;color:var(--soft)}
-.carimbo{position:absolute;top:4%;left:3%;z-index:45;transform:rotate(-15deg);font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(30px,9vw,42px);letter-spacing:.18em;color:rgba(178,34,34,.8);border:5px double rgba(178,34,34,.8);border-radius:8px;padding:2px 12px 0 18px;mix-blend-mode:multiply;pointer-events:none;-webkit-mask:repeating-linear-gradient(115deg,#000 0 3px,rgba(0,0,0,.72) 3px 5px);mask:repeating-linear-gradient(115deg,#000 0 3px,rgba(0,0,0,.72) 3px 5px)}
+.carimbo{position:absolute;top:4%;left:3%;z-index:45;transform:rotate(-15deg);font-family:"Cormorant Garamond",serif;font-weight:600;font-size:35px;letter-spacing:.18em;color:rgba(178,34,34,.8);border:5px double rgba(178,34,34,.8);border-radius:8px;padding:2px 12px 0 18px;mix-blend-mode:multiply;pointer-events:none;-webkit-mask:repeating-linear-gradient(115deg,#000 0 3px,rgba(0,0,0,.72) 3px 5px);mask:repeating-linear-gradient(115deg,#000 0 3px,rgba(0,0,0,.72) 3px 5px)}
 .mono{width:72px;height:72px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:"Great Vibes",cursive;font-size:22px;margin-bottom:6px}
-.std1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(46px,13vw,64px);letter-spacing:.04em;line-height:.95;color:var(--olive)}
-.std2{font-size:clamp(34px,10vw,46px);margin:-.1em 0 .1em}
-.data-g{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,7.4vw,34px);letter-spacing:.12em;margin-top:.4em}
+.std1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:51px;letter-spacing:.04em;line-height:.95;color:var(--olive)}
+.std2{font-size:39px;margin:-.1em 0 .1em}
+.data-g{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.07em;white-space:nowrap;margin-top:.4em}
 .page.formal{padding-top:22%}
 .formal{font-family:"Cormorant Garamond",serif;font-size:17px;line-height:1.45}
 .formal .pais{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:15px;margin:.6em 0 .2em;width:100%}
-.formal h3{margin:.5em 0 0;font-size:clamp(34px,10vw,44px)}
+.formal h3{margin:.5em 0 0;font-size:39px}
 .linha{width:60%;height:1px;background:var(--line);margin:.7em auto}
 .ex{border-bottom:1px dashed var(--gold)}
 .moldura{position:relative;width:72%;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 0 0 6px var(--paper),0 0 0 7px rgba(184,149,74,.45),0 14px 30px -18px rgba(40,45,20,.6);background:linear-gradient(170deg,#eef1e4,#dfe5cf)}
 .moldura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .moldura-vazia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--olive);font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.12em;text-transform:uppercase}
 .moldura-vazia svg{width:64px;fill:none;stroke:var(--gold);stroke-width:2}
-@media(max-height:600px){.moldura{width:62%}}
 .cal{width:100%;max-width:290px;font-family:"Cormorant Garamond",serif}
 .cal h3{margin:0;font-size:30px;font-weight:600;color:var(--olive)}
 .cal h3 small{font-size:17px;letter-spacing:.1em;margin-left:8px}
@@ -153,8 +163,6 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .previa{position:fixed;left:0;right:0;bottom:4px;white-space:nowrap;overflow:hidden;text-align:center;font-size:11px;color:var(--soft);opacity:.85;padding:0 12px;pointer-events:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .previa{color:#b9c0ad}}
 :root[data-theme=dark] .previa{color:#b9c0ad}
-@media(max-height:720px){.carimbo{top:3%;left:3%;font-size:30px}.page{padding:10% 9%}.formal{font-size:15px}.formal .pais{font-size:13px;margin:.4em 0 0}.formal h3{font-size:32px}.linha{margin:.45em auto}.nomes{font-size:clamp(36px,11vw,50px)}.icones{gap:10px 8px;margin-top:8px}.icones i{width:52px;height:52px}}
-@media(max-height:600px){.formal{font-size:13.5px}.formal .pais{font-size:12px}.formal h3{font-size:27px}.peq{font-size:11.5px}.icones button{font-size:12px}.icones i{width:44px;height:44px}.icones svg{width:22px;height:22px}.std1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){.page,.aba,.env,.envelope,.book,.sheet{transition:none}}
 </style>
 </head>
@@ -194,20 +202,20 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 </svg>
 
 <div class="stage" id="stage">
-  <div class="book" id="book" aria-live="polite">
+  <div class="palco" id="palco"><div class="book" id="book" aria-live="polite">
 
     <section class="page" aria-label="Capa">
-      <svg class="ramo r1" viewBox="0 0 300 200"><use href="#ramo"/></svg>
-      <svg class="ramo r2" viewBox="0 0 300 200"><use href="#ramo"/></svg>
+      <img class="ramo r1" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r2" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <div class="mono">R&amp;M</div>
-      <p class="peq serif" style="font-size:15px;letter-spacing:.14em">CONVIDAMOS VOCÊ PARA O NOSSO CASAMENTO</p>
+      <p class="peq serif" style="font-size:15px;letter-spacing:.08em">CONVIDAMOS VOCÊ PARA O NOSSO CASAMENTO</p>
       <h1 class="script nomes">Rafaela<br>&amp; Mateus</h1>
       <p class="serif" style="font-size:20px;letter-spacing:.14em">20 · 03 · 2027</p>
     </section>
 
     <section class="page" aria-label="Save the date">
-      <svg class="ramo r3" viewBox="0 0 300 200"><use href="#ramo"/></svg>
-      <svg class="ramo r4" viewBox="0 0 300 200"><use href="#ramo"/></svg>
+      <img class="ramo r3" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r4" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <div class="std1">SAVE</div>
       <div class="script std2">the</div>
       <div class="std1">DATE</div>
@@ -216,18 +224,18 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page" aria-label="Foto do casal">
-      <svg class="ramo r1" viewBox="0 0 300 200" style="width:40%"><use href="#ramo"/></svg>
-      <svg class="ramo r2" viewBox="0 0 300 200" style="width:42%"><use href="#ramo"/></svg>
+      <img class="ramo r1" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r2" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <div class="moldura">
         <div class="moldura-vazia"><svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="24" cy="20" r="13"/><circle cx="40" cy="20" r="13"/></svg><span>foto do casal</span></div>
         <img src="foto.jpg" alt="Rafaela e Mateus" onerror="this.remove()">
       </div>
-      <p class="script" style="font-size:clamp(34px,10vw,44px);margin:.35em 0 0">Rafaela &amp; Mateus</p>
+      <p class="script" style="font-size:39px;margin:.35em 0 0">Rafaela &amp; Mateus</p>
     </section>
 
     <section class="page formal" aria-label="Convite">
-      <svg class="ramo r1" viewBox="0 0 300 200" style="width:36%;top:-7%"><use href="#ramo"/></svg>
-      <svg class="ramo r2" viewBox="0 0 300 200" style="width:30%;bottom:-9%"><use href="#ramo"/></svg>
+      <img class="ramo r1" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r2" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <h3 class="script">Rafaela &amp; Mateus</h3>
       <p>convidam para a cerimônia do seu casamento</p>
       <div class="linha"></div>
@@ -238,8 +246,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page" aria-label="Calendário">
-      <svg class="ramo r3" viewBox="0 0 300 200" style="width:44%"><use href="#ramo"/></svg>
-      <svg class="ramo r4" viewBox="0 0 300 200" style="width:44%"><use href="#ramo"/></svg>
+      <img class="ramo r3" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r4" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <div class="cal">
         <h3>Março <small>2027</small></h3>
         <div class="grade" id="grade"></div>
@@ -248,7 +256,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page" aria-label="Informações">
-      <svg class="ramo r1" viewBox="0 0 300 200" style="width:46%"><use href="#ramo"/></svg>
+      <img class="ramo r1" src="ramo-a.webp" alt="" loading="eager" decoding="async">
       <p class="peq serif" style="font-size:15px;letter-spacing:.14em">TOQUE NOS ÍCONES</p>
       <p class="script" style="font-size:38px;margin:0">para interagir</p>
       <div class="icones">
@@ -261,8 +269,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page" aria-label="Contagem regressiva">
-      <svg class="ramo r3" viewBox="0 0 300 200"><use href="#ramo"/></svg>
-      <svg class="ramo r4" viewBox="0 0 300 200"><use href="#ramo"/></svg>
+      <img class="ramo r3" src="ramo-b.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r4" src="ramo-a.webp" alt="" loading="eager" decoding="async">
       <p class="peq">FALTAM</p>
       <div class="cont" id="cont"></div>
       <p class="script" style="font-size:44px;margin:.3em 0 0">Esperamos por você!</p>
@@ -273,7 +281,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     <div class="carimbo" aria-label="Prévia">PRÉVIA</div>
     <button type="button" class="voltar" id="voltar" aria-label="Página anterior">‹ voltar</button>
     <button type="button" class="virar" id="virar" aria-label="Próxima página"><span>vire aqui</span></button>
-  </div>
+  </div></div>
   <div class="barra"><div class="pontos" id="pontos"></div><button type="button" class="musica" id="musica" aria-label="Pausar música" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l11-2v11.5a2.5 2.5 0 1 1-1.5-2.3V7.3L10.5 8.7v9.8A2.5 2.5 0 1 1 9 17.5z"/><path class="corte" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   <audio id="audio" src="musica.mp3" loop preload="auto"></audio></div>
 </div>
@@ -361,32 +369,70 @@ const PIX={chave:'00000000-0000-0000-0000-000000000000',nome:'RAFAELA E MATEUS',
 const PRESENTES=[['Jantar romântico na lua de mel',250],['Cota do buffet',150],['Brinde com os noivos',80],['Ajuda na viagem',500]];
 
 const pages=[...document.querySelectorAll('.page')];
-let cur=0;
+const n=pages.length,book=$('book'),palco=$('palco');
+let cur=0,duplo=false,anim=false;
 const pontos=$('pontos');
 pontos.innerHTML=pages.map(()=>'<i></i>').join('');
+const limpa=p=>{p.classList.remove('esq','dir','fora','passou','oculta');p.style.transition='';p.style.transform=''};
+const poe=(p,slot,z)=>{if(!p)return;limpa(p);p.classList.add(slot);p.style.zIndex=z||1};
 const render=()=>{
-  pages.forEach((p,i)=>{
-    p.classList.toggle('passou',i<cur);
-    p.classList.toggle('oculta',i>cur+1);
-    p.style.zIndex=pages.length-i;
-  });
-  [...pontos.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
-  $('virar').style.display=cur<pages.length-1?'':'none';
-  $('voltar').style.display=cur>0?'':'none';
+  if(duplo){
+    const L=cur-cur%2;cur=L;
+    pages.forEach((p,i)=>poe(p,i===L?'esq':i===L+1?'dir':'fora',1));
+    [...pontos.children].forEach((d,i)=>d.classList.toggle('on',i===L||i===L+1));
+    $('virar').style.display=L+2<n?'':'none';
+    $('voltar').style.display=L>0?'':'none';
+  }else{
+    pages.forEach((p,i)=>{limpa(p);p.classList.toggle('passou',i<cur);p.classList.toggle('oculta',i>cur+1);p.style.zIndex=n-i});
+    [...pontos.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+    $('virar').style.display=cur<n-1?'':'none';
+    $('voltar').style.display=cur>0?'':'none';
+  }
 };
-const ir=d=>{const n=Math.max(0,Math.min(pages.length-1,cur+d));if(n!==cur){cur=n;render()}};
+const T=430;
+const gira=(p,de,ate,ease)=>{p.style.transition='none';p.style.transform='rotateY('+de+'deg)';void p.offsetWidth;p.style.transition='transform '+T+'ms '+ease;p.style.transform='rotateY('+ate+'deg)'};
+const frente=()=>{
+  const L=cur,R=L+1,NL=L+2,NR=L+3;if(anim||NL>=n)return;anim=true;
+  if(pages[NR])poe(pages[NR],'dir',1);
+  const pr=pages[R];pr.style.zIndex=5;gira(pr,0,-90,'ease-in');
+  setTimeout(()=>{poe(pr,'fora');const pl=pages[NL];poe(pl,'esq',6);gira(pl,90,0,'ease-out');
+    setTimeout(()=>{poe(pages[L],'fora');cur=NL;render();anim=false},T+20)},T+10);
+};
+const tras=()=>{
+  const L=cur,PL=L-2,PR=L-1;if(anim||L<=0)return;anim=true;
+  poe(pages[PL],'esq',1);
+  const pl=pages[L];pl.style.zIndex=5;gira(pl,0,90,'ease-in');
+  setTimeout(()=>{poe(pl,'fora');const pr=pages[PR];poe(pr,'dir',6);gira(pr,-90,0,'ease-out');
+    setTimeout(()=>{if(pages[L+1])poe(pages[L+1],'fora');cur=PL;render();anim=false},T+20)},T+10);
+};
+const ir=d=>{
+  if(duplo){d>0?frente():tras();return}
+  const m=Math.max(0,Math.min(n-1,cur+d));if(m!==cur){cur=m;render()}
+};
+const ajusta=()=>{
+  const W=innerWidth,H=innerHeight;
+  const livreW=W-32,livreH=H-122;
+  const sD=Math.min(livreW/720,livreH/640,1.8);
+  const quer=W>=900&&W/H>=1.2&&sD>=.85;
+  const s=quer?sD:Math.min(livreW/360,livreH/640,1.6);
+  if(quer!==duplo){duplo=quer;book.classList.toggle('duplo',duplo);anim=false;render()}
+  const bw=duplo?720:360;
+  book.style.setProperty('--s',s.toFixed(4));
+  palco.style.width=(bw*s)+'px';palco.style.height=(640*s)+'px';
+};
+addEventListener('resize',ajusta);
 $('virar').addEventListener('click',e=>{e.stopPropagation();ir(1)});
 $('voltar').addEventListener('click',e=>{e.stopPropagation();ir(-1)});
 let x0=null;
-$('book').addEventListener('pointerdown',e=>{x0=e.clientX});
-$('book').addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45)ir(dx<0?1:-1)});
+book.addEventListener('pointerdown',e=>{x0=e.clientX});
+book.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45)ir(dx<0?1:-1)});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')fechar();
   if(document.querySelector('.sheet.on')||!document.body.classList.contains('aberto'))return;
   if(e.key==='ArrowRight')ir(1);
   if(e.key==='ArrowLeft')ir(-1);
 });
-render();
+render();ajusta();
 
 const audio=$('audio'),btnM=$('musica');
 const estado=on=>{btnM.classList.toggle('off',!on);btnM.setAttribute('aria-pressed',String(on));btnM.setAttribute('aria-label',on?'Pausar música':'Tocar música')};
