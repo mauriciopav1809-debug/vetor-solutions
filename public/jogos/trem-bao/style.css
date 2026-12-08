@@ -22,7 +22,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .tb-goal{height:6px;border-radius:6px;background:rgba(242,238,230,.12);overflow:hidden;margin:5px 0 4px}
 .tb-goal i{display:block;height:100%;width:0;border-radius:6px;background:var(--gold);transition:width .4s var(--ease)}
 .tb-goal.done i{background:var(--green)}
-.tb-st-sub{display:flex;gap:8px;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tb-st-sub{display:flex;gap:8px;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.tb-st-sub span{flex:none}
+.tb-st-sub .tb-combo{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 .tb-combo{color:var(--gold);white-space:nowrap}
 .tb-day{white-space:nowrap}
 .tb-day::before{content:'·';margin-right:8px;opacity:.6}
