@@ -69,6 +69,7 @@ const faqSchema = {
       <div class="filters" role="group" aria-label="Filtrar portfólio por serviço">
         <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
         {servicos.map((s) => <button class="filter" type="button" data-filter={s.id} aria-pressed="false">{s.titulo}</button>)}
+        {portfolio.some((p) => p.categoria === 'jogos') && <button class="filter" type="button" data-filter="jogos" aria-pressed="false">Jogos</button>}
       </div>
       <ul class="works">
         {portfolio.map((p, i) => (
