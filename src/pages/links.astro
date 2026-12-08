@@ -3,34 +3,167 @@
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import Trail from '../components/Trail.astro';
-import { empresa, reais, starlink as s, totalStarlink, wa } from '../content/site';
+import { empresa, portfolio, reais, starlink as s, totalStarlink, wa } from '../content/site';
 
 const minimo = reais(totalStarlink(s.minimoDias));
-const links = [
-  { rotulo: 'Pedir orçamento no WhatsApp', href: wa('Olá! Vim pelo Instagram da Vetor e quero um orçamento.'), principal: true, externo: true },
-  { rotulo: `Alugar Starlink · desde ${minimo} por ${s.minimoDias} dias`, href: '/starlink/' },
+
+/** Chamada curta de cada jogo na página de links. Jogo novo sem chamada usa a descrição do portfólio. */
+const chamadas: Record<string, string> = {
+  abducao: 'Pilote um disco voador sobre São Thomé das Letras',
+  prumo: 'Empilhe andares e erga o prédio mais alto',
+  coral: 'O jogo da cobrinha, com uma cobra-coral',
+  'zero-grau': 'Cuide de um restaurante de pinguins',
+};
+const jogos = portfolio
+  .filter((p) => p.categoria === 'jogos' && p.link)
+  .map((p) => ({
+    titulo: p.titulo,
+    chamada: chamadas[p.slug] ?? p.descricao,
+    href: `${p.link}?o=links`,
+    icone: `${p.link}icon-192.png`,
+  }));
+
+const principal = { rotulo: 'Pedir orçamento no WhatsApp', href: wa('Olá! Vim pelo Instagram da Vetor e quero um orçamento.') };
+
+const servicos = [
+  { rotulo: 'Convite de casamento em livro', href: '/trabalhos/convite-interativo/' },
+  { rotulo: 'Cartão de visitas e contato digital', href: '/cartao-de-visitas/' },
+  { rotulo: 'Logo e identidade visual', href: '/identidade-visual/' },
   { rotulo: 'Vetorizar minha logo', href: wa('Olá! Vim pelo Instagram da Vetor e quero vetorizar minha logo. Vou mandar a imagem.'), externo: true },
-  { rotulo: 'Convite de casamento ou festa', href: wa('Olá! Vim pelo Instagram da Vetor e quero um orçamento de convite.'), externo: true },
-  { rotulo: 'Ver trabalhos', href: '/#portfolio' },
+  { rotulo: `Alugar Starlink · desde ${minimo} por ${s.minimoDias} dias`, href: '/starlink/' },
+];
+const mais = [
+  { rotulo: 'Ver todos os trabalhos', href: '/#portfolio' },
   { rotulo: 'Ir para o site', href: '/' },
 ];
 ---
-<Base title={`${empresa.nome} · Orçamento, Starlink Mini e trabalhos`} description={`Orçamento, aluguel de Starlink Mini e trabalhos da ${empresa.nome}, em ${empresa.cidade}, ${empresa.uf}.`}>
+<Base title={`${empresa.nome} · Jogos, orçamento e trabalhos`} description={`Jogos com ranking online, orçamento de design, aluguel de Starlink Mini e trabalhos da ${empresa.nome}, em ${empresa.cidade}, ${empresa.uf}.`}>
   <section class="page-head">
     <Trail n={6} />
     <div class="wrap">
       <p class="eyebrow">{empresa.cidade}, {empresa.uf}</p>
       <h1 class="h1">Por onde começar?</h1>
-      <p class="lead">Escolha um caminho. Você fala direto com quem faz.</p>
+      <p class="lead">Jogue, veja os trabalhos ou peça um orçamento. Você fala direto com quem faz.</p>
+
       <ul class="linklist">
-        {links.map((l) => (
+        <li>
+          <a class="btn" href={principal.href} target="_blank" rel="noopener">{principal.rotulo} <Arrow /></a>
+        </li>
+      </ul>
+
+      <h2 class="links__titulo"><span>Jogos</span> <small>com ranking online</small></h2>
+      <ul class="jogos">
+        {jogos.map((j) => (
           <li>
-            <a class:list={['btn', !l.principal && 'btn--ghost']} href={l.href} target={l.externo ? '_blank' : undefined} rel={l.externo ? 'noopener' : undefined}>
+            <a class="jogo" href={j.href}>
+              <img src={j.icone} alt="" width="64" height="64" loading="lazy" decoding="async" />
+              <span class="jogo__txt">
+                <b>{j.titulo}</b>
+                <span>{j.chamada}</span>
+              </span>
+              <span class="jogo__cta">Jogar <Arrow /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="links__titulo"><span>Serviços</span></h2>
+      <ul class="linklist">
+        {servicos.map((l) => (
+          <li>
+            <a class="btn btn--ghost" href={l.href} target={l.externo ? '_blank' : undefined} rel={l.externo ? 'noopener' : undefined}>
               {l.rotulo} <Arrow />
             </a>
+          </li>
+        ))}
+      </ul>
+
+      <ul class="linklist">
+        {mais.map((l) => (
+          <li>
+            <a class="btn btn--ghost" href={l.href}>{l.rotulo} <Arrow /></a>
           </li>
         ))}
       </ul>
     </div>
   </section>
 </Base>
+
+<style>
+  .links__titulo {
+    margin: 40px 0 0;
+    max-width: 520px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--ink);
+    font-family: 'Silkscreen', monospace;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .links__titulo small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--red);
+  }
+  .jogos {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: grid;
+    gap: 12px;
+    max-width: 520px;
+  }
+  .jogo {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px 12px 12px;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.18s steps(3), box-shadow 0.18s steps(3);
+  }
+  .jogo:hover,
+  .jogo:focus-visible {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0 var(--red);
+  }
+  .jogo img {
+    width: 64px;
+    height: 64px;
+    display: block;
+    border-radius: 14px;
+  }
+  .jogo__txt {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .jogo__txt b {
+    font-family: 'Silkscreen', monospace;
+    font-size: 17px;
+    line-height: 1.1;
+  }
+  .jogo__txt span {
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--graphite, #5c5c5c);
+  }
+  .jogo__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Silkscreen', monospace;
+    font-size: 12px;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jogo { transition: none; }
+    .jogo:hover, .jogo:focus-visible { transform: none; }
+  }
+</style>
