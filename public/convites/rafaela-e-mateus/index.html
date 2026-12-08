@@ -44,11 +44,13 @@ button{font:inherit;color:inherit}
 .page::before{content:"";position:absolute;inset:0;border-left:6px solid rgba(91,107,58,.08);pointer-events:none}
 .page.passou{transform:rotateY(-110deg);opacity:0;pointer-events:none}
 .page.oculta{visibility:hidden}
-.ramo{position:absolute;pointer-events:none}
-.r1{top:-4%;right:-10%;width:62%;transform:rotate(8deg)}
-.r2{bottom:-6%;left:-12%;width:66%;transform:rotate(180deg) scaleX(-1)}
-.r3{top:-5%;left:-12%;width:52%;transform:scaleX(-1) rotate(-6deg)}
-.r4{bottom:-4%;right:-10%;width:50%;transform:rotate(172deg)}
+.ramo{position:absolute;pointer-events:none;height:auto;mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none}
+.r1{top:-2%;right:-24%;width:84%;transform:rotate(180deg)}
+.r2{bottom:-3%;left:-26%;width:86%}
+.r3{top:-2%;left:-24%;width:84%;transform:scaleY(-1)}
+.r4{bottom:-3%;right:-26%;width:86%;transform:scaleX(-1)}
+.formal .ramo,.page[aria-label="Informações"] .ramo,.page[aria-label="Calendário"] .ramo{width:64%}
+.page[aria-label="Foto do casal"] .ramo{width:70%}
 .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--olive);line-height:1}
 .serif{font-family:"Cormorant Garamond",serif}
 .nomes{font-size:clamp(40px,12vw,58px);margin:.2em 0}
@@ -197,8 +199,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
   <div class="book" id="book" aria-live="polite">
 
     <section class="page" aria-label="Capa">
-      <svg class="ramo r1" viewBox="0 0 300 200"><use href="#ramo"/></svg>
-      <svg class="ramo r2" viewBox="0 0 300 200"><use href="#ramo"/></svg>
+      <img class="ramo r1" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r2" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <div class="mono">R&amp;M</div>
       <p class="peq serif" style="font-size:15px;letter-spacing:.14em">CONVIDAMOS VOCÊ PARA O NOSSO CASAMENTO</p>
       <h1 class="script nomes">Rafaela<br>&amp; Mateus</h1>
@@ -206,8 +208,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page" aria-label="Save the date">
-      <svg class="ramo r3" viewBox="0 0 300 200"><use href="#ramo"/></svg>
-      <svg class="ramo r4" viewBox="0 0 300 200"><use href="#ramo"/></svg>
+      <img class="ramo r3" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r4" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <div class="std1">SAVE</div>
       <div class="script std2">the</div>
       <div class="std1">DATE</div>
@@ -216,8 +218,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page" aria-label="Foto do casal">
-      <svg class="ramo r1" viewBox="0 0 300 200" style="width:40%"><use href="#ramo"/></svg>
-      <svg class="ramo r2" viewBox="0 0 300 200" style="width:42%"><use href="#ramo"/></svg>
+      <img class="ramo r1" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r2" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <div class="moldura">
         <div class="moldura-vazia"><svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="24" cy="20" r="13"/><circle cx="40" cy="20" r="13"/></svg><span>foto do casal</span></div>
         <img src="foto.jpg" alt="Rafaela e Mateus" onerror="this.remove()">
@@ -226,8 +228,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page formal" aria-label="Convite">
-      <svg class="ramo r1" viewBox="0 0 300 200" style="width:36%;top:-7%"><use href="#ramo"/></svg>
-      <svg class="ramo r2" viewBox="0 0 300 200" style="width:30%;bottom:-9%"><use href="#ramo"/></svg>
+      <img class="ramo r1" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r2" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <h3 class="script">Rafaela &amp; Mateus</h3>
       <p>convidam para a cerimônia do seu casamento</p>
       <div class="linha"></div>
@@ -238,8 +240,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page" aria-label="Calendário">
-      <svg class="ramo r3" viewBox="0 0 300 200" style="width:44%"><use href="#ramo"/></svg>
-      <svg class="ramo r4" viewBox="0 0 300 200" style="width:44%"><use href="#ramo"/></svg>
+      <img class="ramo r3" src="ramo-a.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r4" src="ramo-b.webp" alt="" loading="eager" decoding="async">
       <div class="cal">
         <h3>Março <small>2027</small></h3>
         <div class="grade" id="grade"></div>
@@ -248,7 +250,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page" aria-label="Informações">
-      <svg class="ramo r1" viewBox="0 0 300 200" style="width:46%"><use href="#ramo"/></svg>
+      <img class="ramo r1" src="ramo-a.webp" alt="" loading="eager" decoding="async">
       <p class="peq serif" style="font-size:15px;letter-spacing:.14em">TOQUE NOS ÍCONES</p>
       <p class="script" style="font-size:38px;margin:0">para interagir</p>
       <div class="icones">
@@ -261,8 +263,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     </section>
 
     <section class="page" aria-label="Contagem regressiva">
-      <svg class="ramo r3" viewBox="0 0 300 200"><use href="#ramo"/></svg>
-      <svg class="ramo r4" viewBox="0 0 300 200"><use href="#ramo"/></svg>
+      <img class="ramo r3" src="ramo-b.webp" alt="" loading="eager" decoding="async">
+      <img class="ramo r4" src="ramo-a.webp" alt="" loading="eager" decoding="async">
       <p class="peq">FALTAM</p>
       <div class="cont" id="cont"></div>
       <p class="script" style="font-size:44px;margin:.3em 0 0">Esperamos por você!</p>
