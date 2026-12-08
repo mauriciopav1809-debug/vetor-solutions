@@ -1,0 +1,115 @@
+---
+// Índice interno: lista tudo que o site hospeda. Não é ligado por nenhuma página,
+// fica fora do sitemap (astro.config.mjs) e pede aos buscadores que não indexem.
+// A lista é montada sozinha a cada build: páginas em src/pages, rotas geradas a
+// partir de src/content/site.ts e pastas com index.html em public/.
+import fs from 'node:fs';
+import path from 'node:path';
+import { empresa, paginas, portfolio } from '../content/site';
+
+const ESTA = '/mapa-v7k3q/';
+type Item = { url: string; nome: string; nota?: string };
+
+// 1. Páginas fixas (arquivos .astro sem parâmetro)
+const arquivos = Object.keys(import.meta.glob('./**/*.astro'));
+const nomes: Record<string, string> = {
+  '/': 'Início',
+  '/links/': 'Links (bio do Instagram)',
+  '/starlink/': 'Aluguel de Starlink Mini',
+  '/404/': 'Página de erro 404',
+};
+const fixas: Item[] = arquivos
+  .filter((f) => !f.includes('['))
+  .map((f) => f.replace(/^\./, '').replace(/\.astro$/, '').replace(/\/index$/, '/'))
+  .map((r) => (r.endsWith('/') ? r : `${r}/`))
+  .filter((url) => url !== ESTA)
+  .map((url) => ({ url: url === '/404/' ? '/404.html' : url, nome: nomes[url] ?? url }))
+  .sort((a, b) => a.url.localeCompare(b.url));
+
+// 2. Rotas geradas a partir do conteúdo
+const servicos: Item[] = paginas.map((p) => ({ url: `/${p.slug}/`, nome: p.titulo }));
+const trabalhos: Item[] = portfolio.map((p) => ({ url: `/trabalhos/${p.slug}/`, nome: p.titulo }));
+
+// 3. Tudo que está em public/ com index.html próprio (jogos, convites etc.)
+const pub = path.join(process.cwd(), 'public');
+const soltos: Record<string, Item[]> = {};
+const andar = (dir: string) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    const cheio = path.join(dir, e.name);
+    const idx = path.join(cheio, 'index.html');
+    if (fs.existsSync(idx)) {
+      const rel = path.relative(pub, cheio).split(path.sep).join('/');
+      const titulo = fs.readFileSync(idx, 'utf8').match(/<title>([^<]*)<\/title>/i)?.[1]?.replace(/\s*\|\s*Vetor Solutions\s*$/i, '').trim();
+      const grupo = rel.split('/')[0];
+      (soltos[grupo] ??= []).push({ url: `/${rel}/`, nome: titulo || rel });
+    }
+    andar(cheio);
+  }
+};
+andar(pub);
+const rotulos: Record<string, string> = { jogos: 'Jogos', convites: 'Convites' };
+
+// 4. Arquivos de apoio na raiz de public/
+const apoio = fs.readdirSync(pub, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name).sort();
+
+const grupos: { titulo: string; itens: Item[] }[] = [
+  { titulo: 'Páginas', itens: fixas },
+  { titulo: 'Serviços', itens: servicos },
+  { titulo: 'Trabalhos do portfólio', itens: trabalhos },
+  ...Object.keys(soltos).sort().map((g) => ({ titulo: rotulos[g] ?? g, itens: soltos[g].sort((a, b) => a.url.localeCompare(b.url)) })),
+];
+const total = grupos.reduce((n, g) => n + g.itens.length, 0);
+const quando = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
+const dominio = empresa.url.replace(/^https?:\/\//, '');
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Mapa interno · {empresa.nome}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      @font-face { font-family: 'Silkscreen'; src: url('/fonts/silkscreen-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'Inter'; src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #FFFFFF; color: #141414; font: 15px/1.5 'Inter', sans-serif; }
+      main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+      h1 { margin: 0; font: 400 26px/1.2 'Silkscreen', monospace; }
+      h1 span { color: #DB3833; }
+      .sub { margin: 8px 0 0; color: #5C5C5C; }
+      h2 { margin: 36px 0 0; padding-bottom: 8px; border-bottom: 2px solid #141414; font: 400 13px/1.3 'Silkscreen', monospace; letter-spacing: 0.5px; display: flex; justify-content: space-between; }
+      h2 small { font: inherit; color: #5C5C5C; }
+      ul { list-style: none; margin: 0; padding: 0; }
+      li { border-bottom: 1px solid #EDEDED; }
+      a.item { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; padding: 12px 0; color: inherit; text-decoration: none; min-height: 44px; }
+      a.item:hover .nome, a.item:focus-visible .nome { color: #DB3833; }
+      a.item:focus-visible { outline: 2px solid #DB3833; outline-offset: 2px; }
+      .nome { font-weight: 500; }
+      .url { color: #5C5C5C; font-size: 13px; overflow-wrap: anywhere; }
+      .apoio { margin: 12px 0 0; color: #5C5C5C; font-size: 13px; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>MAPA INTERNO <span>·</span> VETOR</h1>
+      <p class="sub">{total} endereços em {dominio}. Lista gerada em {quando}.</p>
+      {grupos.map((g) => (
+        <section>
+          <h2>{g.titulo} <small>{g.itens.length}</small></h2>
+          <ul>
+            {g.itens.map((i) => (
+              <li><a class="item" href={i.url}><span class="nome">{i.nome}</span><span class="url">{i.url}</span></a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <section>
+        <h2>Arquivos de apoio <small>{apoio.length}</small></h2>
+        <p class="apoio">{apoio.join(' · ')}</p>
+      </section>
+    </main>
+  </body>
+</html>
