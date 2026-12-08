@@ -1,0 +1,25 @@
+---
+/* Desenha uma ilustração em pixel a partir da grade em src/content/ilustracoes.ts. */
+import { ilustracoes } from '../content/ilustracoes';
+import { COLORS } from '../lib/logo';
+interface Props { nome: string }
+const rows = ilustracoes[Astro.props.nome] ?? [];
+const cores: Record<string, string> = { R: COLORS.red, K: COLORS.ink, W: COLORS.paper, G: COLORS.graphite };
+const paths = Object.keys(cores).map((c) => {
+  let d = '';
+  rows.forEach((row, y) => {
+    let x = 0;
+    while (x < row.length) {
+      if (row[x] !== c) { x++; continue; }
+      let n = 1;
+      while (row[x + n] === c) n++;
+      d += `M${x} ${y}h${n}v1h-${n}Z`;
+      x += n;
+    }
+  });
+  return { fill: cores[c], d };
+}).filter((p) => p.d);
+---
+<svg class="work__art" viewBox="0 0 16 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+  {paths.map((p) => <path d={p.d} fill={p.fill} />)}
+</svg>

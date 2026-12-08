@@ -47,24 +47,41 @@ filters.forEach((btn) =>
 document.querySelectorAll<HTMLElement>('[data-calc]').forEach((calc) => {
   const diaria = Number(calc.dataset.diaria);
   const min = Number(calc.dataset.min);
-  const max = 60;
+  const max = Number(calc.dataset.max) || 60;
+  const faixas: { ate: number; valor: number }[] = JSON.parse(calc.dataset.faixas || '[]');
   const tpl = calc.dataset.msg!;
   const scope = calc.parentElement!;
   const daysEl = calc.querySelector('[data-calc-days]')!;
   const totalEl = calc.querySelector('[data-calc-total]')!;
+  const noteEl = calc.querySelector('[data-calc-note]');
   const dec = calc.querySelector<HTMLButtonElement>('[data-calc-dec]')!;
   const inc = calc.querySelector<HTMLButtonElement>('[data-calc-inc]')!;
   const link = scope.querySelector<HTMLAnchorElement>('[data-calc-link]');
+  const reais = (v: number) => `R$ ${Math.round(v).toLocaleString('pt-BR')}`;
+  // Preço progressivo: mesma conta de totalStarlink() em src/content/site.ts
+  const totalDe = (dias: number) => {
+    let total = diaria * Math.min(dias, min);
+    let de = min;
+    for (const f of faixas) {
+      if (dias <= de) break;
+      total += (Math.min(dias, f.ate) - de) * f.valor;
+      de = f.ate;
+    }
+    return total;
+  };
   let days = min;
   const render = () => {
-    const total = `R$ ${(diaria * days).toLocaleString('pt-BR')}`;
+    const total = totalDe(days);
+    const economia = diaria * days - total;
     daysEl.textContent = `${days} dias`;
-    totalEl.textContent = total;
+    totalEl.textContent = reais(total);
+    if (noteEl)
+      noteEl.textContent = economia > 0 ? `Sai a ${reais(total / days)} por dia. Você economiza ${reais(economia)}.` : `${reais(diaria)} por dia`;
     dec.disabled = days <= min;
     inc.disabled = days >= max;
     if (link) {
       const u = new URL(link.href);
-      u.searchParams.set('text', tpl.replace('{dias}', String(days)).replace('{total}', total));
+      u.searchParams.set('text', tpl.replace('{dias}', String(days)).replace('{total}', reais(total)));
       link.href = u.href;
     }
   };

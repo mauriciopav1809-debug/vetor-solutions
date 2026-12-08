@@ -69,21 +69,35 @@ export const servicos = [
 
 /**
  * PORTFÓLIO
- * Para trocar um placeholder por um trabalho seu:
- *  1. coloque a imagem em  public/portfolio/  (JPG ou WebP, de preferência 1200 × 1500 px, proporção 4:5);
- *  2. preencha  imagem: '/portfolio/nome-do-arquivo.jpg'  e escreva o  alt  (descrição da imagem).
- * Itens com  imagem: ''  aparecem como placeholder.
+ * Cada item pode ter:
+ *  - arte:   nome de uma ilustração em pixel de  src/content/ilustracoes.ts
+ *  - imagem: foto ou arte real. Coloque o arquivo em  public/portfolio/  (4:5, ex.: 1200 × 1500 px)
+ *            e preencha  imagem: '/portfolio/arquivo.jpg'  e o  alt  (descrição da imagem).
+ *  - link:   endereço para abrir ao clicar (opcional).
+ * Sem arte e sem imagem, o item aparece como placeholder.
  * categoria: 'design' | 'foto-video' | 'solucoes'
  */
-export const portfolio = [
-  { titulo: 'Logomarca', categoria: 'design', imagem: '', alt: '' },
-  { titulo: 'Convite', categoria: 'design', imagem: '', alt: '' },
-  { titulo: 'Ensaio fotográfico', categoria: 'foto-video', imagem: '', alt: '' },
-  { titulo: 'Cartão de visita', categoria: 'design', imagem: '', alt: '' },
-  { titulo: 'Vídeo de evento', categoria: 'foto-video', imagem: '', alt: '' },
-  { titulo: 'Planilha sob medida', categoria: 'solucoes', imagem: '', alt: '' },
-  { titulo: 'Adesivos', categoria: 'design', imagem: '', alt: '' },
-  { titulo: 'Peça em impressão 3D', categoria: 'solucoes', imagem: '', alt: '' },
+export const portfolio: {
+  titulo: string;
+  descricao?: string;
+  categoria: string;
+  arte?: string;
+  imagem?: string;
+  alt?: string;
+  link?: string;
+}[] = [
+  { titulo: 'Torre de Pedra', descricao: 'Jogo de celular com ranking online', categoria: 'solucoes', arte: 'torre', link: 'https://mauriciopav1809-debug.github.io/torre-de-pedra/' },
+  { titulo: 'Cobra Mística', descricao: 'Jogo de celular com ranking online', categoria: 'solucoes', arte: 'cobra', link: 'https://mauriciopav1809-debug.github.io/cobra-mistica/' },
+  { titulo: 'Abdução em São Thomé', descricao: 'Jogo de celular', categoria: 'solucoes', arte: 'abducao', link: 'https://mauriciopav1809-debug.github.io/abducao-sao-thome/' },
+  { titulo: 'Sites para negócios', descricao: 'Páginas sob medida para o comércio local', categoria: 'solucoes', arte: 'site' },
+  { titulo: 'Cronometragem de provas', descricao: 'App de cronômetro que funciona sem internet', categoria: 'solucoes', arte: 'cronometro' },
+  { titulo: 'Resultados ao vivo', descricao: 'Placar de competição em tempo real', categoria: 'solucoes', arte: 'podio' },
+  { titulo: 'Simulador de carreira', descricao: 'Compara cenários e mostra o resultado', categoria: 'solucoes', arte: 'grafico' },
+  { titulo: 'Painel de demandas', descricao: 'Quadro de tarefas ligado a planilha', categoria: 'solucoes', arte: 'painel' },
+  { titulo: 'Logomarca', categoria: 'design' },
+  { titulo: 'Convite', categoria: 'design' },
+  { titulo: 'Ensaio fotográfico', categoria: 'foto-video' },
+  { titulo: 'Vídeo de evento', categoria: 'foto-video' },
 ];
 
 export const conceito = {
@@ -104,11 +118,25 @@ export const starlink = {
   titulo: 'Starlink Mini',
   chamada: 'Internet via satélite onde o sinal não chega.',
   texto: 'Alugue o Starlink Mini para sítio, viagem, camping ou evento. Cabe na mochila e liga em minutos.',
-  diaria: 85, // R$ por dia
+  diaria: 85, // R$ por dia, dentro do período mínimo
   minimoDias: 4,
+  /**
+   * PREÇO PROGRESSIVO: depois do mínimo, cada dia a mais custa menos.
+   * Leia assim: do dia 5 ao 7, cada dia extra custa R$ 60; do 8 ao 14, R$ 45; do 15 em diante, R$ 35.
+   * O total nunca diminui quando o cliente soma um dia. Para preço fixo, deixe a lista vazia: []
+   */
+  diasExtras: [
+    { ate: 7, valor: 60 },
+    { ate: 14, valor: 45 },
+    { ate: 999, valor: 35 },
+  ],
+  maximoDias: 60,
+  /** Exemplos mostrados na tabela da página do Starlink. */
+  exemplos: [4, 7, 14, 30],
   publico: ['Sítio', 'Viagem', 'Camping', 'Evento'],
   regras: [
     'Mínimo de 4 dias de aluguel.',
+    'Quanto mais dias, menor o valor por dia.',
     'Retirada em Três Corações, MG.',
     'Caução na retirada.',
     'Termo de responsabilidade assinado.',
@@ -162,7 +190,7 @@ export const faq = [
   {
     pergunta: 'Como funciona o aluguel do Starlink Mini?',
     resposta:
-      'A diária é de R$ 85, com mínimo de 4 dias (R$ 340). A retirada é feita com caução e termo de responsabilidade.',
+      'A diária é de R$ 85, com mínimo de 4 dias (R$ 340). A partir do quinto dia, cada dia a mais custa menos. A retirada é feita com caução e termo de responsabilidade.',
   },
   {
     pergunta: 'Vocês vetorizam uma logo que só tenho em foto ou print?',
@@ -183,4 +211,16 @@ export const menu = [
 export const wa = (mensagem: string) =>
   `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 
-export const reais = (valor: number) => `R$ ${valor.toLocaleString('pt-BR')}`;
+export const reais = (valor: number) => `R$ ${Math.round(valor).toLocaleString('pt-BR')}`;
+
+/** Total do aluguel do Starlink para uma quantidade de dias, com o preço progressivo. */
+export function totalStarlink(dias: number): number {
+  let total = starlink.diaria * Math.min(dias, starlink.minimoDias);
+  let de = starlink.minimoDias;
+  for (const faixa of starlink.diasExtras) {
+    if (dias <= de) break;
+    total += (Math.min(dias, faixa.ate) - de) * faixa.valor;
+    de = faixa.ate;
+  }
+  return total;
+}

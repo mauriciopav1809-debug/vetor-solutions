@@ -4,6 +4,7 @@ import Logo from '../components/Logo.astro';
 import Arrow from '../components/Arrow.astro';
 import Trail from '../components/Trail.astro';
 import Figs from '../components/Figs.astro';
+import PixelArt from '../components/PixelArt.astro';
 import Faq from '../components/Faq.astro';
 import StarlinkCard from '../components/StarlinkCard.astro';
 import { conceito, depoimentos, faq, hero, mensagens, orcamento, portfolio, servicos, starlink, wa } from '../content/site';
@@ -67,20 +68,33 @@ const faqSchema = {
         {servicos.map((s) => <button class="filter" type="button" data-filter={s.id} aria-pressed="false">{s.titulo}</button>)}
       </div>
       <ul class="works">
-        {portfolio.map((p, i) => (
-          <li class="work" data-cat={p.categoria} data-reveal style={`--r:${i % 4}`}>
-            <div class="work__in">
-              {p.imagem ? (
-                <img src={p.imagem} alt={p.alt || p.titulo} loading="lazy" decoding="async" width="1200" height="1500" />
-              ) : (
-                <svg class="work__ph" viewBox="0 0 8 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" shape-rendering="crispEdges">
-                  {[0, 1, 2, 3, 4].map((k) => <rect x={k + 2} y={5 - k} width="1" height="1" />)}
-                </svg>
-              )}
-              <p class="work__cap"><b>{p.titulo}</b><span>{nomes[p.categoria]}</span></p>
-            </div>
-          </li>
-        ))}
+        {portfolio.map((p, i) => {
+          const Tag = p.link ? 'a' : 'div';
+          const attrs = p.link ? { href: p.link, target: '_blank', rel: 'noopener' } : {};
+          return (
+            <li class="work" data-cat={p.categoria} data-reveal style={`--r:${i % 4}`}>
+              <Tag class="work__link" {...attrs}>
+                <span class="work__frame">
+                  <span class="work__in">
+                    {p.imagem ? (
+                      <img src={p.imagem} alt={p.alt || p.titulo} loading="lazy" decoding="async" width="1200" height="1500" />
+                    ) : p.arte ? (
+                      <PixelArt nome={p.arte} />
+                    ) : (
+                      <svg class="work__ph" viewBox="0 0 8 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" shape-rendering="crispEdges">
+                        {[0, 1, 2, 3, 4].map((k) => <rect x={k + 2} y={5 - k} width="1" height="1" />)}
+                      </svg>
+                    )}
+                  </span>
+                </span>
+                <span class="work__cap">
+                  <b>{p.titulo}{p.link && <Arrow />}</b>
+                  <span>{p.descricao || nomes[p.categoria]}</span>
+                </span>
+              </Tag>
+            </li>
+          );
+        })}
       </ul>
       <div class="after" data-reveal>
         <a class="btn" href={wa(mensagens.portfolio)} target="_blank" rel="noopener">Quero um trabalho assim <Arrow /></a>

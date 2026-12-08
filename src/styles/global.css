@@ -294,8 +294,14 @@ button {
   padding: 8px 0;
 }
 .header__logo .logo {
-  height: 34px;
+  height: 40px;
   width: auto;
+}
+@media (max-width: 479px) {
+  /* no celular a logo completa ocupa o lugar do botão; o WhatsApp fixo continua na tela */
+  .header__actions .btn {
+    display: none;
+  }
 }
 .nav {
   display: none;
@@ -591,68 +597,77 @@ html.intro .logo--intro .lg-sol {
 .works {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.work {
-  position: relative;
-  background: var(--red);
+  gap: 24px 12px;
 }
 .work[hidden] {
   display: none;
 }
+.work__link {
+  display: grid;
+  gap: 10px;
+  text-decoration: none;
+}
+.work__frame {
+  display: block;
+  background: var(--red);
+}
 .work__in {
+  display: block;
   position: relative;
   aspect-ratio: 4 / 5;
   background: var(--pixel);
   overflow: hidden;
   transition: transform 0.16s steps(3);
 }
-.work:hover .work__in {
+.work:hover .work__in,
+.work__link:focus-visible .work__in {
   transform: translate(-6px, -6px);
 }
-.work img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.work img,
+.work__art,
 .work__ph {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.work img {
+  object-fit: cover;
+}
+.work__ph {
   fill: var(--paper);
 }
 .work__cap {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  max-width: 100%;
-  background: var(--paper);
-  padding: 8px 10px;
-  font-family: var(--px);
-  font-size: 11px;
-  line-height: 1.2;
-  text-transform: uppercase;
   display: grid;
-  gap: 2px;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.35;
 }
 .work__cap b {
-  font-size: 12px;
+  font-family: var(--px);
+  font-size: 13px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.work__cap span {
+.work__cap b svg {
+  width: 9px;
+  height: 9px;
+  fill: var(--red);
+  flex: none;
+}
+.work__cap > span {
   color: var(--graphite);
 }
 @media (min-width: 720px) {
   .works {
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-  }
-  .work__cap {
-    padding: 10px 14px;
-    font-size: 12px;
+    gap: 32px 20px;
   }
   .work__cap b {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 .after {
@@ -834,6 +849,38 @@ html.intro .logo--intro .lg-sol {
   font-family: var(--px);
   font-size: clamp(30px, 7vw, 44px);
   line-height: 1;
+}
+.calc__note {
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 1.6em;
+}
+.prices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.price {
+  border: 4px solid var(--ink);
+  padding: 16px;
+  display: grid;
+  gap: 6px;
+}
+.price__d {
+  font-family: var(--px);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.price__t {
+  font-family: var(--px);
+  font-weight: 700;
+  font-size: clamp(24px, 6vw, 36px);
+  line-height: 1;
+}
+@media (min-width: 720px) {
+  .prices {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 .rules {
   display: grid;

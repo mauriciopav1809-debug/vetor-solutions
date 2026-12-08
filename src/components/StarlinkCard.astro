@@ -1,20 +1,21 @@
 ---
 import Arrow from './Arrow.astro';
-import { reais, starlink as s, wa } from '../content/site';
+import { reais, starlink as s, totalStarlink, wa } from '../content/site';
 interface Props { level?: 'h1' | 'h2'; more?: boolean }
 const { level = 'h2', more = false } = Astro.props;
 const H = level;
-const total = s.diaria * s.minimoDias;
-const msg = (d: number) => s.mensagem.replace('{dias}', String(d)).replace('{total}', reais(s.diaria * d));
+const total = totalStarlink(s.minimoDias);
+const msg = (d: number) => s.mensagem.replace('{dias}', String(d)).replace('{total}', reais(totalStarlink(d)));
 ---
 <div class="star" data-reveal>
   <div class="star__a on-red">
     <H class="h2">{s.titulo}</H>
     <p class="star__call">{s.chamada}</p>
     <p class="star__price">{reais(s.diaria)}<small>/dia</small></p>
+    <p class="star__call">Mais dias, diária menor.</p>
   </div>
   <div class="star__b">
-    <div class="calc" data-calc data-diaria={s.diaria} data-min={s.minimoDias} data-msg={s.mensagem}>
+    <div class="calc" data-calc data-diaria={s.diaria} data-min={s.minimoDias} data-max={s.maximoDias} data-faixas={JSON.stringify(s.diasExtras)} data-msg={s.mensagem}>
       <span class="calc__label" id="calc-label">Quantos dias?</span>
       <div class="calc__row" role="group" aria-labelledby="calc-label">
         <button class="calc__btn" type="button" data-calc-dec aria-label="Menos um dia" disabled>−</button>
@@ -22,6 +23,7 @@ const msg = (d: number) => s.mensagem.replace('{dias}', String(d)).replace('{tot
         <button class="calc__btn" type="button" data-calc-inc aria-label="Mais um dia">+</button>
       </div>
       <p class="calc__total"><span class="calc__label">Total</span><b data-calc-total>{reais(total)}</b></p>
+      <p class="calc__note" data-calc-note aria-live="polite">{reais(s.diaria)} por dia</p>
     </div>
     <ul class="rules">
       {s.regras.map((r) => <li>{r}</li>)}

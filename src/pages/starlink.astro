@@ -4,12 +4,12 @@ import Arrow from '../components/Arrow.astro';
 import Trail from '../components/Trail.astro';
 import Faq from '../components/Faq.astro';
 import StarlinkCard from '../components/StarlinkCard.astro';
-import { empresa, faq, reais, starlink as s, wa } from '../content/site';
+import { empresa, faq, reais, starlink as s, totalStarlink, wa } from '../content/site';
 
 const title = `Aluguel de Starlink Mini em ${empresa.cidade}, ${empresa.uf} · ${reais(s.diaria)}/dia · Vetor Solutions`;
 const description = `Alugue o Starlink Mini em ${empresa.cidade}, ${empresa.uf}: ${reais(s.diaria)} por dia, mínimo de ${s.minimoDias} dias. Internet via satélite para sítio, viagem, camping e evento. Reserve pelo WhatsApp.`;
 const duvidas = faq.filter((f) => /starlink/i.test(f.pergunta + f.resposta));
-const msg = s.mensagem.replace('{dias}', String(s.minimoDias)).replace('{total}', reais(s.diaria * s.minimoDias));
+const msg = s.mensagem.replace('{dias}', String(s.minimoDias)).replace('{total}', reais(totalStarlink(s.minimoDias)));
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -43,6 +43,24 @@ const schema = [
 
   <section class="section section--tight" style="padding-top:0">
     <div class="wrap"><StarlinkCard /></div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Tabela</p>
+        <h2 class="h2">Mais dias, diária menor</h2>
+      </div>
+      <ul class="prices">
+        {s.exemplos.map((d, i) => (
+          <li class="price" data-reveal style={`--r:${i}`}>
+            <span class="price__d">{d} dias</span>
+            <span class="price__t">{reais(totalStarlink(d))}</span>
+            <span class="muted">{reais(totalStarlink(d) / d)} por dia</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 
   <section class="section section--tight" style="padding-top:0">

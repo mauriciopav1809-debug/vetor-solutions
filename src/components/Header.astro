@@ -8,7 +8,7 @@ const current = (href: string) => (href === path || href === path.replace(/\/$/,
 <header class="header">
   <div class="wrap header__in">
     <a class="header__logo" href="/" aria-label="Vetor Solutions, página inicial">
-      <Logo variant="symbol" label="" />
+      <Logo label="" />
     </a>
     <nav class="nav nav--desk" aria-label="Principal">
       {menu.map((m) => <a href={m.href} aria-current={current(m.href)}>{m.rotulo}</a>)}
