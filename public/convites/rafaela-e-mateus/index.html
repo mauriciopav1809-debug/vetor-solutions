@@ -58,11 +58,17 @@ button{font:inherit;color:inherit}
 .std1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(46px,13vw,64px);letter-spacing:.04em;line-height:.95;color:var(--olive)}
 .std2{font-size:clamp(34px,10vw,46px);margin:-.1em 0 .1em}
 .data-g{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,7.4vw,34px);letter-spacing:.12em;margin-top:.4em}
+.page.formal{padding-top:22%}
 .formal{font-family:"Cormorant Garamond",serif;font-size:17px;line-height:1.45}
 .formal .pais{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:15px;margin:.6em 0 .2em;width:100%}
 .formal h3{margin:.5em 0 0;font-size:clamp(34px,10vw,44px)}
 .linha{width:60%;height:1px;background:var(--line);margin:.7em auto}
 .ex{border-bottom:1px dashed var(--gold)}
+.moldura{position:relative;width:72%;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 0 0 6px var(--paper),0 0 0 7px rgba(184,149,74,.45),0 14px 30px -18px rgba(40,45,20,.6);background:linear-gradient(170deg,#eef1e4,#dfe5cf)}
+.moldura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.moldura-vazia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--olive);font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.12em;text-transform:uppercase}
+.moldura-vazia svg{width:64px;fill:none;stroke:var(--gold);stroke-width:2}
+@media(max-height:600px){.moldura{width:62%}}
 .cal{width:100%;max-width:290px;font-family:"Cormorant Garamond",serif}
 .cal h3{margin:0;font-size:30px;font-weight:600;color:var(--olive)}
 .cal h3 small{font-size:17px;letter-spacing:.1em;margin-left:8px}
@@ -209,14 +215,19 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
       <p class="peq" style="margin-top:.6em">SÁBADO</p>
     </section>
 
+    <section class="page" aria-label="Foto do casal">
+      <svg class="ramo r1" viewBox="0 0 300 200" style="width:40%"><use href="#ramo"/></svg>
+      <svg class="ramo r2" viewBox="0 0 300 200" style="width:42%"><use href="#ramo"/></svg>
+      <div class="moldura">
+        <div class="moldura-vazia"><svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="24" cy="20" r="13"/><circle cx="40" cy="20" r="13"/></svg><span>foto do casal</span></div>
+        <img src="foto.jpg" alt="Rafaela e Mateus" onerror="this.remove()">
+      </div>
+      <p class="script" style="font-size:clamp(34px,10vw,44px);margin:.35em 0 0">Rafaela &amp; Mateus</p>
+    </section>
+
     <section class="page formal" aria-label="Convite">
       <svg class="ramo r1" viewBox="0 0 300 200" style="width:36%;top:-7%"><use href="#ramo"/></svg>
       <svg class="ramo r2" viewBox="0 0 300 200" style="width:30%;bottom:-9%"><use href="#ramo"/></svg>
-      <p class="peq">COM A BÊNÇÃO DE SEUS PAIS</p>
-      <div class="pais">
-        <div><span class="ex">Maj Dacson Clemente</span><br><span class="ex">Sgt Raul Pinheiro</span></div>
-        <div><span class="ex">Cap Hugo Nascimento</span><br><span class="ex">Sgt Yuri Ferreira</span></div>
-      </div>
       <h3 class="script">Rafaela &amp; Mateus</h3>
       <p>convidam para a cerimônia do seu casamento</p>
       <div class="linha"></div>
