@@ -127,6 +127,7 @@ details.help ol{margin:0;padding:0 16px 16px 36px;display:grid;gap:8px;font-size
 .intnow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
 .intnow .mid-t{color:var(--red)}
 .tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.tg{margin:12px 0 6px}.tg:first-child{margin-top:0}
 .tag{min-height:52px;padding:8px 12px;border:1px solid #B8C3BF;border-radius:10px;background:#fff;font-size:15px;font-weight:600;line-height:1.2;text-align:left}
 .tag[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 @media (hover:hover){.tag:hover{border-color:var(--red)}}
@@ -160,12 +161,16 @@ details.help ol{margin:0;padding:0 16px 16px 36px;display:grid;gap:8px;font-size
 .tab{flex:1 0 auto;min-height:46px;padding:8px 14px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;font-size:15px;color:var(--mut)}
 .tab[aria-selected=true]{color:var(--pri-d);border-bottom-color:var(--pri)}
 .tw{overflow-x:auto}
+.cats{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:8px}
+.cats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid}
+.cats b{font-size:22px;color:var(--red)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:bottom}
 td{padding:8px;border-bottom:1px solid #EDF0EE;vertical-align:middle}
 td.m{font-weight:600;white-space:nowrap}
 tr.is-int td.k{color:var(--red)}
 .tin{min-height:40px!important;padding:6px 10px!important;font-size:14px!important;min-width:150px}
+.tin.nas{min-width:76px;width:86px}
 .del{min-width:44px;min-height:44px;border:0;border-radius:10px;background:none;font-size:20px;color:var(--mut)}
 .del:hover{background:var(--red-l);color:var(--red)}
 .empty{text-align:center;color:var(--mut);padding:22px 8px}
@@ -178,7 +183,7 @@ tr.is-int td.k{color:var(--red)}
   .stack td.m{white-space:normal}
   .stack td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
   .stack td.w,.stack td.empty{grid-column:1/-1}
-  .tin{min-width:0;width:100%}
+  .tin,.tin.nas{min-width:0;width:100%}
 }
 details.rep summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 details.rep pre{margin:8px 0 12px;padding:12px;border-radius:10px;background:#F3F5F3;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -231,7 +236,7 @@ footer a{color:var(--mut)}
         <li><b>Preparar:</b> preencha os dados do plantão e da unidade (pode completar depois).</li>
         <li><b>Cronometrar:</b> inicie a contagem quando a passagem de plantão começar. A cada paciente, toque no leito. O tempo total nunca para.</li>
         <li><b>Interrupção:</b> quando alguém ou algo interromper, toque no motivo. Quando acabar, toque em "Encerrar interrupção". Esse tempo é descontado do tempo útil.</li>
-        <li><b>Resultados:</b> ao encerrar o plantão, confira os registros e baixe a planilha. Tudo fica salvo neste aparelho.</li>
+        <li><b>Resultados:</b> ao encerrar o plantão, confira os registros, preencha o NAS de cada leito se ainda faltar e baixe a planilha. Tudo fica salvo neste aparelho; em <b>Salvos</b> há a planilha com todos os plantões e a cópia de segurança.</li>
       </ol>
     </details>
     <section class="card" aria-labelledby="h-id">
@@ -307,8 +312,10 @@ footer a{color:var(--mut)}
           <div class="grid" style="margin-top:12px">
             <label class="f">Próximo (pode trocar o nome)
               <input type="text" id="next-bed-input" value="Leito 1" placeholder="Ex.: Leito 1, Admissão 1" autocomplete="off"></label>
-            <label class="f">NAS / observação deste leito
-              <input type="text" id="current-bed-note" placeholder="Ex.: NAS deste paciente" autocomplete="off"></label>
+            <label class="f">NAS deste leito
+              <input type="text" id="current-bed-nas" inputmode="decimal" placeholder="Ex.: 68,5 (pode preencher depois)" autocomplete="off"></label>
+            <label class="f">Observação deste leito
+              <input type="text" id="current-bed-note" placeholder="Opcional" autocomplete="off"></label>
           </div>
           <div class="hrow" style="margin:16px 0 0">
             <span class="lab" id="jump-lab">Ir direto para</span>
@@ -333,7 +340,7 @@ footer a{color:var(--mut)}
             <div class="mid-t" id="t-int" role="timer" aria-label="Tempo da interrupção atual" hidden>00:00</div>
           </div>
           <button type="button" class="btn red big" id="btn-int-end" style="width:100%;margin-bottom:12px" hidden>Encerrar interrupção</button>
-          <div class="tags" id="tags" role="group" aria-label="Motivos de interrupção"></div>
+          <div id="tags" role="group" aria-label="Motivos de interrupção"></div>
           <div class="row" style="margin-top:12px;align-items:flex-end">
             <label class="f grow">Outro motivo / detalhe
               <input type="text" id="interruption-custom-desc" placeholder="Ex.: pedido de material" autocomplete="off"></label>
@@ -366,7 +373,7 @@ footer a{color:var(--mut)}
 
     <section class="card" aria-labelledby="h-exp">
       <div class="hrow"><h2 class="h" id="h-exp">Planilha</h2></div>
-      <p class="note" style="margin-bottom:12px">O arquivo tem 4 abas: resumo, linha do tempo, por leito e admissão, e ranking de interrupções. No Google Planilhas, use <b>Arquivo → Importar</b>.</p>
+      <p class="note" style="margin-bottom:12px">Planilha deste plantão, com 4 abas: resumo, linha do tempo, por leito e admissão, e ranking de interrupções. No Google Planilhas, use <b>Arquivo → Importar</b>. Para juntar todos os plantões em um arquivo só, abra <b>Salvos</b>.</p>
       <div class="row">
         <button type="button" class="btn pri grow" id="btn-xlsx">Baixar planilha (.xlsx)</button>
         <button type="button" class="btn grow" id="btn-copy">Copiar para colar no Google Planilhas</button>
@@ -382,13 +389,14 @@ footer a{color:var(--mut)}
         <button type="button" class="tab" role="tab" id="tab-r" aria-controls="pan-r" aria-selected="false" tabindex="-1">Motivos</button>
       </div>
       <div class="tw" id="pan-c" role="tabpanel" aria-labelledby="tab-c">
-        <table class="stack"><thead><tr><th>#</th><th>Tipo</th><th>Início</th><th>Fim</th><th>Bruto</th><th>Útil</th><th>Leito / admissão / motivo</th><th>NAS / observação</th><th><span class="sr">Ações</span></th></tr></thead><tbody id="tb-c"></tbody></table>
+        <table class="stack"><thead><tr><th>#</th><th>Tipo</th><th>Início</th><th>Fim</th><th>Bruto</th><th>Útil</th><th>Leito / admissão / motivo</th><th>NAS</th><th>Observação</th><th><span class="sr">Ações</span></th></tr></thead><tbody id="tb-c"></tbody></table>
       </div>
       <div class="tw" id="pan-b" role="tabpanel" aria-labelledby="tab-b" hidden>
-        <table class="stack"><thead><tr><th>Leito / admissão</th><th>Intervalo</th><th>Bruto</th><th>Interrupções</th><th>Tempo interrompido</th><th>Útil</th><th>NAS / observação</th><th>Interrupções nesta parcela</th></tr></thead><tbody id="tb-b"></tbody></table>
+        <table class="stack"><thead><tr><th>Leito / admissão</th><th>Intervalo</th><th>Bruto</th><th>Interrupções</th><th>Tempo interrompido</th><th>Útil</th><th>NAS</th><th>Observação</th><th>Interrupções nesta parcela</th></tr></thead><tbody id="tb-b"></tbody></table>
       </div>
       <div class="tw" id="pan-r" role="tabpanel" aria-labelledby="tab-r" hidden>
-        <table class="stack"><thead><tr><th>Posição</th><th>Motivo</th><th>Vezes</th><th>Tempo total</th><th>Média</th><th>% de Z</th><th>% de X</th></tr></thead><tbody id="tb-r"></tbody></table>
+        <div class="cats" id="cat-sum"></div>
+        <table class="stack"><thead><tr><th>Posição</th><th>Motivo</th><th>Tipo</th><th>Vezes</th><th>Tempo total</th><th>Média</th><th>% de Z</th><th>% de X</th></tr></thead><tbody id="tb-r"></tbody></table>
       </div>
       <details class="rep" style="margin-top:12px">
         <summary>Relatório em texto</summary>
@@ -436,7 +444,13 @@ footer a{color:var(--mut)}
 <dialog id="dlg-saved" aria-labelledby="ds-h">
   <div class="dh"><h2 class="h" id="ds-h">Plantões salvos</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></div>
   <div class="db">
-    <p class="note">Ficam guardados neste aparelho e navegador. Abra um plantão para revisar ou exportar.</p>
+    <p class="note">Ficam guardados só neste aparelho e navegador. Salve uma cópia de vez em quando para não perder a coleta.</p>
+    <div class="row">
+      <button type="button" class="btn sm pri grow" id="btn-all">Planilha com todos</button>
+      <button type="button" class="btn sm grow" id="btn-bkp">Salvar cópia</button>
+      <button type="button" class="btn sm grow" id="btn-rst">Restaurar cópia</button>
+      <input type="file" id="file-rst" accept=".json,application/json" hidden>
+    </div>
     <div class="slist" id="saved-list"></div>
   </div>
   <div class="df"><button type="button" class="btn" id="btn-clear">Limpar histórico</button><button type="button" class="btn pri" data-close>Fechar</button></div>
@@ -455,9 +469,12 @@ footer a{color:var(--mut)}
 // Motivos de interrupção (ordem do app original)
 const TAGS = ['Técnico de enfermagem','Equipe médica','Multiprofissionais','O próprio paciente','Acompanhantes','Equipe de limpeza','Intercorrências','Retoma outro paciente','Conversas paralelas','Resolução de problema na unidade','Toque de telefone','Alarmes','Interrupção secretária','Chamadas para cooperação com a equipe','Telefonema com a farmácia','Falha de sistema','Problemas com a copa','Suprimentos'];
 // O histórico usa a mesma chave da primeira versão (mesmo formato); a coleta em curso tem chave própria.
+const PESSOAS = new Set(['Técnico de enfermagem','Equipe médica','Multiprofissionais','O próprio paciente','Acompanhantes','Equipe de limpeza','Conversas paralelas','Interrupção secretária','Chamadas para cooperação com a equipe']);
+const CATS = ['Pessoas', 'Situações e equipamentos', 'Outros motivos'];
+const catOf = t => { t = String(t || '').trim(); return PESSOAS.has(t) ? CATS[0] : TAGS.includes(t) ? CATS[1] : CATS[2]; };
 const K_SESS = 'chronouti_saved_sessions_v2', K_CUR = 'chronouti2_atual_v1';
 const FORA = 'Fora de Leito/Admissão (Geral)';
-const FIELDS = ['meta-shift-name','meta-shift-period','meta-observed-nurse','meta-tcle-signed','meta-characterization-done','meta-date','meta-observer','meta-start-hour','meta-end-hour','unit-total-beds','unit-admitted-patients','unit-nurses-count','unit-residents-count','next-bed-input','current-bed-note','interruption-custom-desc'];
+const FIELDS = ['meta-shift-name','meta-shift-period','meta-observed-nurse','meta-tcle-signed','meta-characterization-done','meta-date','meta-observer','meta-start-hour','meta-end-hour','unit-total-beds','unit-admitted-patients','unit-nurses-count','unit-residents-count','next-bed-input','current-bed-nas','current-bed-note','interruption-custom-desc'];
 const $ = id => document.getElementById(id);
 
 const fresh = () => ({ status: 'idle', accum: 0, since: null, activeBed: null, activeInt: null, beds: [], ints: [], nextBedNumber: 1 });
@@ -474,6 +491,7 @@ function fmtS(t) { const s = Math.max(0, Math.round(t)); return Math.floor(s / 6
 const dec = (n, d = 1) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: d });
 const pct = n => String(n).replace('.', ',') + '%';
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+const nasNum = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? '' : n; };
 const isAdm = t => /^admiss/i.test(String(t).trim());
 function dateBR(iso) { if (!iso || !iso.includes('-')) return iso || 'Não informado'; const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; }
 function todayISO() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
@@ -534,7 +552,7 @@ function undo() {
 // ---------- cronômetro principal (X) ----------
 function startMaster(initialTag) {
   if (S.status === 'finished') {
-    S.accum = 0; S.beds = []; S.ints = []; S.nextBedNumber = 1;
+    S.accum = 0; S.beds = []; S.ints = []; S.nextBedNumber = 1; S.sessId = null;
     $('meta-start-hour').value = ''; $('meta-end-hour').value = '';
   }
   if (!$('meta-start-hour').value) $('meta-start-hour').value = clockHHMM();
@@ -571,7 +589,7 @@ async function finish() {
 }
 function clearCollection() {
   S = fresh(); undoSnap = null;
-  $('next-bed-input').value = 'Leito 1'; $('current-bed-note').value = ''; $('interruption-custom-desc').value = '';
+  $('next-bed-input').value = 'Leito 1'; $('current-bed-note').value = ''; $('current-bed-nas').value = ''; $('interruption-custom-desc').value = '';
   $('meta-start-hour').value = ''; $('meta-end-hour').value = '';
   wake(false);
 }
@@ -581,11 +599,11 @@ async function resetAll() {
 }
 
 // ---------- leitos e admissões ----------
-function newBed(tag, start) { S.activeBed = { id: uid('bed_'), tag, startSec: Math.round(start), note: $('current-bed-note').value.trim() }; }
+function newBed(tag, start) { S.activeBed = { id: uid('bed_'), tag, startSec: Math.round(start), nas: $('current-bed-nas').value.trim(), note: $('current-bed-note').value.trim() }; }
 function closeBed(end) {
   if (!S.activeBed) return;
   S.beds.push({ ...S.activeBed, endSec: Math.max(S.activeBed.startSec, Math.round(end)) });
-  S.activeBed = null; $('current-bed-note').value = '';
+  S.activeBed = null; $('current-bed-note').value = ''; $('current-bed-nas').value = '';
 }
 function advanceNext(tag, starting) {
   const m = tag.match(/^(Leito|Admissão)\s+(\d+)$/i);
@@ -653,10 +671,10 @@ function contextBed(i, beds) {
   if (o.length) return o.join(', ');
   return i.bedTag || 'Fora de parcela (Intervalo entre leitos/geral)';
 }
-function metrics() {
-  const cur = nowSec();
-  const allBeds = [...S.beds]; if (S.activeBed) allBeds.push({ ...S.activeBed, endSec: cur, isLive: true });
-  const allInts = [...S.ints]; if (S.activeInt) allInts.push({ ...S.activeInt, endSec: cur, isLive: true });
+function metrics(o) { // sem argumento: coleta atual; com um plantão salvo: os números dele
+  const cur = o ? Math.round(Number(o.totalX) || 0) : nowSec();
+  const allBeds = [...(o ? o.beds || [] : S.beds)]; if (!o && S.activeBed) allBeds.push({ ...S.activeBed, endSec: cur, isLive: true });
+  const allInts = [...(o ? o.interruptions || [] : S.ints)]; if (!o && S.activeInt) allInts.push({ ...S.activeInt, endSec: cur, isLive: true });
   let totalX = cur;
   allBeds.forEach(b => { if (b.endSec > totalX) totalX = b.endSec; });
   allInts.forEach(i => { if (i.endSec > totalX) totalX = i.endSec; });
@@ -670,7 +688,7 @@ function metrics() {
     let intSec = 0, intCount = 0; const intDetails = [];
     allInts.forEach(i => { const ov = overlap(b.startSec, b.endSec, i.startSec, i.endSec); if (ov > 0) { intSec += ov; intCount++; intDetails.push(`${i.tag} (${fmtS(i.startSec)}-${fmtS(i.endSec)} = ${fmt(ov)})`); } });
     const netSec = Math.max(0, grossSec - intSec);
-    const adm = /^admiss/i.test(b.tag.trim());
+    const adm = /^admiss/i.test(String(b.tag).trim());
     if (adm) { m.admissionsOnlyCount++; m.admissionsOnlyGrossSec += grossSec; m.admissionsOnlyNetSec += netSec; }
     else { m.bedsOnlyCount++; m.bedsOnlyGrossSec += grossSec; m.bedsOnlyNetSec += netSec; }
     return { ...b, category: adm ? 'Admissão' : 'Leito', grossSec, intSec, intCount, netSec, intDetails };
@@ -680,8 +698,9 @@ function metrics() {
   m.timeOutsideParcelsSec = Math.max(0, totalX - m.totalInParcelsGrossSec);
   const map = {};
   allInts.forEach(i => { const k = (i.tag || 'Sem classificação').trim(); (map[k] ||= { tag: k, count: 0, totalSec: 0 }); map[k].count++; map[k].totalSec += Math.max(0, i.endSec - i.startSec); });
+  m.catRanking = CATS.map(c => { const l = allInts.filter(i => catOf(i.tag) === c), t = l.reduce((a, i) => a + Math.max(0, i.endSec - i.startSec), 0); return { cat: c, count: l.length, totalSec: t, pctOfZ: totalZ > 0 ? Number(((t / totalZ) * 100).toFixed(1)) : 0 }; });
   m.reasonRanking = Object.values(map).sort((a, b) => b.totalSec - a.totalSec || b.count - a.count).map((r, i) => ({
-    rank: i + 1, tag: r.tag, count: r.count, totalSec: r.totalSec,
+    rank: i + 1, tag: r.tag, cat: catOf(r.tag), count: r.count, totalSec: r.totalSec,
     avgSec: r.count ? Math.round(r.totalSec / r.count) : 0,
     pctOfZ: totalZ > 0 ? Number(((r.totalSec / totalZ) * 100).toFixed(1)) : 0,
     pctOfX: totalX > 0 ? Number(((r.totalSec / totalX) * 100).toFixed(1)) : 0
@@ -777,6 +796,7 @@ function refresh(opts = {}) {
   renderTimeline(m);
   renderTables(m, opts);
   renderReport(m);
+  syncSaved();
   persist();
   tickCtl();
 }
@@ -804,7 +824,7 @@ function renderTimeline(m) {
 function renderTables(m, opts) {
   if (!opts.keepChrono) {
     const rows = [
-      ...m.enrichedBeds.map(b => ({ id: b.id, type: 'bed', s: b.startSec, e: b.endSec, g: b.grossSec, n: b.netSec, tag: b.tag, note: b.note || '', live: !!b.isLive })),
+      ...m.enrichedBeds.map(b => ({ id: b.id, type: 'bed', s: b.startSec, e: b.endSec, g: b.grossSec, n: b.netSec, tag: b.tag, nas: b.nas || '', note: b.note || '', live: !!b.isLive })),
       ...m.allInts.map(i => ({ id: i.id, type: 'interruption', s: i.startSec, e: i.endSec, g: Math.max(0, i.endSec - i.startSec), n: 0, tag: i.tag, note: i.note || '', live: !!i.isLive }))
     ].sort((a, b) => a.s - b.s);
     $('tb-c').innerHTML = rows.length ? rows.map((r, k) => {
@@ -818,10 +838,11 @@ function renderTables(m, opts) {
         <td class="m" data-l="Bruto">${fmt(r.g)}</td>
         <td class="m k" data-l="Útil">${bed ? fmt(r.n) : '−' + fmt(r.g) + ' (descontado)'}</td>
         <td class="w" data-l="Leito / admissão / motivo"><input class="tin" type="text" value="${esc(r.tag)}" data-type="${r.type}" data-id="${r.id}" data-field="tag" aria-label="Identificação do registro ${k + 1}"></td>
-        <td class="w" data-l="NAS / observação"><input class="tin" type="text" value="${esc(r.note)}" placeholder="NAS ou detalhe" data-type="${r.type}" data-id="${r.id}" data-field="note" aria-label="NAS ou observação do registro ${k + 1}"></td>
+        <td data-l="${bed ? 'NAS' : 'Tipo de motivo'}">${bed ? `<input class="tin nas" type="text" inputmode="decimal" value="${esc(r.nas)}" placeholder="NAS" data-type="bed" data-id="${r.id}" data-field="nas" aria-label="NAS do registro ${k + 1}">` : `<span class="note">${esc(catOf(r.tag))}</span>`}</td>
+        <td class="w" data-l="Observação"><input class="tin" type="text" value="${esc(r.note)}" placeholder="Detalhe" data-type="${r.type}" data-id="${r.id}" data-field="note" aria-label="Observação do registro ${k + 1}"></td>
         <td>${r.live ? '' : `<button type="button" class="del" data-del="${r.type}" data-id="${r.id}" aria-label="Excluir registro ${k + 1}">×</button>`}</td>
       </tr>`;
-    }).join('') : '<tr><td colspan="9" class="empty">Nenhum registro ainda.</td></tr>';
+    }).join('') : '<tr><td colspan="10" class="empty">Nenhum registro ainda.</td></tr>';
   }
   $('tb-b').innerHTML = m.enrichedBeds.length ? m.enrichedBeds.map(b => `<tr>
       <td data-l="Leito / admissão"><b>${esc(b.tag)}</b></td>
@@ -830,18 +851,21 @@ function renderTables(m, opts) {
       <td class="m" data-l="Interrupções">${b.intCount}</td>
       <td class="m" data-l="Tempo interrompido" style="color:var(--red)">${fmt(b.intSec)}</td>
       <td class="m" data-l="Útil">${fmt(b.netSec)}</td>
-      <td class="w" data-l="NAS / observação">${b.note ? esc(b.note) : '—'}</td>
+      <td class="m" data-l="NAS">${b.nas ? esc(b.nas) : '—'}</td>
+      <td class="w" data-l="Observação">${b.note ? esc(b.note) : '—'}</td>
       <td class="w note" data-l="Interrupções nesta parcela">${b.intDetails.length ? esc(b.intDetails.join(' • ')) : 'Sem interrupções'}</td>
-    </tr>`).join('') : '<tr><td colspan="8" class="empty">Nenhum leito ou admissão registrado ainda.</td></tr>';
+    </tr>`).join('') : '<tr><td colspan="9" class="empty">Nenhum leito ou admissão registrado ainda.</td></tr>';
+  $('cat-sum').innerHTML = m.allInts.length ? m.catRanking.filter(c => c.count).map(c => `<div><span class="lab">${c.cat}</span><b>${fmt(c.totalSec)}</b><span class="note">${plural(c.count, 'vez', 'vezes')} · ${pct(c.pctOfZ)} do tempo interrompido</span></div>`).join('') : '';
   $('tb-r').innerHTML = m.reasonRanking.length ? m.reasonRanking.map(r => `<tr>
       <td class="m" data-l="Posição">${r.rank}º</td>
       <td class="w" data-l="Motivo"><b>${esc(r.tag)}</b></td>
+      <td data-l="Tipo">${esc(r.cat)}</td>
       <td class="m" data-l="Vezes">${r.count}x</td>
       <td class="m" data-l="Tempo total" style="color:var(--red)">${fmt(r.totalSec)}</td>
       <td class="m" data-l="Média">${fmt(r.avgSec)}</td>
       <td class="m" data-l="% de Z">${pct(r.pctOfZ)}</td>
       <td class="m" data-l="% de X">${pct(r.pctOfX)}</td>
-    </tr>`).join('') : '<tr><td colspan="7" class="empty">Nenhuma interrupção registrada neste plantão.</td></tr>';
+    </tr>`).join('') : '<tr><td colspan="8" class="empty">Nenhuma interrupção registrada neste plantão.</td></tr>';
 }
 
 function reportText(m) {
@@ -862,7 +886,7 @@ function reportText(m) {
   L.push('Registros das parcelas e interrupções:');
   if (!ev.length) L.push('  (Nenhum registro efetuado ainda)');
   ev.forEach(x => {
-    const d = fmt(x.endSec - x.startSec), nt = x.note ? ` [NAS/Obs: ${x.note}]` : '';
+    const d = fmt(x.endSec - x.startSec), nt = (x.nas ? ` [NAS: ${x.nas}]` : '') + (x.note ? ` [Obs: ${x.note}]` : '');
     L.push(x.t === 'bed' ? `  • ${fmtS(x.startSec)} até ${fmtS(x.endSec)} em ${x.tag} (Duração bruta: ${d})${nt}` : `  • ${fmtS(x.startSec)} até ${fmtS(x.endSec)} INTERRUPÇÃO: ${x.tag} (Duração: ${d})${nt}`);
   });
   return L.join('\n');
@@ -913,15 +937,15 @@ function dataset() {
     { type: 'data', values: ['Tempo Fora de Parcelas (Deslocamentos / Esperas)', fmt(m.timeOutsideParcelsSec), `${m.timeOutsideParcelsSec} seg fora de leitos/admissões`, 'Tempo em que o cronômetro X correu sem leito/admissão ativo (ex.: deslocamento entre boxes ou uso de "Encerrar leito atual sem abrir outro").'] }
   ];
   const comb = [
-    ...m.enrichedBeds.map(b => ({ t: b.category, s: b.startSec, e: b.endSec, g: b.grossSec, n: b.netSec, tag: b.tag, ctx: b.category === 'Admissão' ? 'Parcela de Admissão de Paciente' : 'Parcela de Passagem de Leito', note: b.note || '' })),
-    ...m.allInts.map(i => ({ t: 'Interrupção', s: i.startSec, e: i.endSec, g: Math.max(0, i.endSec - i.startSec), n: 0, tag: i.tag, ctx: `Ocorreu durante: ${contextBed(i, m.allBeds)}`, note: i.note || '' }))
+    ...m.enrichedBeds.map(b => ({ t: b.category, s: b.startSec, e: b.endSec, g: b.grossSec, n: b.netSec, tag: b.tag, ctx: b.category === 'Admissão' ? 'Parcela de Admissão de Paciente' : 'Parcela de Passagem de Leito', cat: '-', nas: nasNum(b.nas), note: b.note || '' })),
+    ...m.allInts.map(i => ({ t: 'Interrupção', s: i.startSec, e: i.endSec, g: Math.max(0, i.endSec - i.startSec), n: 0, tag: i.tag, ctx: `Ocorreu durante: ${contextBed(i, m.allBeds)}`, cat: catOf(i.tag), nas: '', note: i.note || '' }))
   ].sort((a, b) => a.s - b.s);
-  const h2 = ['Ordem (#)', 'Tipo de Evento', 'Início (MM:SS)', 'Fim (MM:SS)', 'Início (Segundos)', 'Fim (Segundos)', 'Duração Bruta (MM:SS)', 'Duração Bruta (Seg)', 'Tempo Útil Líquido (MM:SS)', 'Tempo Útil (Seg)', 'Identificação (Leito / Admissão / Tag)', 'Contexto / Onde Ocorreu', 'NAS / Observações Detalhadas'];
-  const d2 = comb.map((r, k) => [k + 1, r.t, fmt(r.s), fmt(r.e), r.s, r.e, fmt(r.g), r.g, r.t === 'Interrupção' ? '00:00 (Descontado)' : fmt(r.n), r.t === 'Interrupção' ? 0 : r.n, r.tag, r.ctx, r.note || '-']);
-  const h3 = ['Ordem', 'Tipo', 'Leito / Admissão', 'Início (MM:SS)', 'Fim (MM:SS)', 'Tempo Bruto (MM:SS)', 'Tempo Bruto (Seg)', 'Qtd. Interrupções Sofridas', 'Tempo Interrompido (MM:SS)', 'Tempo Interrompido (Seg)', 'Tempo Útil Líquido (MM:SS)', 'Tempo Útil (Seg)', '% Tempo Útil na Parcela', 'NAS / Observação do Paciente', 'Detalhamento das Interrupções Nesta Parcela'];
-  const d3 = m.enrichedBeds.map((b, k) => [k + 1, b.category, b.tag, fmt(b.startSec), fmt(b.endSec), fmt(b.grossSec), b.grossSec, b.intCount, fmt(b.intSec), b.intSec, fmt(b.netSec), b.netSec, b.grossSec > 0 ? pct(((b.netSec / b.grossSec) * 100).toFixed(1)) : '100%', b.note || '-', b.intDetails.length ? b.intDetails.join(' | ') : 'Sem interrupções']);
-  const h4 = ['Posição no Ranking', 'Motivo / Tag da Interrupção', 'Quantidade de Vezes (Ocorrências)', 'Tempo Total Perdido (MM:SS)', 'Tempo Total Perdido (Segundos)', 'Tempo Médio por Ocorrência (MM:SS)', '% sobre o Tempo de Interrupções (Z)', '% sobre o Tempo Total do Plantão (X)'];
-  const d4 = m.reasonRanking.map(r => [r.rank, r.tag, r.count, fmt(r.totalSec), r.totalSec, fmt(r.avgSec), pct(r.pctOfZ), pct(r.pctOfX)]);
+  const h2 = ['Ordem (#)', 'Tipo de Evento', 'Início (MM:SS)', 'Fim (MM:SS)', 'Início (Segundos)', 'Fim (Segundos)', 'Duração Bruta (MM:SS)', 'Duração Bruta (Seg)', 'Tempo Útil Líquido (MM:SS)', 'Tempo Útil (Seg)', 'Identificação (Leito / Admissão / Tag)', 'Contexto / Onde Ocorreu', 'Tipo de Motivo (Interrupção)', 'NAS', 'Observações Detalhadas'];
+  const d2 = comb.map((r, k) => [k + 1, r.t, fmt(r.s), fmt(r.e), r.s, r.e, fmt(r.g), r.g, r.t === 'Interrupção' ? '00:00 (Descontado)' : fmt(r.n), r.t === 'Interrupção' ? 0 : r.n, r.tag, r.ctx, r.cat, r.nas, r.note || '-']);
+  const h3 = ['Ordem', 'Tipo', 'Leito / Admissão', 'Início (MM:SS)', 'Fim (MM:SS)', 'Tempo Bruto (MM:SS)', 'Tempo Bruto (Seg)', 'Qtd. Interrupções Sofridas', 'Tempo Interrompido (MM:SS)', 'Tempo Interrompido (Seg)', 'Tempo Útil Líquido (MM:SS)', 'Tempo Útil (Seg)', '% Tempo Útil na Parcela', 'NAS', 'Observação do Paciente', 'Detalhamento das Interrupções Nesta Parcela'];
+  const d3 = m.enrichedBeds.map((b, k) => [k + 1, b.category, b.tag, fmt(b.startSec), fmt(b.endSec), fmt(b.grossSec), b.grossSec, b.intCount, fmt(b.intSec), b.intSec, fmt(b.netSec), b.netSec, b.grossSec > 0 ? pct(((b.netSec / b.grossSec) * 100).toFixed(1)) : '100%', nasNum(b.nas), b.note || '-', b.intDetails.length ? b.intDetails.join(' | ') : 'Sem interrupções']);
+  const h4 = ['Posição no Ranking', 'Motivo / Tag da Interrupção', 'Tipo de Motivo', 'Quantidade de Vezes (Ocorrências)', 'Tempo Total Perdido (MM:SS)', 'Tempo Total Perdido (Segundos)', 'Tempo Médio por Ocorrência (MM:SS)', '% sobre o Tempo de Interrupções (Z)', '% sobre o Tempo Total do Plantão (X)'];
+  const d4 = m.reasonRanking.map(r => [r.rank, r.tag, r.cat, r.count, fmt(r.totalSec), r.totalSec, fmt(r.avgSec), pct(r.pctOfZ), pct(r.pctOfX)]);
   return { md, s1, h2, d2, h3, d3, h4, d4 };
 }
 
@@ -1051,20 +1075,78 @@ function buildXlsx() {
     });
     wb.sheet(name, rows, { cols: widths, merges: [`A1:${last}1`, `A2:${last}2`] });
   };
-  table('2. Linha do Tempo', '2. LINHA DO TEMPO CRONOLÓGICA COMPLETA (PARCELAS E INTERRUPÇÕES)', D.h2, D.d2, [10, 16, 15, 15, 16, 15, 20, 18, 22, 16, 28, 34, 42],
+  table('2. Linha do Tempo', '2. LINHA DO TEMPO CRONOLÓGICA COMPLETA (PARCELAS E INTERRUPÇÕES)', D.h2, D.d2, [10, 16, 15, 15, 16, 15, 20, 18, 22, 16, 28, 34, 26, 10, 42],
     r => r[1] === 'Interrupção' ? { fill: 'FCEDEB' } : r[1] === 'Admissão' ? { fill: 'E8EDF7' } : {});
-  table('3. Por Leito e Admissao', '3. COMPARATIVO CONSOLIDADO POR LEITO E ADMISSÃO (BRUTO VS. LÍQUIDO)', D.h3, D.d3, [9, 14, 22, 15, 15, 19, 17, 20, 22, 20, 22, 17, 20, 32, 46],
+  table('3. Por Leito e Admissao', '3. COMPARATIVO CONSOLIDADO POR LEITO E ADMISSÃO (BRUTO VS. LÍQUIDO)', D.h3, D.d3, [9, 14, 22, 15, 15, 19, 17, 20, 22, 20, 22, 17, 20, 10, 32, 46],
     (r, k) => k % 2 ? { fill: 'F3F5F3' } : {});
-  table('4. Motivos Interrupcao', '4. RANKING DOS MOTIVOS DE INTERRUPÇÃO ACIONADOS', D.h4, D.d4, [18, 36, 26, 24, 24, 28, 28, 28],
+  table('4. Motivos Interrupcao', '4. RANKING DOS MOTIVOS DE INTERRUPÇÃO ACIONADOS', D.h4, D.d4, [18, 36, 26, 26, 24, 24, 28, 28, 28],
     (r, k) => k % 2 ? { fill: 'F3F5F3' } : {});
   const safe = D.md.shiftName.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9_-]/g, '_');
   return { blob: wb.blob(), name: `ChronoUTI_${safe}_${D.md.dateRaw || 'coleta'}.xlsx` };
 }
-function downloadXlsx() {
-  const { blob, name } = buildXlsx();
+function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+// ---------- todos os plantões em uma planilha (uma linha por plantão, por leito e por interrupção) ----------
+function buildAllXlsx() {
+  const wb = XLSX.book(), S_ = wb.style;
+  const head = S_({ b: 1, color: 'FFFFFF', fill: '0B5D57', border: 1, wrap: 1, h: 'center' }), val = S_({ border: 1 });
+  const sn = v => v === 'Não informado' ? '' : v ?? '';
+  const P = [], L = [], I = [];
+  [...saved].reverse().forEach((f, k) => {
+    const m = metrics(f), id = k + 1, nas = m.enrichedBeds.map(b => nasNum(b.nas)).filter(n => n !== '');
+    const nasSum = nas.reduce((a, n) => a + n, 0);
+    const occ = f.totalBeds > 0 && f.admittedPatients != null ? Number(((f.admittedPatients / f.totalBeds) * 100).toFixed(1)) : '';
+    const ppn = f.nursesCount > 0 && f.admittedPatients != null ? Number((f.admittedPatients / f.nursesCount).toFixed(2)) : '';
+    const base = [id, f.name || '', dateBR(f.date), f.period || '', sn(f.observedNurse)];
+    P.push([...base, sn(f.observer), f.startHour || '', f.endHour || '', f.tcleSigned ? 'SIM' : 'NÃO', f.characterizationDone ? 'SIM' : 'NÃO',
+      f.totalBeds ?? '', f.admittedPatients ?? '', f.nursesCount ?? '', f.residentsCount ?? '', occ, ppn,
+      m.totalX, m.usefulY, m.totalZ, m.pctUseful, m.enrichedBeds.length, m.allInts.length,
+      nas.length, nas.length ? Number(nasSum.toFixed(1)) : '', nas.length ? Number((nasSum / nas.length).toFixed(1)) : '']);
+    m.enrichedBeds.forEach((b, j) => L.push([...base, j + 1, b.category, b.tag, nasNum(b.nas), b.startSec, b.endSec, b.grossSec, b.intCount, b.intSec, b.netSec, Number((b.netSec / 60).toFixed(2)), b.note || '']));
+    [...m.allInts].sort((a, b) => a.startSec - b.startSec).forEach((i, j) => { const d = Math.max(0, i.endSec - i.startSec); I.push([...base, j + 1, i.tag, catOf(i.tag), i.startSec, i.endSec, d, contextBed(i, m.allBeds), i.note || '']); });
+  });
+  const B = ['Nº do plantão', 'Plantão', 'Data', 'Turno', 'Enfermeiro observado'];
+  const sheet = (name, headers, data, cols) => wb.sheet(name, [{ ht: 44, cells: headers.map(v => ({ v, s: head })) }, ...data.map(r => ({ cells: r.map(v => ({ v, s: val })) }))], { cols });
+  sheet('Plantoes', [...B, 'Observador', 'Hora de início', 'Hora de término', 'TCLE', 'Caracterização', 'Leitos da unidade', 'Pacientes internados', 'Enfermeiros', 'Residentes', 'Ocupação (%)', 'Pacientes por enfermeiro', 'Tempo total X (s)', 'Tempo útil Y (s)', 'Interrupções Z (s)', '% útil', 'Nº de leitos/admissões', 'Nº de interrupções', 'Leitos com NAS', 'NAS somado', 'NAS médio'], P, [10, 28, 12, 16, 24, 22, 10, 10, 8, 14, 10, 12, 12, 11, 11, 12, 12, 12, 12, 9, 12, 12, 10, 10, 10]);
+  sheet('Leitos', [...B, 'Ordem', 'Tipo', 'Leito / admissão', 'NAS', 'Início (s)', 'Fim (s)', 'Tempo bruto (s)', 'Nº de interrupções', 'Tempo interrompido (s)', 'Tempo útil (s)', 'Tempo útil (min)', 'Observação'], L, [10, 28, 12, 16, 24, 8, 11, 18, 8, 10, 10, 12, 12, 14, 12, 12, 36]);
+  sheet('Interrupcoes', [...B, 'Ordem', 'Motivo', 'Tipo de motivo', 'Início (s)', 'Fim (s)', 'Duração (s)', 'Durante', 'Detalhe'], I, [10, 28, 12, 16, 24, 8, 32, 26, 10, 10, 11, 34, 36]);
+  return { blob: wb.blob(), name: `ChronoUTI_todos_os_plantoes_${todayISO()}.xlsx` };
+}
+// ---------- cópia de segurança ----------
+function backupDownload() {
+  const data = { app: 'ChronoUTI', formato: 1, exportadoEm: new Date().toISOString(), plantoes: saved };
+  saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), `ChronoUTI_copia_${todayISO()}.json`);
+  toast('Cópia salva. Guarde o arquivo fora do celular (e-mail, Drive).');
+}
+function cleanSession(f) {
+  if (!f || typeof f !== 'object' || !Array.isArray(f.beds) || !Array.isArray(f.interruptions)) return null;
+  const num = v => Math.max(0, Math.round(Number(v) || 0)), txt = v => String(v ?? '').slice(0, 300), opt = v => v == null || v === '' || isNaN(Number(v)) ? null : Number(v);
+  const rec = r => r && typeof r === 'object' ? { id: txt(r.id) || uid('imp_'), tag: txt(r.tag) || 'Sem nome', startSec: num(r.startSec), endSec: Math.max(num(r.startSec), num(r.endSec)), nas: txt(r.nas), note: txt(r.note), bedTag: txt(r.bedTag) } : null;
+  return {
+    id: /^[\w-]{1,60}$/.test(f.id) ? f.id : uid('sess_'), name: txt(f.name) || 'Plantão sem código', period: txt(f.period), observedNurse: txt(f.observedNurse),
+    tcleSigned: !!f.tcleSigned, characterizationDone: !!f.characterizationDone, date: /^\d{4}-\d{2}-\d{2}$/.test(f.date) ? f.date : '', observer: txt(f.observer),
+    startHour: txt(f.startHour).slice(0, 5), endHour: txt(f.endHour).slice(0, 5),
+    totalBeds: opt(f.totalBeds), admittedPatients: opt(f.admittedPatients), nursesCount: opt(f.nursesCount), residentsCount: opt(f.residentsCount),
+    totalX: num(f.totalX), usefulY: num(f.usefulY), totalZ: num(f.totalZ),
+    beds: f.beds.map(rec).filter(Boolean), interruptions: f.interruptions.map(rec).filter(Boolean)
+  };
+}
+function backupRestore(text) {
+  let d; try { d = JSON.parse(text); } catch (e) { toast('Este arquivo não é uma cópia do ChronoUTI.'); return; }
+  const list = (Array.isArray(d) ? d : d && d.plantoes) || null;
+  if (!Array.isArray(list)) { toast('Este arquivo não é uma cópia do ChronoUTI.'); return; }
+  const have = new Set(saved.map(x => x.id)); let n = 0;
+  list.map(cleanSession).filter(Boolean).forEach(f => { if (!have.has(f.id)) { have.add(f.id); saved.push(f); n++; } });
+  saved.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+  store(K_SESS, saved); $('saved-count').textContent = saved.length; renderSaved();
+  toast(n ? `${plural(n, 'plantão restaurado', 'plantões restaurados')}.` : 'Nenhum plantão novo: todos já estavam neste aparelho.');
+}
+function downloadXlsx() {
+  const { blob, name } = buildXlsx();
+  saveBlob(blob, name);
   toast('Planilha baixada. No Google Planilhas: Arquivo → Importar.');
 }
 
@@ -1106,17 +1188,29 @@ function delRec(type, id) {
 }
 
 // ---------- histórico ----------
-function saveToHistory() {
+function snapshot(id) {
   const m = metrics(), md = meta();
-  saved.unshift({
-    id: 'sess_' + Date.now(), name: md.shiftName, period: md.shiftPeriod, observedNurse: md.observedNurse,
+  return {
+    id, name: md.shiftName, period: md.shiftPeriod, observedNurse: md.observedNurse,
     tcleSigned: md.tcleSigned, characterizationDone: md.characterizationDone, date: md.dateRaw, observer: md.observer,
     startHour: md.startHour === 'Não informado' ? '' : md.startHour, endHour: md.endHour === 'Não informado' ? '' : md.endHour,
     totalBeds: md.totalBeds, admittedPatients: md.admittedPatients, nursesCount: md.nursesCount, residentsCount: md.residentsCount,
     totalX: m.totalX, usefulY: m.usefulY, totalZ: m.totalZ,
     beds: JSON.parse(JSON.stringify(S.beds)), interruptions: JSON.parse(JSON.stringify(S.ints))
-  });
+  };
+}
+function saveToHistory() {
+  S.sessId = 'sess_' + Date.now();
+  saved.unshift(snapshot(S.sessId));
   store(K_SESS, saved); $('saved-count').textContent = saved.length;
+}
+// Correções feitas depois de encerrar (NAS, nomes, observações) valem também para o plantão salvo.
+function syncSaved() {
+  if (S.status !== 'finished' || !S.sessId) return;
+  const k = saved.findIndex(x => x.id === S.sessId); if (k < 0) return;
+  const n = snapshot(S.sessId);
+  if (JSON.stringify(n) === JSON.stringify(saved[k])) return;
+  saved[k] = n; store(K_SESS, saved);
 }
 function renderSaved() {
   $('saved-list').innerHTML = saved.length ? saved.map(s => `<div class="si">
@@ -1125,7 +1219,7 @@ function renderSaved() {
       <span class="note">Total ${fmt(s.totalX)} · útil ${fmt(s.usefulY)} · interrupções ${fmt(s.totalZ)}</span>
       <button type="button" class="btn sm soft" data-open="${esc(s.id)}">Abrir e exportar</button>
     </div>`).join('') : '<p class="note">Nenhum plantão encerrado ainda. Ao encerrar um plantão, ele fica guardado aqui.</p>';
-  $('btn-clear').disabled = !saved.length;
+  $('btn-clear').disabled = $('btn-all').disabled = $('btn-bkp').disabled = !saved.length;
 }
 function hasWork() { return S.status === 'running' || S.status === 'paused' || (S.status === 'idle' && (S.beds.length || S.ints.length)); }
 async function openSaved(id) {
@@ -1137,7 +1231,7 @@ async function openSaved(id) {
   $('meta-tcle-signed').checked = !!f.tcleSigned; $('meta-characterization-done').checked = !!f.characterizationDone;
   set('meta-date', f.date); set('meta-observer', f.observer); set('meta-start-hour', f.startHour); set('meta-end-hour', f.endHour);
   set('unit-total-beds', f.totalBeds); set('unit-admitted-patients', f.admittedPatients); set('unit-nurses-count', f.nursesCount); set('unit-residents-count', f.residentsCount);
-  S = fresh(); S.status = 'finished'; S.accum = f.totalX; undoSnap = null;
+  S = fresh(); S.status = 'finished'; S.accum = f.totalX; S.sessId = f.id; undoSnap = null;
   S.beds = JSON.parse(JSON.stringify(f.beds || [])); S.ints = JSON.parse(JSON.stringify(f.interruptions || []));
   wake(false); buildChips(); setTab('res', true); refresh();
   toast(`Plantão "${f.name}" aberto.`);
@@ -1184,7 +1278,7 @@ function tickCtl() {
 // ---------- montagem ----------
 function build() {
   buildChips();
-  $('tags').innerHTML = TAGS.map(t => `<button type="button" class="tag" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
+  $('tags').innerHTML = CATS.slice(0, 2).map(c => `<p class="lab tg">${c}</p><div class="tags">` + TAGS.filter(t => catOf(t) === c).map(t => `<button type="button" class="tag" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('') + '</div>').join('');
   $('tags').addEventListener('click', e => { const b = e.target.closest('.tag'); if (b) tagInt(b.dataset.tag); });
 
   const steps = ['prep', 'cron', 'res'];
@@ -1214,9 +1308,13 @@ function build() {
   $('saved-list').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openSaved(b.dataset.open); });
   $('btn-clear').onclick = async () => {
     $('dlg-saved').close();
-    if (!await ask('Limpar histórico?', `Apaga os ${saved.length} plantões salvos neste aparelho. Não dá para desfazer.`, 'Apagar tudo')) return;
-    saved = []; store(K_SESS, saved); $('saved-count').textContent = '0'; toast('Histórico apagado.');
+    if (!await ask('Limpar histórico?', `Apaga os ${saved.length} plantões salvos neste aparelho. Não dá para desfazer. Se ainda não salvou uma cópia, cancele e salve antes.`, 'Apagar tudo')) return;
+    saved = []; S.sessId = null; store(K_SESS, saved); persist(); $('saved-count').textContent = '0'; toast('Histórico apagado.');
   };
+  $('btn-all').onclick = () => { const { blob, name } = buildAllXlsx(); saveBlob(blob, name); toast(`Planilha com ${plural(saved.length, 'plantão', 'plantões')} baixada.`); };
+  $('btn-bkp').onclick = backupDownload;
+  $('btn-rst').onclick = () => $('file-rst').click();
+  $('file-rst').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 20e6) { toast('Arquivo grande demais para ser uma cópia do ChronoUTI.'); return; } f.text().then(backupRestore).catch(() => toast('Não foi possível ler o arquivo.')); };
   $('btn-manual').onclick = () => { $('manual-err').textContent = ''; $('dlg-manual').showModal(); };
   document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
@@ -1252,12 +1350,13 @@ function build() {
     const id = e.target.id;
     if (!FIELDS.includes(id)) return;
     if (id === 'current-bed-note' && S.activeBed) S.activeBed.note = e.target.value;
+    if (id === 'current-bed-nas' && S.activeBed) S.activeBed.nas = e.target.value.trim();
     if (id === 'interruption-custom-desc' && S.activeInt) S.activeInt.note = e.target.value;
     if (id === 'unit-total-beds') buildChips();
     if (id === 'next-bed-input' || id.startsWith('unit-') || id.startsWith('meta-')) { refresh({ keepChrono: true }); return; }
     persist();
   });
-  document.addEventListener('change', e => { if (FIELDS.includes(e.target.id)) { renderReport(metrics()); persist(); } });
+  document.addEventListener('change', e => { if (FIELDS.includes(e.target.id)) { renderReport(metrics()); syncSaved(); persist(); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (S.status === 'running') wake(true); refreshLive(); } });
   window.addEventListener('pagehide', persist);
 }
