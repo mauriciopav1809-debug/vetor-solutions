@@ -1,35 +1,20 @@
 /* Vetor Solutions — estilos globais.
-   Regra da marca: só horizontal, vertical e 45°. Sem curvas, sem degradês. */
+   Regra da marca: só horizontal, vertical e 45°. Sem curvas, sem degradês.
+   Tipografia: títulos e números grandes na fonte Vetor; texto, rótulos e botões na Inter. */
 
-@font-face {
-  font-family: 'Silkscreen';
-  src: url('/fonts/silkscreen-latin-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Silkscreen';
-  src: url('/fonts/silkscreen-latin-700-normal.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
 @font-face {
   font-family: 'Inter';
   src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
-/* Números: os algarismos da Silkscreen são difíceis de ler, então todo número
-   nos textos em pixel sai na fonte própria da Vetor, desenhada a partir da
-   logo (mesmo traço, só horizontal, vertical e 45°). Só os dígitos mudam; as
-   letras continuam em Silkscreen. O arquivo já vem na altura das maiúsculas da
-   Silkscreen e serve para todos os pesos, sem negrito falso. */
+/* Fonte da Vetor: só maiúsculas, números e sinais; um peso só, então o mesmo
+   arquivo atende todos os pesos e o navegador não inventa negrito. */
 @font-face {
-  font-family: 'Vetor Numeros';
-  src: url('/fonts/vetor-numeros.woff2') format('woff2');
+  font-family: 'Vetor';
+  src: url('/fonts/vetor.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
-  unicode-range: U+0030-0039;
 }
 
 :root {
@@ -38,7 +23,9 @@
   --paper: #ffffff;
   --pixel: #ededed;
   --graphite: #5c5c5c;
-  --px: 'Vetor Numeros', 'Silkscreen', ui-monospace, 'Courier New', monospace;
+  /* Títulos e números grandes na fonte da Vetor (desenhada a partir da logo);
+     todo o resto na Inter, fina. Pixel só na logo, nas figuras da marca e no gato. */
+  --display: 'Vetor', 'Inter', system-ui, sans-serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --gutter: 20px;
   --max: 1200px;
@@ -62,6 +49,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
+  font-weight: 350;
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -115,7 +103,9 @@ button {
   background: var(--ink);
   color: var(--paper);
   padding: 12px 16px;
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }
 .skip:focus {
   top: 8px;
@@ -147,15 +137,16 @@ button {
 
 /* ---------- tipografia ---------- */
 .px {
-  font-family: var(--px);
+  font-family: var(--sans);
+  letter-spacing: 0.08em;
 }
 .h1,
 .h2,
 .h3 {
-  font-family: var(--px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 .h1 {
@@ -165,14 +156,15 @@ button {
   font-size: clamp(30px, 7.4vw, 60px);
 }
 .h3 {
-  font-size: clamp(22px, 5vw, 28px);
+  font-size: clamp(24px, 5vw, 28px);
 }
 .eyebrow {
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 13px;
   line-height: 1;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -211,8 +203,9 @@ button {
   background: var(--ink);
   color: var(--paper);
   border: 2px solid var(--ink);
-  font-family: var(--px);
-  font-weight: 700;
+  font-family: var(--sans);
+  letter-spacing: 0.08em;
+  font-weight: 600;
   font-size: 14px;
   line-height: 1.1;
   text-transform: uppercase;
@@ -264,8 +257,9 @@ button {
 }
 
 .link {
-  font-family: var(--px);
-  font-weight: 700;
+  font-family: var(--sans);
+  letter-spacing: 0.08em;
+  font-weight: 600;
   font-size: 14px;
   text-transform: uppercase;
   text-decoration: none;
@@ -319,7 +313,9 @@ button {
   display: none;
 }
 .nav a {
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 13px;
   text-transform: uppercase;
   text-decoration: none;
@@ -351,8 +347,9 @@ button {
   padding: 10px 12px;
   background: var(--paper);
   border: 2px solid var(--ink);
-  font-family: var(--px);
-  font-weight: 700;
+  font-family: var(--sans);
+  letter-spacing: 0.08em;
+  font-weight: 600;
   font-size: 12px;
   text-transform: uppercase;
 }
@@ -545,8 +542,8 @@ html.intro .logo--intro .lg-sol {
   gap: 16px;
 }
 .service__n {
-  font-family: var(--px);
-  font-weight: 700;
+  font-family: var(--display);
+  font-weight: 400;
   font-size: clamp(56px, 12vw, 88px);
   line-height: 0.9;
   color: var(--red);
@@ -610,7 +607,9 @@ html.intro .logo--intro .lg-sol {
   padding: 10px 14px;
   background: var(--paper);
   border: 2px solid var(--ink);
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 12px;
   text-transform: uppercase;
 }
@@ -671,21 +670,22 @@ html.intro .logo--intro .lg-sol {
   line-height: 1.35;
 }
 .work__cap b {
-  font-family: var(--px);
-  font-size: 13px;
-  line-height: 1.2;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  display: block;
 }
 .work__cap b svg {
+  display: inline-block;
   width: 9px;
   height: 9px;
+  margin-left: 6px;
+  vertical-align: 0.1em;
   fill: var(--red);
-  flex: none;
 }
 .work__cap > span {
+  font-weight: 400;
   color: var(--graphite);
 }
 @media (min-width: 720px) {
@@ -737,15 +737,17 @@ html.intro .logo--intro .lg-sol {
   align-items: baseline;
 }
 .fig__n {
-  font-family: var(--px);
-  font-weight: 700;
-  font-size: 24px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1;
   color: var(--red);
   grid-row: span 2;
 }
 .fig__t {
-  font-family: var(--px);
-  font-weight: 700;
+  font-family: var(--sans);
+  letter-spacing: 0.08em;
+  font-weight: 600;
   text-transform: uppercase;
   font-size: 16px;
 }
@@ -763,7 +765,9 @@ html.intro .logo--intro .lg-sol {
   fill: none;
 }
 .fig text {
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 2.4px;
   fill: var(--graphite);
 }
@@ -786,6 +790,7 @@ html.intro .logo--intro .lg-sol {
   display: grid;
 }
 .star__a {
+  container-type: inline-size;
   background: var(--red);
   color: var(--paper);
   padding: clamp(28px, 6vw, 56px);
@@ -803,10 +808,11 @@ html.intro .logo--intro .lg-sol {
   max-width: 18em;
 }
 .star__price {
-  font-family: var(--px);
-  font-weight: 700;
-  font-size: clamp(64px, 17vw, 128px);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(50px, 21cqi, 104px);
   line-height: 0.9;
+  white-space: nowrap;
   margin-top: auto;
   padding-top: 24px;
   display: flex;
@@ -815,7 +821,9 @@ html.intro .logo--intro .lg-sol {
   gap: 4px 12px;
 }
 .star__price small {
-  font-size: clamp(24px, 5vw, 36px);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(22px, 4vw, 30px);
 }
 .star__b {
   border: 4px solid var(--ink);
@@ -829,7 +837,9 @@ html.intro .logo--intro .lg-sol {
   gap: 12px;
 }
 .calc__label {
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 13px;
   text-transform: uppercase;
 }
@@ -844,9 +854,9 @@ html.intro .logo--intro .lg-sol {
   background: var(--ink);
   color: var(--paper);
   border: 0;
-  font-family: var(--px);
-  font-weight: 700;
-  font-size: 22px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
 }
 .calc__btn:disabled {
   background: var(--pixel);
@@ -859,9 +869,9 @@ html.intro .logo--intro .lg-sol {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--px);
-  font-weight: 700;
-  font-size: 22px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
   min-width: 0;
 }
 .calc__total {
@@ -873,7 +883,7 @@ html.intro .logo--intro .lg-sol {
   padding-bottom: 12px;
 }
 .calc__total b {
-  font-family: var(--px);
+  font-family: var(--display);
   font-size: clamp(30px, 7vw, 44px);
   line-height: 1;
 }
@@ -884,6 +894,7 @@ html.intro .logo--intro .lg-sol {
 }
 .calc__buy {
   font-size: 15px;
+  font-weight: 400;
   color: var(--graphite);
 }
 .calc__desc {
@@ -925,7 +936,9 @@ html.intro .logo--intro .lg-sol {
   font-size: 14px;
 }
 .plan__box b {
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 13px;
   text-transform: uppercase;
 }
@@ -939,7 +952,9 @@ html.intro .logo--intro .lg-sol {
 }
 .star__price small:first-child {
   flex-basis: 100%;
-  font-size: clamp(16px, 3vw, 20px);
+  font-size: clamp(15px, 2.4vw, 18px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .ptable {
   overflow-x: auto;
@@ -958,7 +973,9 @@ html.intro .logo--intro .lg-sol {
   vertical-align: top;
 }
 .ptable thead th {
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 13px;
   text-transform: uppercase;
   background: var(--ink);
@@ -970,12 +987,16 @@ html.intro .logo--intro .lg-sol {
 }
 .ptable tbody b {
   display: block;
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 600;
   font-size: 18px;
   line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .ptable tbody th b {
   font-size: 14px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .ptable tbody span {
@@ -998,8 +1019,8 @@ html.intro .logo--intro .lg-sol {
   border-color: var(--ink);
 }
 .versus__n {
-  font-family: var(--px);
-  font-weight: 700;
+  font-family: var(--display);
+  font-weight: 400;
   font-size: clamp(40px, 9vw, 64px);
   line-height: 1;
 }
@@ -1050,9 +1071,13 @@ html.intro .logo--intro .lg-sol {
   gap: 10px;
   align-content: start;
 }
+.step .h3 {
+  /* nas colunas de passos, palavras como ARQUIVOS cabem a partir de 768 px */
+  font-size: clamp(24px, 2.6vw, 28px);
+}
 .step__n {
-  font-family: var(--px);
-  font-weight: 700;
+  font-family: var(--display);
+  font-weight: 400;
   font-size: 40px;
   line-height: 1;
   color: var(--red);
@@ -1082,9 +1107,9 @@ html.intro .logo--intro .lg-sol {
 .tag {
   background: var(--pixel);
   padding: 20px 16px;
-  font-family: var(--px);
-  font-weight: 700;
-  font-size: clamp(18px, 4vw, 24px);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(20px, 4vw, 26px);
   text-transform: uppercase;
   display: flex;
   align-items: center;
@@ -1115,7 +1140,9 @@ html.intro .logo--intro .lg-sol {
   gap: 16px;
 }
 .quote footer {
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 13px;
   text-transform: uppercase;
 }
@@ -1206,7 +1233,9 @@ html.intro .logo--intro .lg-sol {
   border-bottom-color: var(--red);
 }
 .footer__label {
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 12px;
   text-transform: uppercase;
   color: #b8b8b8;
@@ -1216,7 +1245,9 @@ html.intro .logo--intro .lg-sol {
   margin-top: 48px;
   padding-top: 20px;
   border-top: 2px solid #3a3a3a;
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 12px;
   text-transform: uppercase;
   color: #b8b8b8;
@@ -1245,8 +1276,9 @@ html.intro .logo--intro .lg-sol {
   background: var(--ink);
   color: var(--paper);
   border: 2px solid var(--paper);
-  font-family: var(--px);
-  font-weight: 700;
+  font-family: var(--sans);
+  letter-spacing: 0.08em;
+  font-weight: 600;
   font-size: 13px;
   text-transform: uppercase;
   text-decoration: none;
@@ -1280,10 +1312,13 @@ html.intro .logo--intro .lg-sol {
   width: clamp(200px, 40vw, 460px);
 }
 .crumbs {
-  font-family: var(--px);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-size: 12px;
   text-transform: uppercase;
   display: flex;
+  align-items: baseline;
   gap: 10px;
   margin-bottom: 28px;
 }
@@ -1298,6 +1333,20 @@ html.intro .logo--intro .lg-sol {
 .page-head .h1--long {
   font-size: clamp(24px, 7.2vw, 80px);
   overflow-wrap: break-word;
+}
+/* telas muito estreitas (320 px): palavras de 11 letras na fonte Vetor e as etiquetas cabem */
+@media (max-width: 359px) {
+  .h1,
+  .page-head .h1 {
+    font-size: 30px;
+  }
+  .tags {
+    grid-template-columns: 1fr;
+  }
+  .crumbs {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
 }
 .page-head .lead {
   margin-top: 24px;
@@ -1518,6 +1567,7 @@ html.intro .logo--intro .lg-sol {
 .pedido__note {
   grid-column: 1 / -1;
   font-size: 14px;
+  font-weight: 400;
   color: var(--graphite);
 }
 @media (max-width: 479px) {
