@@ -20,15 +20,16 @@
   font-display: swap;
 }
 /* Números: os algarismos da Silkscreen são difíceis de ler, então todo número
-   nos textos em pixel sai na Inter, bem pesada. Só os dígitos mudam; as letras
-   continuam em Silkscreen. */
+   nos textos em pixel sai na fonte própria da Vetor, desenhada a partir da
+   logo (mesmo traço, só horizontal, vertical e 45°). Só os dígitos mudam; as
+   letras continuam em Silkscreen. O arquivo já vem na altura das maiúsculas da
+   Silkscreen e serve para todos os pesos, sem negrito falso. */
 @font-face {
   font-family: 'Vetor Numeros';
-  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
-  font-weight: 800;
+  src: url('/fonts/vetor-numeros.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
   unicode-range: U+0030-0039;
-  size-adjust: 88%; /* mesma altura das maiúsculas da Silkscreen */
 }
 
 :root {
