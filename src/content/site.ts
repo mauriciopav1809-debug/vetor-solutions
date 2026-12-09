@@ -270,6 +270,22 @@ export const portfolio: {
     rotuloLink: 'Jogar agora',
   },
   {
+    slug: 'insonia',
+    titulo: 'Insônia',
+    descricao: 'Jogo calmo para a hora de dormir, feito sobre a ciência do sono',
+    categoria: 'jogos',
+    imagem: '/portfolio/insonia.jpg',
+    alt: 'Tela inicial do jogo Insônia no celular: uma cidade à noite à beira-mar, com a lua, as janelas acesas e o botão Começar',
+    arte: 'noite',
+    sobre: [
+      'Um jogo ao contrário: não tem pontos, não tem erro e não tem pressa, e você ganha quando para de jogar. Deitado, você respira junto com a maré enquanto as luzes de uma cidade se apagam, solta o corpo parte por parte e, de olhos fechados, ouve coisas soltas para imaginar.',
+      'Cada parte vem de uma técnica estudada pela ciência do sono: respiração lenta, relaxamento do corpo e distração por imagens. Quando os toques param, a voz e o som do mar vão sumindo sozinhos e a tela apaga. O jogo explica, com as fontes, o que cada estudo mostrou e o que ainda não se sabe.',
+    ],
+    entregas: ['Jogo completo para celular, com som e voz gerados no próprio aparelho', 'Tela preta, sem azul, pensada para o escuro', 'Explicação das técnicas com as fontes científicas'],
+    link: '/jogos/insonia/',
+    rotuloLink: 'Jogar agora',
+  },
+  {
     slug: 'sites-para-negocios',
     titulo: 'Sites para negócios',
     descricao: 'Páginas para o comércio local',
@@ -307,6 +323,20 @@ export const portfolio: {
     arte: 'cronometro',
     sobre: ['App de cronometragem para provas de cross country do hipismo. Controla vários competidores em pista ao mesmo tempo, com paradas, tempo concedido, tempo limite e penalidades.', 'Funciona sem internet e pode ser instalado na tela inicial do celular.'],
     entregas: ['App que funciona sem internet', 'Vários competidores ao mesmo tempo', 'Regras da prova já calculadas'],
+  },
+  {
+    slug: 'chronouti',
+    titulo: 'ChronoUTI',
+    descricao: 'Cronômetro para pesquisa de enfermagem na passagem de plantão',
+    categoria: 'solucoes',
+    arte: 'prancheta',
+    sobre: [
+      'App para uma pesquisa de enfermagem em UTI: cronometra a passagem de plantão leito por leito, registra as admissões e cada interrupção, e guarda todos os plantões no próprio celular.',
+      'No fim, a planilha sai pronta para a análise, e uma tela de estatísticas junta todos os plantões salvos em gráficos. Funciona sem internet e pode ser fixado na tela de início.',
+    ],
+    entregas: ['App que funciona sem internet', 'Planilha pronta para a análise', 'Estatísticas e gráficos de todos os plantões'],
+    link: '/chronouti-v2/',
+    rotuloLink: 'Abrir o app',
   },
   {
     slug: 'resultados-ao-vivo',

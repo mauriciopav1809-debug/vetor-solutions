@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Insônia · o jogo que você ganha quando para de jogar | Vetor Solutions</title>
+<meta name="description" content="Um jogo calmo para desacelerar na hora de dormir: respire com o mar, solte o corpo e embaralhe os pensamentos com imagens soltas. Montado sobre técnicas estudadas pela ciência do sono. Abre no navegador, sem instalar.">
+<link rel="canonical" href="https://vetorsolutions.dev.br/jogos/insonia/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vetor Solutions">
+<meta property="og:title" content="Insônia: o jogo que você ganha quando para de jogar">
+<meta property="og:description" content="Respire com o mar, apague as luzes da cidade e deixe os pensamentos se embaralharem. Para jogar deitado.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/jogos/insonia/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/jogos/insonia/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Insônia: o jogo que você ganha quando para de jogar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vetorsolutions.dev.br/jogos/insonia/og.png">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Insônia">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="preload" href="/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<noscript>Este jogo precisa de JavaScript para funcionar.</noscript>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<main id="inicio" class="tela">
+  <h1>Insônia</h1>
+  <p class="lema">O jogo que você ganha quando para de jogar.</p>
+  <button id="comecar" class="botao" type="button">Começar</button>
+  <div class="rodape">
+  <div class="opcoes">
+    <button id="op-som" class="chave" type="button" aria-pressed="true">Som do mar</button>
+    <button id="op-voz" class="chave" type="button" aria-pressed="true">Voz</button>
+  </div>
+  <button id="abre-ciencia" class="elo" type="button">Como funciona</button>
+  </div>
+  <a class="assina" href="/" rel="noopener">Feito pela Vetor Solutions</a>
+</main>
+
+<section id="preparo" class="tela" hidden>
+  <h2>Antes de começar</h2>
+  <ol class="passos">
+    <li>Brilho da tela no mínimo.</li>
+    <li>Volume baixo, fora do modo silencioso.</li>
+    <li>Não perturbe ligado.</li>
+    <li>Deite. Celular na mão ou ao lado do travesseiro.</li>
+  </ol>
+  <p class="aviso">Não tente dormir. Só jogue, devagar.</p>
+  <button id="deitei" class="botao" type="button">Deitei</button>
+  <button id="volta-preparo" class="elo" type="button">Voltar</button>
+</section>
+
+<section id="ciencia" class="tela rolavel" hidden>
+  <h2>Como funciona</h2>
+  <p>Insônia é um jogo ao contrário: não tem pontos, não tem erro e não tem pressa. Você ganha quando para de jogar. Ele junta três técnicas que a ciência do sono já estudou, uma em cada parte.</p>
+
+  <h3>A regra principal: não tente dormir</h3>
+  <p>O sono é automático. Prestar atenção nele, querer dormir e fazer força para dormir são justamente o que atrapalha. Por isso o jogo não cobra nada, não mostra relógio e não diz quanto tempo você levou. Pedir à pessoa que só fique deitada, sem obrigação de dormir, é uma técnica antiga chamada intenção paradoxal: numa revisão de dez estudos, ela reduziu a ansiedade de "ter que dormir".</p>
+  <p class="fonte">Espie e colegas, Sleep Medicine Reviews, 2006. Jansson-Fröjmark e colegas, Journal of Sleep Research, 2022.</p>
+
+  <h3>1. Respirar com o mar</h3>
+  <p>A maré começa em 11 respirações por minuto e desce até 6, soltando o ar por mais tempo do que puxando. Respirar nesse ritmo acalma o coração, o que está bem demonstrado. Para adormecer mais rápido os estudos ainda são pequenos: um deles viu melhora em pessoas com insônia, outro não viu diferença. Respire leve, sem encher o peito; se incomodar, respire no seu ritmo.</p>
+  <p class="fonte">Laborde e colegas, Neuroscience &amp; Biobehavioral Reviews, 2022 (223 estudos). Tsai e colegas, Psychophysiology, 2015. Kuula e colegas, Scientific Reports, 2020.</p>
+
+  <h3>2. Soltar o corpo</h3>
+  <p>A cada vez que solta o ar, você deixa uma parte do corpo pesar, dos pés à testa. O relaxamento é um dos tratamentos que a Academia Americana de Medicina do Sono recomenda para a insônia.</p>
+  <p class="fonte">Edinger e colegas, Journal of Clinical Sleep Medicine, 2021.</p>
+
+  <h3>3. Embaralhar os pensamentos</h3>
+  <p>De olhos fechados, você ouve coisas soltas e sem ligação entre si, uma a cada 8 segundos, e imagina cada uma por um instante. A ideia é ocupar a cabeça com imagens neutras, parecidas com as que surgem sozinhas quando a gente pega no sono, e não deixar espaço para a preocupação. Num estudo com pessoas com insônia, quem se distraiu com imagens disse ter dormido mais rápido. Para a versão com palavras soltas a evidência ainda é fraca: são estudos pequenos, com o relato das próprias pessoas.</p>
+  <p class="fonte">Harvey e Payne, Behaviour Research and Therapy, 2002. Beaudoin e colegas, congresso SLEEP, 2016.</p>
+
+  <h3>A tela e o som</h3>
+  <p>A tela é preta, com pouca luz e sem azul, porque o que mais atrasa o sono é o brilho e a agitação. O jogo não consegue baixar o brilho do aparelho, então baixe você. O som do mar marca a respiração para você poder fechar os olhos. Quando você para de tocar, a voz e o mar vão sumindo em alguns minutos, sem corte seco, e a tela é liberada para apagar.</p>
+  <p class="fonte">Schöllhorn e colegas, Communications Biology, 2023. Brown e colegas, PLoS Biology, 2022.</p>
+
+  <h3>O que este jogo não é</h3>
+  <p>Não é tratamento nem aparelho médico, e não promete sono em tantos minutos. Se você continuar bem acordado depois de uns 20 minutos, levante, faça algo calmo com pouca luz e volte quando o sono vier.</p>
+  <p>Se dormir mal três noites ou mais por semana há mais de três meses, procure um médico: o tratamento mais indicado é a terapia cognitivo-comportamental para insônia. Ronco alto, pausas na respiração ou muito sono durante o dia também pedem avaliação médica.</p>
+  <button id="fecha-ciencia" class="botao" type="button">Voltar</button>
+</section>
+
+<div id="sessao" hidden>
+  <button id="sair" class="canto canto--esq" type="button" aria-label="Sair">sair</button>
+  <button id="pular" class="canto canto--dir" type="button" aria-label="Pular para a próxima parte">pular</button>
+  <p id="rotulo" class="rotulo" aria-live="off"></p>
+  <p id="fala" class="fala" aria-live="polite"></p>
+  <p id="palavra" class="palavra" aria-hidden="true"></p>
+  <div id="acordou" class="acordou" hidden>
+    <button id="mais-imagens" class="botao botao--fraco" type="button">Voltar às imagens</button>
+    <button id="encerrar" class="elo" type="button">Encerrar</button>
+  </div>
+</div>
+
+<script src="./game.js"></script>
+</body>
+</html>
