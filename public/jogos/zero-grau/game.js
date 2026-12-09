@@ -26,23 +26,23 @@ const UPS = {
 /* Itens especiais: valem para sempre e têm níveis. O preço não muda de cidade para cidade: quem vai mais longe na linha ganha mais e compra níveis mais altos.
    [id, nome, preço do 1º nível, multiplicador do preço por nível, nível máximo, efeito por nível] */
 const DECOR = [
-  ['plantas', 'Vasos de planta', 2000, 3, 5, 'Os clientes esperam 10% a mais.'],
-  ['tapete', 'Tapete', 3000, 3, 5, 'Você anda 6% mais rápido.'],
+  ['plantas', 'Vasos de planta', 2000, 5, 5, 'Os clientes esperam 10% a mais.'],
+  ['tapete', 'Tapete', 3000, 5, 5, 'Você anda 6% mais rápido.'],
   ['toalhas', 'Toalhas xadrez', 4000, 4, Infinity, 'Os clientes pagam 20% a mais.'],
   ['quadros', 'Quadros na parede', 5000, 6, 3, 'Atendimento nota máxima rende 1 estrela a mais.'],
-  ['flores', 'Flores nas mesas', 6000, 5, Infinity, 'Gorjetas 40% maiores.'],
-  ['luzes', 'Varal de luzes', 8000, 3, 5, 'Atrai 12% mais clientes.'],
-  ['relogio', 'Relógio da estação', 12000, 3, 5, 'O dia dura 8 segundos a mais.'],
-  ['vitrola', 'Vitrola', 15000, 3, 4, 'Os clientes comem 15% mais rápido e a mesa gira.'],
-  ['cortinas', 'Cortinas', 20000, 3, 5, 'A equipe do salão trabalha 15% mais rápido.'],
-  ['piso', 'Piso de ladrilho', 25000, 3, 4, 'Suas tarefas ficam 15% mais rápidas.'],
-  ['aquario', 'Aquário', 30000, 3, Infinity, 'Bônus do dia sem perdas: mais 20% do faturamento.'],
-  ['lustres', 'Lustres', 60000, 16, Infinity, 'Os clientes pagam o dobro.'],
+  ['flores', 'Flores nas mesas', 6000, 3, Infinity, 'Mais 40% de gorjeta.'],
+  ['luzes', 'Varal de luzes', 8000, 5, 5, 'Atrai 12% mais clientes.'],
+  ['relogio', 'Relógio da estação', 12000, 5, 5, 'O dia dura 8 segundos a mais.'],
+  ['vitrola', 'Vitrola', 15000, 5, 4, 'Os clientes comem 15% mais rápido e a mesa gira.'],
+  ['cortinas', 'Cortinas', 20000, 5, 5, 'A equipe do salão trabalha 15% mais rápido.'],
+  ['piso', 'Piso de ladrilho', 25000, 5, 4, 'Suas tarefas ficam 15% mais rápidas.'],
+  ['aquario', 'Aquário', 30000, 3, Infinity, 'Bônus do dia sem perdas: mais 10% do faturamento.'],
+  ['lustres', 'Lustres', 60000, 40, Infinity, 'Os clientes pagam o dobro.'],
 ];
 /* títulos conforme o tamanho da equipe (salão + filiais) */
 const TITULOS = [[0, 'Dono de lanchonete'], [1, 'Gerente de salão'], [15, 'Gerente regional'], [150, 'Diretor da linha'], [1500, 'Magnata dos trilhos'], [15000, 'Barão do gelo'], [150000, 'Imperador polar'], [500000, 'Super ultra max gerente galáctico']];
 const PERKS = {
-  fama:    { nome: 'Fama da casa', desc: () => 'Clientes pagam e filiais rendem 20% a mais, para sempre.', max: Infinity, cost: l => 1 + l },
+  fama:    { nome: 'Fama da casa', desc: () => 'Os clientes pagam 20% a mais, para sempre.', max: Infinity, cost: l => 1 + l },
   bagagem: { nome: 'Caixa de viagem', desc: () => 'Você chega a cada estação com um dinheiro extra.', max: Infinity, cost: l => 1 + Math.floor(l / 2) },
   equipe:  { nome: 'Equipe fiel', desc: l => ['O cozinheiro viaja com você.', 'O ajudante de salão também viaja.', 'A recepcionista também viaja.', 'Cozinheiro, ajudante e recepcionista viajam com você.'][l], max: 3, cost: l => [3, 5, 8][l] },
   pe:      { nome: 'Pé ligeiro', desc: () => 'Você anda 4% mais rápido, para sempre.', max: 10, cost: l => 1 + l },
@@ -70,7 +70,7 @@ function station(n) {
 /* ===================== Estado gravado ===================== */
 function fresh() {
   return {
-    v: 1, n: 0, day: 1, money: 0, stars: 0, served: 0, combo: 0,
+    v: 2, n: 0, day: 1, money: 0, stars: 0, served: 0, combo: 0, cm: 1, base: 0, baseS: 0, best: 0, bestS: 0, radio: 0, dc: {}, metas: [0, 0, 0], seen: 0,
     up: { cook: 0, busser: 0, host: 0, waiter: 0, dish: 0, tables: 0, menu: 0, shoes: 0, tray: 0, sign: 0, lounge: 0 },
     decor: {}, rede: 0, selos: 0, perks: { fama: 0, bagagem: 0, equipe: 0, pe: 0, calma: 0 },
     total: { served: 0, lost: 0, stars: 0 }, mute: false, started: false, hard: false,
@@ -82,42 +82,59 @@ function load() {
     const j = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (!j || typeof j !== 'object') return;
     const d = fresh();
-    const num = (v, f) => (typeof v === 'number' && isFinite(v) && v >= 0) ? v : f;
+    const num = (v, f) => (typeof v === 'number' && isFinite(v) && v >= 0) ? Math.min(v, 1e300) : f;
     d.n = Math.floor(num(j.n, 0)); d.money = num(j.money, 0); d.stars = Math.floor(num(j.stars, 0)); d.served = Math.floor(num(j.served, 0));
     d.selos = Math.floor(num(j.selos, 0)); d.day = Math.max(1, Math.floor(num(j.day, 1))); d.mute = !!j.mute; d.started = !!j.started; d.hard = !!j.hard; d.rede = Math.min(Math.floor(num(j.rede, 0)), 9e15);
     for (const k in d.up) d.up[k] = clamp(Math.floor(num(j.up && j.up[k], 0)), 0, UPS[k].base.length);
     for (const k in d.perks) d.perks[k] = Math.min(Math.floor(num(j.perks && j.perks[k], 0)), PERKS[k].max);
-    for (const [id, , , , max] of DECOR) { const l = j.decor && j.decor[id]; if (l) d.decor[id] = clamp(Math.floor(num(+l, 1)), 1, Math.min(max, 400)); }
+    for (const [id, , , , max] of DECOR) { const l = Math.floor(num(+(j.decor && j.decor[id]), 0)); if (l >= 1) d.decor[id] = Math.min(l, max, 400); }
+    /* gravação antiga: as flores multiplicavam a gorjeta a cada nível; agora somam. O nível é convertido pelo dinheiro já gasto nelas. */
+    if (!(j.v >= 2) && d.decor.flores) d.decor.flores = clamp(Math.floor(Math.log(2 * (Math.pow(5, d.decor.flores) - 1) / 4 + 1) / Math.log(3) + 1e-9), 1, 400);
+    d.radio = Math.min(Math.floor(num(j.radio, 0)), RADIO_MAX); d.best = num(j.best, 0); d.bestS = num(j.bestS, 0); d.base = num(j.base, 0); d.baseS = num(j.baseS, 0); d.seen = num(j.seen, 0);
+    if (j.dc && typeof j.dc === 'object') for (const id in CAP) { const c = Math.floor(num(j.dc[id], 0)); if (c > 0) d.dc[id] = Math.min(c, 60); }
+    if (Array.isArray(j.metas)) d.metas = [0, 1, 2].map(i => j.metas[i] ? 1 : 0);
     if (j.total) { d.total.served = Math.floor(num(j.total.served, 0)); d.total.lost = Math.floor(num(j.total.lost, 0)); }
     /* renome total (pontuação do ranking): gravações antigas não tinham, então é reconstruído das metas já batidas */
     let antes = d.stars; for (let i = 0; i < Math.min(d.n, 100000); i++) antes += 150 + 50 * i;
     d.total.stars = Math.max(Math.floor(num(j.total && j.total.stars, 0)), antes);
     S = d;
+    S.cm = j.v >= 2 && num(j.cm, 0) >= 1 ? Math.min(j.cm, 1e280) : S.n ? cmNow() : 1;
   } catch (e) {}
 }
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { try { S.seen = Date.now(); localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
 
 /* ===================== Economia ===================== */
 const SUF = ['', ' mil', ' mi', ' bi', ' tri', ' qua', ' qui', ' sex', ' sep', ' oct', ' non', ' dec'];
+const fin = v => v < 1e300 ? v : v > 0 ? 1e300 : 0;
 function fmt(v) {
-  v = Math.floor(v);
+  v = Math.floor(fin(v)); if (!(v > 0)) return '0';
   if (v < 1000) return '' + v;
-  const i = Math.floor(Math.log10(v) / 3);
+  let i = Math.floor(Math.log10(v) / 3), m = v / Math.pow(1000, i);
+  if (m >= 999.5) { i++; m /= 1000; } else if (m < 1) { i--; m *= 1000; }
   if (i >= SUF.length) return v.toExponential(2).replace('.', ',').replace('e+', 'e');
-  const m = v / Math.pow(1000, i);
   return (m >= 100 ? m.toFixed(0) : m >= 10 ? m.toFixed(1) : m.toFixed(2)).replace('.', ',') + SUF[i];
 }
 const money$ = v => 'R$ ' + fmt(v);
-function nice(v) { if (v < 100) return Math.round(v); const e = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / e) * e; }
+function nice(v) { v = fin(v); if (v < 100) return Math.round(v); const e = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / e) * e; }
 const scale = () => Math.pow(2, Math.min(S.n, 900));
-const upCost = id => nice(UPS[id].base[S.up[id]] * scale());
+/* o custo do salão é travado na chegada à cidade (S.cm): acompanha a cidade e parte do que a casa já cobra */
+const upCost = id => nice(UPS[id].base[S.up[id]] * S.cm);
 const lv = id => S.decor[id] || 0;
-const decorCost = id => { const d = DECOR.find(x => x[0] === id); return nice(d[2] * Math.pow(d[3], lv(id))); };
-const goal = () => 150 + 50 * S.n + 4 * S.n * S.n;
+/* os itens sem teto têm um limite de níveis por cidade: cada estação nova libera mais */
+const CAP = { toalhas: n => 1 + Math.floor(n / 2), lustres: n => Math.floor((n + 1) / 4), flores: n => 1 + n, aquario: n => 1 + n };
+/* e o preço deles acompanha o melhor dia da cidade anterior (em dias de faturamento), com o preço de tabela como piso;
+   cada nível comprado na mesma cidade dobra o seguinte (S.dc conta as compras da cidade) */
+const CAP_K = { toalhas: 3, lustres: 12, flores: 2, aquario: 2 };
+const decorCap = id => Math.min(DECOR.find(x => x[0] === id)[4], CAP[id] ? CAP[id](S.n) : Infinity);
+const decorCost = id => { const d = DECOR.find(x => x[0] === id); return nice(Math.min(1e290, Math.max(d[2] * Math.pow(d[3], lv(id)), (CAP_K[id] || 0) * refB() * Math.pow(2, Math.min(S.dc[id] || 0, 60))))); };
+const goal = () => S.n <= 10 ? 150 + 60 * S.n + 22 * S.n * S.n : 2950 + 420 * (S.n - 10);
 const selosGain = () => 3 + Math.floor(S.n / 2) + clamp(Math.floor((S.stars - goal()) / (goal() * .5)), 0, 6);
 let ST = station(0);
 const mod = k => ST.mod[k] || 1;
-const price = () => 17 * scale() * Math.pow(1.5, S.up.menu) * (1 + .2 * S.perks.fama) * Math.min(1e200, Math.pow(1.2, lv('toalhas')) * Math.pow(2, lv('lustres'))) * mod('pay');
+const payM = () => (1 + .2 * S.perks.fama) * Math.min(1e200, Math.pow(1.2, lv('toalhas')) * Math.pow(2, lv('lustres')));
+const cmNow = () => Math.min(1e280, scale() * Math.pow(payM(), CM_E));
+const price = () => Math.min(1e290, 17 * scale() * Math.pow(1.5, S.up.menu) * payM() * mod('pay'));
+const tipM = () => 1 + .4 * lv('flores');
 const patMul = () => (1 + .2 * S.up.lounge) * (1 + .06 * S.perks.calma) * (1 + .1 * lv('plantas')) * mod('pat');
 const nTables = () => 2 + S.up.tables;
 const roomH = () => nTables() > 4 ? 12.4 : 9.8;
@@ -127,10 +144,27 @@ const crewMul = () => 1 + .15 * lv('cortinas');
 const handMul = () => Math.pow(.85, lv('piso'));
 const dayLen = () => 55 + 8 * lv('relogio');
 const plateTotal = () => nTables() + 1;
-const ticket = () => nice(500 * Math.pow(2, Math.min(S.n + 1, 900)));
+/* passagem, anúncio e meta de faturamento acompanham o melhor dia da cidade anterior (S.base, S.baseS), travados na chegada */
+const CM_E = .6, TK_K = 4, RADIO_MAX = 6;
+const ticket = () => nice(Math.min(1e290, Math.max(500 * Math.pow(2, Math.min(S.n + 1, 900)), TK_K * refB())));
+const radioCost = () => nice(Math.min(1e290, Math.max(300 * scale(), refB()) * Math.pow(2, S.radio)));
+const radioStars = () => Math.ceil(goal() * .1);
+const META_N = [14, 20, 26, 32, 38, 44, 50, 56, 62];
+function metaDefs() {
+  const a = META_N[Math.min(S.n, META_N.length - 1)], c = Math.min(40, 10 + 5 * S.n), f = nice(Math.min(1e290, Math.max(600 * scale(), 2 * refS())));
+  return [{ txt: 'Atenda ' + a + ' clientes em um dia', ok: () => D.served >= a }, { txt: 'Chegue a ×' + c + ' atendimentos bons seguidos', ok: () => S.combo >= c }, { txt: 'Fature ' + money$(f) + ' em um dia', ok: () => D.money >= f }];
+}
+function checkMetas() {
+  const m = metaDefs();
+  for (let i = 0; i < 3; i++) if (!S.metas[i] && m[i].ok()) { S.metas[i] = 1; S.selos++; hudDirty = true; if (!silent) { toast('Meta da estação cumprida: +1 selo'); sfx.buy(); } }
+}
 /* rede de filiais: funcionários sem limite, que rendem no fim de cada dia */
 const REDE_C0 = 30, REDE_K = 80, REDE_MAX = 9e15;
-const redeEach = () => 2 * scale() * (1 + .2 * S.perks.fama);
+/* cada funcionário das filiais rende conforme o melhor dia de salão da cidade anterior (travado na chegada) */
+const REDE_Y = .04;
+/* gravação antiga não tem o melhor dia da cidade anterior: estima por um dia mediano com o preço de lá */
+const refS = () => S.baseS || (S.n ? 3400 * scale() * payM() : 0), refB = () => S.base || refS();
+const redeEach = () => fin(Math.max(4, Math.sqrt(REDE_Y * refS())));
 const redeProfit = () => S.n < 1 ? 0 : S.rede * redeEach();
 const redeCost = m => REDE_C0 * (m + m * (2 * S.rede + m - 1) / REDE_K);
 function redeMax() { const a = REDE_C0 / REDE_K, b = REDE_C0 * (1 + (2 * S.rede - 1) / REDE_K); let m = Math.min(Math.floor((-b + Math.sqrt(b * b + 4 * a * S.money)) / (2 * a)), REDE_MAX - S.rede); if (!(m > 0)) return 0; for (let i = 0; i < 60 && m > 0 && redeCost(m) > S.money; i++) m = i < 5 ? m - 1 : Math.floor(m * .98); return m > 0 && redeCost(m) <= S.money ? m : 0; }
@@ -203,10 +237,13 @@ function beep(f, d, type, vol, slide) {
   } catch (e) {}
 }
 let silent = false;
+const sfxT = {}, gap = (k, ms) => { const n = Date.now(); if (n - (sfxT[k] || 0) < ms) return false; sfxT[k] = n; return true; };
 const sfx = {
-  tick() { beep(660, .07, 'triangle', .04); },
-  coin() { beep(880, .08, 'triangle', .05); setTimeout(() => beep(1320, .12, 'triangle', .05), 70); },
-  bad() { beep(200, .22, 'sawtooth', .03, 120); },
+  tick() { if (gap('t', 70)) beep(660, .07, 'triangle', .04); },
+  coin() { if (!gap('c', 140)) return; beep(880, .08, 'triangle', .05); setTimeout(() => beep(1320, .12, 'triangle', .05), 70); },
+  bad() { if (gap('b', 250)) beep(200, .22, 'sawtooth', .03, 120); },
+  combo(n) { const f = 660 * Math.pow(1.06, Math.min(n, 30)); beep(f, .09, 'triangle', .05); setTimeout(() => beep(f * 1.5, .16, 'triangle', .05), 90); },
+  vip() { [1047, 1319, 1568].forEach((f, i) => setTimeout(() => beep(f, .14, 'sine', .05), i * 90)); },
   buy() { beep(520, .09, 'triangle', .05); setTimeout(() => beep(780, .09, 'triangle', .05), 80); setTimeout(() => beep(1040, .16, 'triangle', .05), 160); },
   whistle() { beep(740, .5, 'square', .03); setTimeout(() => beep(590, .7, 'square', .03), 380); },
 };
@@ -214,7 +251,7 @@ function buzz(ms) { if (S.mute || silent) return; try { const ua = navigator.use
 
 /* ===================== Regras do salão ===================== */
 function float(x, y, txt, col) { if (!silent) floats.push({ x, y, txt, col: col || '#F2EEE6', t: 0 }); }
-function addMoney(v) { S.money = Math.min(S.money + v, 1e300); hudDirty = true; }
+function addMoney(v) { S.money = fin(S.money + fin(v)); hudDirty = true; }
 function freeTable() { return tables.find(t => t.state === 'free'); }
 function moveTo(e, x, y, sp, dt) {
   const dx = x - e.x, dy = y - e.y, d = Math.hypot(dx, dy);
@@ -226,8 +263,9 @@ function moveTo(e, x, y, sp, dt) {
 }
 function spawn() {
   const d = DOOR();
-  const c = { id: ++cid, x: d.x, y: d.y, ph: Math.random() * 6, body: PENG[Math.floor(Math.random() * PENG.length)], shirt: SHIRT[Math.floor(Math.random() * SHIRT.length)], acc: Math.floor(Math.random() * 4), size: .86 + Math.random() * .16, state: 'queue', p: 1, table: null, arrived: false, happy: 0 };
+  const c = { id: ++cid, x: d.x, y: d.y, ph: Math.random() * 6, body: PENG[Math.floor(Math.random() * PENG.length)], shirt: SHIRT[Math.floor(Math.random() * SHIRT.length)], acc: Math.floor(Math.random() * 4), size: .86 + Math.random() * .16, state: 'queue', p: 1, table: null, arrived: false, happy: 0, vip: S.total.served >= 8 && !custs.some(x => x.vip) && Math.random() < .07 };
   custs.push(c); queue.push(c);
+  if (c.vip && !silent) { toast('Cliente ilustre na fila: paga 4 vezes mais e rende 2 estrelas a mais'); sfx.vip(); }
 }
 function seat(c, t) {
   const i = queue.indexOf(c); if (i >= 0) queue.splice(i, 1);
@@ -237,16 +275,17 @@ function seat(c, t) {
 }
 function takeOrder(t) { t.state = 'food'; t.cust.p = Math.min(1, t.cust.p + .25); t.oClaim = null; }
 function serve(t) {
-  const c = t.cust, f = c.p, pay = price();
+  const c = t.cust, f = c.p, pay = price() * (c.vip ? 4 : 1);
   if (f > .4) S.combo++; else S.combo = 0;
-  const tip = pay * .6 * f * (1 + Math.min(S.combo, 20) * .05) * Math.min(1e60, Math.pow(1.4, lv('flores'))) * (S.hard ? 1.25 : 1) * mod('tip');
-  t.money = pay + tip; t.stars = f > .5 ? 3 : f > .22 ? 2 : 1; if (t.stars === 3) t.stars += lv('quadros');
-  D.tips += tip;
+  if (f > .4 && (S.combo === 5 || (S.combo % 10 === 0 && S.combo <= 50)) && !silent) { float(t.x, t.y - 1.7, '×' + S.combo + ' seguidos!', '#FFC46B'); sfx.combo(S.combo); }
+  const tip = pay * .6 * f * (1 + Math.min(S.combo, 20) * .05) * tipM() * (S.hard ? 1.25 : 1) * mod('tip');
+  t.money = fin(pay + tip); t.stars = f > .5 ? 3 : f > .22 ? 2 : 1; if (t.stars === 3) t.stars += lv('quadros'); if (c.vip) t.stars += 2;
+  D.tips = fin(D.tips + tip); checkMetas();
   t.state = 'eating'; t.timer = 3.5 * mod('eat') * Math.pow(.85, lv('vitrola')); t.dClaim = null; c.happy = t.stars; hudDirty = true;
 }
 function clean(t) {
   addMoney(t.money); S.stars += t.stars; S.served++; S.total.served++;
-  D.money += t.money; D.served++; D.stars += t.stars; S.total.stars += t.stars;
+  D.money = fin(D.money + t.money); D.served++; D.stars += t.stars; S.total.stars += t.stars; checkMetas();
   float(t.x, t.y - .7, '+' + money$(t.money), '#FFC46B');
   float(t.x, t.y - 1.15, '★'.repeat(t.stars), t.stars > 3 ? '#FFC46B' : '#F2EEE6');
   if (S.hard) K.dirty++;
@@ -400,9 +439,10 @@ function startDay() {
 }
 function endDay() {
   for (const t of tables) { if (t.state === 'dirty') clean(t); t.state = 'free'; t.cust = null; t.oClaim = t.dClaim = t.bClaim = null; }
-  D.bonus = D.served > 0 && D.lost === 0 ? nice(D.money * (.2 + .2 * lv('aquario'))) : 0;
+  D.bonus = D.served > 0 && D.lost === 0 ? nice(D.money * (.2 + .1 * lv('aquario'))) : 0;
   if (D.bonus) addMoney(D.bonus);
-  D.rede = Math.floor(redeProfit()); if (D.rede) addMoney(D.rede);
+  D.rede = Math.floor(fin(redeProfit())); if (D.rede) addMoney(D.rede);
+  const tot = fin(D.money + D.bonus + D.rede); D.rec = S.best > 0 && tot > S.best; if (tot > S.best) S.best = tot; if (D.money > S.bestS) S.bestS = D.money;
   phase = 'closed'; S.day++; save(); rankSend(); showDayEnd();
 }
 function stepDay(dt) {
@@ -489,6 +529,7 @@ function person(x, y, o) {
   if (o.bow) { ctx.fillStyle = o.bow; ctx.beginPath(); ctx.moveTo(0, -.46); ctx.lineTo(-.1, -.52); ctx.lineTo(-.1, -.4); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(0, -.46); ctx.lineTo(.1, -.52); ctx.lineTo(.1, -.4); ctx.closePath(); ctx.fill(); circ(0, -.46, .03); ctx.fill(); }
   if (o.hat === 'cap') { ctx.fillStyle = '#DB3833'; ctx.beginPath(); ctx.arc(0, -.74, .21, Math.PI, 0); ctx.closePath(); ctx.fill(); rr(-.25 + f * .06, -.77, .5, .065, .03); ctx.fill(); ctx.fillStyle = '#FFC46B'; circ(0, -.84, .04); ctx.fill(); }
   if (o.hat === 'chef') { ctx.fillStyle = '#F6F3EC'; rr(-.17, -.98, .34, .22, .05); ctx.fill(); circ(-.12, -1.0, .1); ctx.fill(); circ(.12, -1.0, .1); ctx.fill(); circ(0, -1.05, .12); ctx.fill(); ctx.fillStyle = 'rgba(20,20,20,.12)'; ctx.fillRect(-.17, -.8, .34, .03); }
+  if (o.hat === 'crown') { ctx.fillStyle = '#FFC46B'; ctx.beginPath(); ctx.moveTo(-.17, -.76); ctx.lineTo(-.19, -.96); ctx.lineTo(-.09, -.87); ctx.lineTo(0, -1.0); ctx.lineTo(.09, -.87); ctx.lineTo(.19, -.96); ctx.lineTo(.17, -.76); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#DB3833'; circ(0, -.83, .03); ctx.fill(); }
   if (o.hat === 'band') { ctx.fillStyle = o.band; rr(-.22, -.79, .44, .07, .03); ctx.fill(); }
   if (o.hat === 'beanie') { ctx.fillStyle = o.band; ctx.beginPath(); ctx.arc(0, -.72, .22, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#F6F3EC'; rr(-.23, -.76, .46, .07, .03); ctx.fill(); circ(0, -.95, .06); ctx.fill(); }
   if (o.hat === 'flower') { ctx.fillStyle = o.band; for (let i = 0; i < 5; i++) { circ(.15 + Math.cos(i * 1.257) * .05, -.78 + Math.sin(i * 1.257) * .05, .04); ctx.fill(); } ctx.fillStyle = '#FFC46B'; circ(.15, -.78, .03); ctx.fill(); }
@@ -644,7 +685,7 @@ function drawTable(t) {
     ctx.fillStyle = '#C98F1E'; ell(x + .28, y - .06 - b, .15, .09); ctx.fill(); ctx.fillStyle = '#FFC46B'; ell(x + .28, y - .1 - b, .15, .09); ctx.fill(); ctx.fillStyle = '#FFE1A8'; ell(x + .25, y - .12 - b, .06, .03); ctx.fill();
   }
 }
-const custLook = c => ({ body: c.body, size: c.size, scarf: c.acc < 2 ? c.shirt : null, hat: c.acc === 2 ? 'beanie' : c.acc === 3 ? 'flower' : c.acc === 1 ? 'band' : null, band: c.shirt, moving: c.moving, ph: c.ph, face: c.face, angry: c.angry, sit: c.state === 'sit' });
+const custLook = c => ({ body: c.body, size: c.size, scarf: c.acc < 2 ? c.shirt : null, hat: c.vip ? 'crown' : c.acc === 2 ? 'beanie' : c.acc === 3 ? 'flower' : c.acc === 1 ? 'band' : null, band: c.shirt, moving: c.moving, ph: c.ph, face: c.face, angry: c.angry, sit: c.state === 'sit' });
 const staffLook = s => s.role === 'host' ? { body: '#463C58', scarf: '#B58CFF', hat: 'band', band: '#FFC46B', moving: s.moving, ph: s.ph, face: s.face }
   : s.role === 'busser' ? { body: '#2C4650', apron: '#62D2C3', moving: s.moving, ph: s.ph, face: s.face }
   : { body: '#23252E', bow: ['#FFC46B', '#62D2C3', '#F27E9B'][+s.id.slice(-1) || 0], moving: s.moving, ph: s.ph, face: s.face, carry: s.carry, tickets: s.tickets };
@@ -717,7 +758,7 @@ const running = () => !modalOpen() && $('sheet').hidden && !document.hidden && p
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2400); }
 function anyAffordable() {
   for (const id in UPS) if ((!UPS[id].hard || S.hard) && S.up[id] < UPS[id].base.length && S.money >= upCost(id)) return true;
-  for (const d of DECOR) if (lv(d[0]) < d[4] && S.money >= decorCost(d[0])) return true;
+  for (const d of DECOR) if (lv(d[0]) < decorCap(d[0]) && S.money >= decorCost(d[0])) return true;
   for (const k in PERKS) if (S.perks[k] < PERKS[k].max && S.selos >= PERKS[k].cost(S.perks[k])) return true;
   return false;
 }
@@ -728,7 +769,7 @@ function hud() {
   $('stName').textContent = (S.n + 1) + 'ª estação · ' + ST.nome;
   $('goalBar').style.width = clamp(S.stars / g * 100, 0, 100) + '%';
   $('goalBar').parentNode.classList.toggle('done', done);
-  $('goalTxt').textContent = '★ ' + fmt(S.stars) + '/' + g;
+  $('goalTxt').textContent = '★ ' + fmt(S.stars) + '/' + fmt(g);
   $('combo').textContent = S.combo >= 3 ? '×' + S.combo + ' seguidos' : '';
   const m = $('money'); m.textContent = money$(S.money);
   if (S.money > lastMoney && lastMoney >= 0) { m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); }
@@ -756,27 +797,31 @@ function renderShop() {
       h += '<div class="tb-trip tb-rede"><h3>Rede Zero Grau<span class="tb-lv">' + esc(titulo()) + '</span></h3>';
       if (S.n < 1) h += '<p>Cada cidade que você deixa vira uma filial. Nas filiais dá para contratar <b>sem limite</b>, e todo funcionário manda lucro no fim de cada dia. Embarque para abrir a primeira.</p>';
       else {
-        const m = redeMax();
-        h += '<p><b>' + fmt(S.rede) + '</b> ' + (S.rede === 1 ? 'funcionário' : 'funcionários') + ' em ' + S.n + (S.n === 1 ? ' filial' : ' filiais') + ' · lucro de <b>' + money$(redeProfit()) + '</b> por dia (' + money$(redeEach()) + ' cada). Em cada cidade nova, cada um rende o dobro.</p>' +
+        const m = redeMax(), prox = TITULOS.find(t => t[0] > crewCount());
+        h += '<p><b>' + fmt(S.rede) + '</b> ' + (S.rede === 1 ? 'funcionário' : 'funcionários') + ' em ' + S.n + (S.n === 1 ? ' filial' : ' filiais') + ' · lucro de <b>' + money$(redeProfit()) + '</b> por dia (' + money$(redeEach()) + ' cada). Quanto melhor o seu melhor dia de salão numa cidade, mais cada um rende na seguinte.' + (prox ? ' Faltam <b>' + fmt(prox[0] - crewCount()) + '</b> para virar ' + esc(prox[1]) + '.' : '') + '</p>' +
           '<div class="tb-redebtns">' + [1, 10, 100].map(q => '<button class="tb-buy" data-rede="' + q + '"' + (S.money >= redeCost(q) && S.rede + q <= REDE_MAX ? '' : ' disabled') + '>+' + q + '<small>' + money$(redeCost(q)) + '</small></button>').join('') +
           '<button class="tb-buy" data-rede="max"' + (m > 0 ? '' : ' disabled') + '>Máx' + '<small>' + (m > 0 ? '+' + fmt(m) : 'sem saldo') + '</small></button></div>';
       }
       h += '</div>';
     }
   } else if (tab === 'enfeites') {
-    h += '<p class="tb-note">Itens especiais valem <b>para sempre</b> e viajam com você. Cada nível soma mais uma vez o efeito. O preço é o mesmo em qualquer cidade: quanto mais longe na linha, mais fácil comprar os níveis altos.</p>';
+    h += '<p class="tb-note">Itens especiais valem <b>para sempre</b> e viajam com você. Cada nível soma mais uma vez o efeito. Os de níveis sem fim liberam níveis novos conforme você avança na linha, e o preço deles acompanha o tamanho do seu negócio.</p>';
     for (const [id, nome, , , max, desc] of DECOR) {
-      const l = lv(id), full = l >= max, c = full ? 0 : decorCost(id);
-      h += '<div class="tb-row' + (l ? ' own' : '') + '"><div class="tb-row-t"><div class="tb-row-n">' + esc(nome) + (max === Infinity ? (l ? '<span class="tb-lv">nível ' + l + '</span>' : '') : pips(l, max)) + '</div><div class="tb-row-d">' + esc(desc) + '</div></div>' +
-        (full ? '<button class="tb-buy done" disabled>Completo</button>' : '<button class="tb-buy" data-decor="' + id + '"' + (S.money >= c ? '' : ' disabled') + '>' + money$(c) + '</button>') + '</div>';
+      const l = lv(id), full = l >= max, wait = !full && l >= decorCap(id), c = full ? 0 : decorCost(id);
+      h += '<div class="tb-row' + (l ? ' own' : '') + '"><div class="tb-row-t"><div class="tb-row-n">' + esc(nome) + (max === Infinity ? (l ? '<span class="tb-lv">nível ' + l + '</span>' : '') : pips(l, max)) + '</div><div class="tb-row-d">' + esc(desc) + (wait ? (decorCap(id) ? ' Mais níveis adiante na linha.' : ' À venda a partir da 4ª estação.') : '') + '</div></div>' +
+        (full ? '<button class="tb-buy done" disabled>Completo</button>' : wait ? '<button class="tb-buy done" disabled>' + (l ? 'Nível ' + l : 'Em breve') + '</button>' : '<button class="tb-buy" data-decor="' + id + '"' + (S.money >= c ? '' : ' disabled') + '>' + money$(c) + '</button>') + '</div>';
     }
   } else {
     const g = goal(), done = S.stars >= g, nx = station(S.n + 1), tk = ticket(), pode = done && S.money >= tk;
     h += '<div class="tb-trip"><h3>' + esc(ST.nome) + ' · ' + esc(ST.mod.nome) + '</h3><p>' + esc(ST.mod.desc) + '</p>' +
-      '<h3>Próxima parada: ' + esc(nx.nome) + '</h3><p>Lá os clientes pagam <b>o dobro</b>' + (S.n ? ' e cada funcionário das filiais passa a render o dobro' : '') + '. ' + esc(ST.nome) + ' vira ' + (S.n ? 'mais uma' : 'sua primeira') + ' filial. Seu dinheiro vai junto: você paga só a passagem de <b>' + money$(tk) + '</b> e monta o salão novo. ' + (done
+      '<h3>Próxima parada: ' + esc(nx.nome) + '</h3><p>Lá os clientes pagam <b>o dobro</b>' + (S.n ? ' e as filiais passam a render conforme o seu melhor dia aqui' : '') + '. ' + esc(ST.nome) + ' vira ' + (S.n ? 'mais uma' : 'sua primeira') + ' filial. Seu dinheiro vai junto: você paga a passagem de <b>' + money$(tk) + '</b> e monta o salão novo. Passagem e custos de lá acompanham o tamanho do seu negócio. ' + (done
         ? 'Meta batida: ao embarcar você recebe <b>' + selosGain() + ' selos</b>. Ficar mais tempo aqui aumenta os selos (até 6 a mais).'
-        : 'Junte <b>' + g + ' estrelas</b> de renome para liberar a viagem (faltam ' + (g - S.stars) + ').') + '</p>' +
-      '<button class="tb-btn tb-gobtn" id="btnDepart"' + (pode ? '' : ' disabled') + '>' + (!done ? 'Meta: ★ ' + S.stars + '/' + g : pode ? 'Embarcar · ' + money$(tk) : 'Passagem: faltam ' + money$(tk - S.money)) + '</button></div>';
+        : 'Junte <b>' + fmt(g) + ' estrelas</b> de renome para liberar a viagem (faltam ' + fmt(g - S.stars) + ').') + '</p>' +
+      '<button class="tb-btn tb-gobtn" id="btnDepart"' + (pode ? '' : ' disabled') + '>' + (!done ? 'Meta: ★ ' + fmt(S.stars) + '/' + fmt(g) : pode ? 'Embarcar · ' + money$(tk) : 'Passagem: faltam ' + money$(tk - S.money)) + '</button></div>';
+    h += '<div class="tb-trip tb-metas"><h3>Metas da estação<span class="tb-lv">+1 selo cada</span></h3>' + metaDefs().map((m, i) => '<div class="tb-meta' + (S.metas[i] ? ' ok' : '') + '"><i></i><span>' + esc(m.txt) + '</span></div>').join('') + '</div>';
+    { const full = S.radio >= RADIO_MAX, c = radioCost();
+      h += '<div class="tb-row"><div class="tb-row-t"><div class="tb-row-n">Anúncio no rádio' + pips(S.radio, RADIO_MAX) + '</div><div class="tb-row-d">' + (full ? 'A cidade já ouviu o bastante por aqui.' : 'A cidade inteira comenta: +' + fmt(radioStars()) + ' estrelas de renome na hora. Cada anúncio custa o dobro do anterior.') + '</div></div>' +
+        (full ? '<button class="tb-buy done" disabled>Completo</button>' : '<button class="tb-buy" data-radio="1"' + (S.money >= c ? '' : ' disabled') + '>' + money$(c) + '</button>') + '</div>'; }
     h += '<p class="tb-note">Selos valem para sempre. Use nas vantagens abaixo.</p>';
     for (const k in PERKS) {
       const p = PERKS[k], l = S.perks[k], full = l >= p.max, c = full ? 0 : p.cost(l);
@@ -794,7 +839,9 @@ function showDayEnd() {
   if (D.rede) rows.push(['Lucro das filiais', '+' + money$(D.rede)]);
   $('deTitle').textContent = 'Dia ' + day + ' encerrado';
   $('deRows').innerHTML = rows.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('');
-  $('deTip').textContent = S.stars >= goal() ? 'Meta de renome batida: você já pode embarcar para a próxima estação.' : 'Aproveite o intervalo para contratar e melhorar a casa. Você tem ' + money$(S.money) + '.';
+  const falta = metaDefs().find((m, i) => !S.metas[i]);
+  $('deTip').textContent = (D.rec ? 'Recorde da casa nesta cidade! ' : '') + (S.stars >= goal() ? 'Meta de renome batida: você já pode embarcar' + (S.money >= ticket() ? '.' : ' quando juntar a passagem de ' + money$(ticket()) + '.') : 'Você tem ' + money$(S.money) + ' para contratar e melhorar a casa.') + (falta ? ' Meta da estação: ' + falta.txt.charAt(0).toLowerCase() + falta.txt.slice(1) + ' (+1 selo).' : '');
+  if (D.bonus && !silent) sfx.buy();
   $('btnDeShop').innerHTML = 'Loja' + (anyAffordable() ? '<b></b>' : '');
   $('btnDeGo').hidden = S.stars < goal();
   $('btnDeNext').textContent = 'Abrir o dia ' + S.day;
@@ -818,13 +865,18 @@ function buyUp(id) {
   toast(id === 'tables' && S.up.tables === 3 ? 'Salão ampliado!' : UPS[id].tab === 'equipe' ? UPS[id].nome + (S.up[id] > 1 && id !== 'waiter' ? ' melhorou' : ' contratado') : UPS[id].nome + ': nível ' + S.up[id]);
 }
 function buyDecor(id) {
-  const d = DECOR.find(x => x[0] === id); if (!d || lv(id) >= d[4]) return; const c = decorCost(id); if (S.money < c) return;
-  S.money -= c; S.decor[id] = lv(id) + 1; sfx.buy(); buzz(20); hudDirty = true; save(); renderShop(); toast(d[1] + (lv(id) > 1 ? ': nível ' + lv(id) + '. ' : ' na casa. ') + d[5]);
+  const d = DECOR.find(x => x[0] === id); if (!d || lv(id) >= decorCap(id)) return; const c = decorCost(id); if (S.money < c) return;
+  S.money -= c; S.decor[id] = lv(id) + 1; if (CAP[id]) S.dc[id] = (S.dc[id] || 0) + 1; sfx.buy(); buzz(20); hudDirty = true; save(); renderShop(); toast(d[1] + (lv(id) > 1 ? ': nível ' + lv(id) + '. ' : ' na casa. ') + d[5]);
 }
 function buyRede(q) {
   if (S.n < 1) return; const m = q === 'max' ? redeMax() : Math.min(+q, REDE_MAX - S.rede); if (!(m > 0)) return; const c = redeCost(m); if (S.money < c) return;
   const antes = titulo(); S.money -= c; S.rede += m; sfx.buy(); buzz(12); hudDirty = true; save(); renderShop();
   toast(titulo() !== antes ? 'Novo título: ' + titulo() : '+' + fmt(m) + (m === 1 ? ' funcionário' : ' funcionários') + ' nas filiais');
+}
+function buyRadio() {
+  if (S.radio >= RADIO_MAX) return; const c = radioCost(); if (S.money < c) return;
+  const st = radioStars(); S.money -= c; S.radio++; S.stars += st; S.total.stars += st;
+  sfx.buy(); buzz(12); hudDirty = true; save(); renderShop(); toast('Anúncio no ar: +' + fmt(st) + ' estrelas de renome');
 }
 function buyPerk(k) {
   const p = PERKS[k], l = S.perks[k]; if (l >= p.max) return; const c = p.cost(l); if (S.selos < c) return;
@@ -836,12 +888,13 @@ function applyCrew() {
   if (S.perks.equipe >= 3 && !S.up.host) S.up.host = 1;
 }
 function depart() {
-  if (S.stars < goal() || S.money < ticket()) return;
-  const g = selosGain(), antiga = ST.nome; S.money -= ticket();
-  S.selos += g; S.n++; S.day = 1; S.stars = 0; S.served = 0; S.combo = 0;
+  const tk = ticket(); if (S.stars < goal() || S.money < tk) return;
+  const g = selosGain(), antiga = ST.nome; S.money -= tk;
+  S.base = S.best; S.baseS = S.bestS; S.best = 0; S.bestS = 0; S.radio = 0; S.dc = {}; S.metas = [0, 0, 0];
+  S.selos += g; S.n++; S.cm = cmNow(); S.day = 1; S.stars = 0; S.served = 0; S.combo = 0;
   for (const k in S.up) S.up[k] = 0;
   applyCrew();
-  ST = station(S.n); S.money += nice(40 * S.perks.bagagem * scale());
+  ST = station(S.n); S.money += nice(40 * S.perks.bagagem * S.cm);
   resetWorld(); save(); rankSend(); hudDirty = true; lastMoney = -1;
   $('sheet').hidden = true; $('dayEnd').hidden = true;
   $('arrKicker').textContent = (S.n + 1) + 'ª estação da linha';
@@ -853,7 +906,7 @@ function depart() {
 
 $('list').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
-  if (b.dataset.up) buyUp(b.dataset.up); else if (b.dataset.decor) buyDecor(b.dataset.decor); else if (b.dataset.perk) buyPerk(b.dataset.perk); else if (b.dataset.rede) buyRede(b.dataset.rede); else if (b.id === 'btnDepart') depart();
+  if (b.dataset.up) buyUp(b.dataset.up); else if (b.dataset.decor) buyDecor(b.dataset.decor); else if (b.dataset.perk) buyPerk(b.dataset.perk); else if (b.dataset.rede) buyRede(b.dataset.rede); else if (b.dataset.radio) buyRadio(); else if (b.id === 'btnDepart') depart();
 });
 document.querySelector('.tb-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.tab; renderShop(); $('list').scrollTop = 0; } });
 $('btnShop').addEventListener('click', () => { audio(); openShop(); });
@@ -865,7 +918,7 @@ $('btnSave').addEventListener('click', () => { save(); closeMenu(); toast('Progr
 $('btnEnd').addEventListener('click', () => { if (phase !== 'open' || !running()) return; phase = 'closing'; closeT = 0; hudDirty = true; toast('Portas fechadas. Atenda quem ainda está na casa.'); sfx.whistle(); });
 $('btnSound').addEventListener('click', () => { S.mute = !S.mute; $('btnSound').textContent = S.mute ? 'Som desligado' : 'Som ligado'; if (!S.mute) { audio(); sfx.tick(); } save(); });
 $('btnHard').addEventListener('click', () => {
-  S.hard = !S.hard; K.dirty = 0; K.wash = 0; K.clean = Math.max(0, plateTotal() - K.ready); syncStaff(false); save(); hudDirty = true;
+  S.hard = !S.hard; K.dirty = 0; K.wash = 0; K.clean = Math.max(0, plateTotal() - K.ready - P.carry - staff.reduce((a, w) => a + (w.carry || 0), 0) - tables.filter(t => t.state === 'eating' || t.state === 'dirty').length); syncStaff(false); save(); hudDirty = true;
   $('btnHard').textContent = 'Modo desafio: ' + (S.hard ? 'ligado' : 'desligado');
   toast(S.hard ? 'Modo desafio: lave a louça na pia. Gorjetas 25% maiores.' : 'Modo desafio desligado');
 });
@@ -929,8 +982,11 @@ $('btnDeGo').addEventListener('click', () => dayShop('viagem'));
 $('btnDeNext').addEventListener('click', () => { audio(); nextDay(); });
 
 /* ===================== Laço ===================== */
-let last = 0, saveT = 0, dayStr = '', speed = 1;
-$('btnSpeed').addEventListener('click', () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; const b = $('btnSpeed'); b.textContent = speed + '×'; b.classList.toggle('on', speed > 1); b.setAttribute('aria-label', 'Velocidade do jogo: ' + speed + ' vezes'); if (speed > 1) toast('Tempo ' + speed + '× mais rápido'); });
+const SPEEDS = [1, 2, 4, 8];
+let last = 0, saveT = 0, dayStr = '', speed = SPEEDS.includes(+lsGet('zg_vel')) ? +lsGet('zg_vel') : 1;
+function speedBtn() { const b = $('btnSpeed'); b.textContent = speed + '×'; b.classList.toggle('on', speed > 1); b.setAttribute('aria-label', 'Velocidade do jogo: ' + speed + ' vezes'); }
+$('btnSpeed').addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; lsSet('zg_vel', speed); speedBtn(); toast(speed > 1 ? 'Tempo ' + speed + '× mais rápido' : 'Tempo normal'); });
+speedBtn();
 function tickUI(dt) {
   hud();
   const left = Math.max(0, Math.ceil(dayLen() - dayT)), ds = 'Dia ' + (phase === 'closed' ? S.day - 1 : S.day) + (phase === 'open' ? ' · ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) : phase === 'closing' ? ' · fechando' : ' · encerrado');
@@ -961,14 +1017,21 @@ setInterval(() => {
   setTimeout(() => { srvI = (srvI + 1 + Math.floor(Math.random() * (SERVERS.length - 1))) % SERVERS.length; el.textContent = SERVERS[srvI]; el.classList.remove('out'); }, 300);
 }, 2200);
 
-load(); resetWorld(); resize();
+load();
+/* recompensa de retorno: meia hora fora vale um dia de lucro das filiais, até 8 dias */
+(function () {
+  const fora = Date.now() - S.seen; if (!S.seen || S.n < 1 || !S.rede || !(fora >= 18e5)) return;
+  const dias = Math.min(8, Math.floor(fora / 18e5)), v = Math.floor(fin(dias * redeProfit())); if (!(v > 0)) return;
+  addMoney(v); save(); const el = $('back'); if (el) { el.textContent = 'Enquanto você esteve fora, as filiais renderam ' + money$(v) + ' (' + dias + (dias === 1 ? ' dia' : ' dias') + ' de lucro).'; el.hidden = false; }
+})();
+resetWorld(); resize();
 if (S.started) $('btnPlay').textContent = 'Continuar';
 requestAnimationFrame(loop);
 if ('serviceWorker' in navigator && !/^(localhost|127\.|\[::1\])/.test(location.hostname)) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
 if (DEBUG) window.__tb = {
   get S() { return S; }, get P() { return P; }, get K() { return K; }, get tables() { return tables; }, get custs() { return custs; }, get queue() { return queue; }, get staff() { return staff; },
-  goal, upCost, decorCost, lv, ticket, redeProfit, redeCost, redeMax, buyRede, titulo, crewCount, selosGain, hintNow, save, playerAction, buyUp, buyDecor, buyPerk, depart, nextDay, price, dayLen, DECOR, UPS, PERKS, get keys() { return keys; }, get T() { return { PASS, STOVE, COUNTER, SINK, KY, W, roomH: roomH() }; }, canCook, trayCap, freeTable, resetWorld, get phase() { return phase; }, get D() { return D; }, get dayT() { return dayT; },
+  goal, upCost, decorCost, decorCap, lv, redeEach, radioCost, radioStars, buyRadio, metaDefs, payM, tipM, fmt, get speed() { return speed; }, ticket, redeProfit, redeCost, redeMax, buyRede, titulo, crewCount, selosGain, hintNow, save, playerAction, buyUp, buyDecor, buyPerk, depart, nextDay, price, dayLen, DECOR, UPS, PERKS, get keys() { return keys; }, get T() { return { PASS, STOVE, COUNTER, SINK, KY, W, roomH: roomH() }; }, canCook, trayCap, freeTable, resetWorld, get phase() { return phase; }, get D() { return D; }, get dayT() { return dayT; },
   // avança a simulação sem depender do relógio da aba
   run(sec, auto) { silent = true; const dt = 1 / 30; for (let t = 0; t < sec; t += dt) { if (auto) auto(); step(dt); } silent = false; hudDirty = true; tickUI(0); draw(); },
 };
