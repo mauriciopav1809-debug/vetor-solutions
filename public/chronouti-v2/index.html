@@ -40,7 +40,7 @@ h1,h2,h3,p{margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 
 /* topo */
-.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(28,43,42,.06)}
 .bar1{display:flex;align-items:center;gap:10px;min-height:56px}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:700;font-size:18px;letter-spacing:-.01em}
 .logo svg{width:30px;height:30px;flex:none}
@@ -59,20 +59,26 @@ h1,h2,h3,p{margin:0}
 .step[aria-selected=true]{background:var(--pri-l);color:var(--pri-d)}
 .step[aria-selected=true] b{background:var(--pri);color:#fff}
 #btn-saved{white-space:nowrap}
-@media (max-width:420px){.bar1{gap:8px}.logo{font-size:16px;gap:8px}.logo svg{width:26px;height:26px}.chip{font-size:12px;padding:3px 8px}#btn-saved{padding:6px 10px;font-size:14px}.step{font-size:14px;gap:6px}}
+@media (max-width:420px){.chip.has-t #status-t,.chip.has-t #status-sep{display:none}.bar1{gap:8px}.logo{font-size:16px;gap:8px}.logo svg{width:26px;height:26px}.chip{font-size:12px;padding:3px 8px}#btn-saved{padding:6px 10px;font-size:14px}.step{font-size:14px;gap:6px}}
 @media (max-width:420px){.tab{flex:1 1 0;padding:8px 2px;font-size:14px}#ibar button{padding:8px 12px;font-size:15px}#ibar .in{gap:8px}}
 @media (max-width:350px){.logo h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.step{font-size:13px;gap:4px}.step b{width:20px;height:20px}}
 
 /* blocos */
 main{padding-top:16px;padding-bottom:24px;display:grid;gap:14px}
 #p-prep,#p-res{display:grid;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+@media (min-width:940px){#p-prep{grid-template-columns:1.5fr 1fr;align-items:start}#p-prep>.help-d,#p-prep>#go-cron{grid-column:1/-1}#p-prep .un .grid{grid-template-columns:1fr 1fr}}
+[role=tabpanel]:not([hidden]){animation:in .16s ease}
+@keyframes in{from{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){[role=tabpanel]{animation:none!important}.btn{transition:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 1px 2px rgba(28,43,42,.05)}
 @media (max-width:420px){.card{padding:14px}}
 .h{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:12px}
 .lab{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .note{font-size:14px;color:var(--mut)}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.grid{display:grid;gap:12px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.nas{grid-template-columns:minmax(104px,1fr) 2fr}
 label.f{display:grid;gap:5px;font-size:14px;font-weight:600}
 input[type=text],input[type=number],input[type=date],input[type=time],select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #B8C3BF;border-radius:10px;background:#fff;font-size:16px;-webkit-appearance:none;appearance:none}
 select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231C2B2A' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;padding-right:36px}
@@ -86,7 +92,8 @@ details.help ol{margin:0;padding:0 16px 16px 36px;display:grid;gap:8px;font-size
 
 /* botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 18px;border:1px solid #B8C3BF;border-radius:10px;background:#fff;color:var(--ink);font-weight:600;font-size:16px;line-height:1.25;text-align:center;text-decoration:none}
-.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn{transition:background-color .12s,border-color .12s,transform .08s}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 1px 2px rgba(11,93,87,.35)}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.soft{background:var(--pri-l);border-color:#BFE0DA;color:var(--pri-d)}
 .btn.sm{min-height:44px;padding:8px 14px;font-size:15px}
@@ -102,7 +109,10 @@ details.help ol{margin:0;padding:0 16px 16px 36px;display:grid;gap:8px;font-size
 .cron{display:grid;gap:14px}
 @media (min-width:940px){.cron{grid-template-columns:1fr 1fr;align-items:start}.cron .col{display:grid;gap:14px}}
 .cron .col{display:grid;gap:14px}
-.big-t{font-size:clamp(56px,17vw,88px);font-weight:700;line-height:1;letter-spacing:-.03em}
+.big-t{font-size:clamp(56px,17vw,88px);font-weight:700;line-height:1;letter-spacing:-.03em;margin-top:2px}
+.tcard{border-top:4px solid #C9D2CE}
+.tcard[data-st=running]{border-top-color:var(--pri)}.tcard[data-st=paused]{border-top-color:#C28A12}.tcard[data-st=paused] .big-t{color:var(--amb)}.tcard[data-st=finished]{border-top-color:var(--adm)}
+#btn-stop,#btn-pause{white-space:nowrap}
 .mid-t{font-size:clamp(36px,10vw,48px);font-weight:700;line-height:1;letter-spacing:-.02em}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .stat{border-radius:10px;padding:10px 12px;background:var(--pri-l)}
@@ -145,13 +155,15 @@ details.help ol{margin:0;padding:0 16px 16px 36px;display:grid;gap:8px;font-size
 #ibar button{min-height:52px;padding:8px 18px;border-radius:10px;border:0;background:#fff;color:var(--red);font-weight:700;font-size:16px;flex:none}
 
 /* resultados */
-.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:12px}
-.kpi b{display:block;font-size:30px;line-height:1.15;letter-spacing:-.02em;margin-top:4px}
+.kpi .lab{display:block;letter-spacing:.02em}
+.kpi b{display:block;font-size:clamp(24px,7vw,30px);line-height:1.15;letter-spacing:-.02em;margin-top:4px}
 .kpi p{font-size:13px;color:var(--mut);margin-top:2px}
 .kpi.y{background:var(--pri-l);border-color:#BFE0DA}.kpi.y b{color:var(--pri-d)}
 .kpi.z{background:var(--red-l);border-color:#F3C9C4}.kpi.z b{color:var(--red)}
-.bar{position:relative;height:34px;background:#ECEFED;border-radius:8px;overflow:hidden}
+.bar{position:relative;height:36px;background:#ECEFED;border-radius:8px;overflow:hidden}
 .bar.i{height:24px}
 .sg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 5px;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;border-right:2px solid #fff}
 .sg.l{background:var(--pri)}.sg.a{background:var(--adm)}.sg.int{background:var(--red)}
@@ -169,7 +181,7 @@ th{font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;
 td{padding:8px;border-bottom:1px solid #EDF0EE;vertical-align:middle}
 td.m{font-weight:600;white-space:nowrap}
 tr.is-int td.k{color:var(--red)}
-.tin{min-height:40px!important;padding:6px 10px!important;font-size:14px!important;min-width:150px}
+.tin{min-height:40px!important;padding:6px 10px!important;font-size:14px!important;min-width:118px}
 .tin.nas{min-width:76px;width:86px}
 .del{min-width:44px;min-height:44px;border:0;border-radius:10px;background:none;font-size:20px;color:var(--mut)}
 .del:hover{background:var(--red-l);color:var(--red)}
@@ -185,6 +197,8 @@ tr.is-int td.k{color:var(--red)}
   .stack td.w,.stack td.empty{grid-column:1/-1}
   .tin,.tin.nas{min-width:0;width:100%}
 }
+details.alt{margin-top:12px}details.alt summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);min-height:44px;display:flex;align-items:center}
+details.alt[open] summary{margin-bottom:4px}
 details.rep summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 details.rep pre{margin:8px 0 12px;padding:12px;border-radius:10px;background:#F3F5F3;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
 
@@ -214,7 +228,7 @@ footer a{color:var(--mut)}
   <div class="wrap">
     <div class="bar1">
       <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F766E"/><circle cx="16" cy="17" r="8" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 12.5V17l3 2M13.5 6h5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 style="font-size:inherit">ChronoUTI</h1></div>
-      <span class="chip" id="status"><span class="dot" aria-hidden="true"></span><span id="status-t">Aguardando</span></span>
+      <span class="chip" id="status"><span class="dot" aria-hidden="true"></span><span id="status-t">Aguardando</span><span id="status-sep" hidden>·</span><span id="status-x" hidden></span></span>
       <button type="button" class="btn sm" id="btn-saved"><span>Salvos (<span id="saved-count">0</span>)</span></button>
     </div>
     <div class="steps" role="tablist" aria-label="Etapas">
@@ -230,7 +244,7 @@ footer a{color:var(--mut)}
 
   <!-- 1. PREPARAR -->
   <div id="p-prep" role="tabpanel" aria-labelledby="st-prep">
-    <details class="help" id="help">
+    <details class="help help-d" id="help">
       <summary>Como funciona, em 4 passos</summary>
       <ol>
         <li><b>Preparar:</b> preencha os dados do plantão e da unidade (pode completar depois).</li>
@@ -252,17 +266,20 @@ footer a{color:var(--mut)}
           <input type="text" id="meta-observer" placeholder="Ex.: Enf. Pesquisador" autocomplete="off"></label>
         <label class="f">Data da observação
           <input type="date" id="meta-date"></label>
-        <label class="f">Hora de início <span class="note" style="font-weight:400">preenchida sozinha ao iniciar</span>
-          <input type="time" id="meta-start-hour"></label>
-        <label class="f">Hora de término <span class="note" style="font-weight:400">preenchida sozinha ao encerrar</span>
-          <input type="time" id="meta-end-hour"></label>
+        <div class="grid two">
+          <label class="f">Hora de início
+            <input type="time" id="meta-start-hour"></label>
+          <label class="f">Hora de término
+            <input type="time" id="meta-end-hour"></label>
+        </div>
       </div>
+      <p class="note" style="margin-top:6px">As horas se preenchem sozinhas ao iniciar e ao encerrar a contagem.</p>
       <div class="grid" style="margin-top:12px">
         <label class="chk"><input type="checkbox" id="meta-tcle-signed"> Assinou o TCLE</label>
         <label class="chk"><input type="checkbox" id="meta-characterization-done"> Caracterização realizada</label>
       </div>
     </section>
-    <section class="card" aria-labelledby="h-un">
+    <section class="card un" aria-labelledby="h-un">
       <div class="hrow"><h2 class="h" id="h-un">2. Unidade</h2><span class="note" id="unit-derived"></span></div>
       <div class="grid">
         <label class="f">Número de leitos
@@ -271,7 +288,7 @@ footer a{color:var(--mut)}
           <input type="number" id="unit-admitted-patients" min="0" step="1" inputmode="numeric" placeholder="Ex.: 18"></label>
         <label class="f">Enfermeiros de plantão
           <input type="number" id="unit-nurses-count" min="0" step="1" inputmode="numeric" placeholder="Ex.: 3"></label>
-        <label class="f">Residentes / aprimorandos de plantão
+        <label class="f">Residentes / aprimorandos
           <input type="number" id="unit-residents-count" min="0" step="1" inputmode="numeric" placeholder="Ex.: 2"></label>
       </div>
     </section>
@@ -282,7 +299,7 @@ footer a{color:var(--mut)}
   <div id="p-cron" role="tabpanel" aria-labelledby="st-cron" hidden>
     <div class="cron">
       <div class="col">
-        <section class="card" aria-labelledby="h-x">
+        <section class="card tcard" id="tcard" aria-labelledby="h-x" data-st="idle">
           <h2 class="lab" id="h-x">Tempo total do plantão (X)</h2>
           <div class="big-t" id="t-x" role="timer" aria-label="Tempo total">00:00</div>
           <div class="stats">
@@ -309,12 +326,10 @@ footer a{color:var(--mut)}
             </div>
           </div>
           <button type="button" class="btn pri big" id="btn-switch" style="width:100%">Iniciar Leito 1</button>
-          <div class="grid" style="margin-top:12px">
-            <label class="f">Próximo (pode trocar o nome)
-              <input type="text" id="next-bed-input" value="Leito 1" placeholder="Ex.: Leito 1, Admissão 1" autocomplete="off"></label>
-            <label class="f">NAS deste leito
-              <input type="text" id="current-bed-nas" inputmode="decimal" placeholder="Ex.: 68,5 (pode preencher depois)" autocomplete="off"></label>
-            <label class="f">Observação deste leito
+          <div class="grid nas" style="margin-top:12px">
+            <label class="f">NAS do leito
+              <input type="text" id="current-bed-nas" inputmode="decimal" placeholder="Ex.: 68,5" aria-label="NAS deste leito" autocomplete="off"></label>
+            <label class="f">Observação
               <input type="text" id="current-bed-note" placeholder="Opcional" autocomplete="off"></label>
           </div>
           <div class="hrow" style="margin:16px 0 0">
@@ -326,7 +341,12 @@ footer a{color:var(--mut)}
           </div>
           <div class="chips" id="chips-l" role="group" aria-label="Leitos"></div>
           <div class="chips" id="chips-a" role="group" aria-label="Admissões" hidden></div>
-          <button type="button" class="btn sm" id="btn-endbed" style="width:100%;margin-top:12px" disabled>Encerrar leito atual sem abrir outro</button>
+          <details class="alt">
+            <summary>Usar outro nome para o próximo</summary>
+            <label class="f">Nome do próximo leito ou admissão
+              <input type="text" id="next-bed-input" value="Leito 1" placeholder="Ex.: Leito 12B, Admissão 1" autocomplete="off"></label>
+          </details>
+          <button type="button" class="btn sm" id="btn-endbed" style="width:100%;margin-top:4px" disabled>Encerrar leito atual sem abrir outro</button>
         </section>
       </div>
 
@@ -361,9 +381,9 @@ footer a{color:var(--mut)}
       <div class="hrow"><h2 class="h" id="h-sum">Resumo</h2><button type="button" class="btn soft sm" id="btn-new" hidden>Começar novo plantão</button></div>
       <div class="kpis">
         <div class="kpi"><span class="lab">Tempo total (X)</span><b id="k-x">00:00</b><p id="k-x-v"></p></div>
-        <div class="kpi y"><span class="lab">Tempo útil (Y = X − Z)</span><b id="k-y">00:00</b><p id="k-y-v"></p></div>
+        <div class="kpi y"><span class="lab">Tempo útil (Y)</span><b id="k-y">00:00</b><p id="k-y-v"></p></div>
         <div class="kpi z"><span class="lab">Interrupções (Z)</span><b id="k-z">00:00</b><p id="k-z-v"></p></div>
-        <div class="kpi"><span class="lab">Leitos / admissões</span><b id="k-b">0</b><p id="k-b-v"></p></div>
+        <div class="kpi"><span class="lab">Leitos e admissões</span><b id="k-b">0</b><p id="k-b-v"></p></div>
       </div>
       <div style="margin-top:16px">
         <div class="legend"><span><i style="background:var(--pri)"></i>Leito</span><span><i style="background:var(--adm)"></i>Admissão</span><span><i style="background:var(--red)"></i>Interrupção</span></div>
@@ -713,7 +733,7 @@ function metrics(o) { // sem argumento: coleta atual; com um plantão salvo: os 
 function setTab(k, quiet) {
   tab = k;
   ['prep', 'cron', 'res'].forEach(t => { const on = t === k; $('st-' + t).setAttribute('aria-selected', on); $('st-' + t).tabIndex = on ? 0 : -1; $('p-' + t).hidden = !on; });
-  if (!quiet) { persist(); window.scrollTo(0, 0); }
+  if (!quiet) { if (k === 'res') refresh(); else persist(); window.scrollTo(0, 0); }
 }
 function buildChips() {
   const n = Math.min(40, Math.max(10, intVal('unit-total-beds') || 10));
@@ -741,7 +761,7 @@ function setChipMode(m, quiet) {
 
 function refreshLive() {
   const m = metrics();
-  setT('t-x', fmt(m.totalX)); setT('t-y', fmt(m.usefulY)); setT('t-z', fmt(m.totalZ));
+  setT('t-x', fmt(m.totalX)); setT('t-y', fmt(m.usefulY)); setT('t-z', fmt(m.totalZ)); setT('status-x', fmt(m.totalX));
   if (S.activeBed) {
     const g = Math.max(0, m.totalX - S.activeBed.startSec); let is = 0, ic = 0;
     m.allInts.forEach(i => { const ov = overlap(S.activeBed.startSec, m.totalX, i.startSec, i.endSec); if (ov > 0) { is += ov; ic++; } });
@@ -749,6 +769,7 @@ function refreshLive() {
     setT('bed-info', `útil ${fmt(Math.max(0, g - is))}` + (ic ? ` · ${plural(ic, 'interrupção', 'interrupções')}` : ''));
   }
   if (S.activeInt) { const d = fmt(Math.max(0, m.totalX - S.activeInt.startSec)); setT('t-int', d); setT('bar-t', d); }
+  if (tab !== 'res') return m;
   setT('k-x', fmt(m.totalX)); setT('k-x-v', `${dec(m.totalX / 60)} min (${m.totalX} s)`);
   setT('k-y', fmt(m.usefulY)); setT('k-y-v', `${m.totalX > 0 ? Math.round((m.usefulY / m.totalX) * 100) : 100}% do total sem interrupção`);
   setT('k-z', fmt(m.totalZ)); setT('k-z-v', plural(m.allInts.length, 'interrupção', 'interrupções'));
@@ -762,6 +783,8 @@ function refresh(opts = {}) {
   const st = S.status, run = st === 'running' || st === 'paused', on = !!S.activeInt;
   $('status').className = 'chip' + (on ? ' int' : st === 'running' ? ' run' : st === 'paused' ? ' pause' : st === 'finished' ? ' done' : '');
   $('status-t').textContent = on ? 'Interrupção' : { idle: 'Aguardando', running: 'Em andamento', paused: 'Pausado', finished: 'Encerrado' }[st];
+  $('status').classList.toggle('has-t', run); $('status-x').hidden = $('status-sep').hidden = !run;
+  $('tcard').dataset.st = st;
 
   const next = $('next-bed-input').value.trim() || `Leito ${S.nextBedNumber}`;
   $('btn-start').hidden = run;
@@ -785,6 +808,8 @@ function refresh(opts = {}) {
   }
   $('btn-endbed').disabled = !S.activeBed;
   const done = new Set(S.beds.map(b => b.tag));
+  const seen = new Set(m.allBeds.map(b => b.tag).filter(t => !isAdm(t))), adm = intVal('unit-admitted-patients');
+  $('jump-lab').textContent = seen.size ? `Ir direto para · ${plural(seen.size, 'leito', 'leitos')}${adm ? ' de ' + adm : ''}` : 'Ir direto para';
   document.querySelectorAll('.cb').forEach(b => {
     const act = !!S.activeBed && S.activeBed.tag === b.dataset.label;
     b.setAttribute('aria-pressed', String(act)); b.classList.toggle('was', !act && done.has(b.dataset.label) && st !== 'finished');
@@ -801,9 +826,7 @@ function refresh(opts = {}) {
 
   renderRecent(m);
   renderUnit();
-  renderTimeline(m);
-  renderTables(m, opts);
-  renderReport(m);
+  if (tab === 'res') { renderTimeline(m); renderTables(m, opts); renderReport(m); } // as tabelas só são montadas com a aba aberta
   syncSaved();
   persist();
   tickCtl();
@@ -844,7 +867,7 @@ function renderTables(m, opts) {
         <td class="m" data-l="Início">${fmtS(r.s)}</td>
         <td class="m" data-l="Fim">${fmtS(r.e)}${r.live ? ' <span class="note">(ativo)</span>' : ''}</td>
         <td class="m" data-l="Bruto">${fmt(r.g)}</td>
-        <td class="m k" data-l="Útil">${bed ? fmt(r.n) : '−' + fmt(r.g) + ' (descontado)'}</td>
+        <td class="m k" data-l="Útil">${bed ? fmt(r.n) : '−' + fmt(r.g)}</td>
         <td class="w" data-l="Leito / admissão / motivo"><input class="tin" type="text" value="${esc(r.tag)}" data-type="${r.type}" data-id="${r.id}" data-field="tag" aria-label="Identificação do registro ${k + 1}"></td>
         <td data-l="${bed ? 'NAS' : 'Tipo de motivo'}">${bed ? `<input class="tin nas" type="text" inputmode="decimal" value="${esc(r.nas)}" placeholder="NAS" data-type="bed" data-id="${r.id}" data-field="nas" aria-label="NAS do registro ${k + 1}">` : `<span class="note">${esc(catOf(r.tag))}</span>`}</td>
         <td class="w" data-l="Observação"><input class="tin" type="text" value="${esc(r.note)}" placeholder="Detalhe" data-type="${r.type}" data-id="${r.id}" data-field="note" aria-label="Observação do registro ${k + 1}"></td>
@@ -1234,7 +1257,7 @@ async function openSaved(id) {
   const f = saved.find(s => s.id === id); if (!f) return;
   $('dlg-saved').close();
   if (hasWork() && !await ask('Substituir a coleta atual?', 'A coleta em andamento não foi encerrada e será descartada ao abrir este plantão.', 'Abrir mesmo assim')) return;
-  const set = (id, v) => { $(id).value = v ?? ''; };
+  const set = (id, v) => { $(id).value = v === 'Não informado' ? '' : v ?? ''; };
   set('meta-shift-name', f.name); set('meta-shift-period', f.period || 'Manhã (06h30)'); set('meta-observed-nurse', f.observedNurse);
   $('meta-tcle-signed').checked = !!f.tcleSigned; $('meta-characterization-done').checked = !!f.characterizationDone;
   set('meta-date', f.date); set('meta-observer', f.observer); set('meta-start-hour', f.startHour); set('meta-end-hour', f.endHour);
@@ -1277,9 +1300,9 @@ async function wake(on) {
     else if (!on && lock) { await lock.release(); lock = null; }
   } catch (e) { lock = null; }
 }
-let tick = null;
+let tick = null, typeT = null;
 function tickCtl() {
-  if (S.status === 'running' && !tick) tick = setInterval(refreshLive, 250);
+  if (S.status === 'running' && !tick) tick = setInterval(() => { if (!document.hidden) refreshLive(); }, 250);
   else if (S.status !== 'running' && tick) { clearInterval(tick); tick = null; }
 }
 
@@ -1361,12 +1384,12 @@ function build() {
     if (id === 'current-bed-nas' && S.activeBed) S.activeBed.nas = e.target.value.trim();
     if (id === 'interruption-custom-desc' && S.activeInt) S.activeInt.note = e.target.value;
     if (id === 'unit-total-beds') buildChips();
-    if (id === 'next-bed-input' || id.startsWith('unit-') || id.startsWith('meta-')) { refresh({ keepChrono: true }); return; }
+    if (id === 'next-bed-input' || id.startsWith('unit-') || id.startsWith('meta-')) { clearTimeout(typeT); typeT = setTimeout(() => refresh({ keepChrono: true }), 180); return; }
     persist();
   });
-  document.addEventListener('change', e => { if (FIELDS.includes(e.target.id)) { renderReport(metrics()); syncSaved(); persist(); } });
+  document.addEventListener('change', e => { if (FIELDS.includes(e.target.id)) { if (tab === 'res') renderReport(metrics()); syncSaved(); persist(); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (S.status === 'running') wake(true); refreshLive(); } });
-  window.addEventListener('pagehide', persist);
+  window.addEventListener('pagehide', () => { clearTimeout(typeT); syncSaved(); persist(); });
 }
 
 function init() {
@@ -1375,6 +1398,7 @@ function init() {
   if (cur && cur.S && typeof cur.S === 'object') {
     S = Object.assign(fresh(), cur.S);
     if (cur.form) writeForm(cur.form);
+    ['meta-observed-nurse', 'meta-observer'].forEach(id => { if ($(id).value === 'Não informado') $(id).value = ''; });
     if (cur.tab) tab = cur.tab;
     if (cur.chipMode) chipMode = cur.chipMode;
   } else $('help').open = true; // primeira visita: mostra o passo a passo
