@@ -339,6 +339,22 @@ export const portfolio: {
     rotuloLink: 'Abrir o app',
   },
   {
+    slug: 'simulador-falcon-iii',
+    titulo: 'Simulador de rádio Falcon III',
+    descricao: 'Rádio tático em 3D para treinar a configuração no celular, com voz entre alunos',
+    categoria: 'solucoes',
+    arte: 'painel',
+    imagem: '/portfolio/falcon3.jpg',
+    alt: 'Simulador do rádio Falcon III no celular: o rádio em 3D e o painel com a tela e o teclado',
+    sobre: [
+      'Simulador do rádio VHF Falcon III (RF-7800V-HH) feito para a instrução de comunicações do Curso de Cavalaria da ESA. No celular, o aluno monta o rádio em 3D, liga pela chave de funções e programa redes, chaves, salto de frequência e PTT duplo nas mesmas telas e menus do rádio de verdade.',
+      'Um tutorial guiado destaca a tecla certa a cada passo e confere o que foi feito. Dois alunos configurados igual conversam por voz e trocam mensagens pela internet, com a voz cifrada quando a rede está em CT; sozinho, uma estação de teste repete o que ele transmite. Tudo num arquivo só, que abre sem instalar nada.',
+    ],
+    entregas: ['Rádio em 3D e painel completo no celular', 'Tutorial guiado com 14 procedimentos', 'Voz e mensagens entre alunos, com estação de teste para treinar sozinho'],
+    link: '/falcon3/',
+    rotuloLink: 'Abrir o simulador',
+  },
+  {
     slug: 'resultados-ao-vivo',
     titulo: 'Resultados ao vivo',
     descricao: 'Placar de competição em tempo real',
