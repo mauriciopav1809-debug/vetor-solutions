@@ -202,6 +202,17 @@ tr.is-int td.k{color:var(--red)}
 }
 details.alt{margin-top:12px}details.alt summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);min-height:44px;display:flex;align-items:center}
 details.alt[open] summary{margin-bottom:4px}
+.hr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;margin-top:10px}
+.hr .hl{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hr .hv{color:var(--mut);white-space:nowrap}
+.hr .tr{grid-column:1/-1;height:14px;border-radius:7px;background:#ECEFED;display:flex;overflow:hidden}
+.hr .tr i{display:block;height:100%}.hr .tr i+i{border-left:2px solid #fff}
+.sth{font-size:15px;font-weight:700;margin-top:22px}.sth+p{margin-top:2px}
+#dlg-stats{max-width:min(920px,calc(100vw - 16px))}
+#dlg-stats[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+#dlg-stats .db{flex:1;min-height:0;overflow-y:auto;display:block}
+#dlg-stats .df{padding-top:12px;border-top:1px solid var(--line)}
+.sc{width:100%;max-width:520px;height:auto;display:block;margin-top:8px}
+.sc text{font:13px Inter,system-ui,sans-serif;fill:#566664}
 details.rep summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 details.rep pre{margin:8px 0 12px;padding:12px;border-radius:10px;background:#F3F5F3;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
 
@@ -253,7 +264,7 @@ footer a{color:var(--mut)}
         <li><b>Preparar:</b> preencha os dados do plantão e da unidade (pode completar depois).</li>
         <li><b>Cronometrar:</b> inicie a contagem quando a passagem de plantão começar. A cada paciente, toque no leito. O tempo total nunca para.</li>
         <li><b>Interrupção:</b> quando alguém ou algo interromper, toque em "Iniciar interrupção" na barra de baixo (o motivo pode ser escolhido depois) ou direto no motivo. Quando acabar, toque em "Encerrar interrupção". Esse tempo é descontado do tempo útil.</li>
-        <li><b>Resultados:</b> ao encerrar o plantão, confira os registros, preencha o NAS de cada leito se ainda faltar e baixe a planilha. Tudo fica salvo neste aparelho; em <b>Salvos</b> há a planilha com todos os plantões e a cópia de segurança.</li>
+        <li><b>Resultados:</b> ao encerrar o plantão, confira os registros, preencha o NAS de cada leito se ainda faltar e baixe a planilha. Tudo fica salvo neste aparelho; em <b>Salvos</b> há as estatísticas com gráficos, a planilha com todos os plantões e a cópia de segurança.</li>
       </ol>
     </details>
     <section class="card" aria-labelledby="h-id">
@@ -402,6 +413,7 @@ footer a{color:var(--mut)}
         <button type="button" class="btn grow" id="btn-copy">Copiar para colar no Google Planilhas</button>
         <a class="btn grow" id="btn-sheets" href="https://sheets.new" target="_blank" rel="noopener noreferrer">Copiar e abrir planilha nova</a>
       </div>
+      <button type="button" class="btn soft" id="btn-stats2" style="width:100%;margin-top:10px">Estatísticas e gráficos de todos os plantões</button>
     </section>
 
     <section class="card" aria-labelledby="h-tab">
@@ -470,7 +482,8 @@ footer a{color:var(--mut)}
   <div class="db">
     <p class="note">Ficam guardados só neste aparelho e navegador. Salve uma cópia de vez em quando para não perder a coleta.</p>
     <div class="row">
-      <button type="button" class="btn sm pri grow" id="btn-all">Planilha com todos</button>
+      <button type="button" class="btn sm pri grow" id="btn-stats">Estatísticas</button>
+      <button type="button" class="btn sm grow" id="btn-all">Planilha com todos</button>
       <button type="button" class="btn sm grow" id="btn-bkp">Salvar cópia</button>
       <button type="button" class="btn sm grow" id="btn-rst">Restaurar cópia</button>
       <input type="file" id="file-rst" accept=".json,application/json" hidden>
@@ -478,6 +491,12 @@ footer a{color:var(--mut)}
     <div class="slist" id="saved-list"></div>
   </div>
   <div class="df"><button type="button" class="btn" id="btn-clear">Limpar histórico</button><button type="button" class="btn pri" data-close>Fechar</button></div>
+</dialog>
+
+<dialog id="dlg-stats" aria-labelledby="dst-h">
+  <div class="dh"><h2 class="h" id="dst-h">Estatísticas de todos os plantões</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></div>
+  <div class="db" id="stats-body"></div>
+  <div class="df"><button type="button" class="btn" id="btn-all2">Baixar planilha com todos</button><button type="button" class="btn pri" data-close>Fechar</button></div>
 </dialog>
 
 <dialog id="dlg-ask" aria-labelledby="da-h" aria-describedby="da-t">
@@ -1158,8 +1177,87 @@ function buildAllXlsx() {
   sheet('Plantoes', [...B, 'Observador', 'Hora de início', 'Hora de término', 'TCLE', 'Caracterização', 'Leitos da unidade', 'Pacientes internados', 'Enfermeiros', 'Residentes', 'Ocupação (%)', 'Pacientes por enfermeiro', 'Tempo total X (s)', 'Tempo útil Y (s)', 'Interrupções Z (s)', '% útil', 'Nº de leitos/admissões', 'Nº de interrupções', 'Leitos com NAS', 'NAS somado', 'NAS médio'], P, [10, 28, 12, 16, 24, 22, 10, 10, 8, 14, 10, 12, 12, 11, 11, 12, 12, 12, 12, 9, 12, 12, 10, 10, 10]);
   sheet('Leitos', [...B, 'Ordem', 'Tipo', 'Leito / admissão', 'NAS', 'Início (s)', 'Fim (s)', 'Tempo bruto (s)', 'Nº de interrupções', 'Tempo interrompido (s)', 'Tempo útil (s)', 'Tempo útil (min)', 'Observação'], L, [10, 28, 12, 16, 24, 8, 11, 18, 8, 10, 10, 12, 12, 14, 12, 12, 36]);
   sheet('Interrupcoes', [...B, 'Ordem', 'Motivo', 'Tipo de motivo', 'Início (s)', 'Fim (s)', 'Duração (s)', 'Durante', 'Detalhe'], I, [10, 28, 12, 16, 24, 8, 32, 26, 10, 10, 11, 34, 36]);
+  const D = statsData(), n1 = v => Number(v.toFixed(1)), hd = a => ({ ht: 36, cells: a.map(v => ({ v, s: head })) }), bd = a => ({ cells: a.map(v => ({ v, s: val })) });
+  const E = [hd(['Medida', 'n', 'Média', 'Mediana', 'Desvio padrão', 'Mínimo', 'Máximo']), ...D.rows.map(r => bd([r.label + (r.count ? '' : ' (s)'), r.n, n1(r.mean), n1(r.median), n1(r.sd), r.min, r.max])),
+    { cells: [] }, hd(['Indicador', 'Valor']), bd(['Plantões analisados', D.sh.length]), bd(['% do tempo total em interrupções', n1(D.pctInt)]), bd(['Interrupções por hora de passagem', n1(D.perHour)]),
+    bd(['Leitos com NAS preenchido', D.pairs.length]), bd(['Correlação de Pearson, NAS × tempo útil por leito (r)', D.fit ? Number(D.fit.r.toFixed(3)) : 'Menos de 3 leitos com NAS']), bd(['Segundos de passagem por ponto de NAS (reta)', D.fit ? n1(D.fit.slope * 60) : '']),
+    { cells: [] }, hd(['Motivo de interrupção', 'Tipo de motivo', 'Vezes', 'Tempo total (s)', 'Média (s)', '% do tempo interrompido']), ...D.reasons.map(r => bd([r.tag, r.cat, r.count, r.total, n1(r.total / r.count), n1((r.total / (D.sumZ || 1)) * 100)]))];
+  wb.sheet('Estatisticas', E, { cols: [52, 26, 12, 14, 14, 20, 12] });
   return { blob: wb.blob(), name: `ChronoUTI_todos_os_plantoes_${todayISO()}.xlsx` };
 }
+// ---------- estatísticas de todos os plantões salvos ----------
+const ST = {
+  mean: a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0,
+  median: a => { if (!a.length) return 0; const o = [...a].sort((x, y) => x - y), k = o.length >> 1; return o.length % 2 ? o[k] : (o[k - 1] + o[k]) / 2; },
+  sd: a => { if (a.length < 2) return 0; const m = ST.mean(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)); }, // desvio padrão amostral
+  fit: (x, y) => { // correlação de Pearson e reta de mínimos quadrados
+    const n = x.length; if (n < 3) return null;
+    const mx = ST.mean(x), my = ST.mean(y); let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; }
+    if (!sxx || !syy) return null;
+    const slope = sxy / sxx; return { n, r: sxy / Math.sqrt(sxx * syy), slope, icpt: my - slope * mx };
+  }
+};
+function statsData() {
+  const sh = [...saved].reverse().map(f => ({ f, m: metrics(f) })).filter(x => x.m.totalX > 0);
+  const beds = sh.flatMap(x => x.m.enrichedBeds), ints = sh.flatMap(x => x.m.allInts.map(i => ({ tag: (i.tag || 'Sem classificação').trim(), d: Math.max(0, i.endSec - i.startSec) })));
+  const sumX = sh.reduce((a, x) => a + x.m.totalX, 0), sumZ = sh.reduce((a, x) => a + x.m.totalZ, 0);
+  const row = (label, a, count) => ({ label, count: !!count, n: a.length, mean: ST.mean(a), median: ST.median(a), sd: ST.sd(a), min: a.length ? Math.min(...a) : 0, max: a.length ? Math.max(...a) : 0 });
+  const map = {}; ints.forEach(i => { (map[i.tag] ||= { tag: i.tag, cat: catOf(i.tag), count: 0, total: 0 }); map[i.tag].count++; map[i.tag].total += i.d; });
+  const turns = {}; sh.forEach(x => { const k = x.f.period || 'Sem turno'; (turns[k] ||= []).push(x.m); });
+  const pairs = beds.map(b => ({ x: nasNum(b.nas), y: b.netSec / 60, tag: b.tag })).filter(q => q.x !== '');
+  return {
+    sh, nBeds: beds.length, nInts: ints.length, sumX, sumZ,
+    pctInt: sumX ? (sumZ / sumX) * 100 : 0, perHour: sumX ? ints.length / (sumX / 3600) : 0,
+    rows: [row('Tempo total do plantão (X)', sh.map(x => x.m.totalX)), row('Tempo útil do plantão (Y)', sh.map(x => x.m.usefulY)), row('Tempo em interrupções por plantão (Z)', sh.map(x => x.m.totalZ)),
+      row('Interrupções por plantão', sh.map(x => x.m.allInts.length), true), row('Tempo útil por leito ou admissão', beds.map(b => b.netSec)), row('Duração de cada interrupção', ints.map(i => i.d))],
+    reasons: Object.values(map).sort((a, b) => b.total - a.total || b.count - a.count),
+    cats: CATS.map(c => { const l = ints.filter(i => catOf(i.tag) === c); return { cat: c, count: l.length, total: l.reduce((a, i) => a + i.d, 0) }; }).filter(c => c.count),
+    turns: Object.entries(turns).map(([k, l]) => ({ turno: k, n: l.length, x: ST.mean(l.map(m => m.totalX)), z: ST.mean(l.map(m => m.totalZ)), q: ST.mean(l.map(m => m.allInts.length)) })),
+    pairs, fit: ST.fit(pairs.map(q => q.x), pairs.map(q => q.y))
+  };
+}
+function scatterSvg(D) {
+  const W = 400, H = 280, L = 50, B = 42, T = 12, Rg = 16, xs = D.pairs.map(q => q.x), ys = D.pairs.map(q => q.y);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs); if (x0 === x1) { x0 -= 1; x1 += 1; } const px = (x1 - x0) * .08; x0 -= px; x1 += px;
+  const y1 = Math.max(...ys, .5) * 1.1, X = v => L + ((v - x0) / (x1 - x0)) * (W - L - Rg), Y = v => H - B - (v / y1) * (H - B - T);
+  const n1 = v => dec(v, 1);
+  let g = `<line x1="${L}" y1="${H - B}" x2="${W - Rg}" y2="${H - B}" stroke="#B8C3BF"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#B8C3BF"/>`;
+  [0, .5, 1].forEach(k => { const v = y1 * k; g += `<line x1="${L}" y1="${Y(v)}" x2="${W - Rg}" y2="${Y(v)}" stroke="#ECEFED"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${n1(v)}</text>`; });
+  [0, .5, 1].forEach(k => { const v = x0 + px + (x1 - x0 - 2 * px) * k; g += `<text x="${X(v)}" y="${H - B + 18}" text-anchor="middle">${n1(v)}</text>`; });
+  g += `<text x="${(L + W - Rg) / 2}" y="${H - 4}" text-anchor="middle">NAS do paciente</text><text transform="translate(13 ${(H - B + T) / 2}) rotate(-90)" text-anchor="middle">Tempo útil (min)</text>`;
+  if (D.fit) { const a = Math.max(0, Math.min(y1, D.fit.icpt + D.fit.slope * x0)), b = Math.max(0, Math.min(y1, D.fit.icpt + D.fit.slope * x1)); g += `<line x1="${X(x0)}" y1="${Y(a)}" x2="${X(x1)}" y2="${Y(b)}" stroke="#1C2B2A" stroke-width="2" stroke-dasharray="6 4"/>`; }
+  D.pairs.forEach(q => { g += `<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="5" fill="#0F766E" fill-opacity=".75" stroke="#fff"><title>${esc(q.tag)}: NAS ${n1(q.x)}, ${n1(q.y)} min</title></circle>`; });
+  return `<svg class="sc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dispersão entre NAS e tempo útil por leito, ${D.pairs.length} pontos">${g}</svg>`;
+}
+const rWord = r => { const a = Math.abs(r); return (a < .1 ? 'praticamente nula' : a < .3 ? 'fraca' : a < .5 ? 'moderada' : a < .7 ? 'forte' : 'muito forte') + (a < .1 ? '' : r > 0 ? ' e positiva' : ' e negativa'); };
+function renderStats() {
+  const D = statsData(), box = $('stats-body');
+  $('btn-all2').disabled = !saved.length;
+  if (!D.sh.length) { box.innerHTML = '<p class="note">Ainda não há plantão encerrado. As estatísticas juntam todos os plantões salvos neste aparelho e aparecem depois do primeiro.</p>'; return; }
+  const r0 = D.rows[0], maxX = Math.max(...D.sh.map(x => x.m.totalX)), maxR = D.reasons.length ? D.reasons[0].total || 1 : 1;
+  let h = `<div class="kpis">
+    <div class="kpi"><span class="lab">Plantões</span><b>${D.sh.length}</b><p>${plural(D.nBeds, 'leito ou admissão', 'leitos e admissões')}</p></div>
+    <div class="kpi y"><span class="lab">Passagem, em média</span><b>${fmt(r0.mean)}</b><p>de ${fmt(r0.min)} a ${fmt(r0.max)}</p></div>
+    <div class="kpi z"><span class="lab">Tempo interrompido</span><b>${pct(dec(D.pctInt, 1))}</b><p>${fmt(D.sumZ)} de ${fmt(D.sumX)}</p></div>
+    <div class="kpi"><span class="lab">Interrupções por hora</span><b>${dec(D.perHour, 1)}</b><p>${plural(D.nInts, 'interrupção', 'interrupções')} no total</p></div></div>`;
+  h += `<h3 class="sth">Cada plantão</h3><p class="note">Verde é tempo útil; vermelho, interrupção.</p>` + D.sh.slice(-30).map((x, k) => `<div class="hr"><span class="hl">${esc(x.f.name)} · ${esc(dateBR(x.f.date))}</span><span class="hv">${fmt(x.m.totalX)} · ${pct(x.m.pctInterrupted)} interrompido</span><div class="tr" style="width:${Math.max(4, (x.m.totalX / maxX) * 100)}%"><i style="width:${(x.m.usefulY / x.m.totalX) * 100}%;background:var(--pri)"></i><i style="flex:1;background:var(--red);${x.m.totalZ ? '' : 'display:none'}"></i></div></div>`).join('');
+  h += `<h3 class="sth">Motivos de interrupção</h3>`;
+  if (D.reasons.length) {
+    h += `<p class="note">${D.cats.map(c => `${c.cat}: ${fmt(c.total)} (${pct(dec((c.total / (D.sumZ || 1)) * 100, 1))}), ${plural(c.count, 'vez', 'vezes')}`).join(' · ')}</p>`;
+    h += D.reasons.slice(0, 12).map(r => `<div class="hr"><span class="hl">${esc(r.tag)}</span><span class="hv">${fmt(r.total)} · ${r.count}x · média ${fmt(r.total / r.count)}</span><div class="tr"><i style="width:${Math.max(2, (r.total / maxR) * 100)}%;background:${r.cat === CATS[0] ? 'var(--red)' : r.cat === CATS[1] ? '#D9822B' : '#8A9895'}"></i></div></div>`).join('');
+    h += `<p class="legend" style="margin-top:10px"><span><i style="background:var(--red)"></i>Pessoas</span><span><i style="background:#D9822B"></i>Situações e equipamentos</span><span><i style="background:#8A9895"></i>Outros</span></p>`;
+  } else h += '<p class="note">Nenhuma interrupção registrada.</p>';
+  h += `<h3 class="sth">NAS × tempo útil por leito</h3>`;
+  if (D.pairs.length >= 3) {
+    h += D.fit ? `<p class="note">Correlação de Pearson r = <b>${dec(D.fit.r, 2)}</b> (${rWord(D.fit.r)}), com ${D.fit.n} leitos. Pela reta, cada ponto de NAS a mais corresponde a ${dec(Math.abs(D.fit.slope) * 60, 0)} s ${D.fit.slope >= 0 ? 'a mais' : 'a menos'} de passagem. É medida descritiva; o teste de significância fica para a análise do trabalho.</p>` : '<p class="note">Os valores não variam o bastante para calcular a correlação.</p>';
+    h += scatterSvg(D);
+  } else h += `<p class="note">Preencha o NAS de pelo menos 3 leitos (na hora ou depois, em Resultados) para ver a relação. Até agora: ${D.pairs.length}.</p>`;
+  h += `<h3 class="sth">Medidas</h3><div class="tw"><table class="stack"><thead><tr><th>Medida</th><th>n</th><th>Média</th><th>Mediana</th><th>Desvio padrão</th><th>Mínimo</th><th>Máximo</th></tr></thead><tbody>` + D.rows.map(r => { const f = v => r.count ? dec(v, 1) : fmt(v); return `<tr><td class="w" data-l="Medida"><b>${r.label}</b></td><td class="m" data-l="n">${r.n}</td><td class="m" data-l="Média">${f(r.mean)}</td><td class="m" data-l="Mediana">${f(r.median)}</td><td class="m" data-l="Desvio padrão">${f(r.sd)}</td><td class="m" data-l="Mínimo">${f(r.min)}</td><td class="m" data-l="Máximo">${f(r.max)}</td></tr>`; }).join('') + '</tbody></table></div>';
+  if (D.turns.length > 1) h += `<h3 class="sth">Por turno</h3><div class="tw"><table class="stack"><thead><tr><th>Turno</th><th>Plantões</th><th>Passagem média</th><th>Interrupção média</th><th>Interrupções por plantão</th></tr></thead><tbody>` + D.turns.map(t => `<tr><td class="w" data-l="Turno"><b>${esc(t.turno)}</b></td><td class="m" data-l="Plantões">${t.n}</td><td class="m" data-l="Passagem média">${fmt(t.x)}</td><td class="m" data-l="Interrupção média">${fmt(t.z)}</td><td class="m" data-l="Interrupções por plantão">${dec(t.q, 1)}</td></tr>`).join('') + '</tbody></table></div>';
+  box.innerHTML = h; box.scrollTop = 0;
+}
+function openStats() { if ($('dlg-saved').open) $('dlg-saved').close(); syncSaved(); renderStats(); $('dlg-stats').showModal(); }
 // ---------- cópia de segurança ----------
 function backupDownload() {
   const data = { app: 'ChronoUTI', formato: 1, exportadoEm: new Date().toISOString(), plantoes: saved };
@@ -1264,7 +1362,7 @@ function renderSaved() {
       <span class="note">Total ${fmt(s.totalX)} · útil ${fmt(s.usefulY)} · interrupções ${fmt(s.totalZ)}</span>
       <button type="button" class="btn sm soft" data-open="${esc(s.id)}">Abrir e exportar</button>
     </div>`).join('') : '<p class="note">Nenhum plantão encerrado ainda. Ao encerrar um plantão, ele fica guardado aqui.</p>';
-  $('btn-clear').disabled = $('btn-all').disabled = $('btn-bkp').disabled = !saved.length;
+  $('btn-clear').disabled = $('btn-all').disabled = $('btn-bkp').disabled = $('btn-stats').disabled = !saved.length;
 }
 function hasWork() { return S.status === 'running' || S.status === 'paused' || (S.status === 'idle' && (S.beds.length || S.ints.length)); }
 async function openSaved(id) {
@@ -1358,6 +1456,8 @@ function build() {
     if (!await ask('Limpar histórico?', `Apaga os ${saved.length} plantões salvos neste aparelho. Não dá para desfazer. Se ainda não salvou uma cópia, cancele e salve antes.`, 'Apagar tudo')) return;
     saved = []; S.sessId = null; store(K_SESS, saved); persist(); $('saved-count').textContent = '0'; toast('Histórico apagado.');
   };
+  $('btn-stats').onclick = $('btn-stats2').onclick = openStats;
+  $('btn-all2').onclick = () => $('btn-all').click();
   $('btn-all').onclick = () => { const { blob, name } = buildAllXlsx(); saveBlob(blob, name); toast(`Planilha com ${plural(saved.length, 'plantão', 'plantões')} baixada.`); };
   $('btn-bkp').onclick = backupDownload;
   $('btn-rst').onclick = () => $('file-rst').click();
