@@ -11,22 +11,32 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 /* ===================== Catálogo ===================== */
 const UPS = {
-  cook:   { tab: 'equipe', nome: 'Cozinheiro', base: [40, 400, 2500], desc: ['Assume a chapa e prepara os pratos sozinho.', 'Cozinha mais rápido.', 'Cozinha muito mais rápido.'] },
-  busser: { tab: 'equipe', nome: 'Ajudante de salão', base: [90, 900], desc: ['Limpa as mesas e recolhe o dinheiro.', 'Anda e limpa em dobro.'] },
-  host:   { tab: 'equipe', nome: 'Recepcionista', base: [120, 1100], desc: ['Recebe quem chega e leva até a mesa.', 'Acomoda os clientes sem demora.'] },
-  waiter: { tab: 'equipe', nome: 'Garçom', base: [180, 1000, 4000], desc: ['Anota pedidos e serve as mesas.', 'Mais um garçom no salão.', 'Terceiro garçom no salão.'] },
-  tables: { tab: 'melhorias', nome: 'Mesas', base: [30, 70, 250, 500, 1000, 2000], desc: ['Mais uma mesa no salão.', 'Mais uma mesa no salão.', 'Amplia o salão e abre espaço para mais quatro mesas.', 'Mais uma mesa no salão.', 'Mais uma mesa no salão.', 'Mais uma mesa no salão.'], nomes: { 2: 'Ampliar o salão' } },
-  menu:   { tab: 'melhorias', nome: 'Cardápio', base: [80, 280, 900, 2600, 7000, 18000], desc: 'Pratos melhores: cada cliente paga 50% a mais.' },
-  shoes:  { tab: 'melhorias', nome: 'Tênis de corrida', base: [40, 160, 600, 2000, 6000], desc: 'Você anda 12% mais rápido.' },
-  tray:   { tab: 'melhorias', nome: 'Bandeja', base: [60, 400, 2000], desc: 'Você carrega mais um prato por vez.' },
-  sign:   { tab: 'melhorias', nome: 'Placa na plataforma', base: [100, 500, 2000, 7000], desc: 'Atrai 30% mais clientes.' },
-  lounge: { tab: 'melhorias', nome: 'Música ambiente', base: [120, 700, 3000], desc: 'Os clientes esperam 20% a mais.' },
+  cook:   { tab: 'equipe', nome: 'Cozinheiro', base: [40, 220, 1100], desc: ['Assume a chapa e prepara os pratos sozinho.', 'Cozinha mais rápido.', 'Cozinha muito mais rápido.'] },
+  busser: { tab: 'equipe', nome: 'Ajudante de salão', base: [90, 320], desc: ['Limpa as mesas e recolhe o dinheiro.', 'Anda e limpa em dobro.'] },
+  host:   { tab: 'equipe', nome: 'Recepcionista', base: [120, 380], desc: ['Recebe quem chega e leva até a mesa.', 'Acomoda os clientes sem demora.'] },
+  waiter: { tab: 'equipe', nome: 'Garçom', base: [180, 420, 1300], desc: ['Anota pedidos e serve as mesas.', 'Mais um garçom no salão.', 'Terceiro garçom no salão.'] },
+  dish:   { tab: 'equipe', nome: 'Copeiro', hard: true, base: [110, 420], desc: ['Lava a louça na pia sozinho.', 'Lava a louça em dobro.'] },
+  tables: { tab: 'melhorias', nome: 'Mesas', base: [30, 70, 220, 400, 750, 1400], desc: ['Mais uma mesa no salão.', 'Mais uma mesa no salão.', 'Amplia o salão e abre espaço para mais quatro mesas.', 'Mais uma mesa no salão.', 'Mais uma mesa no salão.', 'Mais uma mesa no salão.'], nomes: { 2: 'Ampliar o salão' } },
+  menu:   { tab: 'melhorias', nome: 'Cardápio', base: [80, 240, 700, 2000, 5500, 14000], desc: 'Pratos melhores: cada cliente paga 50% a mais.' },
+  shoes:  { tab: 'melhorias', nome: 'Tênis de corrida', base: [40, 140, 450, 1400, 4000], desc: 'Você anda 12% mais rápido.' },
+  tray:   { tab: 'melhorias', nome: 'Bandeja', base: [60, 300, 1200], desc: 'Você carrega mais um prato por vez.' },
+  sign:   { tab: 'melhorias', nome: 'Placa na plataforma', base: [100, 400, 1400, 4500], desc: 'Atrai 30% mais clientes.' },
+  lounge: { tab: 'melhorias', nome: 'Música ambiente', base: [120, 500, 1800], desc: 'Os clientes esperam 20% a mais.' },
 };
+/* Itens especiais: caros, valem para sempre e cada um melhora uma coisa diferente */
 const DECOR = [
-  ['plantas', 'Vasos de planta', 200], ['tapete', 'Tapete', 350], ['quadros', 'Quadros na parede', 500],
-  ['toalhas', 'Toalhas xadrez', 800], ['flores', 'Flores nas mesas', 1200], ['luzes', 'Varal de luzes', 2000],
-  ['relogio', 'Relógio da estação', 3000], ['vitrola', 'Vitrola', 4500], ['cortinas', 'Cortinas', 7000],
-  ['piso', 'Piso de ladrilho', 10000], ['aquario', 'Aquário', 15000], ['lustres', 'Lustres', 22000],
+  ['plantas', 'Vasos de planta', 2500, 'Os clientes esperam 10% a mais.'],
+  ['tapete', 'Tapete', 4000, 'Você anda 8% mais rápido.'],
+  ['quadros', 'Quadros na parede', 6000, 'Atendimento nota máxima rende 1 estrela a mais.'],
+  ['toalhas', 'Toalhas xadrez', 9000, 'Os clientes pagam 10% a mais.'],
+  ['flores', 'Flores nas mesas', 13000, 'Gorjetas 30% maiores.'],
+  ['luzes', 'Varal de luzes', 18000, 'Atrai 15% mais clientes.'],
+  ['relogio', 'Relógio da estação', 25000, 'O dia dura 10 segundos a mais.'],
+  ['vitrola', 'Vitrola', 35000, 'Os clientes comem 30% mais rápido e a mesa gira.'],
+  ['cortinas', 'Cortinas', 50000, 'A equipe trabalha 15% mais rápido.'],
+  ['piso', 'Piso de ladrilho', 70000, 'Suas tarefas ficam 25% mais rápidas.'],
+  ['aquario', 'Aquário', 100000, 'O bônus do dia sem perdas dobra: 40%.'],
+  ['lustres', 'Lustres', 150000, 'Os clientes pagam 25% a mais.'],
 ];
 const PERKS = {
   fama:    { nome: 'Fama da casa', desc: () => 'Os clientes pagam 20% a mais, para sempre.', max: Infinity, cost: l => 1 + l },
@@ -58,9 +68,9 @@ function station(n) {
 function fresh() {
   return {
     v: 1, n: 0, day: 1, money: 0, stars: 0, served: 0, combo: 0,
-    up: { cook: 0, busser: 0, host: 0, waiter: 0, tables: 0, menu: 0, shoes: 0, tray: 0, sign: 0, lounge: 0 },
+    up: { cook: 0, busser: 0, host: 0, waiter: 0, dish: 0, tables: 0, menu: 0, shoes: 0, tray: 0, sign: 0, lounge: 0 },
     decor: {}, selos: 0, perks: { fama: 0, bagagem: 0, equipe: 0, pe: 0, calma: 0 },
-    total: { served: 0, lost: 0, stars: 0 }, mute: false, started: false,
+    total: { served: 0, lost: 0, stars: 0 }, mute: false, started: false, hard: false,
   };
 }
 let S = fresh();
@@ -71,7 +81,7 @@ function load() {
     const d = fresh();
     const num = (v, f) => (typeof v === 'number' && isFinite(v) && v >= 0) ? v : f;
     d.n = Math.floor(num(j.n, 0)); d.money = num(j.money, 0); d.stars = Math.floor(num(j.stars, 0)); d.served = Math.floor(num(j.served, 0));
-    d.selos = Math.floor(num(j.selos, 0)); d.day = Math.max(1, Math.floor(num(j.day, 1))); d.mute = !!j.mute; d.started = !!j.started;
+    d.selos = Math.floor(num(j.selos, 0)); d.day = Math.max(1, Math.floor(num(j.day, 1))); d.mute = !!j.mute; d.started = !!j.started; d.hard = !!j.hard;
     for (const k in d.up) d.up[k] = clamp(Math.floor(num(j.up && j.up[k], 0)), 0, UPS[k].base.length);
     for (const k in d.perks) d.perks[k] = Math.min(Math.floor(num(j.perks && j.perks[k], 0)), PERKS[k].max);
     for (const [id] of DECOR) if (j.decor && j.decor[id]) d.decor[id] = 1;
@@ -103,27 +113,33 @@ const goal = () => 150 + 50 * S.n;
 const selosGain = () => 3 + Math.floor(S.n / 2) + clamp(Math.floor((S.stars - goal()) / (goal() * .5)), 0, 6);
 let ST = station(0);
 const mod = k => ST.mod[k] || 1;
-const price = () => 17 * scale() * Math.pow(1.5, S.up.menu) * (1 + .2 * S.perks.fama) * mod('pay');
-const patMul = () => (1 + .2 * S.up.lounge) * (1 + .06 * S.perks.calma) * mod('pat');
+const has = id => S.decor[id] ? 1 : 0;
+const price = () => 17 * scale() * Math.pow(1.5, S.up.menu) * (1 + .2 * S.perks.fama) * (1 + .1 * has('toalhas')) * (1 + .25 * has('lustres')) * mod('pay');
+const patMul = () => (1 + .2 * S.up.lounge) * (1 + .06 * S.perks.calma) * (1 + .1 * has('plantas')) * mod('pat');
 const nTables = () => 2 + S.up.tables;
 const roomH = () => nTables() > 4 ? 12.4 : 9.8;
 const trayCap = () => 1 + S.up.tray;
-const playerSpeed = () => 4.2 * (1 + .12 * S.up.shoes) * (1 + .04 * S.perks.pe);
-const spawnEvery = () => 6.5 / (.5 + .25 * nTables()) / (1 + .3 * S.up.sign) / mod('flow');
+const playerSpeed = () => 4.2 * (1 + .12 * S.up.shoes) * (1 + .04 * S.perks.pe) * (1 + .08 * has('tapete'));
+const crewMul = () => 1 + .15 * has('cortinas');
+const handMul = () => 1 - .25 * has('piso');
+const dayLen = () => 55 + 10 * has('relogio');
+const plateTotal = () => nTables() + 1;
+const startMoney = () => nice((S.n ? 40 : 0) * scale() + 40 * S.perks.bagagem * scale());
+const spawnEvery = () => 6.5 / (.5 + .25 * nTables()) / (1 + .3 * S.up.sign) / (1 + .15 * has('luzes')) / mod('flow');
 const COOK_T = [0, 1.5, .9, .5];
 
 /* ===================== Mundo (não gravado) ===================== */
 const W = 10, KY = 2.6;
 const TPOS = [[2.5, 5], [7.5, 5], [2.5, 7.4], [7.5, 7.4], [2.5, 9.8], [7.5, 9.8], [5, 6.2], [5, 8.6]];
-const PASS = { x: 2, y: 3.15 }, STOVE = { x: 5, y: 3.15 }, COUNTER = { x: 8, y: 3.15 };
+const PASS = { x: 2, y: 3.15 }, STOVE = { x: 5, y: 3.15 }, COUNTER = { x: 8, y: 3.15 }, SINK = { x: 3.5, y: 3.15 };
 let tables = [], custs = [], queue = [], staff = [], floats = [];
-let K = { pending: 0, ready: 0, prog: 0, busy: false };
+let K = { pending: 0, ready: 0, prog: 0, busy: false, clean: 0, dirty: 0, wash: 0 };
+const canCook = () => K.pending > 0 && K.ready < 6 && (!S.hard || K.clean > 0);
 let P = { x: 5, y: 4, vx: 0, vy: 0, ph: 0, tickets: 0, carry: 0, lead: null, act: null, prog: 0, face: 1 };
 let spawnT = 0, hostT = 0, viewH = 9.8, time = 0, cid = 0;
-const DAY_LEN = 55;
 let phase = 'open', dayT = 0, closeT = 0, D = newDay(), movedOnce = false;
 function newDay() { return { served: 0, lost: 0, money: 0, tips: 0, stars: 0, bonus: 0 }; }
-const dayFrac = () => phase === 'open' ? dayT / DAY_LEN : 1;
+const dayFrac = () => phase === 'open' ? dayT / dayLen() : 1;
 const PENG = ['#2B3350', '#30343F', '#3A4568', '#463C58', '#2C4650', '#3B3F4E'];
 const SHIRT = ['#5DA9E9', '#F2A65A', '#7BD88F', '#C792EA', '#F27E9B', '#F2D45A', '#62D2C3', '#9AA7FF'];
 
@@ -132,7 +148,7 @@ const DOOR = () => ({ x: 8.9, y: roomH() + .9 });
 function resetWorld() {
   ST = station(S.n);
   tables = []; custs = []; queue = []; floats = [];
-  K = { pending: 0, ready: 0, prog: 0, busy: false };
+  K = { pending: 0, ready: 0, prog: 0, busy: false, clean: plateTotal(), dirty: 0, wash: 0 };
   P = { x: 5, y: 4.1, vx: 0, vy: 0, ph: 0, tickets: 0, carry: 0, lead: null, act: null, prog: 0, face: 1 };
   spawnT = .6; hostT = 0; viewH = roomH();
   phase = 'open'; dayT = 0; closeT = 0; D = newDay();
@@ -143,19 +159,22 @@ function syncTables() {
 }
 function syncStaff(reset) {
   if (reset) staff = [];
+  staff = staff.filter(s => s.role !== 'dish' || (S.hard && S.up.dish));
   const want = [];
   if (S.up.cook) want.push('cook');
   if (S.up.host) want.push('host');
   if (S.up.busser) want.push('busser');
+  if (S.up.dish && S.hard) want.push('dish');
   for (let i = 0; i < S.up.waiter; i++) want.push('waiter' + i);
   for (const id of want) {
     if (staff.find(s => s.id === id)) continue;
     const role = id.replace(/\d/, ''), d = DOOR();
     const s = { id, role, x: reset ? 5 : d.x, y: reset ? 4 : d.y - .6, st: 'idle', t: 0, ph: 0, carry: 0, tickets: 0, list: [], tgt: null, moving: false };
     if (role === 'cook') { s.x = 5; s.y = 1.75; }
+    if (role === 'dish') { s.x = SINK.x; s.y = 1.75; }
     if (role === 'waiter') { s.hx = 1 + .9 * +id.slice(-1); s.hy = 3.8; }
     if (role === 'busser') { s.hx = 9.2; s.hy = 4; }
-    if (reset && role !== 'cook') { s.x = s.hx || 1.5; s.y = s.hy || roomH() - .9; }
+    if (reset && role !== 'cook' && role !== 'dish') { s.x = s.hx || 1.5; s.y = s.hy || roomH() - .9; }
     staff.push(s);
   }
 }
@@ -209,16 +228,17 @@ function takeOrder(t) { t.state = 'food'; t.cust.p = Math.min(1, t.cust.p + .25)
 function serve(t) {
   const c = t.cust, f = c.p, pay = price();
   if (f > .4) S.combo++; else S.combo = 0;
-  const tip = pay * .6 * f * (1 + Math.min(S.combo, 20) * .05) * mod('tip');
-  t.money = pay + tip; t.stars = f > .55 ? 3 : f > .25 ? 2 : 1;
+  const tip = pay * .6 * f * (1 + Math.min(S.combo, 20) * .05) * (1 + .3 * has('flores')) * (S.hard ? 1.25 : 1) * mod('tip');
+  t.money = pay + tip; t.stars = f > .5 ? 3 : f > .22 ? 2 : 1; if (t.stars === 3 && has('quadros')) t.stars = 4;
   D.tips += tip;
-  t.state = 'eating'; t.timer = 3.5 * mod('eat'); t.dClaim = null; c.happy = t.stars; hudDirty = true;
+  t.state = 'eating'; t.timer = 3.5 * mod('eat') * (1 - .3 * has('vitrola')); t.dClaim = null; c.happy = t.stars; hudDirty = true;
 }
 function clean(t) {
   addMoney(t.money); S.stars += t.stars; S.served++; S.total.served++;
   D.money += t.money; D.served++; D.stars += t.stars; S.total.stars += t.stars;
   float(t.x, t.y - .7, '+' + money$(t.money), '#FFC46B');
-  float(t.x, t.y - 1.15, '★'.repeat(t.stars), '#F2EEE6');
+  float(t.x, t.y - 1.15, '★'.repeat(t.stars), t.stars > 3 ? '#FFC46B' : '#F2EEE6');
+  if (S.hard) K.dirty++;
   t.money = 0; t.stars = 0; t.state = 'free'; t.bClaim = null; t.pop = 1.25; hudDirty = true;
 }
 function leaveAngry(c) {
@@ -244,7 +264,7 @@ function stepCustomers(dt) {
       } else {
         const q = qpos(queue.indexOf(c));
         c.arrived = moveTo(c, q.x, q.y, 2.6, dt) || c.arrived;
-        if (c.arrived) c.p -= dt / (45 * pm);
+        if (c.arrived) c.p -= dt / (50 * pm);
       }
       if (c.p <= 0) leaveAngry(c);
     } else if (c.state === 'toTable') {
@@ -252,8 +272,8 @@ function stepCustomers(dt) {
       if (moveTo(c, t.x, t.y - .36, 3, dt)) { c.state = 'sit'; t.state = 'order'; }
     } else if (c.state === 'sit') {
       const t = c.table;
-      if (t.state === 'order') c.p -= dt / (30 * pm);
-      else if (t.state === 'food') c.p -= dt / (42 * pm);
+      if (t.state === 'order') c.p -= dt / (36 * pm);
+      else if (t.state === 'food') c.p -= dt / (48 * pm);
       else if (t.state === 'eating') { t.timer -= dt; if (t.timer <= 0) { t.state = 'dirty'; t.cust = null; c.table = null; c.state = 'leave'; if (c.happy >= 3) float(c.x, c.y - 1.2, '♥', '#FF8FA3'); } }
       if (c.p <= 0) leaveAngry(c);
     } else if (c.state === 'leave') {
@@ -268,18 +288,21 @@ function nearest(list, e) { let b = null, bd = 1e9; for (const t of list) { cons
 function stepStaff(dt) {
   // cozinha
   K.busy = false;
-  if (S.up.cook && K.pending > 0 && K.ready < 6) { K.busy = true; K.prog += dt / (COOK_T[S.up.cook] * mod('cook')); }
+  const cm = crewMul();
+  if (S.up.cook && canCook()) { K.busy = true; K.prog += dt * cm / (COOK_T[S.up.cook] * mod('cook')); }
+  if (S.hard && S.up.dish && K.dirty > 0) { K.wash += dt * cm / (S.up.dish > 1 ? .7 : 1.5); if (K.wash >= 1) { K.wash = 0; K.dirty--; K.clean++; } } else if (!P.act || P.act.k !== 'sink') K.wash = 0;
   // recepção
   if (S.up.host) {
     const head = queue[0];
-    if (head && head.arrived && P.lead !== head && freeTable()) { hostT += dt; if (hostT > (S.up.host > 1 ? .7 : 2)) { hostT = 0; seat(head, nearest(tables.filter(t => t.state === 'free'), head)); } }
+    if (head && head.arrived && P.lead !== head && freeTable()) { hostT += dt * cm; if (hostT > (S.up.host > 1 ? .7 : 2)) { hostT = 0; seat(head, nearest(tables.filter(t => t.state === 'free'), head)); } }
     else hostT = 0;
   }
   for (const w of staff) {
     if (w.role === 'cook') { w.moving = false; w.ph += K.busy ? dt * 14 : 0; continue; }
+    if (w.role === 'dish') { w.moving = false; w.busy = K.dirty > 0; w.ph += w.busy ? dt * 12 : 0; continue; }
     if (w.role === 'host') { moveTo(w, 1.6, roomH() - .95, 3, dt); continue; }
     if (w.role === 'busser') {
-      const sp = S.up.busser > 1 ? 4.6 : 2.9, dur = S.up.busser > 1 ? .35 : .8;
+      const sp = (S.up.busser > 1 ? 4.6 : 3.1) * cm, dur = (S.up.busser > 1 ? .35 : .7) / cm;
       if (w.st === 'idle') {
         const t = nearest(tables.filter(t => t.state === 'dirty' && !t.bClaim), w);
         if (t) { t.bClaim = w; w.tgt = t; w.st = 'go'; w.t = 0; } else moveTo(w, w.hx, w.hy, sp * .6, dt);
@@ -291,7 +314,7 @@ function stepStaff(dt) {
       continue;
     }
     // garçom
-    const sp = 3.2;
+    const sp = 3.4 * cm;
     if (w.st === 'idle') {
       const ord = tables.filter(t => t.state === 'order' && !t.oClaim);
       const need = tables.filter(t => t.state === 'food' && !t.dClaim);
@@ -318,14 +341,15 @@ function stepStaff(dt) {
       else if (moveTo(w, t.x - .85, t.y + .1, sp, dt)) { w.t += dt; if (w.t > .7) { takeOrder(t); w.tickets++; w.st = 'idle'; } }
     }
   }
-  while (K.prog >= 1) { K.prog -= 1; if (K.pending > 0 && K.ready < 6) { K.pending--; K.ready++; } else K.prog = 0; }
-  if (K.pending <= 0 || K.ready >= 6) K.prog = Math.min(K.prog, .99);
+  while (K.prog >= 1) { K.prog -= 1; if (canCook()) { K.pending--; K.ready++; if (S.hard) K.clean--; } else K.prog = 0; }
+  if (!canCook()) K.prog = Math.min(K.prog, .99);
 }
 
 /* ação do jogador: a tarefa mais próxima ao alcance avança sozinha */
 function playerAction() {
   let best = null, bd = 1e9;
-  const tryA = (x, y, r, a) => { const d = Math.hypot(P.x - x, P.y - y); if (d < r && d < bd) { bd = d; best = a; best.x = x; best.y = y; } };
+  const hm = handMul();
+  const tryA = (x, y, r, a) => { if (a.dur) a.dur *= hm; const d = Math.hypot(P.x - x, P.y - y); if (d < r && d < bd) { bd = d; best = a; best.x = x; best.y = y; } };
   const head = queue[0];
   if (head && head.arrived && !P.lead && freeTable()) tryA(head.x, head.y, 1.25, { k: 'greet' + head.id, dur: .3, ry: -.4, run() { P.lead = head; } });
   for (const t of tables) {
@@ -335,7 +359,8 @@ function playerAction() {
     else if (t.state === 'dirty') tryA(t.x, t.y, 1.3, { k: 'cln' + t.i, dur: .45, run() { clean(t); sfx.coin(); } });
   }
   if (P.tickets > 0) tryA(PASS.x, PASS.y, 1.15, { k: 'pass', dur: .35, ry: -.6, run() { K.pending += P.tickets; P.tickets = 0; } });
-  if (K.pending > 0 && K.ready < 6) tryA(STOVE.x, STOVE.y, 1.15, { k: 'stove', cook: true, ry: -.6 });
+  if (canCook()) tryA(STOVE.x, STOVE.y, 1.15, { k: 'stove', cook: true, ry: -.6 });
+  if (S.hard && K.dirty > 0) tryA(SINK.x, SINK.y, 1.0, { k: 'sink', dur: 1, ry: -.6, run() { K.dirty--; K.clean++; } });
   if (K.ready > 0 && P.carry < trayCap() && tables.filter(t => t.state === 'food' && !t.dClaim).length > P.carry) tryA(COUNTER.x, COUNTER.y, 1.15, { k: 'cnt', dur: .25, ry: -.6, run() { K.ready--; P.carry++; } });
   return best;
 }
@@ -352,26 +377,26 @@ function stepPlayer(dt) {
   if (!a) { P.act = null; P.prog = 0; return; }
   if (!P.act || P.act.k !== a.k) P.prog = 0;
   P.act = a;
-  if (a.cook) { K.prog += dt / (1.4 * mod('cook')); K.busy = true; P.prog = K.prog; return; }
+  if (a.cook) { K.prog += dt / (1.4 * handMul() * mod('cook')); K.busy = true; P.prog = K.prog; return; }
   P.prog += dt / a.dur;
   if (P.prog >= 1) { P.prog = 0; P.act = null; a.run(); sfx.tick(); buzz(8); }
 }
 function startDay() {
   phase = 'open'; dayT = 0; closeT = 0; D = newDay(); spawnT = .6; floats = [];
-  K.pending = 0; K.prog = 0; P.tickets = 0; P.carry = 0; P.lead = null; P.act = null; P.prog = 0;
+  K.pending = 0; K.prog = 0; K.dirty = 0; K.wash = 0; K.clean = Math.max(0, plateTotal() - K.ready); P.tickets = 0; P.carry = 0; P.lead = null; P.act = null; P.prog = 0;
   for (const w of staff) { w.st = 'idle'; w.carry = 0; w.tickets = 0; w.list = []; w.t = 0; }
   hudDirty = true;
 }
 function endDay() {
   for (const t of tables) { if (t.state === 'dirty') clean(t); t.state = 'free'; t.cust = null; t.oClaim = t.dClaim = t.bClaim = null; }
-  D.bonus = D.served > 0 && D.lost === 0 ? nice(D.money * .2) : 0;
+  D.bonus = D.served > 0 && D.lost === 0 ? nice(D.money * (has('aquario') ? .4 : .2)) : 0;
   if (D.bonus) addMoney(D.bonus);
   phase = 'closed'; S.day++; save(); rankSend(); showDayEnd();
 }
 function stepDay(dt) {
   if (phase === 'open') {
     dayT += dt;
-    if (dayT >= DAY_LEN) { phase = 'closing'; closeT = 0; hudDirty = true; if (!silent) { toast('Portas fechadas. Atenda quem ainda está na casa.'); sfx.whistle(); } }
+    if (dayT >= dayLen()) { phase = 'closing'; closeT = 0; hudDirty = true; if (!silent) { toast('Portas fechadas. Atenda quem ainda está na casa.'); sfx.whistle(); } }
   } else if (phase === 'closing') {
     closeT += dt;
     if (closeT > 80) for (const c of custs) if (c.state !== 'leave') { const t = c.table; if (t) { t.state = 'free'; t.cust = null; } c.table = null; c.state = 'leave'; queue.length = 0; if (P.lead === c) P.lead = null; }
@@ -398,11 +423,13 @@ function hintNow() {
     if (K.ready > 0 && tables.some(t => t.state === 'food')) return { txt: 'Pegue o prato pronto no balcão', x: COUNTER.x, y: COUNTER.y - .6 };
     if (P.tickets > 0) return { txt: 'Leve o pedido até a janela da cozinha', x: PASS.x, y: PASS.y - .6 };
     const o = tables.find(t => t.state === 'order'); if (o) return { txt: 'Fique ao lado da mesa para anotar o pedido', x: o.x, y: o.y };
+    if (S.hard && K.pending > 0 && !K.clean && K.dirty > 0) return { txt: 'Sem prato limpo: lave a louça na pia', x: SINK.x, y: SINK.y - .6 };
     if (K.pending > 0 && !S.up.cook) return { txt: 'Fique em frente à chapa para preparar o prato', x: STOVE.x, y: STOVE.y - .6 };
     const d = tables.find(t => t.state === 'dirty'); if (d) return { txt: 'Fique ao lado da mesa para limpar e receber', x: d.x, y: d.y };
     const h = queue[0]; if (h && h.arrived && freeTable()) return { txt: 'Fique ao lado de quem chegou para receber', x: h.x, y: h.y - .5 };
     return null;
   }
+  if (S.hard && K.pending > 0 && !K.clean && K.dirty > 0 && !S.up.dish) return { txt: 'Sem prato limpo: lave a louça na pia', x: SINK.x, y: SINK.y - .6 };
   if (!S.up.cook && S.money >= upCost('cook')) return { txt: 'Dá para contratar o cozinheiro: abra a Loja' };
   return null;
 }
@@ -540,6 +567,8 @@ function drawRoom(H) {
   // cozinheiro fica atrás do balcão
   const cook = staff.find(s => s.role === 'cook');
   if (cook) person(cook.x, cook.y, { body: '#30343F', apron: '#F6F3EC', hat: 'chef', moving: K.busy && !!S.up.cook, ph: cook.ph, size: 1.05 });
+  const dishw = staff.find(s => s.role === 'dish');
+  if (dishw) person(dishw.x, dishw.y, { body: '#3A4568', apron: '#5DA9E9', hat: 'band', band: '#5DA9E9', moving: dishw.busy, ph: dishw.ph, size: 1 });
   // balcão
   ctx.fillStyle = 'rgba(0,0,0,.25)'; rr(.25, KY - .5, W - .5, .7, .14); ctx.fill();
   ctx.fillStyle = '#B98556'; rr(.25, KY - .62, W - .5, .7, .14); ctx.fill();
@@ -555,7 +584,22 @@ function drawRoom(H) {
     ctx.fillStyle = '#E8743B'; ell(STOVE.x, KY - .44, .22, .08); ctx.fill();
     for (let i = 0; i < 3; i++) { const t = (time * .9 + i * .33) % 1; ctx.fillStyle = 'rgba(242,238,230,' + (.3 * (1 - t)) + ')'; circ(STOVE.x - .18 + i * .18 + Math.sin(time * 3 + i) * .05, KY - .6 - t * .6, .08 + t * .08); ctx.fill(); }
   }
-  if (K.pending > 0 && K.ready < 6 && (K.busy || K.prog > 0)) ring(STOVE.x, KY - 1.25, .24, K.prog, '#FFC46B');
+  if (canCook() && (K.busy || K.prog > 0)) ring(STOVE.x, KY - 1.25, .24, K.prog, '#FFC46B');
+  // pia (modo desafio)
+  if (S.hard) {
+    const sx = SINK.x, dw = staff.find(s => s.role === 'dish');
+    ctx.fillStyle = '#8A8FA3'; rr(sx - .5, KY - .6, 1.0, .4, .08); ctx.fill();
+    ctx.fillStyle = '#5DA9E9'; rr(sx - .2, KY - .55, .62, .26, .06); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 3; i++) { circ(sx - .05 + i * .16 + Math.sin(time * 2 + i) * .02, KY - .44 + (i % 2) * .05, .05); ctx.fill(); }
+    ctx.fillStyle = '#C9CDD8'; rr(sx + .26, KY - .82, .06, .3, .03); ctx.fill(); rr(sx + .1, KY - .84, .22, .06, .03); ctx.fill();
+    for (let i = 0; i < Math.min(K.dirty, 6); i++) { plate(sx - .36, KY - .42 - i * .06, .13, null); }
+    if (K.dirty > 0) { ctx.fillStyle = '#9A6440'; circ(sx - .38, KY - .44 - Math.min(K.dirty, 6) * .06 + .05, .035); ctx.fill(); }
+    ctx.font = '700 .2px Outfit, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '700 .17px Outfit, system-ui, sans-serif';
+    ctx.fillStyle = K.clean ? 'rgba(20,20,20,.55)' : '#DB3833'; rr(sx - .48, KY - .17, .96, .24, .07); ctx.fill();
+    ctx.fillStyle = '#F2EEE6'; ctx.fillText(K.clean + (K.clean === 1 ? ' limpo' : ' limpos'), sx, KY - .04);
+    if (dw && K.dirty > 0) ring(sx + .55, KY - 1.0, .13, K.wash, '#5DA9E9');
+  }
   // pratos prontos
   for (let i = 0; i < K.ready; i++) plate(COUNTER.x - .42 + (i % 3) * .42, KY - .47 - Math.floor(i / 3) * .13, .19, '#E8743B');
   if (D.aquario) { ctx.fillStyle = '#23252E'; rr(.5, KY - .98, 1.0, .42, .08); ctx.fill(); ctx.fillStyle = '#3BA7C9'; rr(.56, KY - .92, .88, .3, .05); ctx.fill(); const fx = 1 + Math.sin(time * .8) * .28; ctx.fillStyle = '#FFB347'; ell(fx, KY - .77, .09, .05); ctx.fill(); ctx.fillStyle = '#F27E9B'; ell(1.05 - Math.sin(time * .6) * .25, KY - .84, .06, .035); ctx.fill(); }
@@ -604,7 +648,7 @@ function draw() {
   const L = [];
   for (const t of tables) L.push({ y: t.y, f: () => drawTable(t) });
   for (const c of custs) L.push({ y: c.state === 'sit' ? c.table.y - .01 : c.y, f: () => person(c.x, c.y, custLook(c)) });
-  for (const s of staff) if (s.role !== 'cook') L.push({ y: s.y, f: () => person(s.x, s.y, staffLook(s)) });
+  for (const s of staff) if (s.role !== 'cook' && s.role !== 'dish') L.push({ y: s.y, f: () => person(s.x, s.y, staffLook(s)) });
   L.push({ y: P.y, f: () => person(P.x, P.y, { me: true, body: '#2B3350', scarf: '#DB3833', hat: 'cap', size: 1.08, moving: P.moving, ph: P.ph, face: P.face, carry: P.carry, tickets: P.tickets }) });
   L.sort((a, b) => a.y - b.y);
   for (const o of L) o.f();
@@ -660,7 +704,8 @@ const modalOpen = () => !$('start').hidden || !$('menu').hidden || !$('arrive').
 const running = () => !modalOpen() && $('sheet').hidden && !document.hidden && phase !== 'closed';
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2400); }
 function anyAffordable() {
-  for (const id in UPS) if (S.up[id] < UPS[id].base.length && S.money >= upCost(id)) return true;
+  for (const id in UPS) if ((!UPS[id].hard || S.hard) && S.up[id] < UPS[id].base.length && S.money >= upCost(id)) return true;
+  for (const d of DECOR) if (!S.decor[d[0]] && S.money >= decorCost(d[2])) return true;
   for (const k in PERKS) if (S.perks[k] < PERKS[k].max && S.selos >= PERKS[k].cost(S.perks[k])) return true;
   return false;
 }
@@ -689,7 +734,7 @@ function renderShop() {
   if (tab === 'equipe' || tab === 'melhorias') {
     h += '<p class="tb-note">' + (tab === 'equipe' ? 'Cada contratado assume um posto e trabalha sozinho.' : 'Melhorias que fazem o salão render mais.') + '</p>';
     for (const id in UPS) {
-      const u = UPS[id]; if (u.tab !== tab) continue;
+      const u = UPS[id]; if (u.tab !== tab || (u.hard && !S.hard)) continue;
       const l = S.up[id], max = u.base.length, full = l >= max;
       const nome = (u.nomes && u.nomes[l]) || u.nome, desc = Array.isArray(u.desc) ? u.desc[Math.min(l, max - 1)] : u.desc;
       h += '<div class="tb-row"><div class="tb-row-t"><div class="tb-row-n">' + esc(nome) + pips(l, max) + '</div><div class="tb-row-d">' + esc(full ? 'No máximo nesta estação.' : desc) + '</div></div>' +
@@ -697,17 +742,17 @@ function renderShop() {
     }
   } else if (tab === 'enfeites') {
     const n = DECOR.filter(d => S.decor[d[0]]).length;
-    h += '<p class="tb-note">Não rendem nada: são só para deixar a casa bonita. Os enfeites viajam com você para todas as estações. Coleção: ' + n + ' de ' + DECOR.length + '.</p>';
-    for (const [id, nome, base] of DECOR) {
+    h += '<p class="tb-note">Itens especiais. São caros, mas cada um dá uma vantagem que vale <b>para sempre</b>: viajam com você para todas as estações. Vale ficar uns dias a mais numa cidade para juntar o dinheiro. Coleção: ' + n + ' de ' + DECOR.length + '.</p>';
+    for (const [id, nome, base, desc] of DECOR) {
       const has = S.decor[id], c = decorCost(base);
-      h += '<div class="tb-row"><div class="tb-row-t"><div class="tb-row-n">' + esc(nome) + '</div></div>' +
-        (has ? '<button class="tb-buy done" disabled>Na casa</button>' : '<button class="tb-buy" data-decor="' + id + '"' + (S.money >= c ? '' : ' disabled') + '>' + money$(c) + '</button>') + '</div>';
+      h += '<div class="tb-row' + (has ? ' own' : '') + '"><div class="tb-row-t"><div class="tb-row-n">' + esc(nome) + '</div><div class="tb-row-d">' + esc(desc) + '</div></div>' +
+        (has ? '<button class="tb-buy done" disabled>Ativo</button>' : '<button class="tb-buy" data-decor="' + id + '"' + (S.money >= c ? '' : ' disabled') + '>' + money$(c) + '</button>') + '</div>';
     }
   } else {
     const g = goal(), done = S.stars >= g, nx = station(S.n + 1);
     h += '<div class="tb-trip"><h3>' + esc(ST.nome) + ' · ' + esc(ST.mod.nome) + '</h3><p>' + esc(ST.mod.desc) + '</p>' +
       '<h3>Próxima parada: ' + esc(nx.nome) + '</h3><p>' + (done
-        ? 'Meta batida. Ao embarcar você recebe <b>' + selosGain() + ' selos</b> e recomeça o salão na cidade nova, onde tudo custa e rende mais. Enfeites e selos ficam com você. Ficar mais tempo aqui aumenta os selos (até 6 a mais).'
+        ? 'Meta batida. Ao embarcar você recebe <b>' + selosGain() + ' selos</b> e recomeça o salão na cidade nova, onde tudo custa e rende mais. Itens especiais e selos ficam com você. Ficar mais tempo aqui aumenta os selos (até 6 a mais).'
         : 'Junte <b>' + g + ' estrelas</b> de renome para liberar a viagem (faltam ' + (g - S.stars) + '). Cliente bem atendido deixa até 3 estrelas ao pagar.') + '</p>' +
       '<button class="tb-btn tb-gobtn" id="btnDepart"' + (done ? '' : ' disabled') + '>' + (done ? 'Embarcar para ' + esc(nx.nome) : 'Meta: ★ ' + S.stars + '/' + g) + '</button></div>';
     h += '<p class="tb-note">Selos valem para sempre. Use nas vantagens abaixo.</p>';
@@ -738,19 +783,20 @@ function openMenu() {
   $('menuTitle').textContent = ST.nome;
   $('menuStats').textContent = (S.n + 1) + 'ª estação da linha · ' + fmt(S.total.served) + ' clientes atendidos' + (S.total.lost ? ' · ' + fmt(S.total.lost) + ' foram embora' : '') + '. O jogo salva sozinho neste aparelho; ao voltar, você continua do começo do dia em que parou.';
   $('btnSound').textContent = S.mute ? 'Som desligado' : 'Som ligado';
+  $('btnHard').textContent = 'Modo desafio: ' + (S.hard ? 'ligado' : 'desligado');
   resetArm = 0; $('btnReset').textContent = 'Recomeçar do zero';
   $('sheet').hidden = true; $('menu').hidden = false; save();
 }
 function closeMenu() { $('menu').hidden = true; last = 0; }
 function buyUp(id) {
   if (S.up[id] >= UPS[id].base.length) return; const c = upCost(id); if (S.money < c) return;
-  S.money -= c; S.up[id]++; syncTables(); syncStaff(false);
+  S.money -= c; S.up[id]++; if (id === 'tables') K.clean++; syncTables(); syncStaff(false);
   sfx.buy(); buzz(12); hudDirty = true; save(); renderShop();
   toast(id === 'tables' && S.up.tables === 3 ? 'Salão ampliado!' : UPS[id].tab === 'equipe' ? UPS[id].nome + (S.up[id] > 1 && id !== 'waiter' ? ' melhorou' : ' contratado') : UPS[id].nome + ': nível ' + S.up[id]);
 }
 function buyDecor(id) {
   const d = DECOR.find(x => x[0] === id); if (!d || S.decor[id]) return; const c = decorCost(d[2]); if (S.money < c) return;
-  S.money -= c; S.decor[id] = 1; sfx.buy(); hudDirty = true; save(); renderShop(); toast(d[1] + ': já está no salão');
+  S.money -= c; S.decor[id] = 1; sfx.buy(); buzz(20); hudDirty = true; save(); renderShop(); toast(d[1] + ' na casa. ' + d[3]);
 }
 function buyPerk(k) {
   const p = PERKS[k], l = S.perks[k]; if (l >= p.max) return; const c = p.cost(l); if (S.selos < c) return;
@@ -767,7 +813,7 @@ function depart() {
   S.selos += g; S.n++; S.day = 1; S.stars = 0; S.served = 0; S.combo = 0;
   for (const k in S.up) S.up[k] = 0;
   applyCrew();
-  S.money = 0; ST = station(S.n); S.money = nice(40 * S.perks.bagagem * scale());
+  S.money = 0; ST = station(S.n); S.money = startMoney();
   resetWorld(); save(); rankSend(); hudDirty = true; lastMoney = -1;
   $('sheet').hidden = true; $('dayEnd').hidden = true;
   $('arrKicker').textContent = (S.n + 1) + 'ª estação da linha';
@@ -790,9 +836,14 @@ $('btnResume').addEventListener('click', closeMenu);
 $('btnSave').addEventListener('click', () => { save(); closeMenu(); toast('Progresso salvo neste aparelho'); });
 $('btnEnd').addEventListener('click', () => { if (phase !== 'open' || !running()) return; phase = 'closing'; closeT = 0; hudDirty = true; toast('Portas fechadas. Atenda quem ainda está na casa.'); sfx.whistle(); });
 $('btnSound').addEventListener('click', () => { S.mute = !S.mute; $('btnSound').textContent = S.mute ? 'Som desligado' : 'Som ligado'; if (!S.mute) { audio(); sfx.tick(); } save(); });
+$('btnHard').addEventListener('click', () => {
+  S.hard = !S.hard; K.dirty = 0; K.wash = 0; K.clean = Math.max(0, plateTotal() - K.ready); syncStaff(false); save(); hudDirty = true;
+  $('btnHard').textContent = 'Modo desafio: ' + (S.hard ? 'ligado' : 'desligado');
+  toast(S.hard ? 'Modo desafio: lave a louça na pia. Gorjetas 25% maiores.' : 'Modo desafio desligado');
+});
 $('btnReset').addEventListener('click', () => {
   if (Date.now() - resetArm > 4000) { resetArm = Date.now(); $('btnReset').textContent = 'Toque de novo para apagar tudo'; return; }
-  const mute = S.mute; S = fresh(); S.mute = mute; S.started = true; movedOnce = false; resetWorld(); save(); hudDirty = true; lastMoney = -1; closeMenu(); toast('Jogo recomeçado');
+  const mute = S.mute, hard = S.hard; S = fresh(); S.mute = mute; S.hard = hard; S.started = true; movedOnce = false; resetWorld(); save(); hudDirty = true; lastMoney = -1; closeMenu(); toast('Jogo recomeçado');
 });
 $('btnPlay').addEventListener('click', () => { audio(); S.started = true; $('start').hidden = true; $('start').classList.remove('on'); last = 0; save(); });
 $('btnArrive').addEventListener('click', () => { $('arrive').hidden = true; last = 0; });
@@ -853,7 +904,7 @@ $('btnDeNext').addEventListener('click', () => { audio(); nextDay(); });
 let last = 0, saveT = 0, dayStr = '';
 function tickUI(dt) {
   hud();
-  const left = Math.max(0, Math.ceil(DAY_LEN - dayT)), ds = 'Dia ' + (phase === 'closed' ? S.day - 1 : S.day) + (phase === 'open' ? ' · ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) : phase === 'closing' ? ' · fechando' : ' · encerrado');
+  const left = Math.max(0, Math.ceil(dayLen() - dayT)), ds = 'Dia ' + (phase === 'closed' ? S.day - 1 : S.day) + (phase === 'open' ? ' · ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) : phase === 'closing' ? ' · fechando' : ' · encerrado');
   $('btnEnd').hidden = phase !== 'open';
   if (ds !== dayStr) { dayStr = ds; $('dayTxt').textContent = ds; $('dayTxt').classList.toggle('end', phase !== 'open' || left <= 10); }
   const h = running() ? hintNow() : null; hintCur = h;
@@ -888,7 +939,7 @@ if ('serviceWorker' in navigator && !/^(localhost|127\.|\[::1\])/.test(location.
 
 if (DEBUG) window.__tb = {
   get S() { return S; }, get P() { return P; }, get K() { return K; }, get tables() { return tables; }, get custs() { return custs; }, get queue() { return queue; }, get staff() { return staff; },
-  goal, upCost, selosGain, hintNow, save, playerAction, get phase() { return phase; }, get D() { return D; }, get dayT() { return dayT; },
+  goal, upCost, decorCost, selosGain, hintNow, save, playerAction, buyUp, buyDecor, buyPerk, depart, nextDay, price, dayLen, DECOR, UPS, PERKS, get keys() { return keys; }, get T() { return { PASS, STOVE, COUNTER, SINK, KY, W, roomH: roomH() }; }, canCook, trayCap, freeTable, resetWorld, get phase() { return phase; }, get D() { return D; }, get dayT() { return dayT; },
   // avança a simulação sem depender do relógio da aba
   run(sec, auto) { silent = true; const dt = 1 / 30; for (let t = 0; t < sec; t += dt) { if (auto) auto(); step(dt); } silent = false; hudDirty = true; tickUI(0); draw(); },
 };

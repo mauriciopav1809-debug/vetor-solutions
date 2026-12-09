@@ -123,3 +123,5 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .tb-rk em{flex:none;font-style:normal;font-size:12px;color:var(--mute)}
 .tb-rk b{flex:none;min-width:62px;text-align:right;color:var(--gold);font-weight:650}
 .tb-rk.me{background:rgba(255,196,107,.18)}
+
+.tb-row.own .tb-row-d{color:var(--gold)}
