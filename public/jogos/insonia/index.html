@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Insônia · o jogo que você ganha quando para de jogar | Vetor Solutions</title>
-<meta name="description" content="Um jogo calmo para desacelerar na hora de dormir: respire com o mar, solte o corpo e embaralhe os pensamentos com imagens soltas. Montado sobre técnicas estudadas pela ciência do sono. Abre no navegador, sem instalar.">
+<meta name="description" content="Um jogo calmo para desacelerar na hora de dormir: esvazie a cabeça, apague a cidade, respire com o mar e solte o corpo. Montado sobre técnicas estudadas pela ciência do sono. Abre no navegador, sem instalar.">
 <link rel="canonical" href="https://vetorsolutions.dev.br/jogos/insonia/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -40,10 +40,10 @@
   <h1>Insônia</h1>
   <p class="lema">O jogo que você ganha quando para de jogar.</p>
   <button id="comecar" class="botao" type="button">Começar</button>
+  <button id="abre-lista" class="elo" type="button" hidden>Lista para amanhã</button>
   <div class="rodape">
   <div class="opcoes">
     <button id="op-som" class="chave" type="button" aria-pressed="true">Som do mar</button>
-    <button id="op-voz" class="chave" type="button" aria-pressed="true">Voz</button>
   </div>
   <button id="abre-ciencia" class="elo" type="button">Como funciona</button>
   </div>
@@ -57,35 +57,73 @@
     <li>Volume baixo, fora do modo silencioso.</li>
     <li>Não perturbe ligado.</li>
     <li>Deite. Celular na mão ou ao lado do travesseiro.</li>
+    <li id="sem-trava" hidden>Se a tela costuma apagar sozinha em menos de dois minutos, aumente esse tempo: este navegador não deixa o jogo segurá-la acesa.</li>
   </ol>
   <p class="aviso">Não tente dormir. Só jogue, devagar.</p>
-  <button id="deitei" class="botao" type="button">Deitei</button>
+  <p class="pergunta">Deitou? Como está a cabeça?</p>
+  <div class="dupla">
+    <button id="deitei" class="botao" type="button">Quieta</button>
+    <button id="a-mil" class="botao" type="button">A mil</button>
+  </div>
+  <p class="nota">A mil: antes de respirar, você esvazia a cabeça e apaga a cidade num jogo de memória.</p>
   <button id="volta-preparo" class="elo" type="button">Voltar</button>
+</section>
+
+<section id="guardar" class="tela" hidden>
+  <h2>Tire da cabeça</h2>
+  <p class="lema">Escreva o que ficou para amanhã, bem específico, uma coisa de cada vez. Se for preocupação, escreva o próximo passo. Fica guardado só neste aparelho.</p>
+  <form id="form-item" class="linha" autocomplete="off">
+    <input id="item" type="text" maxlength="120" placeholder="Ex.: ligar ao dentista" enterkeyhint="done" autocapitalize="sentences" aria-label="Uma coisa para amanhã">
+    <button class="chave chave--mais" type="submit">Guardar</button>
+  </form>
+  <ul id="itens" class="itens" aria-label="Lista para amanhã"></ul>
+  <button id="limpa-lista" class="elo elo--fraco" type="button" hidden>Limpar a lista</button>
+  <button id="guardei" class="botao" type="button">Nada para guardar</button>
+  <button id="volta-guardar" class="elo" type="button">Voltar</button>
 </section>
 
 <section id="ciencia" class="tela rolavel" hidden>
   <h2>Como funciona</h2>
-  <p>Insônia é um jogo ao contrário: não tem pontos, não tem erro e não tem pressa. Você ganha quando para de jogar. Ele junta três técnicas que a ciência do sono já estudou, uma em cada parte.</p>
+  <p>Insônia é um jogo ao contrário: não tem pontos, não tem erro e não tem pressa. Você ganha quando para de jogar. Quase tudo aqui vem de técnicas que a ciência do sono já estudou. Em cada parte está dito o quanto a evidência é forte ou fraca, e onde é só aposta do jogo.</p>
 
   <h3>A regra principal: não tente dormir</h3>
-  <p>O sono é automático. Prestar atenção nele, querer dormir e fazer força para dormir são justamente o que atrapalha. Por isso o jogo não cobra nada, não mostra relógio e não diz quanto tempo você levou. Pedir à pessoa que só fique deitada, sem obrigação de dormir, é uma técnica antiga chamada intenção paradoxal: numa revisão de dez estudos, ela reduziu a ansiedade de "ter que dormir".</p>
-  <p class="fonte">Espie e colegas, Sleep Medicine Reviews, 2006. Jansson-Fröjmark e colegas, Journal of Sleep Research, 2022.</p>
+  <p>O sono é automático. Prestar atenção nele, querer dormir e fazer força para dormir são justamente o que atrapalha. Pedir à pessoa que só fique deitada, sem obrigação de dormir, é uma técnica chamada intenção paradoxal: numa revisão de dez estudos, ela reduziu a ansiedade de "ter que dormir". Olhar a hora piora a preocupação e atrasa o sono, e por isso o jogo não mostra relógio, não conta tempo e não diz quanto você levou.</p>
+  <p class="fonte">Espie e colegas, Sleep Medicine Reviews, 2006. Jansson-Fröjmark e colegas, Journal of Sleep Research, 2022. Tang e colegas, Journal of Behavior Therapy and Experimental Psychiatry, 2007.</p>
 
-  <h3>1. Respirar com o mar</h3>
-  <p>A maré começa em 11 respirações por minuto e desce até 6, soltando o ar por mais tempo do que puxando. Respirar nesse ritmo acalma o coração, o que está bem demonstrado. Para adormecer mais rápido os estudos ainda são pequenos: um deles viu melhora em pessoas com insônia, outro não viu diferença. Respire leve, sem encher o peito; se incomodar, respire no seu ritmo.</p>
-  <p class="fonte">Laborde e colegas, Neuroscience &amp; Biobehavioral Reviews, 2022 (223 estudos). Tsai e colegas, Psychophysiology, 2015. Kuula e colegas, Scientific Reports, 2020.</p>
+  <h3>A cor da tela</h3>
+  <p>Não existe cor que dá sono. O que existe é luz que atrapalha mais e luz que atrapalha menos. O relógio do corpo mede a luz por um pigmento do olho, a melanopsina, que responde mais ao azul-esverdeado e quase nada ao laranja e ao vermelho. Num estudo que comparou luz amarelada e luz azulada com o mesmo efeito sobre esse pigmento, a cor em si não fez diferença: o que conta é a dose de luz que chega a ele.</p>
+  <p>Daí as escolhas do jogo. O fundo é preto puro. A cor é um âmbar puxado para o laranja, com o azul em zero e pouco verde, porque numa tela é o verde do âmbar que ainda pesa. A área acesa é pequena e tudo escurece ao longo do jogo. Não usamos vermelho puro: em estudos, luz vermelha deixou as pessoas mais alertas que o escuro, e vermelho é a cor que mais ativa. E o escuro ganha de qualquer cor, por isso o jogo termina de tela preta. O brilho do aparelho o jogo não consegue baixar: baixe você.</p>
+  <p class="fonte">Brainard e colegas, Journal of Neuroscience, 2001. Norma CIE S 026, 2018. Blume e colegas, Nature Human Behaviour, 2024. Schöllhorn e colegas, Communications Biology, 2023. Brown e colegas, PLoS Biology, 2022. Pan e colegas, Frontiers in Psychiatry, 2023. Wilms e Oberfeld, Psychological Research, 2018.</p>
 
-  <h3>2. Soltar o corpo</h3>
-  <p>A cada vez que solta o ar, você deixa uma parte do corpo pesar, dos pés à testa. O relaxamento é um dos tratamentos que a Academia Americana de Medicina do Sono recomenda para a insônia.</p>
+  <h3>Cabeça a mil: tirar da cabeça</h3>
+  <p>Escrever o que ficou para amanhã tira essas pendências do ensaio mental. Num estudo com 57 pessoas, medido em laboratório do sono, quem passou cinco minutos listando as tarefas do dia seguinte adormeceu cerca de nove minutos mais rápido do que quem listou o que já tinha feito. Quanto mais específica a lista, melhor. É um estudo só, de uma noite.</p>
+  <p class="fonte">Scullin e colegas, Journal of Experimental Psychology: General, 2018.</p>
+
+  <h3>Cabeça a mil: apagar a cidade</h3>
+  <p>Esta parte é uma aposta do jogo, não um resultado de estudo. A ideia vem da pesquisa sobre memória: uma tarefa neutra que ocupa a atenção deixa menos espaço para a preocupação. Num experimento antigo e pequeno, pessoas com insônia adormeceram mais rápido depois de uma tarefa mental; quem dormia bem demorou mais. Por isso ela só aparece para quem diz que a cabeça está a mil.</p>
+  <p>Jogos agitados antes de dormir atrasam o sono. Este faz o caminho inverso: não tem pontos, erro nem pressa; passadas as primeiras rodadas, as sequências encurtam e ficam cada vez mais lentas; e, se você parar de tocar, a cidade termina de se apagar sozinha.</p>
+  <p class="fonte">Haynes, Adams e Franzen, Journal of Abnormal Psychology, 1981. Weaver e colegas, Journal of Clinical Sleep Medicine, 2010. Gradisar e colegas, Journal of Clinical Sleep Medicine, 2013.</p>
+
+  <h3>Respirar com o mar</h3>
+  <p>A maré começa em 11 respirações por minuto e desce até 6, soltando o ar por um pouco mais de tempo do que puxando. Respirar nesse ritmo acalma o coração, o que está bem demonstrado. Para adormecer mais rápido os estudos ainda são pequenos: em pessoas com insônia, 20 minutos a 6 por minuto antes de deitar encurtaram o tempo para dormir; em outro estudo, com som guiando a respiração, não houve diferença. Respire leve, sem encher o peito; se incomodar, respire no seu ritmo.</p>
+  <p class="fonte">Laborde e colegas, Neuroscience &amp; Biobehavioral Reviews, 2022. Tsai e colegas, Psychophysiology, 2015. Laborde e colegas, Journal of Clinical Medicine, 2019. Kuula e colegas, Scientific Reports, 2020.</p>
+
+  <h3>Soltar o corpo</h3>
+  <p>Ao soltar o ar, você deixa uma parte do corpo pesar, dos pés à testa, duas respirações em cada parte. Uma nota suave avisa a hora de subir, para você poder fechar os olhos. O relaxamento é um dos tratamentos que a Academia Americana de Medicina do Sono sugere para a insônia.</p>
   <p class="fonte">Edinger e colegas, Journal of Clinical Sleep Medicine, 2021.</p>
 
-  <h3>3. Embaralhar os pensamentos</h3>
-  <p>De olhos fechados, você ouve coisas soltas e sem ligação entre si, uma a cada 8 segundos, e imagina cada uma por um instante. A ideia é ocupar a cabeça com imagens neutras, parecidas com as que surgem sozinhas quando a gente pega no sono, e não deixar espaço para a preocupação. Num estudo com pessoas com insônia, quem se distraiu com imagens disse ter dormido mais rápido. Para a versão com palavras soltas a evidência ainda é fraca: são estudos pequenos, com o relato das próprias pessoas.</p>
+  <h3>De olhos fechados: um lugar ou uma palavra</h3>
+  <p>No fim o jogo é seu. Você pode montar um lugar calmo em detalhes: num estudo com 41 pessoas com insônia, quem se ocupou com uma cena interessante e agradável disse ter adormecido mais rápido e com pensamentos menos incômodos. Ou pode levar uma palavra e, para cada letra, imaginar coisas soltas que começam com ela; para essa versão a evidência é mais fraca, um trabalho de congresso com o relato das próprias pessoas. Nos dois casos a cabeça fica com imagens neutras, parecidas com as que surgem quando a gente pega no sono.</p>
   <p class="fonte">Harvey e Payne, Behaviour Research and Therapy, 2002. Beaudoin e colegas, congresso SLEEP, 2016.</p>
 
-  <h3>A tela e o som</h3>
-  <p>A tela é preta, com pouca luz e sem azul, porque o que mais atrasa o sono é o brilho e a agitação. O jogo não consegue baixar o brilho do aparelho, então baixe você. O som do mar marca a respiração para você poder fechar os olhos. Quando você para de tocar, a voz e o mar vão sumindo em alguns minutos, sem corte seco, e a tela é liberada para apagar.</p>
-  <p class="fonte">Schöllhorn e colegas, Communications Biology, 2023. Brown e colegas, PLoS Biology, 2022.</p>
+  <h3>O som, e por que não há voz</h3>
+  <p>O mar é um ruído grave, sem agudos, que sobe quando você inspira e desce quando solta o ar: dá para seguir de olhos fechados. Ruído contínuo para dormir tem evidência fraca e misturada, então ele está aqui para marcar a respiração, não como remédio. De olhos fechados o vaivém vai ficando raso, e dez minutos depois do seu último toque o som leva outros dez para sumir, porque o que acorda quem acabou de dormir são mudanças bruscas e sons agudos.</p>
+  <p>O jogo não fala. Vozes sintéticas são percebidas como robóticas em meditação guiada, e o cérebro continua entendendo palavras no começo do sono.</p>
+  <p class="fonte">Riedy e colegas, Sleep Medicine Reviews, 2021. Capezuti e colegas, Journal of Clinical Sleep Medicine, 2022. Basner e colegas, Sleep, 2011. Shi e colegas, conferência HRI, 2023. Kouider e colegas, Current Biology, 2014.</p>
+
+  <h3>Antes de deitar</h3>
+  <p>Um banho morno de uns dez minutos, uma a duas horas antes de dormir, ajuda a adormecer mais rápido: o corpo perde calor pelas mãos e pelos pés depois do banho, e essa queda de temperatura é um dos sinais do sono.</p>
+  <p class="fonte">Haghayegh e colegas, Sleep Medicine Reviews, 2019.</p>
 
   <h3>O que este jogo não é</h3>
   <p>Não é tratamento nem aparelho médico, e não promete sono em tantos minutos. Se você continuar bem acordado depois de uns 20 minutos, levante, faça algo calmo com pouca luz e volte quando o sono vier.</p>
@@ -98,9 +136,14 @@
   <button id="pular" class="canto canto--dir" type="button" aria-label="Pular para a próxima parte">pular</button>
   <p id="rotulo" class="rotulo" aria-live="off"></p>
   <p id="fala" class="fala" aria-live="polite"></p>
-  <p id="palavra" class="palavra" aria-hidden="true"></p>
+  <p id="palavra" class="palavra" aria-live="off"></p>
+  <p id="exemplo" class="exemplo" aria-live="off"></p>
+  <div id="escolha" class="acordou" hidden>
+    <button id="leva-palavra" class="botao botao--fraco" type="button">Uma palavra</button>
+    <button id="leva-lugar" class="botao botao--fraco" type="button">Um lugar</button>
+  </div>
   <div id="acordou" class="acordou" hidden>
-    <button id="mais-imagens" class="botao botao--fraco" type="button">Voltar às imagens</button>
+    <button id="mais-imagens" class="botao botao--fraco" type="button">Voltar a imaginar</button>
     <button id="encerrar" class="elo" type="button">Encerrar</button>
   </div>
 </div>

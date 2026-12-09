@@ -1,4 +1,6 @@
-/* Insônia — tudo escuro de propósito: fundo preto puro, tons de âmbar e nada de azul.
+/* Insônia — tudo escuro de propósito: fundo preto puro e âmbar-alaranjado com o canal azul em zero.
+   O que atrasa o sono é a dose de luz que chega à melanopsina (pico perto de 490 nm): quanto menos azul,
+   menos verde e, acima de tudo, menos luz, melhor. Por isso as cores escurecem em vez de clarear.
    Regra da marca Vetor: só retas e 45°, sem curvas, sombras ou degradês. */
 @font-face {
   font-family: 'Silkscreen';
@@ -13,9 +15,11 @@
   font-display: swap;
 }
 :root {
-  --ambar: #c98a5a;      /* texto das telas de dia (início, preparo, ciência) */
-  --brasa: #8a4f24;      /* texto durante a sessão: fraco de propósito */
-  --cinza: #5a3a22;
+  --ambar: #c97900;      /* texto das telas de dia (início, preparo, ciência) */
+  --brasa: #8a4600;      /* texto durante a sessão: fraco de propósito */
+  --cinza: #5a3300;
+  --borda: #5a3000;
+  --linha: #1c0d00;
   --fundo: #000;
   --px: 'Silkscreen', ui-monospace, monospace;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -35,6 +39,11 @@ html, body {
 }
 noscript { display: block; padding: 24px; }
 [hidden] { display: none !important; }
+/* nem a seleção de texto nem o anel de foco podem trazer o azul padrão do navegador */
+::selection { background: #5a3000; color: #e08d00; }
+:focus-visible { outline: 2px solid #8a4600; outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: 0; }
+.elo--fraco { color: var(--cinza); font-size: 13px; min-height: 36px; padding: 6px 14px; }
 
 #cena {
   position: fixed;
@@ -79,59 +88,59 @@ noscript { display: block; padding: 24px; }
   align-items: center;
   gap: 6px;
 }
-#preparo { justify-content: safe center; overflow-y: auto; background: #000; }
+#preparo, #guardar { justify-content: flex-start; justify-content: safe center; overflow-y: auto; background: #000; }
+#guardar { justify-content: flex-start; padding-top: max(40px, env(safe-area-inset-top)); }
 
 h1 {
   margin: 0;
   font: 400 clamp(34px, 11vw, 56px)/1 var(--px);
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #d9965f;
+  color: #d98400;
 }
 h2 {
   margin: 0 0 6px;
   font: 400 20px/1.2 var(--px);
   text-transform: uppercase;
-  color: #d9965f;
+  color: #d98400;
 }
 h3 {
   margin: 22px 0 4px;
   font: 400 13px/1.3 var(--px);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #d9965f;
+  color: #d98400;
 }
 .lema { margin: 0 0 10px; max-width: 280px; color: var(--ambar); }
-.ultima { margin: 0; font-size: 14px; color: var(--brasa); }
 
 .botao {
   min-width: 220px;
   min-height: 56px;
   padding: 14px 24px;
-  background: #1c0f07;
-  color: #e0a06a;
-  border: 2px solid #8a4f24;
+  background: #1c0d00;
+  color: #e08d00;
+  border: 2px solid #8a4600;
   font: 400 15px/1.1 var(--px);
   text-transform: uppercase;
   letter-spacing: 1px;
   cursor: pointer;
 }
-.botao:active { background: #2a160a; }
-.botao--fraco { background: #000; color: var(--brasa); border-color: #3a2010; }
+.botao:active { background: #2a1300; }
+.botao--fraco { background: #000; color: var(--brasa); border-color: #3a1c00; }
 .opcoes { display: flex; gap: 10px; }
 .chave {
   min-height: 44px;
   padding: 10px 14px;
   background: #000;
   color: var(--cinza);
-  border: 2px solid #2a170b;
+  border: 2px solid #2a1400;
   font: 400 11px/1.1 var(--px);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   cursor: pointer;
 }
 .chave::before { content: '□ '; }
-.chave[aria-pressed='true'] { color: var(--ambar); border-color: #5a3a22; }
+.chave[aria-pressed='true'] { color: var(--ambar); border-color: #5a3300; }
 .chave[aria-pressed='true']::before { content: '■ '; }
 .elo {
   min-height: 44px;
@@ -152,7 +161,7 @@ h3 {
   font: 400 10px/1.2 var(--px);
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #4a2c16;
+  color: #4a2700;
   text-decoration: none;
 }
 .passos {
@@ -167,7 +176,7 @@ h3 {
   counter-increment: p;
   position: relative;
   padding: 8px 0 8px 34px;
-  border-bottom: 2px solid #1c0f07;
+  border-bottom: 2px solid #1c0d00;
 }
 .passos li::before {
   content: counter(p);
@@ -175,13 +184,70 @@ h3 {
   left: 4px;
   top: 8px;
   font: 800 16px/1.5 var(--sans);
-  color: #8a4f24;
+  color: #8a4600;
 }
-.aviso { margin: 10px 0; max-width: 300px; color: #d9965f; font-weight: 600; }
+.aviso { margin: 10px 0 0; max-width: 300px; color: #d98400; font-weight: 600; }
+.pergunta { margin: 8px 0 0; font: 400 13px/1.3 var(--px); text-transform: uppercase; letter-spacing: 0.5px; color: var(--ambar); }
+.dupla { display: flex; gap: 12px; width: 100%; max-width: 320px; }
+.dupla .botao { flex: 1; min-width: 0; padding-left: 8px; padding-right: 8px; }
+.nota { margin: 0; max-width: 300px; font-size: 13px; line-height: 1.45; color: var(--brasa); }
+
+/* lista para amanhã */
+.linha { display: flex; gap: 8px; width: 100%; max-width: 360px; }
+.linha input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  background: #000;
+  color: var(--ambar);
+  border: 2px solid var(--borda);
+  border-radius: 0;
+  font: 500 16px/1.3 var(--sans);
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.linha input::placeholder { color: var(--cinza); opacity: 1; }
+.linha input:focus { outline: 0; border-color: var(--brasa); }
+.chave--mais { color: var(--ambar); border-color: var(--borda); min-height: 48px; }
+.chave--mais::before { content: none; }
+.itens {
+  width: 100%;
+  max-width: 360px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  overflow-y: auto;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 34vh;
+}
+.itens li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 2px 4px;
+  border-bottom: 2px solid var(--linha);
+  color: var(--brasa);
+  overflow-wrap: anywhere;
+}
+.itens li span { flex: 1; }
+.tira {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: var(--cinza);
+  font: 400 20px/1 var(--sans);
+  cursor: pointer;
+}
 
 #ciencia p { margin: 0 0 10px; max-width: 640px; }
 #ciencia .fonte { font-size: 13px; color: var(--brasa); }
-#ciencia a { color: var(--ambar); }
 #ciencia .botao { align-self: center; margin: 18px 0 10px; flex: none; }
 
 /* ---------- sessão ---------- */
@@ -194,7 +260,7 @@ h3 {
   padding: 10px 14px;
   background: none;
   border: 0;
-  color: #3a2212;
+  color: #5a3000;
   font: 400 10px/1 var(--px);
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -205,9 +271,9 @@ h3 {
 .canto--dir { right: max(4px, env(safe-area-inset-right)); text-align: right; }
 .escuro .canto { opacity: 0.45; }
 /* No fim nada fica aceso; um toque na tela oferece voltar ou encerrar. */
-.fim .canto { opacity: 0; pointer-events: none; }
+.fim .canto { opacity: 0; pointer-events: none; visibility: hidden; }
 
-.rotulo, .fala, .palavra {
+.rotulo, .fala, .palavra, .exemplo {
   position: absolute;
   left: 0;
   right: 0;
@@ -216,43 +282,49 @@ h3 {
   text-align: center;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 1.6s linear;
+  transition: opacity 0.7s linear; /* some em 0,7 s, o mesmo tempo que o jogo espera para trocar o texto */
 }
-.rotulo.vis, .fala.vis, .palavra.vis { opacity: 1; }
+.rotulo.vis, .fala.vis, .palavra.vis, .exemplo.vis { opacity: 1; transition-duration: 1.6s; }
+.palavra.vis { transition-duration: 4s; }
+.rotulo.vis { transition-duration: 0.8s; }
 .rotulo {
-  top: 16%;
+  top: 12%;
   font: 400 15px/1.2 var(--px);
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #7a4420;
+  color: #7a3c00;
   transition-duration: 0.8s;
 }
 .fala {
-  top: 24%;
+  top: 19%;
   font: 500 17px/1.5 var(--sans);
   color: var(--brasa);
 }
 .palavra {
-  top: 42%;
-  font: 500 26px/1.3 var(--sans);
-  color: #6a3c1c;
+  top: 56%;
+  font: 400 28px/1.3 var(--px);
+  letter-spacing: 4px;
+  color: var(--brasa);
 }
-.escuro .palavra { color: #4a2a14; }
-/* sem voz, a palavra precisa ser lida: um pouco mais clara */
-.escuro.sem-voz .palavra { color: #8a4f24; }
+/* o nome do lugar pode ter duas ou três linhas: cresce para cima, sem encostar na linha de baixo */
+.palavra.lugar { top: auto; bottom: 36%; font: 500 22px/1.35 var(--sans); letter-spacing: 0; }
+.exemplo {
+  top: 68%;
+  font: 500 22px/1.3 var(--sans);
+  color: var(--brasa);
+}
 .onda {
   position: absolute;
   width: 14px;
   height: 14px;
   margin: -7px 0 0 -7px;
-  border: 2px solid #3a1f0e;
+  border: 2px solid #3a1b00;
   pointer-events: none;
   animation: onda 1.2s linear forwards;
 }
 @keyframes onda {
   to { transform: scale(3); opacity: 0; }
 }
-.escuro .fala { color: #6a3c1c; }
 
 .acordou {
   position: absolute;
