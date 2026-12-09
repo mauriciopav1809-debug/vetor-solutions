@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Fab from '../components/Fab.astro';
+import Gato from '../components/Gato.astro';
 import { analytics, empresa, seo, servicos, starlink, totalStarlink } from '../content/site';
 
 interface Props { title?: string; description?: string; intro?: boolean; schema?: object[] }
@@ -81,6 +82,7 @@ const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: empre
     </main>
     <Footer />
     <Fab />
+    <Gato />
     <script>
       import '../scripts/ui.ts';
     </script>

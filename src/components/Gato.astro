@@ -1,0 +1,312 @@
+---
+// O gato da Vetor: figurante em pixel que vive no rodapé da tela, anda, senta,
+// pula, mia, afia as unhas e cochila. Toque nele para ele miar.
+// Todos os quadros têm 18 × 11 pixels, apoiados no chão e virados para a esquerda.
+const W = 18;
+const H = 11;
+const pad = (rows: string[], dx = 0) => {
+  const r = rows.map((l) => ('.'.repeat(dx) + l).padEnd(W, '.').slice(0, W));
+  while (r.length < H) r.unshift('.'.repeat(W));
+  return r;
+};
+const corpo = [
+  '.K...K............',
+  '.KK.KK..........K.',
+  '.KKKKK...........K',
+  '.KWKWK...........K',
+  'KKKKKKKKKKKKKKKKK.',
+  '..KKKKKKKKKKKKKKK.',
+  '..KKKKKKKKKKKKKKK.',
+];
+const sentado = (cauda: string[], boca = '.KKKKK......') => [
+  '.K...K......',
+  '.KK.KK......',
+  '.KKKKK......',
+  '.KWKWK......',
+  boca,
+  '..KKKKK.....',
+  '..KKKKKK....',
+  ...cauda,
+];
+const deitado = (dx: number, patas: string) => [
+  '...............K..',
+  '..............K...',
+  '..........KKKKK...',
+  '.........KKKKKKK..',
+  '.K...K.KKKKKKKKK..',
+  '.KK.KKKKKKKKKKKK..',
+  '.KKKKKKKK.....KK..',
+  '.KWKWKK.......K.K.',
+  patas + 'KKKKK........K.K.',
+].map((l) => ('.'.repeat(dx) + l).slice(0, W));
+const quadros: Record<string, string[]> = {
+  andaA: pad([...corpo, '..K.K.........K.K.', '..K.K.........K.K.']),
+  andaB: pad([...corpo, '...KK.........KK..', '..K..K.......K..K.']),
+  sentaA: pad(sentado(['..KKKKKKK..K', '..KKKKKKKKKK', '..K.K..KKK..'])),
+  sentaB: pad(sentado(['..KKKKKKK...', '..KKKKKKKKK.', '..K.K..KKKKK'])),
+  mia: pad(sentado(['..KKKKKKK..K', '..KKKKKKKKKK', '..K.K..KKK..'], '.KKWKK......')),
+  pula: pad([
+    '.K...K............',
+    '.KK.KK...........K',
+    '.KKKKK..........K.',
+    '.KWKWK.........K..',
+    'KKKKKKKKKKKKKKKK..',
+    '..KKKKKKKKKKKKK...',
+    '.KK..........KK...',
+    'K..............K..',
+  ]),
+  arranhaA: pad(deitado(0, 'K'), 0),
+  arranhaB: pad(deitado(0, '.'), 0),
+  dorme: pad([
+    '..K...K.........',
+    '..KK.KK.........',
+    '..KKKKKKKKKKKK..',
+    '..KKKKKKKKKKKKK.',
+    '.KKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKK',
+  ]),
+};
+const cores: Record<string, string> = { K: '#141414', W: '#FFFFFF' };
+const svg = (rows: string[]) => {
+  let s = '';
+  rows.forEach((row, y) => {
+    let x = 0;
+    while (x < row.length) {
+      const c = row[x];
+      if (!cores[c]) { x++; continue; }
+      let w = 1;
+      while (row[x + w] === c) w++;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="1" fill="${cores[c]}"/>`;
+      x += w;
+    }
+  });
+  return s;
+};
+---
+<div class="gato" aria-hidden="true" data-gato>
+  <p class="gato-balao" data-balao hidden></p>
+  <div class="gato-corpo" data-corpo>
+    <svg class="gato-risco" viewBox="0 0 7 5" shape-rendering="crispEdges" data-risco hidden>
+      <rect x="0" y="4" width="1" height="1" /><rect x="1" y="3" width="1" height="1" /><rect x="2" y="2" width="1" height="1" />
+      <rect x="2" y="4" width="1" height="1" /><rect x="3" y="3" width="1" height="1" /><rect x="4" y="2" width="1" height="1" />
+      <rect x="4" y="4" width="1" height="1" /><rect x="5" y="3" width="1" height="1" /><rect x="6" y="2" width="1" height="1" />
+    </svg>
+    {Object.entries(quadros).map(([nome, rows]) => (
+      <svg class="gato-q" data-q={nome} viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges" set:html={svg(rows)} hidden={nome !== 'sentaA'} />
+    ))}
+  </div>
+</div>
+
+<style>
+  .gato {
+    --px: 3px;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 55;
+    width: calc(18 * var(--px));
+    height: calc(11 * var(--px));
+    pointer-events: none;
+    will-change: transform;
+  }
+  @media (min-width: 700px) {
+    .gato { --px: 4px; }
+  }
+  .gato-corpo {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .gato-corpo.vira { transform: scaleX(-1); }
+  .gato-q {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .gato-q[hidden], .gato-risco[hidden], .gato-balao[hidden] { display: none; }
+  .gato-risco {
+    position: absolute;
+    left: calc(-6 * var(--px));
+    bottom: 0;
+    width: calc(7 * var(--px));
+    height: calc(5 * var(--px));
+    fill: #5C5C5C;
+  }
+  .gato-balao {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    margin: 0;
+    padding: 4px 8px;
+    transform: translateX(-50%);
+    background: #FFFFFF;
+    border: 2px solid #141414;
+    color: #141414;
+    font: 400 11px/1.2 'Silkscreen', monospace;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .gato-balao::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 8px;
+    height: 8px;
+    margin-left: -5px;
+    background: #FFFFFF;
+    border-right: 2px solid #141414;
+    border-bottom: 2px solid #141414;
+    transform: rotate(45deg);
+  }
+  @media print {
+    .gato { display: none; }
+  }
+</style>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-gato]');
+  if (raiz) iniciar(raiz);
+
+  function iniciar(el: HTMLElement) {
+    const corpo = el.querySelector<HTMLElement>('[data-corpo]')!;
+    const balao = el.querySelector<HTMLElement>('[data-balao]')!;
+    const risco = el.querySelector<SVGElement>('[data-risco]')!;
+    const quadros = new Map<string, SVGElement>();
+    el.querySelectorAll<SVGElement>('[data-q]').forEach((q) => quadros.set(q.dataset.q!, q));
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const rand = (a: number, b: number) => a + Math.random() * (b - a);
+    const sorteia = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
+    const largura = () => el.offsetWidth;
+    // Deixa livre o canto direito, onde fica o botão do WhatsApp.
+    const limite = () => Math.max(8, innerWidth - largura() - (innerWidth < 700 ? 170 : 200));
+
+    let atual = '';
+    const mostra = (nome: string) => {
+      if (nome === atual) return;
+      quadros.get(atual)?.setAttribute('hidden', '');
+      quadros.get(nome)?.removeAttribute('hidden');
+      atual = nome;
+    };
+    let balaoAte = 0;
+    const fala = (texto: string, ms = 1600) => {
+      balao.textContent = texto;
+      balao.hidden = false;
+      balaoAte = performance.now() + ms;
+    };
+
+    let x = rand(8, limite());
+    let y = 0;
+    let olhaDireita = false;
+    let estado = 'senta';
+    let inicio = performance.now();
+    let fim = inicio + rand(2000, 4000);
+    let alvo = x;
+    let ultimoMovimento = performance.now();
+
+    const MIADOS = ['miau', 'miau!', 'mrrr', 'prrr', 'nhaa', 'miaaau'];
+    const muda = (novo: string, agora: number) => {
+      estado = novo;
+      inicio = agora;
+      risco.toggleAttribute('hidden', novo !== 'arranha');
+      if (novo === 'anda') {
+        alvo = rand(8, limite());
+        if (Math.abs(alvo - x) < 60) alvo = x < limite() / 2 ? Math.min(limite(), x + 160) : Math.max(8, x - 160);
+        fim = Infinity;
+      } else if (novo === 'senta') fim = agora + rand(2500, 6000);
+      else if (novo === 'mia') { fim = agora + 1500; fala(sorteia(MIADOS)); }
+      else if (novo === 'pula') fim = agora + 650;
+      else if (novo === 'arranha') fim = agora + rand(1800, 3000);
+      else if (novo === 'dorme') { fim = agora + rand(9000, 16000); fala('zzz', 99999); }
+    };
+    const proximo = (agora: number) => {
+      const quieto = agora - ultimoMovimento > 12000;
+      const opcoes: [string, number][] = [['anda', 40], ['senta', 22], ['pula', 10], ['arranha', 12], ['mia', 12], ['dorme', quieto ? 14 : 2]];
+      let r = Math.random() * opcoes.reduce((s, [, p]) => s + p, 0);
+      for (const [nome, p] of opcoes) { if ((r -= p) <= 0) return muda(nome, agora); }
+      muda('senta', agora);
+    };
+
+    // Toque no gato: ele mia e dá um pulinho.
+    corpo.addEventListener('click', () => {
+      const agora = performance.now();
+      if (estado === 'dorme') { fala('?!'); return muda('senta', agora); }
+      fala(sorteia(MIADOS));
+      muda('pula', agora);
+    });
+
+    // Rolagem: acorda o gato e ele vai junto, na direção da rolagem.
+    let ultimoY = scrollY;
+    addEventListener('scroll', () => {
+      const agora = performance.now();
+      const desce = scrollY > ultimoY;
+      ultimoY = scrollY;
+      ultimoMovimento = agora;
+      if (calmo) return;
+      if (estado === 'dorme') { balao.hidden = true; fala('?!'); muda('senta', agora); return; }
+      if (estado === 'senta' && agora - inicio > 800 && Math.random() < 0.05) {
+        muda('anda', agora);
+        alvo = desce ? limite() : 8;
+      }
+    }, { passive: true });
+
+    const desenha = () => {
+      el.style.transform = `translate3d(${Math.round(x)}px, ${-Math.round(y)}px, 0)`;
+      corpo.classList.toggle('vira', olhaDireita);
+    };
+
+    if (calmo) {
+      // Quem pede menos movimento vê o gato sentado, que só mia ao toque.
+      mostra('sentaA');
+      desenha();
+      setInterval(() => { if (!balao.hidden && performance.now() > balaoAte) balao.hidden = true; }, 300);
+      corpo.addEventListener('click', () => mostra('mia'));
+      return;
+    }
+
+    let antes = performance.now();
+    const passo = (agora: number) => {
+      const dt = Math.min(64, agora - antes) / 1000;
+      antes = agora;
+      const t = agora - inicio;
+      const px = largura() / 18;
+      if (x > limite()) x = limite();
+
+      if (estado === 'anda') {
+        const v = 11 * px * dt;
+        olhaDireita = alvo > x;
+        x += Math.sign(alvo - x) * Math.min(v, Math.abs(alvo - x));
+        mostra(Math.floor(t / 170) % 2 ? 'andaB' : 'andaA');
+        if (Math.abs(alvo - x) < 1) proximo(agora);
+      } else if (estado === 'senta') {
+        mostra(Math.floor(t / 700) % 2 ? 'sentaB' : 'sentaA');
+      } else if (estado === 'mia') {
+        mostra(t < 900 ? 'mia' : 'sentaA');
+      } else if (estado === 'pula') {
+        const k = Math.min(1, t / 650);
+        y = 4 * 9 * px * k * (1 - k);
+        mostra(k < 0.9 ? 'pula' : 'sentaA');
+        if (k >= 1) y = 0;
+      } else if (estado === 'arranha') {
+        mostra(Math.floor(t / 110) % 2 ? 'arranhaB' : 'arranhaA');
+      } else if (estado === 'dorme') {
+        mostra('dorme');
+      }
+      if (agora >= fim) {
+        if (estado === 'dorme') balao.hidden = true;
+        y = 0;
+        proximo(agora);
+      }
+      if (!balao.hidden && agora > balaoAte) balao.hidden = true;
+      desenha();
+      requestAnimationFrame(passo);
+    };
+    desenha();
+    requestAnimationFrame(passo);
+  }
+</script>
