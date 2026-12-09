@@ -102,8 +102,8 @@ const svg = (rows: string[]) => {
     --px: 3px;
     position: fixed;
     left: 0;
-    bottom: 0;
-    z-index: 55;
+    top: 0;
+    z-index: 45; /* abaixo do cabeçalho (50) e do botão do WhatsApp (60) */
     width: calc(18 * var(--px));
     height: calc(11 * var(--px));
     pointer-events: none;
@@ -183,8 +183,22 @@ const svg = (rows: string[]) => {
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
     const sorteia = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
     const largura = () => el.offsetWidth;
+    const altura = () => el.offsetHeight;
     // Deixa livre o canto direito, onde fica o botão do WhatsApp.
     const limite = () => Math.max(8, innerWidth - largura() - (innerWidth < 700 ? 170 : 200));
+    const topoCabecalho = () => document.querySelector('.header')?.getBoundingClientRect().bottom ?? 0;
+
+    // Onde o gato pode subir: botões e cartões do site.
+    const PLATAFORMAS = '.btn, .calc__btn, .filter, .service, .work, .step, .quote, .star';
+    const cabe = (p: Element) => {
+      const r = p.getBoundingClientRect();
+      return r.width >= largura() + 8 && r.left >= 0 && r.right <= innerWidth
+        && r.top >= topoCabecalho() + altura() + 16 && r.top <= innerHeight - 110;
+    };
+    const aindaCabe = (p: Element) => {
+      const r = p.getBoundingClientRect();
+      return r.width > 0 && r.top - altura() >= topoCabecalho() && r.top <= innerHeight - 4;
+    };
 
     let atual = '';
     const mostra = (nome: string) => {
@@ -200,14 +214,29 @@ const svg = (rows: string[]) => {
       balaoAte = performance.now() + ms;
     };
 
+    // Superfície onde o gato está: null é o chão (rodapé da tela).
+    let sup: Element | null = null;
+    let ox = 0; // distância do gato até a borda esquerda da superfície
+    const faixa = (s: Element | null): [number, number] => {
+      if (!s) return [8, limite()];
+      const r = s.getBoundingClientRect();
+      const max = r.right - largura();
+      return max < r.left ? [r.left + (r.width - largura()) / 2, r.left + (r.width - largura()) / 2] : [r.left, max];
+    };
+    const chaoDe = (s: Element | null) => (s ? s.getBoundingClientRect().top : innerHeight) - altura();
+
     let x = rand(8, limite());
-    let y = 0;
+    let y = 0; // altura do pulinho, acima da superfície
     let olhaDireita = false;
     let estado = 'senta';
     let inicio = performance.now();
     let fim = inicio + rand(2000, 4000);
     let alvo = x;
     let ultimoMovimento = performance.now();
+    let ultimoScroll = -1e9;
+    let ultimoSalto = -1e9;
+    // Salto de uma superfície para outra.
+    let sx = 0, sy = 0, destino: Element | null = null, dox = 0, duracao = 600;
 
     const MIADOS = ['miau', 'miau!', 'mrrr', 'prrr', 'nhaa', 'miaaau'];
     const muda = (novo: string, agora: number) => {
@@ -215,8 +244,9 @@ const svg = (rows: string[]) => {
       inicio = agora;
       risco.toggleAttribute('hidden', novo !== 'arranha');
       if (novo === 'anda') {
-        alvo = rand(8, limite());
-        if (Math.abs(alvo - x) < 60) alvo = x < limite() / 2 ? Math.min(limite(), x + 160) : Math.max(8, x - 160);
+        const [a, b] = faixa(sup);
+        alvo = rand(a, b);
+        if (!sup && Math.abs(alvo - x) < 60) alvo = x < b / 2 ? Math.min(b, x + 160) : Math.max(a, x - 160);
         fim = Infinity;
       } else if (novo === 'senta') fim = agora + rand(2500, 6000);
       else if (novo === 'mia') { fim = agora + 1500; fala(sorteia(MIADOS)); }
@@ -232,38 +262,72 @@ const svg = (rows: string[]) => {
       muda('senta', agora);
     };
 
+    // Salta para outra superfície (ou para o chão, se p for null).
+    const salta = (p: Element | null, agora: number) => {
+      if (estado === 'dorme') balao.hidden = true;
+      sx = x;
+      sy = chaoDe(sup) - y;
+      destino = p;
+      const [a, b] = faixa(p);
+      const perto = Math.min(b, Math.max(a, x));
+      dox = (p ? rand(a, b) : perto) - (p ? p.getBoundingClientRect().left : 0);
+      const tx = (p ? p.getBoundingClientRect().left : 0) + dox;
+      duracao = Math.min(900, Math.max(450, 380 + Math.hypot(tx - sx, chaoDe(p) - sy) * 0.6));
+      sup = null;
+      y = 0;
+      estado = 'salta';
+      inicio = agora;
+      fim = Infinity;
+      risco.setAttribute('hidden', '');
+      ultimoSalto = agora;
+    };
+    // Escolhe um botão visível perto do gato para pular.
+    const escolhePlataforma = () => {
+      const cy = chaoDe(sup);
+      const opcoes = [...document.querySelectorAll(PLATAFORMAS)].filter((p) => p !== sup && cabe(p)).map((p) => {
+        const r = p.getBoundingClientRect();
+        return { p, d: Math.hypot(r.left + r.width / 2 - x, r.top - cy) };
+      }).filter((o) => o.d < innerHeight * 0.9).sort((a, b) => a.d - b.d).slice(0, 3);
+      return opcoes.length ? sorteia(opcoes).p : null;
+    };
+
     // Toque no gato: ele mia e dá um pulinho.
     corpo.addEventListener('click', () => {
       const agora = performance.now();
+      if (estado === 'salta') return;
       if (estado === 'dorme') { fala('?!'); return muda('senta', agora); }
       fala(sorteia(MIADOS));
       muda('pula', agora);
     });
 
-    // Rolagem: acorda o gato e ele vai junto, na direção da rolagem.
-    let ultimoY = scrollY;
+    // Rolagem: acorda o gato, e ele vai pulando de botão em botão.
     addEventListener('scroll', () => {
       const agora = performance.now();
-      const desce = scrollY > ultimoY;
-      ultimoY = scrollY;
       ultimoMovimento = agora;
+      ultimoScroll = agora;
       if (calmo) return;
-      if (estado === 'dorme') { balao.hidden = true; fala('?!'); muda('senta', agora); return; }
-      if (estado === 'senta' && agora - inicio > 800 && Math.random() < 0.05) {
-        muda('anda', agora);
-        alvo = desce ? limite() : 8;
-      }
+      if (estado === 'dorme') { balao.hidden = true; fala('?!'); muda('senta', agora); }
+      // O botão saiu da tela: pula na hora, sem esperar o próximo quadro.
+      if (sup && estado !== 'salta' && !aindaCabe(sup)) salta(escolhePlataforma(), agora);
     }, { passive: true });
 
-    const desenha = () => {
-      el.style.transform = `translate3d(${Math.round(x)}px, ${-Math.round(y)}px, 0)`;
+    // Parado num botão, o gato acompanha a página sozinho (posição no documento);
+    // no chão e no meio do salto, fica preso à tela.
+    const desenha = (topo: number) => {
+      const preso = !sup || estado === 'salta';
+      el.style.position = preso ? 'fixed' : 'absolute';
+      const dx = preso ? 0 : scrollX;
+      const dy = preso ? 0 : scrollY;
+      el.style.transform = `translate3d(${Math.round(x + dx)}px, ${Math.round(topo + dy)}px, 0)`;
       corpo.classList.toggle('vira', olhaDireita);
     };
 
     if (calmo) {
-      // Quem pede menos movimento vê o gato sentado, que só mia ao toque.
+      // Quem pede menos movimento vê o gato sentado no rodapé, que só mia ao toque.
       mostra('sentaA');
-      desenha();
+      const fixa = () => desenha(chaoDe(null));
+      fixa();
+      addEventListener('resize', fixa);
       setInterval(() => { if (!balao.hidden && performance.now() > balaoAte) balao.hidden = true; }, 300);
       corpo.addEventListener('click', () => mostra('mia'));
       return;
@@ -275,7 +339,50 @@ const svg = (rows: string[]) => {
       antes = agora;
       const t = agora - inicio;
       const px = largura() / 18;
-      if (x > limite()) x = limite();
+
+      if (estado === 'salta') {
+        const k = Math.min(1, t / duracao);
+        const tx = (destino ? destino.getBoundingClientRect().left : 0) + dox;
+        const ty = chaoDe(destino);
+        const arco = (ty > sy ? 5 : 14) * px + Math.max(0, sy - ty) * 0.35;
+        x = sx + (tx - sx) * k;
+        // Nunca passa por cima do cabeçalho.
+        const topo = Math.max(topoCabecalho(), sy + (ty - sy) * k - 4 * arco * k * (1 - k));
+        olhaDireita = tx > sx;
+        mostra(k < 0.85 ? 'pula' : 'sentaA');
+        if (k >= 1) {
+          sup = destino;
+          ox = destino ? x - destino.getBoundingClientRect().left : 0;
+          if (Math.random() < 0.3) fala(sorteia(MIADOS), 1200);
+          muda('senta', agora);
+          fim = agora + rand(1500, 4000);
+          desenha(chaoDe(sup));
+        } else desenha(topo);
+        if (!balao.hidden && agora > balaoAte) balao.hidden = true;
+        requestAnimationFrame(passo);
+        return;
+      }
+
+      // Em cima de um botão: acompanha o botão; se ele sai da tela, pula para outro ou desce.
+      if (sup) {
+        if (!aindaCabe(sup)) {
+          salta(escolhePlataforma(), agora);
+          requestAnimationFrame(passo);
+          return;
+        }
+        x = sup.getBoundingClientRect().left + ox;
+      } else if (x > limite()) x = limite();
+
+      // Rolando a página: de vez em quando sobe num botão.
+      if (agora - ultimoScroll < 350 && agora - ultimoSalto > 1100 && estado !== 'pula' && Math.random() < dt * 2.5) {
+        const p = escolhePlataforma();
+        if (p) { salta(p, agora); requestAnimationFrame(passo); return; }
+      }
+      // No chão, a página parada há muito tempo? Às vezes sobe sozinho.
+      if (!sup && estado === 'senta' && agora - ultimoSalto > 15000 && Math.random() < dt * 0.05) {
+        const p = escolhePlataforma();
+        if (p) { salta(p, agora); requestAnimationFrame(passo); return; }
+      }
 
       if (estado === 'anda') {
         const v = 11 * px * dt;
@@ -297,16 +404,17 @@ const svg = (rows: string[]) => {
       } else if (estado === 'dorme') {
         mostra('dorme');
       }
+      if (sup) ox = x - sup.getBoundingClientRect().left;
       if (agora >= fim) {
         if (estado === 'dorme') balao.hidden = true;
         y = 0;
         proximo(agora);
       }
       if (!balao.hidden && agora > balaoAte) balao.hidden = true;
-      desenha();
+      desenha(chaoDe(sup) - y);
       requestAnimationFrame(passo);
     };
-    desenha();
+    desenha(chaoDe(sup));
     requestAnimationFrame(passo);
   }
 </script>
