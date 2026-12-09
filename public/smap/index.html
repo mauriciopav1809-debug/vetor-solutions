@@ -4,50 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1f3326">
+<meta name="theme-color" content="#0b4a2c">
+<link rel="icon" href="esa.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <title>OS SMAP · Pedidos à SMAP</title>
 <style>
-/* VOICE: balcão de atendimento da seção, cordial e objetivo.
-   IDEA: a própria OS da SMAP, só que viva: o pedido nasce aqui e anda até a retirada.
-   COLOUR and TYPE: papel branco, verde-escuro de quartel, dourado discreto; Inter. */
+/* VOICE: balcão de atendimento da seção gráfica da Escola, cordial e caprichado.
+   IDEA: o brasão da ESA conduz tudo; o chefe vermelho e azul vira a faixa do topo, o verde do escudo e o ouro da bordadura dão o tom.
+   COLOUR and TYPE: verde, ouro, vermelho, azul e prata do brasão sobre papel claro; Barlow Condensed nos títulos, Inter no texto. */
 @font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--bg:#f4f3ee;--paper:#fff;--ink:#1b1f1c;--ink2:#5b625d;--line:#dcdad2;--green:#1f3326;--green2:#2f5a3d;--gold:#b08a2e;--soft:#eef2ec;
---st-rec:#3b6fb6;--st-ana:#7a5bb5;--st-aju:#c07a12;--st-exe:#2f7d8c;--st-pro:#2f8a46;--st-ent:#5b625d;--st-des:#b83a30;--st-can:#8b8f8c}
+:root{
+--verde:#00A85A;--verde-d:#007A42;--verde-dd:#0b4a2c;--ouro:#E8BB2B;--ouro-d:#BF9B2B;--vermelho:#ED3237;--vermelho-d:#C8262B;--azul:#0098DA;--azul-d:#0076AA;--prata:#C8C9CB;
+--bg:#f6f5f0;--paper:#fff;--ink:#17201b;--ink2:#56605a;--line:#e2e0d6;--soft:#eef6f1;
+--green:var(--verde-d);--green2:var(--verde-d);--gold:var(--ouro-d);
+--st-rec:var(--azul-d);--st-ana:#6b5aa8;--st-aju:#c27a0e;--st-exe:var(--verde-d);--st-pro:var(--ouro-d);--st-ent:#5b625d;--st-des:var(--vermelho-d);--st-can:#8b8f8c;
+--cond:"Barlow Condensed","Arial Narrow",Inter,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
-a{color:var(--green2)}
-header{background:var(--green);color:#fff;padding:14px 18px 0}
-.top{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.selo{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--green);display:grid;place-items:center;font-weight:800;letter-spacing:-.02em;flex:none}
-.top h1{font-size:17px;margin:0;line-height:1.2}
-.top small{display:block;font-weight:400;opacity:.75;font-size:12.5px}
-nav{max-width:980px;margin:12px auto 0;display:flex;gap:4px;overflow-x:auto}
-nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px 10px 0 0;opacity:.75;white-space:nowrap;font-weight:600;font-size:14px}
-nav a[aria-current=page]{background:var(--bg);color:var(--green);opacity:1}
+a{color:var(--verde-d)}
+header{background:radial-gradient(120% 140% at 0% 0%,#0f6b3d 0%,var(--verde-dd) 55%,#08321e 100%);color:#fff;position:relative;overflow:hidden}
+.faixa{display:grid;grid-template-rows:5px 5px}
+.faixa i:first-child{background:var(--vermelho)}.faixa i:last-child{background:var(--azul)}
+.top{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:18px 18px 4px;position:relative}
+.selo{width:62px;height:auto;flex:none;filter:drop-shadow(0 3px 6px #0006)}
+.top h1{margin:0;font:700 30px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.top h1 span{color:var(--ouro)}
+.top small{display:block;font:500 13.5px/1.35 Inter,sans-serif;letter-spacing:0;text-transform:none;opacity:.9;margin-top:5px}
+.top small b{font-weight:500;opacity:.7}
+nav{max-width:980px;margin:12px auto 0;display:flex;gap:4px;overflow-x:auto;padding:0 18px;position:relative}
+nav a{color:#fff;text-decoration:none;padding:10px 16px 9px;border-radius:12px 12px 0 0;opacity:.78;white-space:nowrap;font:600 16px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase}
+nav a:hover{opacity:1}
+nav a[aria-current=page]{background:var(--bg);color:var(--verde-dd);opacity:1;box-shadow:inset 0 3px 0 var(--ouro)}
 nav a.painel{margin-left:auto}
-main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
-.card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-.card h2 .n{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center}
+@media(max-width:560px){.top{gap:12px;padding:14px 14px 2px}.selo{width:50px}.top h1{font-size:26px}nav{padding:0 10px;gap:0}nav a{padding:9px 10px 8px;font-size:15px;letter-spacing:.03em}nav a.painel{margin-left:auto}.dm{display:none}}
+.ouro{height:3px;background:linear-gradient(90deg,var(--ouro-d),var(--ouro),var(--ouro-d))}
+main{max-width:980px;margin:0 auto;padding:22px 14px 60px}
+.intro{margin:0 0 16px;padding:0 4px}
+.intro p{margin:0;color:var(--ink2);font-size:14px}
+.intro b{display:block;font:700 24px/1.1 var(--cond);letter-spacing:.03em;text-transform:uppercase;color:var(--verde-dd);margin-bottom:3px}
+.card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--ouro);border-radius:14px;padding:18px 18px 20px;margin-bottom:14px;box-shadow:0 1px 2px #0000000a,0 6px 18px -12px #0b4a2c33}
+.card h2{font:700 19px/1.1 var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--verde-dd);margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h2 .n{width:26px;height:26px;border-radius:50%;background:var(--verde-dd);color:var(--ouro);font:700 15px/1 var(--cond);display:grid;place-items:center;box-shadow:0 0 0 2px var(--ouro-d) inset}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:4px}
 input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;min-height:40px}
 textarea{resize:vertical;min-height:70px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--green2);outline-offset:-1px;border-color:transparent}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--verde);outline-offset:-1px;border-color:transparent}
 .hint{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
-.pref{font-size:13px;color:var(--ink2);background:var(--soft);border-radius:9px;padding:8px 11px;margin-bottom:6px}
-.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--green);color:#fff;min-height:42px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-.btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
-.btn.lite{background:var(--soft);color:var(--green)}
-.btn.red{background:#fff;color:var(--st-des);border:1px solid #e3b5b0}
-.btn.gold{background:var(--gold);color:#fff}
+.pref{font-size:13px;color:var(--ink2);background:var(--soft);border-left:3px solid var(--verde);border-radius:4px 9px 9px 4px;padding:8px 11px;margin-bottom:8px;font-style:italic}
+.btn{border:0;border-radius:10px;padding:10px 18px;font:700 16px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;background:var(--verde-d);color:#fff;min-height:42px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:background .15s,transform .05s}
+.btn:hover{background:var(--verde-dd)}.btn:active{transform:translateY(1px)}
+.btn.big{min-height:50px;padding:12px 26px;font-size:18px;box-shadow:0 0 0 2px var(--ouro) inset,0 6px 16px -8px #0b4a2c88}
+.btn.sec{background:#fff;color:var(--verde-d);border:1px solid var(--verde-d)}
+.btn.sec:hover{background:var(--soft)}
+.btn.lite{background:var(--soft);color:var(--verde-dd)}
+.btn.lite:hover{background:#dfeee5}
+.btn.red{background:#fff;color:var(--vermelho-d);border:1px solid #efb9bb}
+.btn.red:hover{background:#fdf0f0}
+.btn.gold{background:var(--ouro);color:#3a2c00}
+.btn.gold:hover{background:#d9ab1f}
 .btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fcfcfa}
+.item{border:1px solid var(--line);border-left:4px solid var(--verde);border-radius:10px;padding:14px;margin-bottom:12px;background:#fcfdfb}
 .item-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.item-h b{font-size:13px;color:var(--green)}
+.item-h b{font:700 18px/1 var(--cond);color:var(--ouro-d);min-width:18px}
 .item-h .x{margin-left:auto;background:none;border:0;color:var(--st-des);cursor:pointer;font-size:13px;font-weight:600}
 .saida{margin-top:10px}
 .saida textarea{min-height:80px;background:#fffdf5;border-color:#e8dcb8}
@@ -56,19 +79,22 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green2);outline-
 .files li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .files li small{color:var(--ink2)}
 .files li button{border:0;background:none;color:var(--st-des);cursor:pointer;font-weight:600}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--ink2);cursor:pointer;background:#fcfcfa}
-.drop.on{border-color:var(--green2);background:var(--soft)}
+.drop{border:2px dashed #cfd8d1;border-radius:12px;padding:22px 16px;text-align:center;color:var(--ink2);cursor:pointer;background:#fbfdfb;transition:.15s}
+.drop:hover{border-color:var(--verde);background:var(--soft)}
+.drop strong{display:block;font:700 17px/1.2 var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--verde-d);margin-bottom:2px}
+.drop.on{border-color:var(--verde);background:var(--soft)}
 .chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
 .ok-box{text-align:center;padding:26px 18px}
-.ok-box .num{font-size:34px;font-weight:800;color:var(--green);letter-spacing:-.02em}
+.ok-box img{width:74px;display:block;margin:0 auto 8px}
+.ok-box .num{font:700 44px/1 var(--cond);color:var(--verde-dd);letter-spacing:.03em;margin:4px 0}
 .link{display:flex;gap:6px;margin:12px auto;max-width:560px}
 .link input{font-size:13px;background:var(--soft)}
 .tl{display:flex;gap:4px;margin:6px 0 14px;flex-wrap:wrap}
 .tl div{flex:1;min-width:90px;text-align:center;font-size:11.5px;color:var(--ink2);padding-top:8px;border-top:4px solid var(--line)}
-.tl div.on{border-color:var(--green2);color:var(--green);font-weight:700}
+.tl div.on{border-color:var(--verde);color:var(--verde-dd);font-weight:700}
 .msgs{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px;max-height:340px;overflow:auto}
 .msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:14px;background:var(--soft);align-self:flex-start;white-space:pre-wrap}
-.msg.smap{background:#e9eef7}
+.msg.smap{background:#e6f3fa}
 .msg.me{align-self:flex-end;background:#e7f1e6}
 .msg.sistema{align-self:center;background:none;color:var(--ink2);font-size:12.5px;padding:2px}
 .msg small{display:block;color:var(--ink2);font-size:11px;margin-top:2px}
@@ -84,7 +110,7 @@ ol.its li{margin-bottom:4px}
 .lista tr:hover td{background:var(--soft)}
 .filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .filtros button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
-.filtros button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.filtros button[aria-pressed=true]{background:var(--verde-dd);color:#fff;border-color:var(--verde-dd);box-shadow:0 0 0 2px var(--ouro) inset}
 .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
 @media(max-width:760px){.cols{grid-template-columns:1fr}.lista .hide-m{display:none}}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 12px;font-size:14px}
@@ -95,8 +121,9 @@ ol.its li{margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;max-width:90vw}
 .vazio{color:var(--ink2);text-align:center;padding:30px}
 .prog{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:10px}
-.prog i{display:block;height:100%;background:var(--green2);width:0;transition:width .3s}
-footer{text-align:center;font-size:12px;color:var(--ink2);padding:10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--ouro));width:0;transition:width .3s}
+footer{text-align:center;font-size:12px;color:var(--ink2);padding:18px 10px 26px;border-top:1px solid var(--line)}
+footer .tri{display:inline-flex;gap:3px;margin-bottom:6px}footer .tri i{width:18px;height:4px;border-radius:2px}
 [hidden]{display:none!important}
 
 /* ===== OS A5 para impressão ===== */
@@ -135,20 +162,23 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:10px}
 </head>
 <body>
 <header>
+  <div class="faixa"><i></i><i></i></div>
   <div class="top">
-    <div class="selo">OS</div>
-    <h1>Pedidos à SMAP<small>Seção de Meios Auxiliares e Publicações · Div Ensino · ESA</small></h1>
+    <img class="selo" src="esa.svg" alt="Brasão da Escola de Sargentos das Armas">
+    <h1>SMAP <span>·</span> Pedidos<small>Seção de Meios Auxiliares e Publicações<br><b>Divisão de Ensino · Escola de Sargentos das Armas</b></small></h1>
   </div>
   <nav>
     <a href="#novo" data-v="novo">Novo pedido</a>
     <a href="#acompanhar" data-v="acompanhar">Acompanhar</a>
-    <a href="#painel" data-v="painel" class="painel">Painel da SMAP</a>
+    <a href="#painel" data-v="painel" class="painel">Painel<span class="dm"> da SMAP</span></a>
   </nav>
 </header>
+<div class="ouro"></div>
 
 <main>
 <!-- ================= NOVO PEDIDO ================= -->
 <section id="v-novo" hidden>
+  <div class="intro" id="intro"><p><b>Novo pedido de serviço</b>Impressões, plotagens, encadernações e acabamentos. Preencha, anexe os arquivos e acompanhe tudo por aqui.</p></div>
   <form id="fNovo" autocomplete="on">
     <div class="card">
       <h2><span class="n">1</span>Solicitante</h2>
@@ -178,7 +208,7 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:10px}
 
     <div class="card">
       <h2><span class="n">3</span>Arquivos</h2>
-      <div class="drop" id="drop" tabindex="0" role="button">Toque para escolher ou arraste os arquivos aqui<br><small>PDF de preferência · até 30 MB cada</small></div>
+      <div class="drop" id="drop" tabindex="0" role="button"><strong>Anexar arquivos</strong>Toque para escolher ou arraste aqui<br><small>PDF de preferência · até 30 MB cada</small></div>
       <input type="file" id="fileIn" multiple hidden>
       <ul class="files" id="fileList"></ul>
     </div>
@@ -191,7 +221,7 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:10px}
     </div>
 
     <div class="row">
-      <button class="btn" id="enviar" type="submit">Enviar pedido à SMAP</button>
+      <button class="btn big" id="enviar" type="submit">Enviar pedido à SMAP</button>
       <button class="btn sec" type="button" id="previaOS">Ver a OS em A5</button>
     </div>
     <div class="prog" id="prog" hidden><i></i></div>
@@ -199,6 +229,7 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:10px}
   </form>
 
   <div class="card ok-box" id="okBox" hidden>
+    <img src="esa.svg" alt="">
     <div class="hint">Pedido registrado na SMAP</div>
     <div class="num" id="okNum"></div>
     <p>Guarde o link abaixo: é por ele que você acompanha o pedido e conversa com a SMAP.</p>
@@ -223,9 +254,10 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:10px}
 
 <!-- ================= PAINEL ================= -->
 <section id="v-painel" hidden>
-  <div class="card" id="login" style="max-width:380px;margin:30px auto">
-    <h2>Painel da SMAP</h2>
-    <form id="fLogin"><label for="senha">Senha da seção</label><input id="senha" type="password" autocomplete="current-password" required>
+  <div class="card" id="login" style="max-width:380px;margin:30px auto;text-align:center">
+    <img src="esa.svg" alt="" style="width:64px;margin:4px auto 10px;display:block">
+    <h2 style="justify-content:center">Painel da SMAP</h2>
+    <form id="fLogin" style="text-align:left"><label for="senha">Senha da seção</label><input id="senha" type="password" autocomplete="current-password" required>
     <div class="row" style="margin-top:12px"><button class="btn">Entrar</button></div></form>
   </div>
   <div id="pn" hidden>
@@ -248,7 +280,7 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:10px}
   </div>
 </section>
 </main>
-<footer>OS SMAP digital · versão de teste</footer>
+<footer><div class="tri"><i style="background:var(--vermelho)"></i><i style="background:var(--azul)"></i><i style="background:var(--verde)"></i><i style="background:var(--ouro)"></i></div><br>SMAP · Escola de Sargentos das Armas · versão de teste</footer>
 <div id="os"></div>
 
 <script>
@@ -412,7 +444,7 @@ $('#fNovo').onsubmit=async e=>{
     progresso(100,'Pronto.');
     const meus=store.get('meus',[]);meus.unshift({protocolo:r.protocolo,token:r.token,finalidade:d.finalidade,em:new Date().toISOString()});store.set('meus',meus.slice(0,40));
     ultimo={...d,protocolo:r.protocolo,criadoEm:new Date().toISOString(),arquivos:arquivos.map(f=>({nome:f.name}))};
-    $('#fNovo').hidden=true;$('#okBox').hidden=false;
+    $('#fNovo').hidden=true;$('#intro').hidden=true;$('#okBox').hidden=false;
     $('#okNum').textContent='OS '+r.protocolo;
     const L=linkAc(r.protocolo,r.token);$('#okLink').value=L;$('#okAbrir').href=L.slice(L.indexOf('#'));
     window.scrollTo(0,0);
@@ -422,7 +454,7 @@ $('#fNovo').onsubmit=async e=>{
 let ultimo=null;
 $('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('#okLink').value);toast('Link copiado.')}catch(e){$('#okLink').select()}};
 $('#okOS').onclick=()=>ultimo&&imprimirOS(ultimo);
-$('#okNovo').onclick=()=>{arquivos=[];desenharArquivos();$('#itens').innerHTML='';addItem();$('#finalidade').value='';$('#prazo').value='';$('#prog').hidden=true;$('#progTxt').textContent='';$('#fNovo').hidden=false;$('#okBox').hidden=true};
+$('#okNovo').onclick=()=>{arquivos=[];desenharArquivos();$('#itens').innerHTML='';addItem();$('#finalidade').value='';$('#prazo').value='';$('#prog').hidden=true;$('#progTxt').textContent='';$('#fNovo').hidden=false;$('#intro').hidden=false;$('#okBox').hidden=true};
 
 /* ================= ACOMPANHAR ================= */
 function listarMeus(){
@@ -521,7 +553,7 @@ function abrirAdmin(p){
     <div class="card"><h2>Conversa com o solicitante</h2>${blocoMsgs(p,'smap')}<textarea id="pTxt" placeholder="Escreva para o solicitante"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="pEnv" type="button">Enviar</button></div></div>
    </div>
    <div>
-    <div class="card"><h2>Arquivos</h2><ul class="files">${(p.arquivos||[]).map(a=>`<li><span>${esc(a.nome)}</span><small>${a.tamanho?kb(a.tamanho):''}</small><button type="button" style="color:var(--green2)" data-id="${esc(a.id)}">Baixar</button></li>`).join('')||'<li><span>Nenhum arquivo.</span></li>'}</ul></div>
+    <div class="card"><h2>Arquivos</h2><ul class="files">${(p.arquivos||[]).map(a=>`<li><span>${esc(a.nome)}</span><small>${a.tamanho?kb(a.tamanho):''}</small><button type="button" style="color:var(--verde-d)" data-id="${esc(a.id)}">Baixar</button></li>`).join('')||'<li><span>Nenhum arquivo.</span></li>'}</ul></div>
     <div class="card"><h2>Controle interno</h2>
       <label for="pResp">Responsável pela execução</label><input id="pResp" value="${esc(p.responsavel||'')}">
       <label style="margin-top:12px">Equipamentos utilizados</label><div class="checks">${EQUIP.map(e=>`<label><input type="checkbox" value="${e}" ${eq.includes(e)?'checked':''}>${e}</label>`).join('')}</div>
