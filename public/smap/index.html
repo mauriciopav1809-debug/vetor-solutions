@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f3326">
+<title>OS SMAP · Pedidos à SMAP</title>
+<style>
+/* VOICE: balcão de atendimento da seção, cordial e objetivo.
+   IDEA: a própria OS da SMAP, só que viva: o pedido nasce aqui e anda até a retirada.
+   COLOUR and TYPE: papel branco, verde-escuro de quartel, dourado discreto; Inter. */
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#f4f3ee;--paper:#fff;--ink:#1b1f1c;--ink2:#5b625d;--line:#dcdad2;--green:#1f3326;--green2:#2f5a3d;--gold:#b08a2e;--soft:#eef2ec;
+--st-rec:#3b6fb6;--st-ana:#7a5bb5;--st-aju:#c07a12;--st-exe:#2f7d8c;--st-pro:#2f8a46;--st-ent:#5b625d;--st-des:#b83a30;--st-can:#8b8f8c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--green2)}
+header{background:var(--green);color:#fff;padding:14px 18px 0}
+.top{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.selo{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--green);display:grid;place-items:center;font-weight:800;letter-spacing:-.02em;flex:none}
+.top h1{font-size:17px;margin:0;line-height:1.2}
+.top small{display:block;font-weight:400;opacity:.75;font-size:12.5px}
+nav{max-width:980px;margin:12px auto 0;display:flex;gap:4px;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px 10px 0 0;opacity:.75;white-space:nowrap;font-weight:600;font-size:14px}
+nav a[aria-current=page]{background:var(--bg);color:var(--green);opacity:1}
+nav a.painel{margin-left:auto}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.card h2 .n{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;min-height:40px}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green2);outline-offset:-1px;border-color:transparent}
+.hint{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
+.pref{font-size:13px;color:var(--ink2);background:var(--soft);border-radius:9px;padding:8px 11px;margin-bottom:6px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--green);color:#fff;min-height:42px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
+.btn.lite{background:var(--soft);color:var(--green)}
+.btn.red{background:#fff;color:var(--st-des);border:1px solid #e3b5b0}
+.btn.gold{background:var(--gold);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fcfcfa}
+.item-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.item-h b{font-size:13px;color:var(--green)}
+.item-h .x{margin-left:auto;background:none;border:0;color:var(--st-des);cursor:pointer;font-size:13px;font-weight:600}
+.saida{margin-top:10px}
+.saida textarea{min-height:80px;background:#fffdf5;border-color:#e8dcb8}
+.files{list-style:none;padding:0;margin:8px 0 0}
+.files li{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;background:#fff;font-size:13.5px}
+.files li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files li small{color:var(--ink2)}
+.files li button{border:0;background:none;color:var(--st-des);cursor:pointer;font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--ink2);cursor:pointer;background:#fcfcfa}
+.drop.on{border-color:var(--green2);background:var(--soft)}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.ok-box{text-align:center;padding:26px 18px}
+.ok-box .num{font-size:34px;font-weight:800;color:var(--green);letter-spacing:-.02em}
+.link{display:flex;gap:6px;margin:12px auto;max-width:560px}
+.link input{font-size:13px;background:var(--soft)}
+.tl{display:flex;gap:4px;margin:6px 0 14px;flex-wrap:wrap}
+.tl div{flex:1;min-width:90px;text-align:center;font-size:11.5px;color:var(--ink2);padding-top:8px;border-top:4px solid var(--line)}
+.tl div.on{border-color:var(--green2);color:var(--green);font-weight:700}
+.msgs{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px;max-height:340px;overflow:auto}
+.msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:14px;background:var(--soft);align-self:flex-start;white-space:pre-wrap}
+.msg.smap{background:#e9eef7}
+.msg.me{align-self:flex-end;background:#e7f1e6}
+.msg.sistema{align-self:center;background:none;color:var(--ink2);font-size:12.5px;padding:2px}
+.msg small{display:block;color:var(--ink2);font-size:11px;margin-top:2px}
+ol.its{margin:0;padding-left:20px}
+ol.its li{margin-bottom:4px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.dl dt{color:var(--ink2)}
+.dl dd{margin:0}
+.lista{width:100%;border-collapse:collapse;font-size:14px}
+.lista th{text-align:left;font-size:12px;color:var(--ink2);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.lista td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.lista tr{cursor:pointer}
+.lista tr:hover td{background:var(--soft)}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filtros button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.lista .hide-m{display:none}}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 12px;font-size:14px}
+.checks label{display:flex;align-items:center;gap:6px;font-weight:400;color:var(--ink);margin:0}
+.checks input{width:auto;min-height:0}
+.mat{display:grid;grid-template-columns:1fr 70px;gap:4px 8px;align-items:center;font-size:13.5px}
+.mat input{min-height:32px;padding:4px 8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;max-width:90vw}
+.vazio{color:var(--ink2);text-align:center;padding:30px}
+.prog{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--green2);width:0;transition:width .3s}
+footer{text-align:center;font-size:12px;color:var(--ink2);padding:10px}
+[hidden]{display:none!important}
+
+/* ===== OS A5 para impressão ===== */
+#os{display:none}
+@media print{
+  @page{size:A5 portrait;margin:7mm}
+  body{background:#fff}
+  header,main,footer,.toast{display:none!important}
+  #os{display:block;font:7.8pt/1.25 Arial,Helvetica,sans-serif;color:#000}
+}
+.os-pg{page-break-after:always}
+.os-pg:last-child{page-break-after:auto}
+.os-cab{position:relative;text-align:center;font-weight:700;font-size:8.6pt;line-height:1.2}
+.os-visto{position:absolute;right:0;top:0;width:28mm;height:15mm;border:1px solid #000;font-size:6.5pt;font-weight:400;text-align:left;padding:1mm}
+.os-visto i{position:absolute;bottom:1mm;left:2mm;right:2mm;border-top:1px solid #000;text-align:center;font-style:normal}
+.os-sec{text-align:center;font-weight:700;font-size:8.6pt;margin:2mm 0 1.5mm}
+.os-l{display:flex;gap:2mm;align-items:flex-end;margin:.9mm 0}
+.os-l b{font-weight:400;white-space:nowrap}
+.os-l u{flex:1;border-bottom:1px solid #000;text-decoration:none;min-height:3.6mm;color:#1b3a8a;padding-left:1mm}
+.os-txt{text-indent:8mm;text-align:justify;margin:1.5mm 0 1mm}
+.os-it{display:flex;gap:2mm;border-bottom:1px solid #000;min-height:3.8mm;margin:.4mm 0;color:#1b3a8a}
+.os-it b{color:#000;font-weight:400}
+.os-obs{text-align:center;font-size:7pt;font-weight:700;margin:1mm 0 2mm}
+.os-box{display:grid;grid-template-columns:1fr 1fr;border:1px solid #000}
+.os-box>div{padding:1mm 2mm;min-height:11mm}
+.os-box>div+div{border-left:1px solid #000}
+.os-ci{text-align:center;font-weight:700;margin:1.8mm 0 1mm;border-top:1px solid #000;padding-top:1.2mm}
+.os-eq{display:grid;grid-template-columns:1.25fr 1.1fr .8fr 1.2fr;font-size:6.4pt;gap:.6mm 1.5mm;margin:.8mm 0 1.5mm;white-space:nowrap}
+.os-cb{display:inline-block;width:2.6mm;height:2.6mm;border:1px solid #000;vertical-align:-0.4mm;margin-left:.6mm;text-align:center;line-height:2.4mm;font-size:6.5pt;font-weight:700}
+.os-fim{display:grid;grid-template-columns:1.15fr 1fr;gap:3mm}
+.os-mat{border-collapse:collapse;width:100%;font-size:6.2pt;line-height:1.1}
+.os-mat td,.os-mat th{border:1px solid #000;padding:0 1mm;height:2.9mm}
+.os-mat td+td{width:10mm;text-align:center;color:#1b3a8a}
+.os-dig{margin-top:2mm;font-size:6.3pt;color:#444;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="selo">OS</div>
+    <h1>Pedidos à SMAP<small>Seção de Meios Auxiliares e Publicações · Div Ensino · ESA</small></h1>
+  </div>
+  <nav>
+    <a href="#novo" data-v="novo">Novo pedido</a>
+    <a href="#acompanhar" data-v="acompanhar">Acompanhar</a>
+    <a href="#painel" data-v="painel" class="painel">Painel da SMAP</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= NOVO PEDIDO ================= -->
+<section id="v-novo" hidden>
+  <form id="fNovo" autocomplete="on">
+    <div class="card">
+      <h2><span class="n">1</span>Solicitante</h2>
+      <div class="grid">
+        <div><label for="pgrad">P/Grad</label>
+          <select id="pgrad" required>
+            <option value="">Selecione</option>
+            <option>Gen</option><option>Cel</option><option>TC</option><option>Maj</option><option>Cap</option>
+            <option>1º Ten</option><option>2º Ten</option><option>Asp</option><option>ST</option>
+            <option>1º Sgt</option><option>2º Sgt</option><option>3º Sgt</option><option>Cb</option><option>Sd</option><option>Al</option><option>SC</option>
+          </select></div>
+        <div><label for="nome">Nome de guerra</label><input id="nome" required maxlength="60"></div>
+        <div><label for="secao">Div / Seç</label><input id="secao" required maxlength="80" placeholder="Ex.: Curso de Cavalaria"></div>
+        <div><label for="ramal">Ramal ou celular</label><input id="ramal" maxlength="20" inputmode="tel"></div>
+      </div>
+      <div style="margin-top:12px"><label for="email">E-mail para receber avisos (opcional)</label>
+        <input id="email" type="email" maxlength="120" placeholder="Deixe em branco para acompanhar só pelo link"></div>
+      <p class="hint">Seus dados ficam guardados neste aparelho para o próximo pedido.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">2</span>Finalidade</h2>
+      <div class="pref">Solicito a possibilidade de realizar o(s) serviço(s) abaixo discriminado(s), com finalidade de atender necessidade de…</div>
+      <textarea id="finalidade" required maxlength="600" placeholder="Ex.: confecção dos cartões de aniversário dos militares do Curso de Cavalaria em 2027."></textarea>
+      <div class="grid" style="margin-top:12px"><div><label for="prazo">Precisa até (opcional)</label><input id="prazo" type="date"></div></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">3</span>Arquivos</h2>
+      <div class="drop" id="drop" tabindex="0" role="button">Toque para escolher ou arraste os arquivos aqui<br><small>PDF de preferência · até 30 MB cada</small></div>
+      <input type="file" id="fileIn" multiple hidden>
+      <ul class="files" id="fileList"></ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">4</span>Serviços</h2>
+      <div id="itens"></div>
+      <button type="button" class="btn lite" id="addItem">+ Adicionar serviço</button>
+      <p class="hint">Cada serviço vira uma linha da OS. O texto em amarelo é gerado sozinho e pode ser ajustado.</p>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="enviar" type="submit">Enviar pedido à SMAP</button>
+      <button class="btn sec" type="button" id="previaOS">Ver a OS em A5</button>
+    </div>
+    <div class="prog" id="prog" hidden><i></i></div>
+    <p class="hint" id="progTxt"></p>
+  </form>
+
+  <div class="card ok-box" id="okBox" hidden>
+    <div class="hint">Pedido registrado na SMAP</div>
+    <div class="num" id="okNum"></div>
+    <p>Guarde o link abaixo: é por ele que você acompanha o pedido e conversa com a SMAP.</p>
+    <div class="link"><input id="okLink" readonly><button class="btn" type="button" id="copiar">Copiar</button></div>
+    <div class="row" style="justify-content:center">
+      <a class="btn sec" id="okAbrir">Acompanhar pedido</a>
+      <button class="btn lite" type="button" id="okOS">Imprimir OS (A5)</button>
+      <button class="btn lite" type="button" id="okNovo">Fazer outro pedido</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACOMPANHAR ================= -->
+<section id="v-acompanhar" hidden>
+  <div id="acLista" class="card">
+    <h2>Meus pedidos neste aparelho</h2>
+    <div id="meus"></div>
+    <p class="hint">Recebeu um link de acompanhamento? Basta abri-lo. Os pedidos feitos neste aparelho aparecem aqui sozinhos.</p>
+  </div>
+  <div id="acPedido" hidden></div>
+</section>
+
+<!-- ================= PAINEL ================= -->
+<section id="v-painel" hidden>
+  <div class="card" id="login" style="max-width:380px;margin:30px auto">
+    <h2>Painel da SMAP</h2>
+    <form id="fLogin"><label for="senha">Senha da seção</label><input id="senha" type="password" autocomplete="current-password" required>
+    <div class="row" style="margin-top:12px"><button class="btn">Entrar</button></div></form>
+  </div>
+  <div id="pn" hidden>
+    <div class="row" style="margin-bottom:10px">
+      <input id="busca" placeholder="Buscar por OS, nome, seção ou finalidade" style="flex:1;min-width:200px">
+      <button class="btn lite" id="recarregar" type="button">Atualizar</button>
+      <button class="btn lite" id="cfgBtn" type="button">Configurações</button>
+      <button class="btn lite" id="sair" type="button">Sair</button>
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <div class="card" style="padding:6px 10px" id="pnLista"></div>
+    <div id="pnPedido" hidden></div>
+    <div class="card" id="cfg" hidden>
+      <h2>Configurações</h2>
+      <label for="cfgEmail">E-mail da SMAP para avisos de pedido novo (opcional; separe vários por vírgula)</label>
+      <input id="cfgEmail">
+      <div style="margin-top:12px"><label for="cfgSenha">Nova senha do painel (deixe em branco para manter)</label><input id="cfgSenha" type="password" autocomplete="new-password"></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="cfgSalvar" type="button">Salvar</button><a class="btn lite" id="cfgPlan" target="_blank" rel="noopener">Abrir planilha de pedidos</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>OS SMAP digital · versão de teste</footer>
+<div id="os"></div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbzyoiamZErTyVbFprazkNq92tKe72Qr6mOG9BSdbdfsnOhXW_yGlY4w4uGmq0mVpWrg/exec';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=['Recebido','Em análise','Ajuste solicitado','Em execução','Pronto para retirada','Entregue','Desfavorável','Cancelado'];
+const STC={'Recebido':'rec','Em análise':'ana','Ajuste solicitado':'aju','Em execução':'exe','Pronto para retirada':'pro','Entregue':'ent','Desfavorável':'des','Cancelado':'can'};
+const chip=s=>`<span class="chip" style="background:var(--st-${STC[s]||'ent'})">${esc(s)}</span>`;
+const PAPEIS=['A4 comum','A3 comum','A4 cartão','A3 cartão','A4 couchê','A3 couchê','A4 linho-tela','A3 linho-tela','folha grande 66 x 96 cm'];
+const EQUIP=['Impressora à laser HP','Impressora à laser RICOH','Impressora Plotter','Duplicador Digital','Guilhotina','Picotadeira','Furadeira/Encadernação','Plastificadora'];
+const MATS=['Papel A4 comum','Papel A3 comum','Papel A4 cartão/cartolina','Papel A3 cartão/cartolina','Papel A4 couchê','Papel A3 couchê','Papel A4 linho-tela','Papel A3 linho-tela','Papel folha grande 66x96 cm','Papel bobinado (1 unid. a cada 90 cm)','Capa e contracapa plásticas','Espiral','Polaseal A4','Polaseal A3'];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('smap.'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('smap.'+k,JSON.stringify(v))}catch(e){}}};
+const ses={get(k){try{return sessionStorage.getItem('smap.'+k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem('smap.'+k):sessionStorage.setItem('smap.'+k,v)}catch(e){}}};
+
+async function api(acao,dados){
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({acao,dados})});
+  const j=await r.json();
+  if(!j.ok) throw new Error(j.erro||'Falha na comunicação.');
+  return j;
+}
+function toast(t,ms=3200){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
+const fmtD=iso=>{if(!iso)return'';const d=new Date(iso);return isNaN(d)?String(iso):d.toLocaleDateString('pt-BR')};
+const fmtDH=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+const fmtDia=s=>{if(!s)return'';const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:fmtD(s)};
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const linkAc=(p,t)=>location.origin+location.pathname+'#acompanhar/'+encodeURIComponent(p)+'/'+t;
+
+/* ---------- rotas ---------- */
+function rota(){
+  const parts=(location.hash.slice(1)||'novo').split('/').map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});
+  const view=['novo','acompanhar','painel'].includes(parts[0])?parts[0]:'novo';
+  $$('main>section').forEach(s=>s.hidden=s.id!=='v-'+view);
+  $$('nav a').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(view==='acompanhar'){ if(parts.length>=3) abrirPedido(parts[1],parts[2]); else listarMeus(); }
+  if(view==='painel') iniciarPainel();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',rota);
+
+/* ================= NOVO PEDIDO ================= */
+let arquivos=[]; // {file}
+let itemSeq=0;
+const eu=store.get('eu',{});
+['pgrad','nome','secao','ramal','email'].forEach(k=>{if(eu[k])$('#'+k).value=eu[k]});
+
+const drop=$('#drop'),fileIn=$('#fileIn');
+drop.onclick=()=>fileIn.click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileIn.click()}};
+fileIn.onchange=()=>{addFiles(fileIn.files);fileIn.value=''};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+function addFiles(fl){
+  for(const f of fl){
+    if(f.size>30*1048576){toast(f.name+' passa de 30 MB.');continue}
+    if(arquivos.some(a=>a.name===f.name&&a.size===f.size))continue;
+    arquivos.push(f);
+  }
+  desenharArquivos();
+}
+function desenharArquivos(){
+  $('#fileList').innerHTML=arquivos.map((f,i)=>`<li><span>${esc(f.name)}</span><small>${kb(f.size)}</small><button type="button" data-i="${i}" aria-label="Remover">Remover</button></li>`).join('');
+  $$('#fileList button').forEach(b=>b.onclick=()=>{arquivos.splice(+b.dataset.i,1);desenharArquivos();});
+  $$('.item select[data-k=arquivo]').forEach(s=>{const v=s.value;s.innerHTML=opArquivos();s.value=[...s.options].some(o=>o.value===v)?v:'';});
+  $$('.item').forEach(gerarTexto);
+}
+const opArquivos=()=>'<option value="">(sem arquivo)</option>'+arquivos.map(f=>`<option>${esc(f.name)}</option>`).join('');
+
+const TIPOS={
+  'Impressão':['arquivo','oque','cor','papel','lados','folhas','vias'],
+  'Plotagem':['arquivo','oque','cor','tamanho','vias'],
+  'Encadernação com espiral':['oque','qtd','capa'],
+  'Plastificação':['oque','polaseal','qtd'],
+  'Refile na guilhotina':['oque','corte'],
+  'Picotagem':['oque','qtd'],
+  'Furação':['oque','qtd'],
+  'Outro serviço':['livre']
+};
+const CAMPOS={
+  arquivo:()=>`<div><label>Arquivo</label><select data-k="arquivo">${opArquivos()}</select></div>`,
+  oque:t=>`<div><label>${t==='Refile na guilhotina'||t==='Encadernação com espiral'||t==='Plastificação'||t==='Picotagem'||t==='Furação'?'De quê':'O que é'}</label><input data-k="oque" placeholder="${t==='Impressão'?'Ex.: Referência Elogiosa':'Ex.: cartões impressos no item 1'}"></div>`,
+  cor:()=>`<div><label>Cor</label><select data-k="cor"><option value="colorida">Colorida</option><option value="preto e branco">Preto e branco</option></select></div>`,
+  papel:()=>`<div><label>Papel</label><select data-k="papel">${PAPEIS.map(p=>`<option>${p}</option>`).join('')}</select></div>`,
+  lados:()=>`<div><label>Lados</label><select data-k="lados"><option value="só frente">Só frente</option><option value="frente e verso">Frente e verso</option></select></div>`,
+  folhas:()=>`<div><label>Folhas por via</label><input data-k="folhas" type="number" min="1" value="1" inputmode="numeric"></div>`,
+  vias:()=>`<div><label>Vias (cópias)</label><input data-k="vias" type="number" min="1" value="1" inputmode="numeric"></div>`,
+  tamanho:()=>`<div><label>Tamanho</label><input data-k="tamanho" placeholder="Ex.: 90 x 120 cm"></div>`,
+  qtd:()=>`<div><label>Quantidade</label><input data-k="qtd" type="number" min="1" value="1" inputmode="numeric"></div>`,
+  capa:()=>`<div><label>Capa e contracapa plásticas</label><select data-k="capa"><option value="sim">Sim</option><option value="não">Não</option></select></div>`,
+  polaseal:()=>`<div><label>Formato</label><select data-k="polaseal"><option>A4</option><option>A3</option></select></div>`,
+  corte:()=>`<div style="grid-column:1/-1"><label>Como cortar</label><input data-k="corte" placeholder="Ex.: pelas marcas de corte, 3 cartões de 15 x 9,5 cm por folha"></div>`,
+  livre:()=>`<div style="grid-column:1/-1"><label>Descreva o serviço</label><input data-k="livre" placeholder="Ex.: vinco na dobra central da capa"></div>`
+};
+function addItem(tipo='Impressão',dados={},texto){
+  const id=++itemSeq,el=document.createElement('div');
+  el.className='item';el.dataset.id=id;
+  el.innerHTML=`<div class="item-h"><b></b><select data-k="tipo" style="width:auto;min-height:34px;padding:4px 8px">${Object.keys(TIPOS).map(t=>`<option>${t}</option>`).join('')}</select><button type="button" class="x">Remover</button></div><div class="grid campos"></div><div class="saida"><label>Texto na OS</label><textarea data-k="texto"></textarea></div>`;
+  $('#itens').appendChild(el);
+  const sel=el.querySelector('[data-k=tipo]');sel.value=tipo;
+  montarCampos(el,dados);
+  if(texto){el.querySelector('[data-k=texto]').value=texto;el.dataset.manual='1'}
+  sel.onchange=()=>{el.dataset.manual='';montarCampos(el,{});};
+  el.querySelector('.x').onclick=()=>{el.remove();numerar()};
+  el.querySelector('[data-k=texto]').oninput=()=>el.dataset.manual='1';
+  numerar();
+}
+function montarCampos(el,dados){
+  const t=el.querySelector('[data-k=tipo]').value;
+  el.querySelector('.campos').innerHTML=TIPOS[t].map(c=>CAMPOS[c](t)).join('');
+  for(const [k,v] of Object.entries(dados)){const i=el.querySelector(`.campos [data-k="${k}"]`);if(i)i.value=v}
+  el.querySelectorAll('.campos [data-k]').forEach(i=>i.addEventListener('input',()=>gerarTexto(el)));
+  el.querySelectorAll('.campos select').forEach(i=>i.addEventListener('change',()=>gerarTexto(el)));
+  gerarTexto(el);
+}
+function numerar(){$$('.item').forEach((el,i)=>el.querySelector('.item-h b').textContent=(i+1)+'.')}
+function dadosItem(el){const o={tipo:el.querySelector('[data-k=tipo]').value};el.querySelectorAll('.campos [data-k]').forEach(i=>o[i.dataset.k]=i.value.trim());return o}
+const pl=(n,s,p)=>(+n||1)+' '+((+n||1)===1?s:p);
+function textoItem(d){
+  const oq=d.oque, de=x=>x?(/^(d[aoe]s?|n[aoe]s?)\s/i.test(x)?' '+x:' de '+x):'', arq=d.arquivo?` (arquivo ${(d.arquivo.split('.').pop()||'').toUpperCase()})`:'';
+  switch(d.tipo){
+    case 'Impressão':{const fmt=(d.papel||'').startsWith('A3')?'A3':(d.papel||'').startsWith('folha')?'66 x 96 cm':'A4';
+      return `Impressão ${d.cor}${de(oq)}${arq}: ${pl(d.folhas,'folha','folhas')} ${fmt}, ${d.lados}, ${pl(d.vias,'via','vias')}, em papel ${d.papel}.`}
+    case 'Plotagem': return `Plotagem ${d.cor}${de(oq)}${arq}${d.tamanho?', tamanho '+d.tamanho:''}: ${pl(d.vias,'via','vias')}, em papel bobinado.`;
+    case 'Encadernação com espiral': return `Encadernação com espiral${de(oq)}: ${pl(d.qtd,'unidade','unidades')}${d.capa==='sim'?', com capa e contracapa plásticas':''}.`;
+    case 'Plastificação': return `Plastificação${de(oq)}: ${pl(d.qtd,'unidade','unidades')} em Polaseal ${d.polaseal}.`;
+    case 'Refile na guilhotina': return `Refile na guilhotina${de(oq)}${d.corte?': '+d.corte:''}.`;
+    case 'Picotagem': return `Picotagem${de(oq)}: ${pl(d.qtd,'unidade','unidades')}.`;
+    case 'Furação': return `Furação${de(oq)}: ${pl(d.qtd,'unidade','unidades')}.`;
+    default: return d.livre?d.livre.replace(/\.?$/,'.'):'';
+  }
+}
+function gerarTexto(el){if(el.dataset.manual)return;el.querySelector('[data-k=texto]').value=textoItem(dadosItem(el))}
+$('#addItem').onclick=()=>addItem();
+addItem();
+
+function coletar(){
+  const d={};['pgrad','nome','secao','ramal','email','finalidade','prazo'].forEach(k=>d[k]=$('#'+k).value.trim());
+  d.itens=$$('.item').map(el=>({texto:el.querySelector('[data-k=texto]').value.trim(),dados:dadosItem(el)})).filter(i=>i.texto);
+  return d;
+}
+$('#previaOS').onclick=()=>{const d=coletar();imprimirOS({...d,protocolo:'',criadoEm:new Date().toISOString(),status:'',arquivos:arquivos.map(f=>({nome:f.name}))})};
+
+const lerB64=f=>new Promise((ok,er)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>er(new Error('Não consegui ler '+f.name));r.readAsDataURL(f)});
+function progresso(p,t){$('#prog').hidden=false;$('#prog i').style.width=p+'%';$('#progTxt').textContent=t}
+
+$('#fNovo').onsubmit=async e=>{
+  e.preventDefault();
+  const d=coletar();
+  if(!d.itens.length){toast('Descreva pelo menos um serviço.');return}
+  store.set('eu',{pgrad:d.pgrad,nome:d.nome,secao:d.secao,ramal:d.ramal,email:d.email});
+  const b=$('#enviar');b.disabled=true;
+  try{
+    progresso(8,'Registrando o pedido…');
+    const r=await api('novo',d);
+    for(let i=0;i<arquivos.length;i++){
+      const f=arquivos[i];
+      progresso(10+Math.round(85*i/arquivos.length),`Enviando ${f.name} (${i+1} de ${arquivos.length})…`);
+      await api('arquivo',{protocolo:r.protocolo,token:r.token,nome:f.name,tipo:f.type,base64:await lerB64(f)});
+    }
+    progresso(100,'Pronto.');
+    const meus=store.get('meus',[]);meus.unshift({protocolo:r.protocolo,token:r.token,finalidade:d.finalidade,em:new Date().toISOString()});store.set('meus',meus.slice(0,40));
+    ultimo={...d,protocolo:r.protocolo,criadoEm:new Date().toISOString(),arquivos:arquivos.map(f=>({nome:f.name}))};
+    $('#fNovo').hidden=true;$('#okBox').hidden=false;
+    $('#okNum').textContent='OS '+r.protocolo;
+    const L=linkAc(r.protocolo,r.token);$('#okLink').value=L;$('#okAbrir').href=L.slice(L.indexOf('#'));
+    window.scrollTo(0,0);
+  }catch(err){toast(err.message,6000);$('#progTxt').textContent='Erro: '+err.message}
+  finally{b.disabled=false}
+};
+let ultimo=null;
+$('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('#okLink').value);toast('Link copiado.')}catch(e){$('#okLink').select()}};
+$('#okOS').onclick=()=>ultimo&&imprimirOS(ultimo);
+$('#okNovo').onclick=()=>{arquivos=[];desenharArquivos();$('#itens').innerHTML='';addItem();$('#finalidade').value='';$('#prazo').value='';$('#prog').hidden=true;$('#progTxt').textContent='';$('#fNovo').hidden=false;$('#okBox').hidden=true};
+
+/* ================= ACOMPANHAR ================= */
+function listarMeus(){
+  $('#acLista').hidden=false;$('#acPedido').hidden=true;
+  const m=store.get('meus',[]);
+  $('#meus').innerHTML=m.length?`<table class="lista"><tr><th>OS</th><th>Finalidade</th><th class="hide-m">Pedido em</th></tr>${m.map(x=>`<tr data-h="${esc('#acompanhar/'+encodeURIComponent(x.protocolo)+'/'+x.token)}"><td><b>${esc(x.protocolo)}</b></td><td>${esc(x.finalidade)}</td><td class="hide-m">${fmtD(x.em)}</td></tr>`).join('')}</table>`:'<div class="vazio">Nenhum pedido feito neste aparelho ainda.</div>';
+  $$('#meus tr[data-h]').forEach(tr=>tr.onclick=()=>location.hash=tr.dataset.h);
+}
+let atual=null;
+async function abrirPedido(prot,token){
+  $('#acLista').hidden=true;const box=$('#acPedido');box.hidden=false;box.innerHTML='<div class="card vazio">Carregando…</div>';
+  try{
+    const r=await api('consultar',{protocolo:prot,token});atual={p:r.pedido,token};
+    const meus=store.get('meus',[]);if(!meus.some(x=>x.protocolo===prot)){meus.unshift({protocolo:prot,token,finalidade:r.pedido.finalidade,em:r.pedido.criadoEm});store.set('meus',meus)}
+    desenharSolic();
+  }catch(e){box.innerHTML=`<div class="card vazio">${esc(e.message)}<br><br><a href="#acompanhar">Voltar</a></div>`}
+}
+function linhaTempo(s){
+  const passos=['Recebido','Em análise','Em execução','Pronto para retirada','Entregue'];
+  if(['Desfavorável','Cancelado'].includes(s))return `<p>${chip(s)}</p>`;
+  const k=s==='Ajuste solicitado'?1:passos.indexOf(s);
+  return `<div class="tl">${passos.map((p,i)=>`<div class="${i<=k?'on':''}">${p}</div>`).join('')}</div>${s==='Ajuste solicitado'?'<p>'+chip(s)+' A SMAP pediu um ajuste; veja as mensagens.</p>':''}`;
+}
+function blocoMsgs(p,lado){
+  return `<div class="msgs">${(p.mensagens||[]).map(m=>`<div class="msg ${m.de==='sistema'?'sistema':(m.de===lado?'me':m.de)}">${esc(m.texto)}<small>${m.de==='smap'?'SMAP':m.de==='solicitante'?'Solicitante':''} ${fmtDH(m.em)}</small></div>`).join('')||'<div class="hint">Nenhuma mensagem ainda.</div>'}</div>`;
+}
+function blocoDados(p){
+  return `<dl class="dl"><dt>Solicitante</dt><dd>${esc(p.pgrad)} ${esc(p.nome)}</dd><dt>Div / Seç</dt><dd>${esc(p.secao)}</dd>${p.ramal?`<dt>Contato</dt><dd>${esc(p.ramal)}</dd>`:''}${p.email?`<dt>E-mail</dt><dd>${esc(p.email)}</dd>`:''}<dt>Pedido em</dt><dd>${fmtDH(p.criadoEm)}</dd>${p.prazo?`<dt>Precisa até</dt><dd><b>${fmtDia(p.prazo)}</b></dd>`:''}${p.parecer?`<dt>Parecer</dt><dd>${esc(p.parecer)}</dd>`:''}${p.conclusao?`<dt>Concluído em</dt><dd>${fmtDia(p.conclusao)}</dd>`:''}</dl>
+  <p style="margin:12px 0 6px"><b>Finalidade:</b> ${esc(p.finalidade)}</p><ol class="its">${(p.itens||[]).map(i=>`<li>${esc(i.texto)}</li>`).join('')}</ol>`;
+}
+function desenharSolic(){
+  const p=atual.p,fechado=['Entregue','Cancelado','Desfavorável'].includes(p.status);
+  $('#acPedido').innerHTML=`<div class="row" style="margin-bottom:10px"><a href="#acompanhar" class="btn lite">← Meus pedidos</a><button class="btn lite" id="acOS" type="button">Imprimir OS (A5)</button><button class="btn lite" id="acRec" type="button">Atualizar</button></div>
+  <div class="card"><h2>OS ${esc(p.protocolo)} ${chip(p.status)}</h2>${linhaTempo(p.status)}${blocoDados(p)}</div>
+  <div class="cols"><div class="card"><h2>Conversa com a SMAP</h2>${blocoMsgs(p,'solicitante')}
+    ${fechado?'':`<textarea id="acTxt" placeholder="Escreva para a SMAP"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="acEnv" type="button">Enviar</button></div>`}</div>
+  <div class="card"><h2>Arquivos</h2><ul class="files">${(p.arquivos||[]).map(a=>`<li><span>${esc(a.nome)}</span><small>${a.tamanho?kb(a.tamanho):''}</small></li>`).join('')||'<li><span>Nenhum arquivo.</span></li>'}</ul>
+    ${fechado?'':`<div class="row" style="margin-top:8px"><button class="btn lite" id="acArq" type="button">+ Anexar arquivo</button><input type="file" id="acFile" hidden></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><button class="btn red" id="acCanc" type="button">Cancelar pedido</button>`}</div></div>`;
+  $('#acOS').onclick=()=>imprimirOS(p);
+  $('#acRec').onclick=()=>rota();
+  if(fechado)return;
+  $('#acEnv').onclick=async()=>{const t=$('#acTxt').value.trim();if(!t)return;try{const r=await api('mensagem',{protocolo:p.protocolo,token:atual.token,texto:t});atual.p=r.pedido;desenharSolic()}catch(e){toast(e.message)}};
+  $('#acArq').onclick=()=>$('#acFile').click();
+  $('#acFile').onchange=async()=>{const f=$('#acFile').files[0];if(!f)return;if(f.size>30*1048576)return toast('Arquivo acima de 30 MB.');toast('Enviando '+f.name+'…',8000);
+    try{await api('arquivo',{protocolo:p.protocolo,token:atual.token,nome:f.name,tipo:f.type,base64:await lerB64(f),depois:true});rota();toast('Arquivo anexado.')}catch(e){toast(e.message)}};
+  $('#acCanc').onclick=async()=>{if(!confirm('Cancelar a OS '+p.protocolo+'?'))return;try{const r=await api('cancelar',{protocolo:p.protocolo,token:atual.token});atual.p=r.pedido;desenharSolic()}catch(e){toast(e.message)}};
+}
+
+/* ================= PAINEL ================= */
+let senha=ses.get('senha'),pedidos=[],filtro='Abertos',cfg={},selP=null;
+async function iniciarPainel(){
+  if(!senha){$('#login').hidden=false;$('#pn').hidden=true;return}
+  $('#login').hidden=true;$('#pn').hidden=false;
+  await carregar();
+}
+$('#fLogin').onsubmit=async e=>{e.preventDefault();try{await api('admin.entrar',{senha:$('#senha').value});senha=$('#senha').value;ses.set('senha',senha);$('#senha').value='';iniciarPainel()}catch(err){toast(err.message)}};
+$('#sair').onclick=()=>{senha=null;ses.set('senha',null);iniciarPainel()};
+$('#recarregar').onclick=()=>carregar();
+$('#busca').oninput=()=>desenharLista();
+$('#cfgBtn').onclick=()=>{$('#cfg').hidden=!$('#cfg').hidden;$('#cfgEmail').value=cfg.emailSmap||'';$('#cfgPlan').href=cfg.planilha||'#'};
+$('#cfgSalvar').onclick=async()=>{try{const n=$('#cfgSenha').value;const r=await api('admin.config',{senha,emailSmap:$('#cfgEmail').value,novaSenha:n});cfg=r.config;if(n){senha=n;ses.set('senha',n)}$('#cfgSenha').value='';toast('Configurações salvas.')}catch(e){toast(e.message)}};
+async function carregar(){
+  $('#pnLista').innerHTML='<div class="vazio">Carregando…</div>';
+  try{const r=await api('admin.listar',{senha});pedidos=r.pedidos;cfg=r.config;desenharLista();if(selP){const p=pedidos.find(x=>x.protocolo===selP);if(p)abrirAdmin(p)}}
+  catch(e){if(/senha/i.test(e.message)){senha=null;ses.set('senha',null);iniciarPainel()}toast(e.message)}
+}
+const ABERTOS=['Recebido','Em análise','Ajuste solicitado','Em execução','Pronto para retirada'];
+function desenharLista(){
+  const cont=s=>pedidos.filter(p=>s==='Abertos'?ABERTOS.includes(p.status):s==='Todos'?true:p.status===s).length;
+  $('#filtros').innerHTML=['Abertos',...ST,'Todos'].map(s=>`<button type="button" aria-pressed="${s===filtro}" data-s="${s}">${s} (${cont(s)})</button>`).join('');
+  $$('#filtros button').forEach(b=>b.onclick=()=>{filtro=b.dataset.s;desenharLista()});
+  const q=$('#busca').value.toLowerCase();
+  const l=pedidos.filter(p=>(filtro==='Abertos'?ABERTOS.includes(p.status):filtro==='Todos'||p.status===filtro)&&(!q||[p.protocolo,p.nome,p.secao,p.finalidade,p.pgrad].join(' ').toLowerCase().includes(q)));
+  $('#pnLista').innerHTML=l.length?`<table class="lista"><tr><th>OS</th><th>Solicitante</th><th class="hide-m">Finalidade</th><th class="hide-m">Precisa até</th><th>Situação</th></tr>${l.map(p=>`<tr data-p="${esc(p.protocolo)}"><td><b>${esc(p.protocolo)}</b><br><small class="hint">${fmtD(p.criadoEm)}</small></td><td>${esc(p.pgrad)} ${esc(p.nome)}<br><small class="hint">${esc(p.secao)}</small></td><td class="hide-m">${esc(p.finalidade).slice(0,110)}</td><td class="hide-m">${p.prazo?fmtDia(p.prazo):''}</td><td>${chip(p.status)}${(p.mensagens||[]).slice(-1)[0]?.de==='solicitante'?'<br><small style="color:var(--st-aju);font-weight:700">nova mensagem</small>':''}</td></tr>`).join('')}</table>`:'<div class="vazio">Nenhum pedido neste filtro.</div>';
+  $$('#pnLista tr[data-p]').forEach(tr=>tr.onclick=()=>abrirAdmin(pedidos.find(p=>p.protocolo===tr.dataset.p)));
+}
+function abrirAdmin(p){
+  selP=p.protocolo;
+  $('#pnLista').hidden=true;$('#filtros').hidden=true;
+  const box=$('#pnPedido');box.hidden=false;
+  const eq=p.equipamentos||[],mt={};(p.materiais||[]).forEach(m=>mt[m.nome]=m.qtd);
+  box.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn lite" id="pVolta" type="button">← Lista</button><button class="btn lite" id="pOS" type="button">Imprimir OS (A5)</button></div>
+  <div class="card"><h2>OS ${esc(p.protocolo)} ${chip(p.status)}</h2>${blocoDados(p)}</div>
+  <div class="cols">
+   <div>
+    <div class="card"><h2>Parecer e situação</h2>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn" data-st="Em execução" type="button">Favorável · executar</button>
+        <button class="btn lite" data-st="Em análise" type="button">Em análise</button>
+        <button class="btn lite" data-st="Ajuste solicitado" type="button">Pedir ajuste</button>
+        <button class="btn red" data-st="Desfavorável" type="button">Desfavorável</button>
+      </div>
+      <div class="row"><button class="btn gold" data-st="Pronto para retirada" type="button">Pronto para retirada</button><button class="btn sec" data-st="Entregue" type="button">Marcar entregue</button></div>
+      <div style="margin-top:12px"><label for="pNota">Observação que vai junto com a mudança (opcional)</label><input id="pNota" placeholder="Ex.: falta o arquivo da capa; papel linho em falta, sai em A4 couchê"></div>
+    </div>
+    <div class="card"><h2>Conversa com o solicitante</h2>${blocoMsgs(p,'smap')}<textarea id="pTxt" placeholder="Escreva para o solicitante"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="pEnv" type="button">Enviar</button></div></div>
+   </div>
+   <div>
+    <div class="card"><h2>Arquivos</h2><ul class="files">${(p.arquivos||[]).map(a=>`<li><span>${esc(a.nome)}</span><small>${a.tamanho?kb(a.tamanho):''}</small><button type="button" style="color:var(--green2)" data-id="${esc(a.id)}">Baixar</button></li>`).join('')||'<li><span>Nenhum arquivo.</span></li>'}</ul></div>
+    <div class="card"><h2>Controle interno</h2>
+      <label for="pResp">Responsável pela execução</label><input id="pResp" value="${esc(p.responsavel||'')}">
+      <label style="margin-top:12px">Equipamentos utilizados</label><div class="checks">${EQUIP.map(e=>`<label><input type="checkbox" value="${e}" ${eq.includes(e)?'checked':''}>${e}</label>`).join('')}</div>
+      <label style="margin-top:12px">Materiais utilizados (quantidade)</label><div class="mat">${MATS.map(m=>`<span>${m}</span><input data-m="${esc(m)}" inputmode="numeric" value="${esc(mt[m]||'')}">`).join('')}</div>
+      <div class="grid" style="margin-top:12px"><div><label for="pConc">Data de conclusão</label><input id="pConc" type="date" value="${esc(String(p.conclusao||'').slice(0,10))}"></div>
+      <div><label for="pEntA">Entregue ao(à)</label><input id="pEntA" value="${esc(p.entregueA||'')}"></div>
+      <div><label for="pEntE">Data da entrega</label><input id="pEntE" type="date" value="${esc(String(p.entregueEm||'').slice(0,10))}"></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="pSalvar" type="button">Salvar controle</button></div>
+    </div>
+   </div>
+  </div>`;
+  $('#pVolta').onclick=()=>{selP=null;box.hidden=true;$('#pnLista').hidden=false;$('#filtros').hidden=false;desenharLista()};
+  $('#pOS').onclick=()=>imprimirOS(p,true);
+  const salvar=async campos=>{try{const r=await api('admin.atualizar',{senha,protocolo:p.protocolo,campos});const i=pedidos.findIndex(x=>x.protocolo===p.protocolo);pedidos[i]=r.pedido;abrirAdmin(r.pedido);toast('Salvo.')}catch(e){toast(e.message)}};
+  $$('#pnPedido [data-st]').forEach(b=>b.onclick=()=>{
+    const st=b.dataset.st,c={status:st,nota:$('#pNota').value.trim()};
+    if(st==='Em execução')c.parecer='Favorável';if(st==='Desfavorável')c.parecer='Desfavorável';
+    if(st==='Entregue'){c.entregueEm=new Date().toISOString().slice(0,10);if(!$('#pEntA').value.trim())c.entregueA=(p.pgrad+' '+p.nome).trim()}
+    salvar(c)});
+  $('#pSalvar').onclick=()=>salvar({responsavel:$('#pResp').value,equipamentos:$$('#pnPedido .checks input:checked').map(i=>i.value),materiais:$$('#pnPedido .mat input').filter(i=>i.value.trim()).map(i=>({nome:i.dataset.m,qtd:i.value.trim()})),conclusao:$('#pConc').value,entregueA:$('#pEntA').value,entregueEm:$('#pEntE').value});
+  $('#pEnv').onclick=async()=>{const t=$('#pTxt').value.trim();if(!t)return;try{const r=await api('admin.mensagem',{senha,protocolo:p.protocolo,texto:t});const i=pedidos.findIndex(x=>x.protocolo===p.protocolo);pedidos[i]=r.pedido;abrirAdmin(r.pedido)}catch(e){toast(e.message)}};
+  $$('#pnPedido .files button[data-id]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Baixando…';
+    try{const r=await api('admin.baixar',{senha,protocolo:p.protocolo,id:b.dataset.id});const bin=atob(r.base64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      const url=URL.createObjectURL(new Blob([u],{type:r.tipo}));const a=document.createElement('a');a.href=url;a.download=r.nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+    catch(e){toast(e.message)}b.disabled=false;b.textContent='Baixar'});
+  window.scrollTo(0,0);
+}
+
+/* ================= OS A5 ================= */
+function imprimirOS(p,interno){
+  const d=new Date(p.criadoEm||Date.now()),dd=String(d.getDate()).padStart(2,'0'),mm=String(d.getMonth()+1).padStart(2,'0'),aa=d.getFullYear();
+  const itens=(p.itens||[]).map(i=>i.texto);
+  const pags=[];for(let i=0;i<Math.max(itens.length,1);i+=5)pags.push(itens.slice(i,i+5));
+  const eq=interno?(p.equipamentos||[]):[],mt={};if(interno)(p.materiais||[]).forEach(m=>mt[m.nome]=m.qtd);
+  const cb=on=>`<span class="os-cb">${on?'X':''}</span>`;
+  const conc=interno&&p.conclusao?fmtDia(p.conclusao).split('/'):['','',''];
+  const ent=interno&&p.entregueEm?fmtDia(p.entregueEm):'';
+  const eqOrd=['Impressora à laser HP','Impressora Plotter','Guilhotina','Furadeira/Encadernação','Impressora à laser RICOH','Duplicador Digital','Picotadeira','Plastificadora'];
+  $('#os').innerHTML=pags.map((it,pi)=>`<div class="os-pg">
+  <div class="os-cab">ESCOLA DE SARGENTOS DAS ARMAS<br>(ESCOLA SARGENTO MAX WOLFF FILHO)<br>DIVISÃO DE ENSINO<div class="os-visto">Visto:<i>Ch DE</i></div></div>
+  <div class="os-sec">SEÇÃO DE MEIOS AUXILIARES E PUBLICAÇÕES</div>
+  <div class="os-l"><b>OS Nr</b><u style="flex:0 0 24mm">${esc(p.protocolo||'')}</u><b>- SMAP</b>${pags.length>1?`<b style="margin-left:auto">folha ${pi+1}/${pags.length}</b>`:''}</div>
+  <div class="os-l"><b>Data:</b><u style="flex:0 0 30mm">${dd} / ${mm} / ${aa}</u></div>
+  <div class="os-l" style="padding-left:14mm"><b>P/Grad</b><u style="flex:0 0 18mm">${esc(p.pgrad||'')}</u><b>Nome de Guerra:</b><u>${esc(p.nome||'')}</u></div>
+  <div class="os-l" style="padding-left:14mm"><b>Div / Seç:</b><u>${esc(p.secao||'')}</u></div>
+  <div class="os-l"><b>Usuário:</b><b>Ramal:</b><u>${esc(p.ramal||'')}</u></div>
+  <div class="os-txt">Solicito a possibilidade de realizar o(s) serviço(s) abaixo discriminado(s), com finalidade de atender necessidade de <span style="color:#1b3a8a">${esc((p.finalidade||'').replace(/^de\s+/i,''))}</span></div>
+  ${[0,1,2,3,4].map(k=>`<div class="os-it"><b>${pi*5+k+1}.</b>${esc(it[k]||'')}</div>`).join('')}
+  <div class="os-obs">(caso não caiba seu pedido no espaço acima, utilize o verso desta OS)</div>
+  <div class="os-box"><div>Rubrica do Usuário:</div><div>Parecer Ch SMAP:<br>Favorável ${cb(interno&&p.parecer==='Favorável')} &nbsp; Desfavorável ${cb(interno&&p.parecer==='Desfavorável')} &nbsp; <br>Rubrica: ______________<div style="text-align:right;font-size:6.5pt">Ch SMAP</div></div></div>
+  <div class="os-ci">CONTROLE INTERNO DA SMAP</div>
+  <div class="os-l"><b>Responsável pela execução do serviço:</b><u>${esc(interno?p.responsavel||'':'')}</u></div>
+  <b>Equipamentos utilizados:</b>
+  <div class="os-eq">${eqOrd.map(e=>`<span>- ${e}${cb(eq.includes(e))}</span>`).join('')}</div>
+  <div class="os-fim"><table class="os-mat"><tr><th>Discriminação</th><th>Qtde</th></tr>${MATS.map(m=>`<tr><td>${m}</td><td>${esc(mt[m]||'')}</td></tr>`).join('')}</table>
+  <div><div class="os-l"><b>Data de conclusão:</b><u>${conc[0]?conc.join('/'):'____/____/20___'}</u></div><div style="height:3mm"></div><div class="os-l"><b>Entregue ao(à):</b><u>${esc(interno?p.entregueA||'':'')}</u></div><div style="height:3mm"></div><div class="os-l"><b>Data:</b><u>${ent}</u></div><div style="height:3mm"></div><div class="os-l"><b>Rubrica:</b><u></u></div></div></div>
+  ${p.protocolo?`<div class="os-dig">Pedido digital OS ${esc(p.protocolo)}${(p.arquivos||[]).length?' · arquivos enviados pelo sistema: '+esc(p.arquivos.map(a=>a.nome).join(', ')):''}</div>`:''}
+  </div>`).join('');
+  setTimeout(()=>window.print(),80);
+}
+
+rota();
+</script>
+</body>
+</html>
