@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Cronometragem de tempos e movimentos na passagem de plantão de enfermagem em UTI, com interrupções, leitos, admissões e planilha.">
+<meta name="theme-color" content="#141414">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChronoUTI">
+<meta property="og:description" content="Tempos e movimentos na passagem de plantão de enfermagem.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/chronouti/">
+<meta property="og:locale" content="pt_BR">
+<title>ChronoUTI — tempos e movimentos na passagem de plantão</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Silkscreen;src:url(/fonts/silkscreen-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Silkscreen;src:url(/fonts/silkscreen-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--red:#DB3833;--ink:#141414;--paper:#fff;--px:#EDEDED;--gr:#5C5C5C;--pix:Silkscreen,ui-monospace,monospace;--txt:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--txt);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pix{font-family:var(--pix)}
+[hidden]{display:none!important}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.top-in{max-width:1200px;margin:0 auto;padding:8px 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand b{font:700 20px/1 var(--pix);letter-spacing:.02em}
+.brand small{display:block;font-size:12px;color:var(--gr);line-height:1.2;margin-top:3px}
+.sq{width:12px;height:12px;background:var(--red);flex:none}
+.live{display:flex;gap:6px;font:700 15px/1 var(--pix)}
+.live a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;text-decoration:none;color:var(--paper);background:var(--ink)}
+.live a.z{background:var(--red)}
+#btn-saved{white-space:nowrap}
+.brand b{white-space:nowrap}
+@media (max-width:560px){.brand small{display:none}.brand b{font-size:17px}}
+@media (max-width:400px){.top-in{gap:8px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.brand{gap:6px}.brand b{font-size:14px}.live a{padding:0 7px;font-size:13px}#btn-saved{padding:8px 9px;font-size:13px}}
+@media (max-width:380px){.live a.x{display:none}}
+
+/* estrutura */
+main{max-width:1200px;margin:0 auto;padding:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));display:grid;gap:16px}
+@media (max-width:400px){main{padding:12px;gap:12px}}
+.card{border:2px solid var(--ink);background:var(--paper);padding:16px}
+@media (max-width:400px){.card{padding:12px}}
+.h{display:flex;align-items:center;gap:8px;margin:0;font:700 15px/1.2 var(--pix);letter-spacing:.02em}
+.h::before{content:"";width:10px;height:10px;background:var(--red);flex:none}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
+.note{font-size:13px;color:var(--gr);margin:0}
+details.card{padding:0}
+details>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:14px 16px;min-height:56px;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";font:700 20px/1 var(--pix);margin-left:auto}
+details[open]>summary::after{content:"\2212"}
+details>summary .sum{font-size:13px;color:var(--gr)}
+details .body{padding:0 16px 16px}
+@media (max-width:400px){details>summary{padding:12px}details .body{padding:0 12px 12px}}
+
+/* formulários */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+label.f{display:grid;gap:4px;font-size:13px;font-weight:600}
+input[type=text],input[type=number],input[type=date],input[type=time],select{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--gr);border-radius:0;background:var(--paper);font-size:16px;-webkit-appearance:none;appearance:none}
+select{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 5z' fill='%23141414'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;padding-right:36px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:0;border-color:var(--ink)}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:2px solid var(--gr);font-size:14px;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;margin:0;accent-color:var(--red);flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;font:700 12px/1.2 var(--pix);background:var(--px);color:var(--ink)}
+.pill.on{background:var(--ink);color:var(--paper)}
+.pill.warn{background:var(--red);color:var(--paper)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 18px;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font-weight:700;font-size:15px;line-height:1.2;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn.cut{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.btn.cut:focus-visible{outline-offset:-6px;outline-color:currentColor}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--paper)}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.inv{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.sm{min-height:44px;padding:8px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:not(:disabled):active{transform:translateY(1px)}
+@media (hover:hover){.btn:not(:disabled):hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}.btn.ink:not(:disabled):hover{background:var(--gr);border-color:var(--gr)}.btn.red:not(:disabled):hover{background:var(--ink);border-color:var(--ink)}.btn.inv:not(:disabled):hover{background:var(--px);color:var(--ink);border-color:var(--px)}}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>.grow{flex:1 1 160px}
+#btn-stop{order:3;flex:1 1 100%}
+
+/* cronômetros */
+.clock{display:flex;font:700 var(--sz,40px)/1 var(--pix);letter-spacing:0}
+.clock span{display:inline-block;width:.78em;text-align:center}
+.clock span.c{width:.42em}
+.cron{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:960px){.cron{grid-template-columns:7fr 5fr;align-items:start}.cron .col{display:grid;gap:16px}}
+.cron .col{display:grid;gap:16px}
+@media (max-width:400px){.cron,.cron .col{gap:12px}}
+
+.master{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.master .h::before{background:var(--red)}
+.master .note{color:var(--px)}
+.master .disp{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:14px 0 16px;padding:14px 0;border-top:2px solid var(--gr);border-bottom:2px solid var(--gr)}
+.master #t-x{--sz:clamp(48px,16vw,84px)}
+.sub{display:grid;gap:8px}
+.sub div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sub .lab{font:400 12px/1.2 var(--pix);color:var(--px)}
+.sub .clock{--sz:24px}
+.zc{color:#ff6b66}
+
+.bedv{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;padding:12px;background:var(--px);margin-bottom:14px}
+.bedv .lab{font:400 12px/1.2 var(--pix);color:var(--gr);display:block;margin-bottom:4px}
+#t-bed{--sz:clamp(36px,11vw,52px)}
+#t-bednet{--sz:28px}
+.small{font-size:13px;color:var(--gr)}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media (min-width:640px){.quick{grid-template-columns:repeat(10,1fr)}}
+.qb{min-height:46px;border:2px solid var(--ink);background:var(--paper);font:700 14px/1 var(--pix);padding:0}
+.qb.adm{background:var(--px);border-color:var(--gr)}
+.qb[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (hover:hover){.qb:hover{background:var(--ink);color:var(--paper)}}
+.qlab{font:400 12px/1.2 var(--pix);color:var(--gr);margin:14px 0 6px}
+
+.intc{border-width:2px}
+.intc[data-on=true]{border-color:var(--red);outline:4px solid var(--red);outline-offset:-6px}
+.intv{text-align:center;padding:14px 12px;border:2px solid var(--red);margin:12px 0 14px}
+.intc[data-on=true] .intv{background:var(--red);color:var(--paper)}
+#t-int{--sz:clamp(40px,13vw,60px);justify-content:center;color:var(--red)}
+.intc[data-on=true] #t-int{color:var(--paper)}
+.intv .lab{font:700 13px/1.3 var(--pix);display:block}
+.blink{width:10px;height:10px;background:currentColor;display:inline-block;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:6px}
+.tag{min-height:48px;padding:8px 10px;border:2px solid var(--gr);background:var(--paper);font-size:14px;font-weight:600;line-height:1.2;text-align:left}
+.tag[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--paper)}
+@media (hover:hover){.tag:hover{border-color:var(--red)}}
+
+/* consolidação */
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:16px}
+.kpi{border:2px solid var(--ink);padding:12px}
+.kpi .lab{font:700 12px/1.3 var(--pix);display:block;margin-bottom:6px}
+.kpi .clock{--sz:30px}
+.kpi p{margin:6px 0 0;font-size:13px}
+.kpi.x{background:var(--ink);color:var(--paper)}
+.kpi.z{border-color:var(--red)}
+.kpi.z .clock{color:var(--red)}
+.kpi.b{background:var(--px);border-color:var(--px)}
+.tl .lab{font:400 12px/1.2 var(--pix);color:var(--gr);margin:10px 0 4px;display:block}
+.bar{position:relative;height:34px;background:var(--px);overflow:hidden}
+.bar.i{height:26px}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 4px;color:var(--paper);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;border-right:2px solid var(--paper)}
+.seg.l{background:var(--ink)}.seg.a{background:var(--gr)}.seg.int{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--gr)}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:5px}
+
+/* planilha */
+.exp{border:2px solid var(--ink);padding:14px;margin-bottom:16px;display:grid;gap:12px}
+.exp .row .btn{flex:1 1 220px}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);overflow-x:auto;margin-bottom:12px}
+.tab{flex:1 0 auto;min-height:48px;padding:8px 12px;border:0;background:var(--paper);font:700 13px/1.2 var(--pix);color:var(--gr)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:700 11px/1.3 var(--pix);text-align:left;padding:10px 8px;background:var(--px);vertical-align:bottom}
+td{padding:8px;border-bottom:1px solid var(--px);vertical-align:middle}
+td.m{font-weight:700;white-space:nowrap}
+tr.is-int td.k{color:var(--red)}
+.tin{min-height:40px!important;padding:6px 8px!important;font-size:14px!important;border-width:1px!important;min-width:150px}
+.del{min-width:44px;min-height:44px;border:2px solid transparent;background:none;font:700 18px/1 var(--pix);color:var(--gr)}
+.del:hover{color:var(--red);border-color:var(--red)}
+.empty{text-align:center;color:var(--gr);font-size:13px;padding:24px 8px}
+.badge{display:inline-block;padding:3px 7px;font:700 11px/1.2 var(--pix);background:var(--ink);color:var(--paper)}
+.badge.a{background:var(--gr)}.badge.i{background:var(--red)}
+@media (max-width:680px){
+  .stack thead{display:none}
+  .stack tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:10px 0;border-bottom:2px solid var(--px)}
+  .stack td{border:0;padding:4px 0;display:block}
+  .stack td.m{white-space:normal}
+  .stack td[data-l]::before{content:attr(data-l);display:block;font:400 11px/1.3 var(--pix);color:var(--gr)}
+  .stack td.w{grid-column:1/-1}
+  .stack td.empty{grid-column:1/-1}
+  .tin{min-width:0;width:100%}
+}
+.rep{background:var(--ink);color:var(--paper);padding:14px;margin-top:16px}
+.rep pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--px)}
+
+/* diálogos */
+dialog{border:2px solid var(--ink);border-radius:0;padding:0;max-width:min(560px,calc(100vw - 24px));width:100%;color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(20,20,20,.6)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 12px 16px;border-bottom:2px solid var(--ink)}
+.dh .x{min-width:44px;min-height:44px;border:0;background:none;font:700 20px/1 var(--pix)}
+.db{padding:16px;display:grid;gap:12px}
+.df{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:0 16px 16px}
+.df .btn{flex:1 1 140px}
+.err{color:var(--red);font-weight:600;font-size:14px;margin:0}
+.slist{display:grid;gap:8px;max-height:min(60vh,480px);overflow-y:auto}
+.si{border:2px solid var(--px);padding:10px;display:grid;gap:6px}
+.si b{font-size:15px}
+.si .small{font-size:13px}
+
+/* rodapé e aviso */
+footer{max-width:1200px;margin:8px auto 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:13px;color:var(--gr);border-top:2px solid var(--px)}
+footer a{color:var(--gr);display:inline-flex;align-items:center;gap:6px;min-height:32px}
+footer svg{width:20px;height:20px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px));transition:transform .15s steps(3);pointer-events:none;z-index:50;max-width:calc(100vw - 24px);width:max-content;background:var(--ink);color:var(--paper);padding:12px 16px;font-size:14px;font-weight:600;border-left:8px solid var(--red)}
+#toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="sq" aria-hidden="true"></span>
+      <div><b>ChronoUTI</b><small>Tempos e movimentos na passagem de plantão</small></div>
+    </div>
+    <div class="live" id="hdr-live" hidden>
+      <a class="x" href="#cronometro" aria-label="Tempo X, ir para o cronômetro"><span aria-hidden="true">X</span> <span id="hdr-x">00:00</span></a>
+      <a class="z" href="#interrupcao" id="hdr-z" hidden aria-label="Interrupção em andamento, ir para o cronômetro de interrupções"><span class="blink" aria-hidden="true"></span> <span id="hdr-zt">00:00</span></a>
+    </div>
+    <button type="button" class="btn sm" id="btn-saved"><span>Salvos (<span id="saved-count">0</span>)</span></button>
+  </div>
+</header>
+
+<main>
+  <noscript><p class="card">O ChronoUTI precisa de JavaScript ativado.</p></noscript>
+
+  <details class="card" id="sec-id" open>
+    <summary><h2 class="h">1. Identificação</h2><span class="sum" id="sum-id"></span><span class="pill" id="status-pill">Aguardando início</span></summary>
+    <div class="body">
+      <div class="grid">
+        <label class="f">Nome / código do plantão
+          <input type="text" id="meta-shift-name" value="Plantão 01 - UTI Geral" placeholder="Ex.: UTI Adulto - Dia 1" autocomplete="off"></label>
+        <label class="f">Turno
+          <select id="meta-shift-period"><option value="Manhã (06h30)">Manhã (06h30)</option><option value="Noite (18h30)">Noite (18h30)</option></select></label>
+        <label class="f">Enfermeiro observado
+          <input type="text" id="meta-observed-nurse" placeholder="Ex.: Enf. Nome Sobrenome" autocomplete="off"></label>
+        <label class="f">Pesquisador / observador
+          <input type="text" id="meta-observer" placeholder="Ex.: Enf. Pesquisador" autocomplete="off"></label>
+        <label class="f">Data da observação
+          <input type="date" id="meta-date"></label>
+        <label class="f">Hora de início
+          <input type="time" id="meta-start-hour"></label>
+        <label class="f">Hora de término
+          <input type="time" id="meta-end-hour"></label>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <label class="chk"><input type="checkbox" id="meta-tcle-signed"> Assinou o TCLE</label>
+        <label class="chk"><input type="checkbox" id="meta-characterization-done"> Caracterização realizada</label>
+      </div>
+    </div>
+  </details>
+
+  <details class="card" id="sec-unit" open>
+    <summary><h2 class="h">2. Unidade</h2><span class="sum" id="sum-unit">Ocupação: --</span></summary>
+    <div class="body">
+      <div class="grid">
+        <label class="f">Número de leitos
+          <input type="number" id="unit-total-beds" min="0" step="1" inputmode="numeric" placeholder="Ex.: 20"></label>
+        <label class="f">Pacientes internados
+          <input type="number" id="unit-admitted-patients" min="0" step="1" inputmode="numeric" placeholder="Ex.: 18"></label>
+        <label class="f">Enfermeiros de plantão
+          <input type="number" id="unit-nurses-count" min="0" step="1" inputmode="numeric" placeholder="Ex.: 3"></label>
+        <label class="f">Residentes / aprimorandos de plantão
+          <input type="number" id="unit-residents-count" min="0" step="1" inputmode="numeric" placeholder="Ex.: 2"></label>
+      </div>
+      <p class="note" style="margin-top:10px" id="unit-derived">Ocupação e pacientes por enfermeiro aparecem aqui.</p>
+    </div>
+  </details>
+
+  <section class="cron" aria-label="Cronômetros">
+    <div class="col">
+      <section class="card master" id="cronometro" aria-labelledby="h-x">
+        <div class="hrow" style="margin-bottom:0">
+          <h2 class="h" id="h-x">Tempo X · contagem geral</h2>
+          <p class="note">Não para nas trocas de leito.</p>
+        </div>
+        <div class="disp">
+          <div>
+            <div class="clock" id="t-x" role="timer" aria-label="Tempo X">00:00</div>
+            <p class="note" style="margin-top:6px">minutos:segundos</p>
+          </div>
+          <div class="sub">
+            <div><span class="lab">Útil (Y = X − Z)</span><span class="clock" id="t-y">00:00</span></div>
+            <div><span class="lab">Interrupções (Z)</span><span class="clock zc" id="t-z">00:00</span></div>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn red cut grow" id="btn-start">Iniciar contagem (tempo X)</button>
+          <button type="button" class="btn inv grow" id="btn-pause" hidden>Pausar</button>
+          <button type="button" class="btn red cut grow" id="btn-stop" hidden>Encerrar plantão e gerar planilha</button>
+          <button type="button" class="btn ink sm" id="btn-reset" style="border-color:var(--gr);min-height:52px">Zerar</button>
+        </div>
+      </section>
+
+      <section class="card" id="leito" aria-labelledby="h-bed">
+        <div class="hrow">
+          <h2 class="h" id="h-bed">Leito / admissão</h2>
+          <span class="small">Em andamento: <span class="pill" id="bed-badge">Nenhum</span></span>
+        </div>
+        <div class="bedv">
+          <div>
+            <span class="lab">Tempo neste leito (bruto)</span>
+            <div class="clock" id="t-bed" role="timer" aria-label="Tempo no leito atual">00:00</div>
+            <span class="small" id="bed-interval">Início: --:--</span>
+          </div>
+          <div>
+            <span class="lab">Útil (sem interrupções)</span>
+            <div class="clock" id="t-bednet">00:00</div>
+            <span class="small" id="bed-ints">0 interrupções nesta parcela</span>
+          </div>
+        </div>
+        <div class="grid">
+          <label class="f">Próximo leito / admissão
+            <input type="text" id="next-bed-input" value="Leito 1" placeholder="Ex.: Leito 1, Admissão 1" autocomplete="off"></label>
+          <label class="f">NAS / observação da parcela
+            <input type="text" id="current-bed-note" placeholder="Ex.: NAS deste paciente" autocomplete="off"></label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn ink cut grow" id="btn-switch">Iniciar Leito 1</button>
+          <button type="button" class="btn grow" id="btn-endbed" disabled>Encerrar atual (manter X)</button>
+        </div>
+        <p class="qlab" id="ql-l">Leitos 1 a 10</p>
+        <div class="quick" id="quick-l" role="group" aria-labelledby="ql-l"></div>
+        <p class="qlab" id="ql-a">Admissões 1 a 10</p>
+        <div class="quick" id="quick-a" role="group" aria-labelledby="ql-a"></div>
+      </section>
+    </div>
+
+    <section class="card intc" id="interrupcao" aria-labelledby="h-int" data-on="false">
+      <div class="hrow" style="margin-bottom:6px">
+        <h2 class="h" id="h-int">Interrupções (tempo Z)</h2>
+        <span class="pill" id="int-pill">Sem interrupção</span>
+      </div>
+      <p class="note">O tempo X e o leito atual continuam correndo; o tempo da interrupção é descontado do tempo útil.</p>
+      <div class="intv">
+        <span class="lab" id="int-src">Aguardando</span>
+        <div class="clock" id="t-int" role="timer" aria-label="Tempo da interrupção atual">00:00</div>
+        <span class="small" id="int-stamp" style="color:inherit">--:-- até --:--</span>
+      </div>
+      <p class="qlab" id="tags-lab" style="margin-top:0">Toque no motivo para iniciar (ou reclassificar)</p>
+      <div class="tags" id="tags" role="group" aria-labelledby="tags-lab"></div>
+      <label class="f" style="margin-top:12px">Descrição / motivo personalizado
+        <input type="text" id="interruption-custom-desc" placeholder="Ex.: dúvida sobre diluição, pedido de material" autocomplete="off"></label>
+      <button type="button" class="btn red cut" id="btn-int" style="width:100%;margin-top:12px;min-height:60px">Iniciar interrupção agora</button>
+    </section>
+  </section>
+
+  <section class="card" aria-labelledby="h-sum">
+    <div class="hrow">
+      <h2 class="h" id="h-sum">3. Consolidação (X, Y e Z)</h2>
+      <span class="small">Atualiza em tempo real</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi x"><span class="lab">Total (X)</span><div class="clock" id="k-x">00:00</div><p id="k-x-v">0 min de contagem</p></div>
+      <div class="kpi"><span class="lab">Útil (Y = X − Z)</span><div class="clock" id="k-y">00:00</div><p id="k-y-v">100% sem interrupção</p></div>
+      <div class="kpi z"><span class="lab">Interrupções (Z)</span><div class="clock" id="k-z">00:00</div><p id="k-z-v">0 registradas</p></div>
+      <div class="kpi b"><span class="lab">Leitos / admissões</span><div class="clock" id="k-b">0</div><p id="k-b-v">Média útil: 00:00 por parcela</p></div>
+    </div>
+    <div class="tl">
+      <div class="legend"><span><i style="background:var(--ink)"></i>Leito</span><span><i style="background:var(--gr)"></i>Admissão</span><span><i style="background:var(--red)"></i>Interrupção</span></div>
+      <div id="timeline"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-exp">
+    <div class="hrow">
+      <h2 class="h" id="h-exp">4. Planilha e exportação</h2>
+      <button type="button" class="btn sm" id="btn-manual">+ Inserir marca manual</button>
+    </div>
+    <div class="exp">
+      <p class="note" style="color:var(--ink)">Revise ou edite os registros abaixo antes de exportar. O arquivo .xlsx tem 4 abas: resumo geral, linha do tempo, por leito e admissão, e ranking de interrupções. No Google Planilhas: <b>Arquivo → Importar</b>.</p>
+      <div class="row">
+        <button type="button" class="btn red cut" id="btn-xlsx">Baixar planilha (.xlsx)</button>
+        <button type="button" class="btn" id="btn-copy">Copiar para colar no Google Planilhas</button>
+        <a class="btn ink" id="btn-new" href="https://sheets.new" target="_blank" rel="noopener noreferrer">Copiar e abrir planilha nova</a>
+      </div>
+      <p class="note">Ao abrir a planilha nova, os dados já vão copiados: cole (Ctrl+V) na célula A1.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Visões da planilha">
+      <button type="button" class="tab" role="tab" id="tab-c" aria-controls="pan-c" aria-selected="true">Cronológica</button>
+      <button type="button" class="tab" role="tab" id="tab-b" aria-controls="pan-b" aria-selected="false" tabindex="-1">Por leito</button>
+      <button type="button" class="tab" role="tab" id="tab-r" aria-controls="pan-r" aria-selected="false" tabindex="-1">Motivos</button>
+    </div>
+    <div class="tw" id="pan-c" role="tabpanel" aria-labelledby="tab-c">
+      <table class="stack"><thead><tr><th>#</th><th>Tipo</th><th>Início</th><th>Fim</th><th>Bruto</th><th>Útil</th><th>Leito / admissão / motivo</th><th>NAS / observação</th><th><span class="sr">Ações</span></th></tr></thead><tbody id="tb-c"></tbody></table>
+    </div>
+    <div class="tw" id="pan-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+      <table class="stack"><thead><tr><th>Leito / admissão</th><th>Intervalo</th><th>Bruto</th><th>Interrupções</th><th>Tempo interrompido</th><th>Útil</th><th>NAS / observação</th><th>Interrupções nesta parcela</th></tr></thead><tbody id="tb-b"></tbody></table>
+    </div>
+    <div class="tw" id="pan-r" role="tabpanel" aria-labelledby="tab-r" hidden>
+      <table class="stack"><thead><tr><th>Posição</th><th>Motivo</th><th>Vezes</th><th>Tempo total</th><th>Média</th><th>% de Z</th><th>% de X</th></tr></thead><tbody id="tb-r"></tbody></table>
+    </div>
+
+    <div class="rep">
+      <div class="hrow" style="margin:0">
+        <h3 class="h" style="font-size:13px">Relatório em texto</h3>
+        <button type="button" class="btn inv sm" id="btn-rep">Copiar relatório</button>
+      </div>
+      <pre id="report"></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Ideia original de Anna Veiga</span>
+  <a href="/" aria-label="Vetor Solutions, página inicial"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#DB3833"/><path d="M0 0 4 0 4 8 8 12 12 8 12 0 16 0 16 10 8 18 0 10Z" fill="#FFFFFF" transform="translate(9 8.6)"/></svg>Vetor Solutions</a>
+</footer>
+
+<dialog id="dlg-manual" aria-labelledby="dm-h">
+  <form method="dialog" id="manual-form" novalidate>
+    <div class="dh"><h2 class="h" id="dm-h">Inserir marca manual</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></div>
+    <div class="db">
+      <label class="f">Tipo
+        <select id="manual-type"><option value="bed">Leito / admissão (parcela)</option><option value="interruption">Interrupção</option></select></label>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <label class="f">Início (MM:SS)
+          <input type="text" id="manual-start" value="00:00" inputmode="numeric" placeholder="02:20" autocomplete="off"></label>
+        <label class="f">Fim (MM:SS)
+          <input type="text" id="manual-end" value="05:00" inputmode="numeric" placeholder="03:10" autocomplete="off"></label>
+      </div>
+      <label class="f">Identificação / motivo
+        <input type="text" id="manual-tag" placeholder="Ex.: Leito 1, Admissão 1, Equipe de limpeza" autocomplete="off"></label>
+      <label class="f">NAS / observação
+        <input type="text" id="manual-note" placeholder="Opcional" autocomplete="off"></label>
+      <p class="err" id="manual-err" role="alert"></p>
+    </div>
+    <div class="df"><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn ink cut">Salvar registro</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-saved" aria-labelledby="ds-h">
+  <div class="dh"><h2 class="h" id="ds-h">Plantões salvos</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></div>
+  <div class="db">
+    <p class="note">Ficam guardados neste aparelho e navegador. Abra um plantão para revisar ou exportar.</p>
+    <div class="slist" id="saved-list"></div>
+  </div>
+  <div class="df"><button type="button" class="btn" id="btn-clear">Limpar histórico</button><button type="button" class="btn ink" data-close>Fechar</button></div>
+</dialog>
+
+<dialog id="dlg-ask" aria-labelledby="da-h" aria-describedby="da-t">
+  <div class="dh"><h2 class="h" id="da-h">Confirmar</h2></div>
+  <div class="db"><p id="da-t" style="margin:0"></p></div>
+  <div class="df"><button type="button" class="btn" id="da-no">Cancelar</button><button type="button" class="btn red cut" id="da-ok">Confirmar</button></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+// Motivos de interrupção (ordem do app original)
+const TAGS = ['Técnico de enfermagem','Equipe médica','Multiprofissionais','O próprio paciente','Acompanhantes','Equipe de limpeza','Intercorrências','Retoma outro paciente','Conversas paralelas','Resolução de problema na unidade','Toque de telefone','Alarmes','Interrupção secretária','Chamadas para cooperação com a equipe','Telefonema com a farmácia','Falha de sistema','Problemas com a copa','Suprimentos'];
+const K_SESS = 'chronouti_saved_sessions_v2', K_CUR = 'chronouti_atual_v1';
+const FORA = 'Fora de Leito/Admissão (Geral)';
+const FIELDS = ['meta-shift-name','meta-shift-period','meta-observed-nurse','meta-tcle-signed','meta-characterization-done','meta-date','meta-observer','meta-start-hour','meta-end-hour','unit-total-beds','unit-admitted-patients','unit-nurses-count','unit-residents-count','next-bed-input','current-bed-note','interruption-custom-desc'];
+const $ = id => document.getElementById(id);
+
+const fresh = () => ({ status: 'idle', accum: 0, since: null, activeBed: null, activeInt: null, beds: [], ints: [], nextBedNumber: 1 });
+let S = fresh();
+let saved = [];
+
+// ---------- utilidades ----------
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const pad = n => String(n).padStart(2, '0');
+function fmt(t) { const s = Math.max(0, Math.round(t)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
+function fmtS(t) { const s = Math.max(0, Math.round(t)); return Math.floor(s / 60) + ':' + pad(s % 60); }
+const dec = (n, d = 1) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: d });
+const pct = n => String(n).replace('.', ',') + '%';
+function dateBR(iso) { if (!iso || !iso.includes('-')) return iso || 'Não informado'; const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; }
+function todayISO() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function clockHHMM() { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function parseMMSS(str) {
+  const c = String(str || '').trim(); if (!c) return NaN;
+  const p = c.split(':');
+  if (p.length === 2 && /^\d+$/.test(p[0]) && /^\d{1,2}$/.test(p[1])) return +p[0] * 60 + +p[1];
+  if (/^\d+([.,]\d+)?$/.test(c)) return Math.round(parseFloat(c.replace(',', '.')) * 60);
+  return NaN;
+}
+function load(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+let warnedStore = false;
+function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { if (!warnedStore) { warnedStore = true; toast('Não foi possível salvar neste aparelho (memória cheia ou navegação privada).'); } } }
+
+function setClock(el, str) {
+  if (el.dataset.v === str) return;
+  el.dataset.v = str;
+  el.innerHTML = [...str].map(c => c === ':' ? '<span class="c">:</span>' : `<span>${c}</span>`).join('');
+}
+
+// ---------- tempo ----------
+const elapsed = () => S.accum + (S.status === 'running' && S.since ? (Date.now() - S.since) / 1000 : 0);
+const nowSec = () => Math.round(elapsed());
+const idleOrDone = () => S.status === 'idle' || S.status === 'finished';
+
+// ---------- formulário ----------
+function readForm() { const o = {}; FIELDS.forEach(id => { const el = $(id); o[id] = el.type === 'checkbox' ? el.checked : el.value; }); return o; }
+function writeForm(o) { FIELDS.forEach(id => { if (!(id in o)) return; const el = $(id); if (el.type === 'checkbox') el.checked = !!o[id]; else el.value = o[id] ?? ''; }); }
+function persist() { store(K_CUR, { S, form: readForm() }); }
+
+function intVal(id) { const v = $(id).value; if (v === '') return null; const n = parseInt(v, 10); return isNaN(n) ? null : n; }
+function meta() {
+  const v = id => $(id).value.trim();
+  const totalBeds = intVal('unit-total-beds'), admittedPatients = intVal('unit-admitted-patients'), nursesCount = intVal('unit-nurses-count'), residentsCount = intVal('unit-residents-count');
+  const dateRaw = $('meta-date').value || '';
+  return {
+    shiftName: v('meta-shift-name') || 'Plantão sem código',
+    shiftPeriod: $('meta-shift-period').value || 'Não informado',
+    observedNurse: v('meta-observed-nurse') || 'Não informado',
+    tcleSigned: $('meta-tcle-signed').checked,
+    characterizationDone: $('meta-characterization-done').checked,
+    dateRaw, dateBR: dateBR(dateRaw),
+    observer: v('meta-observer') || 'Não informado',
+    startHour: $('meta-start-hour').value || 'Não informado',
+    endHour: $('meta-end-hour').value || 'Não informado',
+    totalBeds, admittedPatients, nursesCount, residentsCount,
+    occupancyRate: totalBeds !== null && totalBeds > 0 && admittedPatients !== null ? Number(((admittedPatients / totalBeds) * 100).toFixed(1)) : null,
+    patientsPerNurse: nursesCount !== null && nursesCount > 0 && admittedPatients !== null ? Number((admittedPatients / nursesCount).toFixed(2)) : null
+  };
+}
+
+// ---------- cronômetro principal (X) ----------
+function startMaster(initialTag) {
+  if (S.status === 'finished') {
+    S.accum = 0; S.beds = []; S.ints = []; S.nextBedNumber = 1;
+    $('meta-start-hour').value = ''; $('meta-end-hour').value = '';
+  }
+  if (!$('meta-start-hour').value) $('meta-start-hour').value = clockHHMM();
+  if (!$('meta-date').value) $('meta-date').value = todayISO();
+  S.status = 'running'; S.since = Date.now();
+  if (!S.activeBed) {
+    const tag = initialTag || $('next-bed-input').value.trim() || 'Leito 1';
+    newBed(tag, nowSec());
+    advanceNext(tag, true);
+  }
+  $('sec-id').open = false; $('sec-unit').open = false;
+  wake(true);
+  refresh();
+  toast(`Contagem iniciada (${S.activeBed ? S.activeBed.tag : 'tempo X'}).`);
+}
+function togglePause() {
+  if (S.status === 'running') { S.accum = elapsed(); S.since = null; S.status = 'paused'; wake(false); toast('Cronômetro pausado.'); }
+  else if (S.status === 'paused') { S.since = Date.now(); S.status = 'running'; wake(true); toast('Cronômetro retomado.'); }
+  refresh();
+}
+async function finish() {
+  if (idleOrDone()) return;
+  if (!await ask('Encerrar o plantão?', 'A contagem para, o plantão fica salvo neste aparelho e a planilha fica pronta. Depois de encerrado, não dá para continuar a mesma contagem.', 'Encerrar plantão')) return;
+  const end = nowSec(); S.accum = end; S.since = null;
+  if (!$('meta-end-hour').value) $('meta-end-hour').value = clockHHMM();
+  closeInt(end); closeBed(end);
+  S.status = 'finished';
+  saveToHistory();
+  wake(false);
+  refresh();
+  toast('Plantão encerrado e salvo. Planilha pronta.');
+}
+async function resetAll() {
+  if (!await ask('Zerar o cronômetro?', 'Apaga a contagem atual para começar uma coleta limpa. Plantões já encerrados continuam salvos.', 'Sim, zerar')) return;
+  S = fresh();
+  $('next-bed-input').value = 'Leito 1'; $('current-bed-note').value = ''; $('interruption-custom-desc').value = '';
+  $('meta-start-hour').value = ''; $('meta-end-hour').value = '';
+  wake(false); refresh();
+  toast('Cronômetro zerado.');
+}
+
+// ---------- leitos e admissões ----------
+function newBed(tag, start) { S.activeBed = { id: uid('bed_'), tag, startSec: Math.round(start), note: $('current-bed-note').value.trim() }; }
+function closeBed(end) {
+  if (!S.activeBed) return;
+  S.beds.push({ ...S.activeBed, endSec: Math.max(S.activeBed.startSec, Math.round(end)) });
+  S.activeBed = null; $('current-bed-note').value = '';
+}
+function advanceNext(tag, starting) {
+  const m = tag.match(/^(Leito|Admissão)\s+(\d+)$/i);
+  if (m) { const pre = m[1].toLowerCase() === 'admissão' ? 'Admissão' : 'Leito'; S.nextBedNumber = parseInt(m[2], 10) + 1; $('next-bed-input').value = `${pre} ${S.nextBedNumber}`; }
+  else { S.nextBedNumber = starting ? 2 : S.nextBedNumber + 1; $('next-bed-input').value = `Leito ${S.nextBedNumber}`; }
+}
+function switchNext() {
+  const next = $('next-bed-input').value.trim() || `Leito ${S.nextBedNumber}`;
+  if (idleOrDone()) return startMaster(next);
+  const t = nowSec(); closeBed(t); newBed(next, t); advanceNext(next, false);
+  refresh(); toast(`${fmt(t)} → agora em ${next}.`);
+}
+function endBedOnly() {
+  if (!S.activeBed) return;
+  const t = nowSec(), tag = S.activeBed.tag; closeBed(t);
+  refresh(); toast(`${tag} encerrado aos ${fmt(t)}. O tempo X continua.`);
+}
+function quick(label, n, pre) {
+  if (S.activeBed && S.activeBed.tag === label && !idleOrDone()) { toast(`${label} já está em andamento.`); return; }
+  $('next-bed-input').value = label; S.nextBedNumber = n + 1;
+  if (idleOrDone()) return startMaster(label);
+  const t = nowSec(); closeBed(t); newBed(label, t);
+  $('next-bed-input').value = `${pre} ${n + 1}`;
+  refresh(); toast(`${label} iniciado aos ${fmt(t)}.`);
+}
+
+// ---------- interrupções (Z) ----------
+function newInt(tag, t) {
+  const desc = $('interruption-custom-desc').value.trim();
+  S.activeInt = { id: uid('int_'), tag, startSec: t, note: desc, bedTag: S.activeBed ? S.activeBed.tag : FORA };
+}
+function closeInt(end) {
+  if (!S.activeInt) return;
+  S.ints.push({ ...S.activeInt, endSec: Math.max(S.activeInt.startSec, Math.round(end)) });
+  S.activeInt = null; $('interruption-custom-desc').value = '';
+}
+function tagInt(tag) {
+  if (idleOrDone()) startMaster();
+  if (!S.activeInt) { const t = nowSec(); newInt(tag, t); toast(`Interrupção (${tag}) aos ${fmt(t)}.`); }
+  else { S.activeInt.tag = tag; toast(`Motivo trocado para: ${tag}.`); }
+  refresh();
+}
+function toggleInt() {
+  if (idleOrDone()) startMaster();
+  const t = nowSec();
+  if (!S.activeInt) { newInt($('interruption-custom-desc').value.trim() || 'Interrupção Geral', t); toast(`Interrupção iniciada aos ${fmt(t)}.`); }
+  else { closeInt(t); toast(`Interrupção encerrada aos ${fmt(t)}.`); }
+  refresh();
+}
+
+// ---------- cálculos ----------
+const overlap = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+function contextBed(i, beds) {
+  const o = beds.map(b => [b, overlap(b.startSec, b.endSec, i.startSec, i.endSec)]).filter(x => x[1] > 0).map(([b, ov]) => `${b.tag} (${fmt(ov)})`);
+  if (o.length) return o.join(', ');
+  return i.bedTag || 'Fora de parcela (Intervalo entre leitos/geral)';
+}
+function metrics() {
+  const cur = nowSec();
+  const allBeds = [...S.beds]; if (S.activeBed) allBeds.push({ ...S.activeBed, endSec: cur, isLive: true });
+  const allInts = [...S.ints]; if (S.activeInt) allInts.push({ ...S.activeInt, endSec: cur, isLive: true });
+  let totalX = cur;
+  allBeds.forEach(b => { if (b.endSec > totalX) totalX = b.endSec; });
+  allInts.forEach(i => { if (i.endSec > totalX) totalX = i.endSec; });
+  const totalZ = allInts.reduce((a, i) => a + Math.max(0, i.endSec - i.startSec), 0);
+  const usefulY = Math.max(0, totalX - totalZ);
+  const m = { totalX, totalZ, usefulY, allBeds, allInts, bedsOnlyCount: 0, bedsOnlyGrossSec: 0, bedsOnlyNetSec: 0, admissionsOnlyCount: 0, admissionsOnlyGrossSec: 0, admissionsOnlyNetSec: 0 };
+  m.pctUseful = totalX > 0 ? Number(((usefulY / totalX) * 100).toFixed(1)) : 100;
+  m.pctInterrupted = totalX > 0 ? Number(((totalZ / totalX) * 100).toFixed(1)) : 0;
+  m.enrichedBeds = allBeds.map(b => {
+    const grossSec = Math.max(0, b.endSec - b.startSec);
+    let intSec = 0, intCount = 0; const intDetails = [];
+    allInts.forEach(i => { const ov = overlap(b.startSec, b.endSec, i.startSec, i.endSec); if (ov > 0) { intSec += ov; intCount++; intDetails.push(`${i.tag} (${fmtS(i.startSec)}-${fmtS(i.endSec)} = ${fmt(ov)})`); } });
+    const netSec = Math.max(0, grossSec - intSec);
+    const adm = /^admiss/i.test(b.tag.trim());
+    if (adm) { m.admissionsOnlyCount++; m.admissionsOnlyGrossSec += grossSec; m.admissionsOnlyNetSec += netSec; }
+    else { m.bedsOnlyCount++; m.bedsOnlyGrossSec += grossSec; m.bedsOnlyNetSec += netSec; }
+    return { ...b, category: adm ? 'Admissão' : 'Leito', grossSec, intSec, intCount, netSec, intDetails };
+  });
+  m.totalInParcelsGrossSec = m.bedsOnlyGrossSec + m.admissionsOnlyGrossSec;
+  m.totalInParcelsNetSec = m.bedsOnlyNetSec + m.admissionsOnlyNetSec;
+  m.timeOutsideParcelsSec = Math.max(0, totalX - m.totalInParcelsGrossSec);
+  const map = {};
+  allInts.forEach(i => { const k = (i.tag || 'Sem classificação').trim(); (map[k] ||= { tag: k, count: 0, totalSec: 0 }); map[k].count++; map[k].totalSec += Math.max(0, i.endSec - i.startSec); });
+  m.reasonRanking = Object.values(map).sort((a, b) => b.totalSec - a.totalSec || b.count - a.count).map((r, i) => ({
+    rank: i + 1, tag: r.tag, count: r.count, totalSec: r.totalSec,
+    avgSec: r.count ? Math.round(r.totalSec / r.count) : 0,
+    pctOfZ: totalZ > 0 ? Number(((r.totalSec / totalZ) * 100).toFixed(1)) : 0,
+    pctOfX: totalX > 0 ? Number(((r.totalSec / totalX) * 100).toFixed(1)) : 0
+  }));
+  return m;
+}
+
+// ---------- tela ----------
+const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+function refreshLive() {
+  const m = metrics();
+  setClock($('t-x'), fmt(m.totalX)); setClock($('t-y'), fmt(m.usefulY)); setClock($('t-z'), fmt(m.totalZ));
+  $('hdr-x').textContent = fmt(m.totalX);
+  if (S.activeBed) {
+    const g = Math.max(0, m.totalX - S.activeBed.startSec); let is = 0, ic = 0;
+    m.allInts.forEach(i => { const ov = overlap(S.activeBed.startSec, m.totalX, i.startSec, i.endSec); if (ov > 0) { is += ov; ic++; } });
+    setClock($('t-bed'), fmt(g)); setClock($('t-bednet'), fmt(Math.max(0, g - is)));
+    $('bed-interval').textContent = `Início ${fmt(S.activeBed.startSec)} → agora ${fmt(m.totalX)}`;
+    $('bed-ints').textContent = `${plural(ic, 'interrupção', 'interrupções')} nesta parcela (−${fmt(is)})`;
+  }
+  if (S.activeInt) {
+    const d = fmt(Math.max(0, m.totalX - S.activeInt.startSec));
+    setClock($('t-int'), d); $('hdr-zt').textContent = d;
+    $('int-stamp').textContent = `${fmt(S.activeInt.startSec)} até ${fmt(m.totalX)}`;
+  }
+  setClock($('k-x'), fmt(m.totalX));
+  $('k-x-v').textContent = `${dec(m.totalX / 60)} min (${m.totalX} s) de contagem`;
+  setClock($('k-y'), fmt(m.usefulY));
+  $('k-y-v').textContent = `${m.totalX > 0 ? Math.round((m.usefulY / m.totalX) * 100) : 100}% sem interrupção`;
+  setClock($('k-z'), fmt(m.totalZ));
+  $('k-z-v').textContent = plural(m.allInts.length, 'interrupção registrada', 'interrupções registradas');
+  const n = m.allBeds.length;
+  setClock($('k-b'), String(n));
+  $('k-b-v').textContent = `Média útil: ${fmt(n ? Math.round(m.totalInParcelsNetSec / n) : 0)} por parcela`;
+  return m;
+}
+
+function refresh(opts = {}) {
+  const m = refreshLive();
+  const st = S.status, run = st === 'running' || st === 'paused';
+  const pill = $('status-pill');
+  pill.className = 'pill' + (st === 'running' ? ' warn' : st === 'idle' ? '' : ' on');
+  pill.textContent = { idle: 'Aguardando início', running: 'Em andamento', paused: 'Pausado', finished: 'Encerrado · planilha pronta' }[st];
+  $('btn-start').hidden = run;
+  $('btn-start').textContent = st === 'finished' ? 'Iniciar nova contagem' : 'Iniciar contagem (tempo X)';
+  $('btn-pause').hidden = !run; $('btn-pause').textContent = st === 'paused' ? 'Retomar' : 'Pausar';
+  $('btn-stop').hidden = !run;
+  $('hdr-live').hidden = !run;
+  $('hdr-z').hidden = !S.activeInt;
+
+  const next = $('next-bed-input').value.trim() || `Leito ${S.nextBedNumber}`;
+  const bb = $('bed-badge');
+  if (S.activeBed) {
+    bb.textContent = S.activeBed.tag; bb.className = 'pill on';
+    $('btn-switch').textContent = `Encerrar ${S.activeBed.tag} e iniciar ${next}`;
+    $('btn-endbed').disabled = false;
+  } else {
+    bb.textContent = st === 'finished' ? 'Concluído' : run ? 'Nenhum (só tempo X)' : 'Nenhum';
+    bb.className = 'pill' + (run ? ' warn' : '');
+    $('btn-switch').textContent = `Iniciar ${next}`;
+    $('btn-endbed').disabled = true;
+    setClock($('t-bed'), '00:00'); setClock($('t-bednet'), '00:00');
+    $('bed-interval').textContent = run ? 'Sem leito ativo · tempo X correndo' : 'Início: --:--';
+    $('bed-ints').textContent = '0 interrupções nesta parcela';
+  }
+  document.querySelectorAll('.qb').forEach(b => b.setAttribute('aria-pressed', String(!!S.activeBed && S.activeBed.tag === b.dataset.label)));
+
+  const on = !!S.activeInt;
+  $('interrupcao').dataset.on = String(on);
+  $('int-pill').className = 'pill' + (on ? ' warn' : '');
+  $('int-pill').innerHTML = on ? '<span class="blink" aria-hidden="true"></span> Em andamento' : 'Sem interrupção';
+  $('int-src').textContent = on ? `Motivo: ${S.activeInt.tag}` : 'Aguardando';
+  if (!on) { setClock($('t-int'), '00:00'); $('int-stamp').textContent = '--:-- até --:--'; }
+  $('btn-int').textContent = on ? `Finalizar interrupção (${S.activeInt.tag})` : 'Iniciar interrupção agora';
+  $('btn-int').className = 'btn cut ' + (on ? 'ink' : 'red');
+  document.querySelectorAll('.tag').forEach(b => b.setAttribute('aria-pressed', String(on && S.activeInt.tag === b.dataset.tag)));
+
+  renderUnit();
+  renderTimeline(m);
+  renderTables(m, opts);
+  renderReport(m);
+  $('sum-id').textContent = [$('meta-shift-name').value.trim(), $('meta-observed-nurse').value.trim()].filter(Boolean).join(' · ');
+  persist();
+  tickCtl();
+}
+
+function renderUnit() {
+  const md = meta();
+  $('sum-unit').textContent = md.occupancyRate !== null ? `Ocupação: ${pct(md.occupancyRate)} (${md.admittedPatients}/${md.totalBeds})` : 'Ocupação: --';
+  const parts = [];
+  parts.push(md.occupancyRate !== null ? `Taxa de ocupação: ${pct(md.occupancyRate)} (${md.admittedPatients}/${md.totalBeds})` : 'Taxa de ocupação: --');
+  parts.push(md.patientsPerNurse !== null ? `Pacientes por enfermeiro: ${String(md.patientsPerNurse).replace('.', ',')}` : 'Pacientes por enfermeiro: --');
+  $('unit-derived').textContent = parts.join(' · ');
+}
+
+function renderTimeline(m) {
+  const box = $('timeline');
+  if (m.totalX <= 0 || (!m.allBeds.length && !m.allInts.length)) { box.innerHTML = '<p class="note" style="margin-top:10px">Inicie o cronômetro para ver a linha do tempo.</p>'; return; }
+  const T = Math.max(1, m.totalX);
+  const seg = (s, e, cls, label, min) => `<div class="seg ${cls}" style="left:${(s / T) * 100}%;width:${Math.max(min, ((e - s) / T) * 100)}%" title="${esc(label)}">${esc(label)}</div>`;
+  const beds = m.allBeds.map(b => seg(b.startSec, b.endSec, /^admiss/i.test(b.tag.trim()) ? 'a' : 'l', `${b.tag} (${fmtS(b.startSec)}-${fmtS(b.endSec)})`, 1)).join('');
+  const ints = m.allInts.map(i => seg(i.startSec, i.endSec, 'int', i.tag, 1.5)).join('');
+  const desc = `Linha do tempo de 0:00 a ${fmtS(T)}: ${plural(m.allBeds.length, 'parcela', 'parcelas')} e ${plural(m.allInts.length, 'interrupção', 'interrupções')}. Detalhes nas tabelas abaixo.`;
+  box.innerHTML = `<div role="img" aria-label="${esc(desc)}"><span class="lab">Leitos / admissões (0:00 a ${fmtS(T)})</span><div class="bar">${beds}</div><span class="lab">Interrupções</span><div class="bar i">${ints}</div></div>`;
+}
+
+function renderTables(m, opts) {
+  if (!opts.keepChrono) {
+    const rows = [
+      ...m.enrichedBeds.map(b => ({ id: b.id, type: 'bed', s: b.startSec, e: b.endSec, g: b.grossSec, n: b.netSec, tag: b.tag, note: b.note || '', live: !!b.isLive })),
+      ...m.allInts.map(i => ({ id: i.id, type: 'interruption', s: i.startSec, e: i.endSec, g: Math.max(0, i.endSec - i.startSec), n: 0, tag: i.tag, note: i.note || '', live: !!i.isLive }))
+    ].sort((a, b) => a.s - b.s);
+    $('tb-c').innerHTML = rows.length ? rows.map((r, k) => {
+      const bed = r.type === 'bed', adm = bed && /^admiss/i.test(r.tag.trim());
+      const badge = bed ? (adm ? '<span class="badge a">Admissão</span>' : '<span class="badge">Leito</span>') : '<span class="badge i">Interrupção</span>';
+      return `<tr class="${bed ? '' : 'is-int'}">
+        <td data-l="#">${k + 1}</td>
+        <td data-l="Tipo">${badge}</td>
+        <td class="m" data-l="Início">${fmtS(r.s)}</td>
+        <td class="m" data-l="Fim">${fmtS(r.e)}${r.live ? ' <span class="small">(ativo)</span>' : ''}</td>
+        <td class="m" data-l="Bruto">${fmt(r.g)}</td>
+        <td class="m k" data-l="Útil">${bed ? fmt(r.n) : '−' + fmt(r.g) + ' (descontado)'}</td>
+        <td class="w" data-l="Leito / admissão / motivo"><input class="tin" type="text" value="${esc(r.tag)}" data-type="${r.type}" data-id="${r.id}" data-field="tag" aria-label="Identificação do registro ${k + 1}"></td>
+        <td class="w" data-l="NAS / observação"><input class="tin" type="text" value="${esc(r.note)}" placeholder="NAS ou detalhe" data-type="${r.type}" data-id="${r.id}" data-field="note" aria-label="NAS ou observação do registro ${k + 1}"></td>
+        <td>${r.live ? '' : `<button type="button" class="del" data-del="${r.type}" data-id="${r.id}" aria-label="Excluir registro ${k + 1}">×</button>`}</td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="9" class="empty">Nenhuma marca registrada ainda. Inicie o cronômetro para começar.</td></tr>';
+  }
+  $('tb-b').innerHTML = m.enrichedBeds.length ? m.enrichedBeds.map(b => `<tr>
+      <td data-l="Leito / admissão"><b>${esc(b.tag)}</b></td>
+      <td class="m" data-l="Intervalo">${fmtS(b.startSec)} até ${fmtS(b.endSec)}</td>
+      <td class="m" data-l="Bruto">${fmt(b.grossSec)}</td>
+      <td class="m" data-l="Interrupções">${b.intCount}</td>
+      <td class="m" data-l="Tempo interrompido" style="color:var(--red)">${fmt(b.intSec)}</td>
+      <td class="m" data-l="Útil">${fmt(b.netSec)}</td>
+      <td class="w" data-l="NAS / observação">${b.note ? esc(b.note) : '—'}</td>
+      <td class="w small" data-l="Interrupções nesta parcela">${b.intDetails.length ? esc(b.intDetails.join(' • ')) : 'Sem interrupções'}</td>
+    </tr>`).join('') : '<tr><td colspan="8" class="empty">Nenhum leito ou admissão registrado ainda.</td></tr>';
+  $('tb-r').innerHTML = m.reasonRanking.length ? m.reasonRanking.map(r => `<tr>
+      <td class="m" data-l="Posição">#${r.rank}</td>
+      <td class="w" data-l="Motivo"><b style="color:var(--red)">${esc(r.tag)}</b></td>
+      <td class="m" data-l="Vezes">${r.count}x</td>
+      <td class="m" data-l="Tempo total">${fmt(r.totalSec)}</td>
+      <td class="m" data-l="Média">${fmt(r.avgSec)}</td>
+      <td class="m" data-l="% de Z">${pct(r.pctOfZ)}</td>
+      <td class="m" data-l="% de X">${pct(r.pctOfX)}</td>
+    </tr>`).join('') : '<tr><td colspan="7" class="empty">Nenhuma interrupção registrada neste plantão.</td></tr>';
+}
+
+function reportText(m) {
+  const md = meta();
+  const ev = [...m.allBeds.map(b => ({ t: 'bed', ...b })), ...m.allInts.map(i => ({ t: 'int', ...i }))].sort((a, b) => a.startSec - b.startSec);
+  const L = [];
+  L.push(`=== RELATÓRIO DE TEMPOS E MOVIMENTOS: ${md.shiftName.toUpperCase()} ===`);
+  L.push(`Data: ${md.dateBR} | Turno: ${md.shiftPeriod} | Horário: ${md.startHour} às ${md.endHour}`);
+  L.push(`Enfermeiro Observado: ${md.observedNurse} | TCLE Assinado: ${md.tcleSigned ? 'Sim' : 'Não'} | Caracterização: ${md.characterizationDone ? 'Realizada' : 'Não realizada'}`);
+  L.push(`Pesquisador / Observador: ${md.observer}`);
+  L.push(`Unidade: ${md.totalBeds ?? '-'} leitos | ${md.admittedPatients ?? '-'} internados (Ocupação: ${md.occupancyRate !== null ? pct(md.occupancyRate) : '-'}) | ${md.nursesCount ?? '-'} enfermeiros (Relação: ${md.patientsPerNurse !== null ? String(md.patientsPerNurse).replace('.', ',') : '-'} pac/enf) | ${md.residentsCount ?? '-'} residentes/aprimorandos`);
+  L.push('-'.repeat(60));
+  L.push(`Contagem Total (Tempo X) = ${fmtS(m.totalX)} (${m.totalX}s)`);
+  L.push(`Tempo Útil Líquido (Y = X - Z) = ${fmtS(m.usefulY)} (${pct(m.pctUseful)})`);
+  L.push(`Tempo Total em Interrupções (Z) = ${fmtS(m.totalZ)} (${pct(m.pctInterrupted)} | ${m.allInts.length} ocorrências)`);
+  L.push(`Tempo Fora de Parcelas (Deslocamentos/Intervalos) = ${fmtS(m.timeOutsideParcelsSec)}`);
+  L.push('-'.repeat(60));
+  L.push('Registros das parcelas e interrupções:');
+  if (!ev.length) L.push('  (Nenhum registro efetuado ainda)');
+  ev.forEach(x => {
+    const d = fmt(x.endSec - x.startSec), nt = x.note ? ` [NAS/Obs: ${x.note}]` : '';
+    L.push(x.t === 'bed' ? `  • ${fmtS(x.startSec)} até ${fmtS(x.endSec)} em ${x.tag} (Duração bruta: ${d})${nt}` : `  • ${fmtS(x.startSec)} até ${fmtS(x.endSec)} INTERRUPÇÃO: ${x.tag} (Duração: ${d})${nt}`);
+  });
+  return L.join('\n');
+}
+function renderReport(m) { $('report').textContent = reportText(m); }
+
+// ---------- dados das 4 abas ----------
+function dataset() {
+  const md = meta(), m = metrics();
+  const nP = m.enrichedBeds.length, nI = m.allInts.length;
+  const avgG = nP ? Math.round(m.totalInParcelsGrossSec / nP) : 0, avgN = nP ? Math.round(m.totalInParcelsNetSec / nP) : 0, avgI = nI ? Math.round(m.totalZ / nI) : 0;
+  const B = ['', '', '', ''];
+  const s1 = [
+    { type: 'title', values: ['CHRONOUTI — RELATÓRIO COMPLETO DE TEMPOS E MOVIMENTOS', '', '', ''] },
+    { type: 'subtitle', values: [`Exportado em: ${new Date().toLocaleString('pt-BR')} • Todos os dados da coleta preservados abaixo`, '', '', ''] },
+    { type: 'blank', values: B },
+    { type: 'section', values: ['BLOCO A — IDENTIFICAÇÃO DA COLETA E DO PLANTÃO', 'VALOR REGISTRADO', 'DETALHE / STATUS', 'DE ONDE VEIO ESTE DADO (EXPLICAÇÃO)'] },
+    { type: 'data', values: ['Nome / Código do Plantão', md.shiftName, 'Identificador principal', 'Campo "Nome / código do plantão" na seção 1 (Identificação).'] },
+    { type: 'data', values: ['Turno da Coleta', md.shiftPeriod, 'Período do plantão', 'Seletor "Turno" (Manhã 06h30 ou Noite 18h30) na seção 1.'] },
+    { type: 'data', values: ['Data da Observação', md.dateBR, md.dateRaw || '-', 'Campo "Data da observação" na seção 1.'] },
+    { type: 'data', values: ['Enfermeiro Observado', md.observedNurse, 'Profissional acompanhado', 'Campo "Enfermeiro observado" na seção 1.'] },
+    { type: 'data', values: ['Assinou o TCLE?', md.tcleSigned ? 'SIM' : 'NÃO', md.tcleSigned ? 'Consentimento confirmado' : 'Não assinado / Não marcado', 'Caixa "Assinou o TCLE" na seção 1.'] },
+    { type: 'data', values: ['Caracterização Realizada?', md.characterizationDone ? 'SIM' : 'NÃO', md.characterizationDone ? 'Formulário aplicado' : 'Pendente / Não marcado', 'Caixa "Caracterização realizada" na seção 1.'] },
+    { type: 'data', values: ['Pesquisador / Observador', md.observer, 'Responsável pela coleta', 'Campo "Pesquisador / observador" na seção 1.'] },
+    { type: 'data', values: ['Hora de Início (Relógio)', md.startHour, 'Horário real de início', 'Campo "Hora de início" na seção 1 (preenchido ao iniciar o cronômetro ou digitado).'] },
+    { type: 'data', values: ['Hora de Término (Relógio)', md.endHour, 'Horário real de término', 'Campo "Hora de término" na seção 1 (preenchido ao encerrar o plantão ou digitado).'] },
+    { type: 'blank', values: B },
+    { type: 'section', values: ['BLOCO B — INFORMAÇÕES DA UNIDADE / CENÁRIO DO PLANTÃO', 'VALOR REGISTRADO', 'INDICADOR CALCULADO', 'DE ONDE VEIO ESTE DADO (EXPLICAÇÃO)'] },
+    { type: 'data', values: ['Número Total de Leitos da Unidade', md.totalBeds ?? 'Não informado', 'Capacidade instalada', 'Campo "Número de leitos" na seção 2 (Unidade).'] },
+    { type: 'data', values: ['Número de Pacientes Internados', md.admittedPatients ?? 'Não informado', 'Demanda no momento', 'Campo "Pacientes internados" na seção 2.'] },
+    { type: 'kpi_teal', values: ['Taxa de Ocupação da Unidade (%)', md.occupancyRate !== null ? pct(md.occupancyRate) : 'Não calculável', md.occupancyRate !== null ? `${md.admittedPatients} internados de ${md.totalBeds} leitos` : 'Faltam leitos ou internados', 'Cálculo automático: (Pacientes Internados ÷ Total de Leitos) × 100.'] },
+    { type: 'data', values: ['Número de Enfermeiros de Plantão', md.nursesCount ?? 'Não informado', 'Equipe de enfermeiros', 'Campo "Enfermeiros de plantão" na seção 2.'] },
+    { type: 'kpi_teal', values: ['Relação Pacientes por Enfermeiro', md.patientsPerNurse !== null ? `${String(md.patientsPerNurse).replace('.', ',')} pac/enf` : 'Não calculável', 'Dimensionamento no turno', 'Cálculo automático: Pacientes Internados ÷ Enfermeiros de Plantão.'] },
+    { type: 'data', values: ['Residentes / Aprimorandos de Plantão', md.residentsCount ?? 'Não informado', 'Equipe em formação', 'Campo "Residentes / aprimorandos de plantão" na seção 2.'] },
+    { type: 'blank', values: B },
+    { type: 'section', values: ['BLOCO C — CONSOLIDAÇÃO MATEMÁTICA DOS TEMPOS (X, Y e Z)', 'TEMPO (MM:SS)', 'SEGUNDOS / PERCENTUAL', 'DE ONDE VEIO ESTE DADO (EXPLICAÇÃO)'] },
+    { type: 'kpi_dark', values: ['Tempo Total da Observação (Tempo X)', fmt(m.totalX), `${m.totalX} seg (${Number((m.totalX / 60).toFixed(2)).toString().replace('.', ',')} min)`, 'Cronômetro principal contínuo do início ao fim da passagem de plantão.'] },
+    { type: 'kpi_green', values: ['Tempo Útil Líquido Total (Y = X - Z)', fmt(m.usefulY), `${m.usefulY} seg (${pct(m.pctUseful)} de X)`, 'Tempo efetivo livre de interrupções (Tempo Total X menos Tempo em Interrupções Z).'] },
+    { type: 'kpi_red', values: ['Tempo Total em Interrupções (Tempo Z)', fmt(m.totalZ), `${m.totalZ} seg (${pct(m.pctInterrupted)} de X)`, 'Soma da duração de todas as interrupções registradas no cronômetro de interrupções (vermelho).'] },
+    { type: 'data', values: ['Quantidade Total de Interrupções', `${nI} ocorrência(s)`, `Média: ${fmt(avgI)} / interrupção`, 'Total de vezes em que o cronômetro de interrupções foi acionado.'] },
+    { type: 'blank', values: B },
+    { type: 'section', values: ['BLOCO D — DISTRIBUIÇÃO ENTRE LEITOS, ADMISSÕES E INTERVALOS', 'TEMPO (MM:SS)', 'DETALHAMENTO / MÉDIA', 'DE ONDE VEIO ESTE DADO (EXPLICAÇÃO)'] },
+    { type: 'data', values: ['Total de Parcelas Registradas (Leitos + Admissões)', `${nP} parcela(s)`, `Bruto: ${fmt(m.totalInParcelsGrossSec)} | Útil: ${fmt(m.totalInParcelsNetSec)}`, 'Soma de todos os blocos cronometrados no cronômetro "Leito / admissão".'] },
+    { type: 'data', values: ['Média Geral por Parcela (Bruto vs. Útil)', `Útil: ${fmt(avgN)}`, `Bruto: ${fmt(avgG)} por parcela`, 'Tempo médio gasto em cada leito ou admissão avaliado.'] },
+    { type: 'data', values: ['Parcelas de Leitos (Passagem de Leito)', `${m.bedsOnlyCount} leito(s)`, `Bruto: ${fmt(m.bedsOnlyGrossSec)} | Útil: ${fmt(m.bedsOnlyNetSec)}`, 'Soma apenas das parcelas identificadas como "Leito".'] },
+    { type: 'data', values: ['Parcelas de Admissões', `${m.admissionsOnlyCount} admissão(ões)`, `Bruto: ${fmt(m.admissionsOnlyGrossSec)} | Útil: ${fmt(m.admissionsOnlyNetSec)}`, 'Soma apenas das parcelas identificadas como "Admissão".'] },
+    { type: 'data', values: ['Tempo Fora de Parcelas (Deslocamentos / Esperas)', fmt(m.timeOutsideParcelsSec), `${m.timeOutsideParcelsSec} seg fora de leitos/admissões`, 'Tempo em que o cronômetro X correu sem leito/admissão ativo (ex.: deslocamento entre boxes ou uso de "Encerrar atual (manter X)").'] }
+  ];
+  const comb = [
+    ...m.enrichedBeds.map(b => ({ t: b.category, s: b.startSec, e: b.endSec, g: b.grossSec, n: b.netSec, tag: b.tag, ctx: b.category === 'Admissão' ? 'Parcela de Admissão de Paciente' : 'Parcela de Passagem de Leito', note: b.note || '' })),
+    ...m.allInts.map(i => ({ t: 'Interrupção', s: i.startSec, e: i.endSec, g: Math.max(0, i.endSec - i.startSec), n: 0, tag: i.tag, ctx: `Ocorreu durante: ${contextBed(i, m.allBeds)}`, note: i.note || '' }))
+  ].sort((a, b) => a.s - b.s);
+  const h2 = ['Ordem (#)', 'Tipo de Evento', 'Início (MM:SS)', 'Fim (MM:SS)', 'Início (Segundos)', 'Fim (Segundos)', 'Duração Bruta (MM:SS)', 'Duração Bruta (Seg)', 'Tempo Útil Líquido (MM:SS)', 'Tempo Útil (Seg)', 'Identificação (Leito / Admissão / Tag)', 'Contexto / Onde Ocorreu', 'NAS / Observações Detalhadas'];
+  const d2 = comb.map((r, k) => [k + 1, r.t, fmt(r.s), fmt(r.e), r.s, r.e, fmt(r.g), r.g, r.t === 'Interrupção' ? '00:00 (Descontado)' : fmt(r.n), r.t === 'Interrupção' ? 0 : r.n, r.tag, r.ctx, r.note || '-']);
+  const h3 = ['Ordem', 'Tipo', 'Leito / Admissão', 'Início (MM:SS)', 'Fim (MM:SS)', 'Tempo Bruto (MM:SS)', 'Tempo Bruto (Seg)', 'Qtd. Interrupções Sofridas', 'Tempo Interrompido (MM:SS)', 'Tempo Interrompido (Seg)', 'Tempo Útil Líquido (MM:SS)', 'Tempo Útil (Seg)', '% Tempo Útil na Parcela', 'NAS / Observação do Paciente', 'Detalhamento das Interrupções Nesta Parcela'];
+  const d3 = m.enrichedBeds.map((b, k) => [k + 1, b.category, b.tag, fmt(b.startSec), fmt(b.endSec), fmt(b.grossSec), b.grossSec, b.intCount, fmt(b.intSec), b.intSec, fmt(b.netSec), b.netSec, b.grossSec > 0 ? pct(((b.netSec / b.grossSec) * 100).toFixed(1)) : '100%', b.note || '-', b.intDetails.length ? b.intDetails.join(' | ') : 'Sem interrupções']);
+  const h4 = ['Posição no Ranking', 'Motivo / Tag da Interrupção', 'Quantidade de Vezes (Ocorrências)', 'Tempo Total Perdido (MM:SS)', 'Tempo Total Perdido (Segundos)', 'Tempo Médio por Ocorrência (MM:SS)', '% sobre o Tempo de Interrupções (Z)', '% sobre o Tempo Total do Plantão (X)'];
+  const d4 = m.reasonRanking.map(r => [r.rank, r.tag, r.count, fmt(r.totalSec), r.totalSec, fmt(r.avgSec), pct(r.pctOfZ), pct(r.pctOfX)]);
+  return { md, s1, h2, d2, h3, d3, h4, d4 };
+}
+
+// ---------- gerador .xlsx (sem bibliotecas: zip "store" + SpreadsheetML) ----------
+const XLSX = (() => {
+  const CRC = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const enc = new TextEncoder();
+  function zip(files) {
+    const parts = [], central = []; let off = 0;
+    const d = new Date(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    for (const f of files) {
+      const name = enc.encode(f.name), data = enc.encode(f.data), c = crc32(data);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+      h.setUint16(10, tm, true); h.setUint16(12, dt, true); h.setUint32(14, c, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+      h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const cd = new DataView(new ArrayBuffer(46));
+      cd.setUint32(0, 0x02014b50, true); cd.setUint16(4, 20, true); cd.setUint16(6, 20, true); cd.setUint16(8, 0x0800, true); cd.setUint16(10, 0, true);
+      cd.setUint16(12, tm, true); cd.setUint16(14, dt, true); cd.setUint32(16, c, true); cd.setUint32(20, data.length, true); cd.setUint32(24, data.length, true);
+      cd.setUint16(28, name.length, true); cd.setUint32(42, off, true);
+      central.push(new Uint8Array(cd.buffer), name);
+      off += 30 + name.length + data.length;
+    }
+    const size = central.reduce((a, b) => a + b.length, 0);
+    const e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  const x = s => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const colName = n => { let s = ''; n++; while (n) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = (n - r - 1) / 26; } return s; };
+  const NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  function book() {
+    const fonts = ['<font><sz val="10"/><color rgb="FF141414"/><name val="Arial"/></font>'];
+    const fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+    const borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>'];
+    const xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+    const add = (a, s) => { let i = a.indexOf(s); if (i < 0) { a.push(s); i = a.length - 1; } return i; };
+    const side = t => `<${t} style="thin"><color rgb="FFBDBDBD"/></${t}>`;
+    const style = st => {
+      const f = add(fonts, `<font>${st.b ? '<b/>' : ''}${st.i ? '<i/>' : ''}<sz val="${st.sz || 10}"/><color rgb="FF${st.color || '141414'}"/><name val="Arial"/></font>`);
+      const fl = st.fill ? add(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${st.fill}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+      const bd = st.border ? add(borders, `<border>${side('left')}${side('right')}${side('top')}${side('bottom')}<diagonal/></border>`) : 0;
+      return add(xfs, `<xf numFmtId="0" fontId="${f}" fillId="${fl}" borderId="${bd}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${st.h || 'left'}" vertical="center"${st.wrap ? ' wrapText="1"' : ''}/></xf>`);
+    };
+    const sheets = [];
+    function sheet(name, rows, opt = {}) {
+      // rows: [{ cells:[{v, s}], ht }]
+      let xml = HEAD + `<worksheet ${NS}>`;
+      if (opt.cols) xml += '<cols>' + opt.cols.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') + '</cols>';
+      xml += '<sheetData>';
+      rows.forEach((r, ri) => {
+        xml += `<row r="${ri + 1}"${r.ht ? ` ht="${r.ht}" customHeight="1"` : ''}>`;
+        r.cells.forEach((c, ci) => {
+          const ref = colName(ci) + (ri + 1), s = c.s ? ` s="${c.s}"` : '';
+          if (typeof c.v === 'number' && isFinite(c.v)) xml += `<c r="${ref}"${s}><v>${c.v}</v></c>`;
+          else if (c.v === '' || c.v == null) xml += `<c r="${ref}"${s}/>`;
+          else xml += `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${x(c.v)}</t></is></c>`;
+        });
+        xml += '</row>';
+      });
+      xml += '</sheetData>';
+      if (opt.merges && opt.merges.length) xml += `<mergeCells count="${opt.merges.length}">` + opt.merges.map(m => `<mergeCell ref="${m}"/>`).join('') + '</mergeCells>';
+      xml += '</worksheet>';
+      sheets.push({ name: name.slice(0, 31), xml });
+    }
+    function blob() {
+      const n = sheets.length;
+      const files = [
+        { name: '[Content_Types].xml', data: HEAD + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('') + '</Types>' },
+        { name: '_rels/.rels', data: HEAD + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+        { name: 'xl/workbook.xml', data: HEAD + `<workbook ${NS} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>` + sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') + '</sheets></workbook>' },
+        { name: 'xl/_rels/workbook.xml.rels', data: HEAD + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') + `<Relationship Id="rId${n + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+        { name: 'xl/styles.xml', data: HEAD + `<styleSheet ${NS}><fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>` },
+        ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: s.xml }))
+      ];
+      return zip(files);
+    }
+    return { style, sheet, blob, colName };
+  }
+  return { book };
+})();
+
+function buildXlsx() {
+  const D = dataset(), wb = XLSX.book(), S_ = wb.style;
+  const st = {
+    title: S_({ b: 1, sz: 13, color: 'FFFFFF', fill: '141414' }),
+    sub: S_({ i: 1, sz: 9, color: '5C5C5C', fill: 'EDEDED' }),
+    section: S_({ b: 1, color: 'FFFFFF', fill: 'DB3833', border: 1, wrap: 1 }),
+    head: S_({ b: 1, color: 'FFFFFF', fill: '141414', border: 1, wrap: 1, h: 'center' }),
+    label: S_({ b: 1, fill: 'EDEDED', border: 1, wrap: 1 }),
+    value: S_({ border: 1, wrap: 1 }),
+    explain: S_({ sz: 9, color: '5C5C5C', border: 1, wrap: 1 }),
+    kpiTeal: S_({ b: 1, fill: 'EDEDED', border: 1, wrap: 1 }),
+    kpiDark: S_({ b: 1, sz: 11, color: 'FFFFFF', fill: '141414', border: 1, wrap: 1 }),
+    kpiGreen: S_({ b: 1, sz: 11, border: 1, wrap: 1 }),
+    kpiRed: S_({ b: 1, sz: 11, color: 'FFFFFF', fill: 'DB3833', border: 1, wrap: 1 })
+  };
+  const kpi = { kpi_teal: st.kpiTeal, kpi_dark: st.kpiDark, kpi_green: st.kpiGreen, kpi_red: st.kpiRed };
+  const rows1 = D.s1.map(r => ({
+    ht: r.type === 'title' ? 28 : r.type === 'section' ? 24 : 21,
+    cells: r.values.map((v, c) => {
+      let s = 0;
+      if (r.type === 'title') s = st.title; else if (r.type === 'subtitle') s = st.sub; else if (r.type === 'section') s = st.section;
+      else if (kpi[r.type]) s = c === 3 ? st.explain : kpi[r.type];
+      else if (r.type === 'data') s = c === 0 ? st.label : c === 3 ? st.explain : st.value;
+      return { v, s };
+    })
+  }));
+  wb.sheet('1. Resumo Geral', rows1, { cols: [44, 28, 32, 64], merges: ['A1:D1', 'A2:D2'] });
+
+  const table = (name, title, headers, data, widths, rowStyle) => {
+    const last = wb.colName(headers.length - 1), n = headers.length;
+    const fill = (v, k) => Array.from({ length: n }, (_, c) => ({ v: c === 0 ? v : '', s: k }));
+    const rows = [
+      { ht: 28, cells: fill(title, st.title) },
+      { ht: 21, cells: fill(`Plantão: ${D.md.shiftName} | Data: ${D.md.dateBR} | Turno: ${D.md.shiftPeriod} | Enfermeiro Observado: ${D.md.observedNurse}`, st.sub) },
+      { cells: [] },
+      { ht: 32, cells: headers.map(v => ({ v, s: st.head })) }
+    ];
+    const body = data.length ? data : [['Nenhum registro efetuado nesta categoria durante a observação.']];
+    body.forEach((r, k) => {
+      const rs = data.length ? rowStyle(r, k) : {};
+      rows.push({ cells: Array.from({ length: n }, (_, c) => { const v = r[c] ?? ''; return { v, s: S_({ ...rs, b: c === 1 || c === 2 || (rs.b && c < 3) ? 1 : 0, border: 1, wrap: 1, h: typeof v === 'number' ? 'center' : 'left' }) }; }) });
+    });
+    wb.sheet(name, rows, { cols: widths, merges: [`A1:${last}1`, `A2:${last}2`] });
+  };
+  table('2. Linha do Tempo', '2. LINHA DO TEMPO CRONOLÓGICA COMPLETA (PARCELAS E INTERRUPÇÕES)', D.h2, D.d2, [10, 16, 15, 15, 16, 15, 20, 18, 22, 16, 28, 34, 42],
+    r => r[1] === 'Interrupção' ? { color: 'DB3833' } : r[1] === 'Admissão' ? { fill: 'EDEDED' } : {});
+  table('3. Por Leito e Admissao', '3. COMPARATIVO CONSOLIDADO POR LEITO E ADMISSÃO (BRUTO VS. LÍQUIDO)', D.h3, D.d3, [9, 14, 22, 15, 15, 19, 17, 20, 22, 20, 22, 17, 20, 32, 46],
+    (r, k) => k % 2 ? { fill: 'EDEDED' } : {});
+  table('4. Motivos Interrupcao', '4. RANKING DOS MOTIVOS DE INTERRUPÇÃO ACIONADOS', D.h4, D.d4, [18, 36, 26, 24, 24, 28, 28, 28],
+    (r, k) => k % 2 ? { fill: 'EDEDED' } : {});
+
+  const safe = D.md.shiftName.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9_-]/g, '_');
+  return { blob: wb.blob(), name: `ChronoUTI_GooglePlanilhas_${safe}_${D.md.dateRaw || 'coleta'}.xlsx` };
+}
+function downloadXlsx() {
+  const { blob, name } = buildXlsx();
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast('Planilha .xlsx gerada. No Google Planilhas: Arquivo → Importar.');
+}
+
+// ---------- copiar (TSV) ----------
+function tsv() {
+  const D = dataset(), out = [];
+  const cell = v => String(v ?? '').replace(/[\t\r\n]+/g, ' ').trim();
+  const row = a => out.push(a.map(cell).join('\t'));
+  D.s1.forEach(r => row(r.values)); row([]); row([]);
+  row(['=== 2. LINHA DO TEMPO CRONOLÓGICA COMPLETA ===']); row(D.h2); D.d2.length ? D.d2.forEach(row) : row(['Nenhum registro efetuado']); row([]); row([]);
+  row(['=== 3. CONSOLIDADO POR LEITO E ADMISSÃO ===']); row(D.h3); D.d3.length ? D.d3.forEach(row) : row(['Nenhum leito ou admissão registrado']); row([]); row([]);
+  row(['=== 4. RANKING DE MOTIVOS DE INTERRUPÇÃO ===']); row(D.h4); D.d4.length ? D.d4.forEach(row) : row(['Nenhuma interrupção registrada']);
+  return out.join('\n');
+}
+async function copyText(text, okMsg, silent) {
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) { }
+  if (!ok) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+  }
+  if (!silent) toast(ok ? okMsg : 'Não foi possível copiar. Use o botão de baixar .xlsx.');
+  return ok;
+}
+
+// ---------- edição na planilha ----------
+function findRec(type, id) {
+  const list = type === 'bed' ? S.beds : S.ints, act = type === 'bed' ? S.activeBed : S.activeInt;
+  return list.find(r => r.id === id) || (act && act.id === id ? act : null);
+}
+async function delRec(type, id) {
+  const r = findRec(type, id); if (!r) return;
+  if (!await ask('Excluir registro?', `${r.tag} (${fmtS(r.startSec)} até ${fmtS(r.endSec)}) sai da planilha.`, 'Excluir')) return;
+  if (type === 'bed') S.beds = S.beds.filter(x => x.id !== id); else S.ints = S.ints.filter(x => x.id !== id);
+  refresh(); toast('Registro excluído.');
+}
+
+// ---------- histórico ----------
+function saveToHistory() {
+  const m = metrics(), md = meta();
+  saved.unshift({
+    id: 'sess_' + Date.now(), name: md.shiftName, period: md.shiftPeriod, observedNurse: md.observedNurse,
+    tcleSigned: md.tcleSigned, characterizationDone: md.characterizationDone, date: md.dateRaw, observer: md.observer,
+    startHour: md.startHour === 'Não informado' ? '' : md.startHour, endHour: md.endHour === 'Não informado' ? '' : md.endHour,
+    totalBeds: md.totalBeds, admittedPatients: md.admittedPatients, nursesCount: md.nursesCount, residentsCount: md.residentsCount,
+    totalX: m.totalX, usefulY: m.usefulY, totalZ: m.totalZ,
+    beds: JSON.parse(JSON.stringify(S.beds)), interruptions: JSON.parse(JSON.stringify(S.ints))
+  });
+  store(K_SESS, saved); $('saved-count').textContent = saved.length;
+}
+function renderSaved() {
+  $('saved-list').innerHTML = saved.length ? saved.map(s => `<div class="si">
+      <b>${esc(s.name)}</b>
+      <span class="small">${esc(s.period)} · ${esc(dateBR(s.date))} · Enf. observado: ${esc(s.observedNurse || '-')} · Leitos/intern.: ${s.totalBeds ?? '-'}/${s.admittedPatients ?? '-'}</span>
+      <span class="small">X ${fmt(s.totalX)} · Y ${fmt(s.usefulY)} · Z ${fmt(s.totalZ)}</span>
+      <button type="button" class="btn sm ink" data-open="${esc(s.id)}">Abrir e exportar</button>
+    </div>`).join('') : '<p class="note">Nenhum plantão encerrado ainda. Ao encerrar um plantão, ele fica guardado aqui.</p>';
+  $('btn-clear').disabled = !saved.length;
+}
+function hasWork() { return S.status === 'running' || S.status === 'paused' || (S.status === 'idle' && (S.beds.length || S.ints.length)); }
+async function openSaved(id) {
+  const f = saved.find(s => s.id === id); if (!f) return;
+  $('dlg-saved').close();
+  if (hasWork() && !await ask('Substituir a coleta atual?', 'A coleta em andamento não foi encerrada e será descartada ao abrir este plantão.', 'Abrir mesmo assim')) return;
+  const set = (id, v) => { $(id).value = v ?? ''; };
+  set('meta-shift-name', f.name); set('meta-shift-period', f.period || 'Manhã (06h30)'); set('meta-observed-nurse', f.observedNurse);
+  $('meta-tcle-signed').checked = !!f.tcleSigned; $('meta-characterization-done').checked = !!f.characterizationDone;
+  set('meta-date', f.date); set('meta-observer', f.observer); set('meta-start-hour', f.startHour); set('meta-end-hour', f.endHour);
+  set('unit-total-beds', f.totalBeds); set('unit-admitted-patients', f.admittedPatients); set('unit-nurses-count', f.nursesCount); set('unit-residents-count', f.residentsCount);
+  S = fresh(); S.status = 'finished'; S.accum = f.totalX;
+  S.beds = JSON.parse(JSON.stringify(f.beds || [])); S.ints = JSON.parse(JSON.stringify(f.interruptions || []));
+  wake(false); refresh();
+  toast(`Plantão "${f.name}" aberto.`);
+}
+
+// ---------- diálogos e avisos ----------
+function ask(title, text, okLabel) {
+  return new Promise(res => {
+    const d = $('dlg-ask');
+    $('da-h').textContent = title; $('da-t').textContent = text; $('da-ok').textContent = okLabel || 'Confirmar';
+    let settled = false;
+    const done = v => {
+      if (settled) return; settled = true;
+      $('da-ok').onclick = $('da-no').onclick = null; d.removeEventListener('close', onClose);
+      if (d.open) d.close();
+      res(v);
+    };
+    // Esc ou clique fora fecha como "Cancelar"; eventos de fechamento antigos (com o diálogo já reaberto) são ignorados.
+    const onClose = () => { if (!d.open) done(false); };
+    $('da-ok').onclick = () => done(true); $('da-no').onclick = () => done(false);
+    if (d.open) d.close();
+    d.showModal(); d.addEventListener('close', onClose); $('da-no').focus();
+  });
+}
+let toastT = null;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => { t.classList.remove('show'); }, 3800);
+}
+
+// ---------- tela acesa e relógio ----------
+let lock = null;
+async function wake(on) {
+  try {
+    if (on && 'wakeLock' in navigator && !lock && document.visibilityState === 'visible') { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+    else if (!on && lock) { await lock.release(); lock = null; }
+  } catch (e) { lock = null; }
+}
+let tick = null;
+function tickCtl() {
+  if (S.status === 'running' && !tick) tick = setInterval(refreshLive, 250);
+  else if (S.status !== 'running' && tick) { clearInterval(tick); tick = null; }
+}
+
+// ---------- montagem ----------
+function build() {
+  const q = (box, pre, cls) => { for (let i = 1; i <= 10; i++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'qb' + cls; const label = `${pre === 'L' ? 'Leito' : 'Admissão'} ${i}`; b.dataset.label = label; b.textContent = pre + i; b.setAttribute('aria-label', label); b.setAttribute('aria-pressed', 'false'); b.onclick = () => quick(label, i, pre === 'L' ? 'Leito' : 'Admissão'); box.appendChild(b); } };
+  q($('quick-l'), 'L', ''); q($('quick-a'), 'A', ' adm');
+  $('tags').innerHTML = TAGS.map(t => `<button type="button" class="tag" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
+  $('tags').addEventListener('click', e => { const b = e.target.closest('.tag'); if (b) tagInt(b.dataset.tag); });
+
+  $('btn-start').onclick = () => startMaster();
+  $('btn-pause').onclick = togglePause;
+  $('btn-stop').onclick = finish;
+  $('btn-reset').onclick = resetAll;
+  $('btn-switch').onclick = switchNext;
+  $('btn-endbed').onclick = endBedOnly;
+  $('btn-int').onclick = toggleInt;
+  $('btn-xlsx').onclick = downloadXlsx;
+  $('btn-copy').onclick = () => copyText(tsv(), 'Tabela copiada. Abra uma planilha do Google e cole (Ctrl+V) na célula A1.');
+  $('btn-new').onclick = () => { copyText(tsv(), '', true); toast('Dados copiados. Na planilha nova, cole (Ctrl+V) na célula A1.'); };
+  $('btn-rep').onclick = () => copyText($('report').textContent, 'Relatório copiado.');
+  $('btn-saved').onclick = () => { renderSaved(); $('dlg-saved').showModal(); };
+  $('saved-list').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openSaved(b.dataset.open); });
+  $('btn-clear').onclick = async () => {
+    $('dlg-saved').close();
+    if (!await ask('Limpar histórico?', `Apaga os ${saved.length} plantões salvos neste aparelho. Não dá para desfazer.`, 'Apagar tudo')) return;
+    saved = []; store(K_SESS, saved); $('saved-count').textContent = '0'; toast('Histórico apagado.');
+  };
+  $('btn-manual').onclick = () => { $('manual-err').textContent = ''; $('dlg-manual').showModal(); };
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  $('manual-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const type = $('manual-type').value, s = parseMMSS($('manual-start').value), en = parseMMSS($('manual-end').value);
+    if (isNaN(s) || isNaN(en)) { $('manual-err').textContent = 'Use o formato MM:SS (ex.: 02:20).'; return; }
+    if (en < s) { $('manual-err').textContent = 'O fim precisa ser igual ou maior que o início.'; return; }
+    const tag = $('manual-tag').value.trim() || (type === 'bed' ? 'Leito Manual' : 'Interrupção Manual'), note = $('manual-note').value.trim();
+    if (type === 'bed') S.beds.push({ id: uid('man_b_'), tag, startSec: s, endSec: en, note });
+    else S.ints.push({ id: uid('man_i_'), tag, startSec: s, endSec: en, note, bedTag: '' });
+    const cur = elapsed(); if (en > cur) S.accum += en - cur;
+    $('dlg-manual').close(); refresh(); toast('Marca adicionada à planilha.');
+  });
+
+  // abas
+  const tabs = ['c', 'b', 'r'];
+  const sel = k => tabs.forEach(t => { const on = t === k; $('tab-' + t).setAttribute('aria-selected', on); $('tab-' + t).tabIndex = on ? 0 : -1; $('pan-' + t).hidden = !on; });
+  tabs.forEach((t, i) => {
+    $('tab-' + t).onclick = () => sel(t);
+    $('tab-' + t).onkeydown = e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; const n = tabs[(i + d + 3) % 3]; sel(n); $('tab-' + n).focus(); e.preventDefault(); };
+  });
+
+  // tabela editável
+  $('tb-c').addEventListener('change', e => {
+    const el = e.target; if (!el.dataset.field) return;
+    const r = findRec(el.dataset.type, el.dataset.id); if (!r) return;
+    r[el.dataset.field] = el.value; if (el.dataset.field === 'tag' && !r.tag.trim()) r.tag = el.value = el.dataset.type === 'bed' ? 'Leito' : 'Interrupção';
+    refresh({ keepChrono: true }); toast('Registro atualizado.');
+  });
+  $('tb-c').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) delRec(b.dataset.del, b.dataset.id); });
+
+  // campos
+  document.addEventListener('input', e => {
+    const id = e.target.id;
+    if (!FIELDS.includes(id)) return;
+    if (id === 'current-bed-note' && S.activeBed) S.activeBed.note = e.target.value;
+    if (id === 'interruption-custom-desc' && S.activeInt) S.activeInt.note = e.target.value;
+    if (id === 'next-bed-input') { const nx = e.target.value.trim() || `Leito ${S.nextBedNumber}`; $('btn-switch').textContent = S.activeBed ? `Encerrar ${S.activeBed.tag} e iniciar ${nx}` : `Iniciar ${nx}`; }
+    if (id.startsWith('unit-')) renderUnit();
+    if (id.startsWith('meta-') || id.startsWith('unit-')) { renderReport(metrics()); $('sum-id').textContent = [$('meta-shift-name').value.trim(), $('meta-observed-nurse').value.trim()].filter(Boolean).join(' · '); }
+    persist();
+  });
+  document.addEventListener('change', e => { if (FIELDS.includes(e.target.id)) { renderReport(metrics()); persist(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (S.status === 'running') wake(true); refreshLive(); } });
+  window.addEventListener('pagehide', persist);
+}
+
+function init() {
+  build();
+  saved = load(K_SESS, []); if (!Array.isArray(saved)) saved = [];
+  $('saved-count').textContent = saved.length;
+  const cur = load(K_CUR, null);
+  if (cur && cur.S && typeof cur.S === 'object') {
+    S = Object.assign(fresh(), cur.S);
+    if (cur.form) writeForm(cur.form);
+  }
+  // Sem coleta em curso, a data volta para hoje (evita registrar com a data de outro dia).
+  if (!$('meta-date').value || (S.status === 'idle' && !S.beds.length && !S.ints.length)) $('meta-date').value = todayISO();
+  if (S.status === 'running' || S.status === 'paused') {
+    $('sec-id').open = false; $('sec-unit').open = false;
+    if (S.status === 'running') wake(true);
+    toast('Coleta em andamento recuperada.');
+  }
+  refresh();
+}
+init();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+</script>
+</body>
+</html>
