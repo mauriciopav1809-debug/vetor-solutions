@@ -1,7 +1,8 @@
 ---
-// O gato da Vetor: figurante em pixel que vive no rodapé da tela, anda, senta,
-// pula, mia, afia as unhas e cochila. Toque nele para ele miar.
-// Todos os quadros têm 18 × 11 pixels, apoiados no chão e virados para a esquerda.
+// O gato da Vetor: figurante em pixel que vive pelo site. Anda, senta, pula de botão
+// em botão enquanto a página rola, mia, afia as unhas, cochila, derruba o vaso,
+// olha o peixe, come ração e às vezes apronta com os botões. Toque nele para ele miar.
+// Todos os quadros do gato têm 18 × 11 pixels, apoiados no chão e virados para a esquerda.
 const W = 18;
 const H = 11;
 const pad = (rows: string[], dx = 0) => {
@@ -9,6 +10,8 @@ const pad = (rows: string[], dx = 0) => {
   while (r.length < H) r.unshift('.'.repeat(W));
   return r;
 };
+const setPx = (rows: string[], pts: [number, number][], ch = 'K') =>
+  rows.map((r, y) => [...r].map((c, x) => (pts.some(([px, py]) => px === x && py === y) ? ch : c)).join(''));
 const corpo = [
   '.K...K............',
   '.KK.KK..........K.',
@@ -28,7 +31,7 @@ const sentado = (cauda: string[], boca = '.KKKKK......') => [
   '..KKKKKK....',
   ...cauda,
 ];
-const deitado = (dx: number, patas: string) => [
+const deitado = (patas: string) => [
   '...............K..',
   '..............K...',
   '..........KKKKK...',
@@ -38,13 +41,33 @@ const deitado = (dx: number, patas: string) => [
   '.KKKKKKKK.....KK..',
   '.KWKWKK.......K.K.',
   patas + 'KKKKK........K.K.',
-].map((l) => ('.'.repeat(dx) + l).slice(0, W));
+];
+const caudaA = ['..KKKKKKK..K', '..KKKKKKKKKK', '..K.K..KKK..'];
+const sentaA = pad(sentado(caudaA));
+// Comendo: cabeça baixa, olhos fechados.
+const comeA = [
+  '..................',
+  '................K.',
+  '.................K',
+  '.................K',
+  '......KKKKKKKKKKK.',
+  '.K...KKKKKKKKKKKK.',
+  '.KK.KKKKKKKKKKKKK.',
+  '.KKKKK.KKKKKKKKKK.',
+  '.KKKKK..K.....K.K.',
+  '..KKK...K.....K.K.',
+  '........K.....K.K.',
+];
+const comeB = comeA.map((r, y) => {
+  const cabeca = y === 5 ? '.....' : y >= 6 ? comeA[y - 1].slice(0, 5) : r.slice(0, 5);
+  return cabeca + r.slice(5);
+});
 const quadros: Record<string, string[]> = {
   andaA: pad([...corpo, '..K.K.........K.K.', '..K.K.........K.K.']),
   andaB: pad([...corpo, '...KK.........KK..', '..K..K.......K..K.']),
-  sentaA: pad(sentado(['..KKKKKKK..K', '..KKKKKKKKKK', '..K.K..KKK..'])),
+  sentaA,
   sentaB: pad(sentado(['..KKKKKKK...', '..KKKKKKKKK.', '..K.K..KKKKK'])),
-  mia: pad(sentado(['..KKKKKKK..K', '..KKKKKKKKKK', '..K.K..KKK..'], '.KKWKK......')),
+  mia: pad(sentado(caudaA, '.KKWKK......')),
   pula: pad([
     '.K...K............',
     '.KK.KK...........K',
@@ -55,8 +78,13 @@ const quadros: Record<string, string[]> = {
     '.KK..........KK...',
     'K..............K..',
   ]),
-  arranhaA: pad(deitado(0, 'K'), 0),
-  arranhaB: pad(deitado(0, '.'), 0),
+  // Pata esticada (cutucando) e pata levantada.
+  pataA: setPx(sentaA, [[0, 7], [1, 7]]),
+  pataB: setPx(sentaA, [[1, 6], [0, 5]]),
+  comeA,
+  comeB,
+  arranhaA: pad(deitado('K')),
+  arranhaB: pad(deitado('.')),
   dorme: pad([
     '..K...K.........',
     '..KK.KK.........',
@@ -66,7 +94,28 @@ const quadros: Record<string, string[]> = {
     'KKKKKKKKKKKKKKKK',
   ]),
 };
-const cores: Record<string, string> = { K: '#141414', W: '#FFFFFF' };
+
+// Objetos espalhados pelo site.
+const VASO = ['.R...R.', 'RRR.RRR', '.R...R.', '.K..K..', '..KK...', '..K....', 'KKKKKKK', '.KGGGK.', '.KGGGK.', '..KKK..'];
+const CACOS = ['.......', '.......', '.......', '.......', '.......', '.......', '.......', '.R...R.', '.G.K.G.', 'GK.G.KG'];
+const AQUARIO = [
+  'K............K',
+  'K............K',
+  'KPPPPPPPPPPPPK',
+  'KPPPPPPPPWPPPK',
+  'KPPPPPPPPPPPPK',
+  'KPPWPPPPPPPPPK',
+  'KPPPPPPPPPPPPK',
+  'KPPPPPPPPPPPPK',
+  'KGPGGPPGPGGPGK',
+  'KKKKKKKKKKKKKK',
+];
+const PEIXE = ['.RR.R', 'RKRRR', '.RR.R'];
+const POTE = ['........', '........', 'RRRRRRRR', '.RRRRRR.', '..RRRR..'];
+const RACAO1 = ['........', '.GGGGGG.'];
+const RACAO2 = ['..G.GG..', '........'];
+
+const cores: Record<string, string> = { K: '#141414', W: '#FFFFFF', R: '#DB3833', G: '#5C5C5C', P: '#EDEDED' };
 const svg = (rows: string[]) => {
   let s = '';
   rows.forEach((row, y) => {
@@ -82,6 +131,7 @@ const svg = (rows: string[]) => {
   });
   return s;
 };
+const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 ---
 <div class="gato" aria-hidden="true" data-gato>
   <p class="gato-balao" data-balao hidden></p>
@@ -95,6 +145,27 @@ const svg = (rows: string[]) => {
       <svg class="gato-q" data-q={nome} viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges" set:html={svg(rows)} hidden={nome !== 'sentaA'} />
     ))}
   </div>
+</div>
+
+<div class="gato-cena" aria-hidden="true" data-cena hidden>
+  <div class="gato-prop" data-prop="vaso" data-w={tam(VASO).w} data-h={tam(VASO).h}>
+    <svg class="gato-prop__inteiro" viewBox={`0 0 ${tam(VASO).w} ${tam(VASO).h}`} shape-rendering="crispEdges" set:html={svg(VASO)} />
+    <svg class="gato-prop__cacos" viewBox={`0 0 ${tam(CACOS).w} ${tam(CACOS).h}`} shape-rendering="crispEdges" set:html={svg(CACOS)} hidden />
+  </div>
+  <div class="gato-prop" data-prop="aquario" data-w={tam(AQUARIO).w} data-h={tam(AQUARIO).h}>
+    <svg viewBox={`0 0 ${tam(AQUARIO).w} ${tam(AQUARIO).h}`} shape-rendering="crispEdges">
+      <g set:html={svg(AQUARIO)} />
+      <g data-peixe set:html={svg(PEIXE)} />
+    </svg>
+  </div>
+  <div class="gato-prop" data-prop="racao" data-w={tam(POTE).w} data-h={tam(POTE).h}>
+    <svg viewBox={`0 0 ${tam(POTE).w} ${tam(POTE).h}`} shape-rendering="crispEdges">
+      <g set:html={svg(POTE)} />
+      <g data-nivel="1" set:html={svg(RACAO1)} />
+      <g data-nivel="2" set:html={svg(RACAO2)} />
+    </svg>
+  </div>
+  <p class="gato-balao gato-balao--cena" data-balao-cena hidden></p>
 </div>
 
 <style>
@@ -119,6 +190,10 @@ const svg = (rows: string[]) => {
     cursor: pointer;
   }
   .gato-corpo.vira { transform: scaleX(-1); }
+  /* Contorno branco de 1 pixel: o gato preto continua visível nas seções escuras. */
+  .gato-corpo, .gato-prop {
+    filter: drop-shadow(1px 0 0 #FFFFFF) drop-shadow(-1px 0 0 #FFFFFF) drop-shadow(0 1px 0 #FFFFFF) drop-shadow(0 -1px 0 #FFFFFF);
+  }
   .gato-q {
     position: absolute;
     left: 0;
@@ -127,7 +202,7 @@ const svg = (rows: string[]) => {
     height: 100%;
     display: block;
   }
-  .gato-q[hidden], .gato-risco[hidden], .gato-balao[hidden] { display: none; }
+  .gato-q[hidden], .gato-risco[hidden], .gato-balao[hidden], .gato-cena[hidden], .gato-prop [hidden] { display: none; }
   .gato-risco {
     position: absolute;
     left: calc(-6 * var(--px));
@@ -163,19 +238,64 @@ const svg = (rows: string[]) => {
     border-bottom: 2px solid #141414;
     transform: rotate(45deg);
   }
+  .gato-cena {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 44;
+    pointer-events: none;
+  }
+  .gato-prop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 50% 100%;
+  }
+  .gato-prop svg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .gato-balao--cena {
+    left: 0;
+    top: 0;
+    bottom: auto;
+    transform: none;
+  }
   @media print {
-    .gato { display: none; }
+    .gato, .gato-cena { display: none; }
   }
 </style>
 
 <script>
   const raiz = document.querySelector<HTMLElement>('[data-gato]');
-  if (raiz) iniciar(raiz);
+  const cena = document.querySelector<HTMLElement>('[data-cena]');
+  if (raiz && cena) iniciar(raiz, cena);
 
-  function iniciar(el: HTMLElement) {
+  type Prop = {
+    tipo: string;
+    el: HTMLElement;
+    w: number;
+    h: number;
+    sup: Element | null;
+    ox: number;
+    estado: 'ok' | 'balanca' | 'caindo' | 'quebrado';
+    t0: number;
+    livreEm: number;
+    nivel: number;
+    lado: number;
+  };
+
+  function iniciar(el: HTMLElement, cena: HTMLElement) {
     const corpo = el.querySelector<HTMLElement>('[data-corpo]')!;
     const balao = el.querySelector<HTMLElement>('[data-balao]')!;
     const risco = el.querySelector<SVGElement>('[data-risco]')!;
+    const balaoCena = cena.querySelector<HTMLElement>('[data-balao-cena]')!;
     const quadros = new Map<string, SVGElement>();
     el.querySelectorAll<SVGElement>('[data-q]').forEach((q) => quadros.set(q.dataset.q!, q));
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -184,12 +304,15 @@ const svg = (rows: string[]) => {
     const sorteia = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
     const largura = () => el.offsetWidth;
     const altura = () => el.offsetHeight;
+    const unidade = () => largura() / 18;
     // Deixa livre o canto direito, onde fica o botão do WhatsApp.
     const limite = () => Math.max(8, innerWidth - largura() - (innerWidth < 700 ? 170 : 200));
     const topoCabecalho = () => document.querySelector('.header')?.getBoundingClientRect().bottom ?? 0;
 
     // Onde o gato pode subir: botões e cartões do site.
-    const PLATAFORMAS = '.btn, .calc__btn, .filter, .service, .work, .step, .quote, .star';
+    const BOTOES = '.btn, .calc__btn, .filter';
+    const CARTOES = '.service, .work, .step, .quote, .star, .fig';
+    const PLATAFORMAS = `${BOTOES}, ${CARTOES}`;
     const cabe = (p: Element) => {
       const r = p.getBoundingClientRect();
       return r.width >= largura() + 8 && r.left >= 0 && r.right <= innerWidth
@@ -214,9 +337,120 @@ const svg = (rows: string[]) => {
       balaoAte = performance.now() + ms;
     };
 
-    // Superfície onde o gato está: null é o chão (rodapé da tela).
-    let sup: Element | null = null;
-    let ox = 0; // distância do gato até a borda esquerda da superfície
+    // ---------- objetos: vaso, aquário e pote de ração ----------
+    const props: Prop[] = [...cena.querySelectorAll<HTMLElement>('[data-prop]')].map((p) => ({
+      tipo: p.dataset.prop!, el: p, w: +p.dataset.w!, h: +p.dataset.h!, sup: null, ox: 0,
+      estado: 'ok', t0: 0, livreEm: 0, nivel: 2, lado: 1,
+    }));
+    const usados = () => new Set(props.map((p) => p.sup));
+    // Põe o objeto em cima de um cartão qualquer da página, num ponto qualquer.
+    const espalha = (p: Prop) => {
+      const u = unidade();
+      const livres = [...document.querySelectorAll(CARTOES)].filter((c) => {
+        const r = c.getBoundingClientRect();
+        return r.width >= p.w * u + 2 * largura() && r.top + scrollY > 300 && !usados().has(c);
+      });
+      p.sup = livres.length ? sorteia(livres) : null;
+      if (p.sup) {
+        const r = p.sup.getBoundingClientRect();
+        p.ox = rand(8, r.width - p.w * u - 8);
+      }
+      p.estado = 'ok';
+      p.el.style.rotate = '';
+      p.el.querySelector('.gato-prop__inteiro')?.removeAttribute('hidden');
+      p.el.querySelector('.gato-prop__cacos')?.setAttribute('hidden', '');
+      p.el.hidden = !p.sup;
+    };
+    let balaoCenaAte = 0;
+    let balaoCenaDe: Prop | null = null;
+    const falaCena = (p: Prop, texto: string, ms = 1600) => {
+      balaoCena.textContent = texto;
+      balaoCena.hidden = false;
+      balaoCenaDe = p;
+      balaoCenaAte = performance.now() + ms;
+    };
+    const desenhaProps = (agora: number) => {
+      const u = unidade();
+      for (const p of props) {
+        if (!p.sup) continue;
+        const r = p.sup.getBoundingClientRect();
+        if (!r.width) { p.el.hidden = true; continue; }
+        p.el.hidden = false;
+        p.ox = Math.min(p.ox, r.width - p.w * u);
+        const w = p.w * u;
+        const h = p.h * u;
+        p.el.style.width = `${w}px`;
+        p.el.style.height = `${h}px`;
+        p.el.style.transform = `translate(${Math.round(r.left + scrollX + p.ox)}px, ${Math.round(r.top + scrollY - h)}px)`;
+        const t = agora - p.t0;
+        if (p.tipo === 'vaso') {
+          if (p.estado === 'balanca') {
+            // Balança na beirada... e cai.
+            p.el.style.rotate = `${(Math.floor(t / 180) % 2 ? 8 : -8) * p.lado}deg`;
+            if (t > 900) { p.estado = 'caindo'; p.t0 = agora; p.el.style.transformOrigin = p.lado > 0 ? '100% 100%' : '0 100%'; }
+          } else if (p.estado === 'caindo') {
+            p.el.style.rotate = `${Math.min(3, Math.floor(t / 70)) * 30 * p.lado}deg`;
+            if (t > 260) {
+              p.estado = 'quebrado';
+              p.t0 = agora;
+              p.el.style.rotate = '';
+              p.el.style.transformOrigin = '';
+              p.el.querySelector('.gato-prop__inteiro')?.setAttribute('hidden', '');
+              p.el.querySelector('.gato-prop__cacos')?.removeAttribute('hidden');
+              falaCena(p, 'CRASH!', 1800);
+            }
+          } else if (p.estado === 'quebrado' && t > 45000) {
+            espalha(p); // um vaso novo aparece em outro lugar
+          }
+        } else if (p.tipo === 'aquario') {
+          const peixe = p.el.querySelector<SVGGElement>('[data-peixe]');
+          const ida = (agora / (olhando === p ? 900 : 2200)) % 2;
+          const k = ida < 1 ? ida : 2 - ida;
+          const px = 1 + Math.round(k * 7);
+          const py = 3 + (Math.floor(agora / 1300) % 3);
+          peixe?.setAttribute('transform', ida < 1 ? `translate(${px + 5} ${py}) scale(-1 1)` : `translate(${px} ${py})`);
+        } else if (p.tipo === 'racao') {
+          if (p.nivel < 2 && agora - p.t0 > 30000) { p.nivel = 2; } // alguém encheu o pote
+          p.el.querySelector('[data-nivel="1"]')?.toggleAttribute('hidden', p.nivel < 1);
+          p.el.querySelector('[data-nivel="2"]')?.toggleAttribute('hidden', p.nivel < 2);
+        }
+      }
+      if (!balaoCena.hidden) {
+        if (agora > balaoCenaAte || !balaoCenaDe?.sup) balaoCena.hidden = true;
+        else {
+          const r = balaoCenaDe.sup.getBoundingClientRect();
+          const cx = r.left + scrollX + balaoCenaDe.ox + (balaoCenaDe.w * unidade()) / 2;
+          const cy = r.top + scrollY - balaoCenaDe.h * unidade() - 10;
+          balaoCena.style.transform = `translate(${Math.round(cx)}px, ${Math.round(cy)}px) translate(-50%, -100%)`;
+        }
+      }
+    };
+    const propDisponivel = (s: Element | null, agora: number) =>
+      s ? props.find((p) => p.sup === s && p.estado === 'ok' && agora >= p.livreEm) : undefined;
+
+    // ---------- travessuras com os botões ----------
+    let baguncas = 0;
+    const marcaArranhao = (b: HTMLElement) => {
+      if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+      const m = document.createElement('span');
+      m.setAttribute('aria-hidden', 'true');
+      m.style.cssText = 'position:absolute;right:10px;top:3px;width:21px;height:15px;pointer-events:none;'
+        + 'background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 7 5%27 shape-rendering=%27crispEdges%27 fill=%27%23999%27%3E%3Cpath d=%27M0 4h1v1H0zM1 3h1v1H1zM2 2h1v1H2zM2 4h1v1H2zM3 3h1v1H3zM4 2h1v1H4zM4 4h1v1H4zM5 3h1v1H5zM6 2h1v1H6z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat';
+      b.append(m);
+    };
+    const entorta = (b: HTMLElement, graus: number, cai: boolean) => {
+      const t = getComputedStyle(b).transition;
+      b.style.transition = `${t && t !== 'all 0s ease 0s' ? `${t}, ` : ''}rotate .3s steps(3), translate .3s steps(3)`;
+      if (cai) {
+        b.style.transformOrigin = graus > 0 ? 'left top' : 'right top';
+        b.style.translate = '0 6px';
+      }
+      b.style.rotate = `${graus}deg`;
+    };
+
+    // ---------- o gato ----------
+    let sup: Element | null = null; // null é o chão (rodapé da tela)
+    let ox = 0;
     const faixa = (s: Element | null): [number, number] => {
       if (!s) return [8, limite()];
       const r = s.getBoundingClientRect();
@@ -226,7 +460,7 @@ const svg = (rows: string[]) => {
     const chaoDe = (s: Element | null) => (s ? s.getBoundingClientRect().top : innerHeight) - altura();
 
     let x = rand(8, limite());
-    let y = 0; // altura do pulinho, acima da superfície
+    let y = 0;
     let olhaDireita = false;
     let estado = 'senta';
     let inicio = performance.now();
@@ -235,18 +469,25 @@ const svg = (rows: string[]) => {
     let ultimoMovimento = performance.now();
     let ultimoScroll = -1e9;
     let ultimoSalto = -1e9;
-    // Salto de uma superfície para outra.
     let sx = 0, sy = 0, destino: Element | null = null, dox = 0, duracao = 600;
+    // Interação em curso: com um objeto ou com um botão.
+    let alvoProp: Prop | null = null;
+    let olhando: Prop | null = null;
+    let travessura = '';
+    let ladoFixo: boolean | null = null;
+    let toques = 0;
 
     const MIADOS = ['miau', 'miau!', 'mrrr', 'prrr', 'nhaa', 'miaaau'];
     const muda = (novo: string, agora: number) => {
       estado = novo;
       inicio = agora;
-      risco.toggleAttribute('hidden', novo !== 'arranha');
+      risco.toggleAttribute('hidden', novo !== 'arranha' && novo !== 'arranhaBotao');
+      if (novo !== 'olha') olhando = null;
       if (novo === 'anda') {
         const [a, b] = faixa(sup);
         alvo = rand(a, b);
         if (!sup && Math.abs(alvo - x) < 60) alvo = x < b / 2 ? Math.min(b, x + 160) : Math.max(a, x - 160);
+        ladoFixo = null;
         fim = Infinity;
       } else if (novo === 'senta') fim = agora + rand(2500, 6000);
       else if (novo === 'mia') { fim = agora + 1500; fala(sorteia(MIADOS)); }
@@ -254,17 +495,70 @@ const svg = (rows: string[]) => {
       else if (novo === 'arranha') fim = agora + rand(1800, 3000);
       else if (novo === 'dorme') { fim = agora + rand(9000, 16000); fala('zzz', 99999); }
     };
+
+    // Vai até o objeto e começa a mexer com ele.
+    const vaiAte = (p: Prop, agora: number) => {
+      if (!sup) return false;
+      const u = unidade();
+      const r = sup.getBoundingClientRect();
+      const pl = r.left + p.ox;
+      const pw = p.w * u;
+      const [a, b] = faixa(sup);
+      // Cada objeto pede uma posição: encostado no vaso, ao lado do aquário, cabeça sobre o pote.
+      const esq = p.tipo === 'vaso' ? pl + pw : p.tipo === 'aquario' ? pl + pw + 2 * u : pl + pw / 2 - 3 * u;
+      const dir = p.tipo === 'vaso' ? pl - largura() : p.tipo === 'aquario' ? pl - largura() - 2 * u : pl + pw / 2 - 15 * u;
+      const cabeEsq = esq >= a - 1 && esq <= b + 1;
+      const cabeDir = dir >= a - 1 && dir <= b + 1;
+      if (!cabeEsq && !cabeDir) return false;
+      const daDireita = cabeEsq && (!cabeDir || Math.abs(esq - x) <= Math.abs(dir - x));
+      alvo = daDireita ? esq : dir;
+      ladoFixo = !daDireita; // olhando para a direita quando chega pela esquerda
+      alvoProp = p;
+      travessura = '';
+      estado = 'anda';
+      inicio = agora;
+      fim = Infinity;
+      risco.setAttribute('hidden', '');
+      return true;
+    };
+    const comecaComProp = (p: Prop, agora: number) => {
+      p.lado = ladoFixo ? 1 : -1; // o vaso cai para o lado oposto ao do gato
+      toques = 0;
+      if (p.tipo === 'vaso') { estado = 'cutuca'; fim = agora + 99999; }
+      else if (p.tipo === 'aquario') { estado = 'olha'; olhando = p; fim = agora + rand(6000, 9000); fala('...', 1200); }
+      else if (p.nivel > 0) { estado = 'come'; fim = agora + 3600; fala('nhac nhac', 1600); }
+      else { estado = 'mia'; fim = agora + 1800; fala('miau!!', 1800); }
+      inicio = agora;
+      p.livreEm = agora + 25000;
+    };
+    const apronta = (agora: number) => {
+      travessura = sorteia(['arranha', 'arranha', 'torto', 'torto', 'derruba']);
+      toques = 0;
+      inicio = agora;
+      if (travessura === 'arranha') { estado = 'arranhaBotao'; fim = agora + 2200; fala('rrrsc rrrsc', 1600); risco.removeAttribute('hidden'); }
+      else { estado = 'empurra'; fim = agora + 99999; }
+    };
+
     const proximo = (agora: number) => {
+      alvoProp = null;
+      travessura = '';
+      const p = propDisponivel(sup, agora);
+      if (p && Math.random() < 0.6 && vaiAte(p, agora)) return;
+      const podeAprontar = sup instanceof HTMLElement && sup.matches(BOTOES) && !sup.dataset.gatoFez && baguncas < 3;
       const quieto = agora - ultimoMovimento > 12000;
-      const opcoes: [string, number][] = [['anda', 40], ['senta', 22], ['pula', 10], ['arranha', 12], ['mia', 12], ['dorme', quieto ? 14 : 2]];
-      let r = Math.random() * opcoes.reduce((s, [, p]) => s + p, 0);
-      for (const [nome, p] of opcoes) { if ((r -= p) <= 0) return muda(nome, agora); }
+      const opcoes: [string, number][] = [['anda', 40], ['senta', 22], ['pula', 10], ['arranha', 12], ['mia', 12], ['dorme', quieto ? 14 : 2], ['apronta', podeAprontar ? 25 : 0]];
+      let r = Math.random() * opcoes.reduce((s, [, n]) => s + n, 0);
+      for (const [nome, n] of opcoes) {
+        if ((r -= n) <= 0) return nome === 'apronta' ? apronta(agora) : muda(nome, agora);
+      }
       muda('senta', agora);
     };
 
-    // Salta para outra superfície (ou para o chão, se p for null).
     const salta = (p: Element | null, agora: number) => {
       if (estado === 'dorme') balao.hidden = true;
+      alvoProp = null;
+      olhando = null;
+      travessura = '';
       sx = x;
       sy = chaoDe(sup) - y;
       destino = p;
@@ -281,38 +575,39 @@ const svg = (rows: string[]) => {
       risco.setAttribute('hidden', '');
       ultimoSalto = agora;
     };
-    // Escolhe um botão visível perto do gato para pular.
+    // Escolhe um botão visível perto do gato; prefere onde há um objeto para mexer.
     const escolhePlataforma = () => {
+      const agora = performance.now();
       const cy = chaoDe(sup);
       const opcoes = [...document.querySelectorAll(PLATAFORMAS)].filter((p) => p !== sup && cabe(p)).map((p) => {
         const r = p.getBoundingClientRect();
         return { p, d: Math.hypot(r.left + r.width / 2 - x, r.top - cy) };
-      }).filter((o) => o.d < innerHeight * 0.9).sort((a, b) => a.d - b.d).slice(0, 3);
-      return opcoes.length ? sorteia(opcoes).p : null;
+      }).filter((o) => o.d < innerHeight * 0.9).sort((a, b) => a.d - b.d);
+      const comObjeto = opcoes.filter((o) => propDisponivel(o.p, agora));
+      if (comObjeto.length && Math.random() < 0.7) return comObjeto[0].p;
+      const perto = opcoes.slice(0, 3);
+      return perto.length ? sorteia(perto).p : null;
     };
 
-    // Toque no gato: ele mia e dá um pulinho.
     corpo.addEventListener('click', () => {
       const agora = performance.now();
       if (estado === 'salta') return;
       if (estado === 'dorme') { fala('?!'); return muda('senta', agora); }
+      alvoProp = null;
+      travessura = '';
       fala(sorteia(MIADOS));
       muda('pula', agora);
     });
 
-    // Rolagem: acorda o gato, e ele vai pulando de botão em botão.
     addEventListener('scroll', () => {
       const agora = performance.now();
       ultimoMovimento = agora;
       ultimoScroll = agora;
       if (calmo) return;
       if (estado === 'dorme') { balao.hidden = true; fala('?!'); muda('senta', agora); }
-      // O botão saiu da tela: pula na hora, sem esperar o próximo quadro.
       if (sup && estado !== 'salta' && !aindaCabe(sup)) salta(escolhePlataforma(), agora);
     }, { passive: true });
 
-    // Parado num botão, o gato acompanha a página sozinho (posição no documento);
-    // no chão e no meio do salto, fica preso à tela.
     const desenha = (topo: number) => {
       const preso = !sup || estado === 'salta';
       el.style.position = preso ? 'fixed' : 'absolute';
@@ -333,18 +628,22 @@ const svg = (rows: string[]) => {
       return;
     }
 
+    cena.hidden = false;
+    props.forEach(espalha);
+
     let antes = performance.now();
     const passo = (agora: number) => {
       const dt = Math.min(64, agora - antes) / 1000;
       antes = agora;
       const t = agora - inicio;
-      const px = largura() / 18;
+      const u = unidade();
+      desenhaProps(agora);
 
       if (estado === 'salta') {
         const k = Math.min(1, t / duracao);
         const tx = (destino ? destino.getBoundingClientRect().left : 0) + dox;
         const ty = chaoDe(destino);
-        const arco = (ty > sy ? 5 : 14) * px + Math.max(0, sy - ty) * 0.35;
+        const arco = (ty > sy ? 5 : 14) * u + Math.max(0, sy - ty) * 0.35;
         x = sx + (tx - sx) * k;
         // Nunca passa por cima do cabeçalho.
         const topo = Math.max(topoCabecalho(), sy + (ty - sy) * k - 4 * arco * k * (1 - k));
@@ -353,9 +652,12 @@ const svg = (rows: string[]) => {
         if (k >= 1) {
           sup = destino;
           ox = destino ? x - destino.getBoundingClientRect().left : 0;
-          if (Math.random() < 0.3) fala(sorteia(MIADOS), 1200);
-          muda('senta', agora);
-          fim = agora + rand(1500, 4000);
+          const p = propDisponivel(sup, agora);
+          if (!(p && vaiAte(p, agora))) {
+            if (Math.random() < 0.3) fala(sorteia(MIADOS), 1200);
+            muda('senta', agora);
+            fim = agora + rand(1500, 4000);
+          }
           desenha(chaoDe(sup));
         } else desenha(topo);
         if (!balao.hidden && agora > balaoAte) balao.hidden = true;
@@ -363,7 +665,6 @@ const svg = (rows: string[]) => {
         return;
       }
 
-      // Em cima de um botão: acompanha o botão; se ele sai da tela, pula para outro ou desce.
       if (sup) {
         if (!aindaCabe(sup)) {
           salta(escolhePlataforma(), agora);
@@ -373,37 +674,103 @@ const svg = (rows: string[]) => {
         x = sup.getBoundingClientRect().left + ox;
       } else if (x > limite()) x = limite();
 
-      // Rolando a página: de vez em quando sobe num botão.
-      if (agora - ultimoScroll < 350 && agora - ultimoSalto > 1100 && estado !== 'pula' && Math.random() < dt * 2.5) {
+      const ocupado = estado === 'cutuca' || estado === 'empurra' || estado === 'arranhaBotao' || estado === 'come' || estado === 'olha' || !!alvoProp;
+      if (!ocupado && agora - ultimoScroll < 350 && agora - ultimoSalto > 1100 && estado !== 'pula' && Math.random() < dt * 2.5) {
         const p = escolhePlataforma();
         if (p) { salta(p, agora); requestAnimationFrame(passo); return; }
       }
-      // No chão, a página parada há muito tempo? Às vezes sobe sozinho.
-      if (!sup && estado === 'senta' && agora - ultimoSalto > 15000 && Math.random() < dt * 0.05) {
+      if (!sup && estado === 'senta' && agora - ultimoSalto > 8000 && Math.random() < dt * 0.12) {
         const p = escolhePlataforma();
         if (p) { salta(p, agora); requestAnimationFrame(passo); return; }
       }
 
       if (estado === 'anda') {
-        const v = 11 * px * dt;
+        const v = 11 * u * dt;
         olhaDireita = alvo > x;
         x += Math.sign(alvo - x) * Math.min(v, Math.abs(alvo - x));
         mostra(Math.floor(t / 170) % 2 ? 'andaB' : 'andaA');
-        if (Math.abs(alvo - x) < 1) proximo(agora);
+        if (Math.abs(alvo - x) < 1) {
+          if (alvoProp) {
+            olhaDireita = !!ladoFixo;
+            const p = alvoProp;
+            alvoProp = null;
+            if (p.estado === 'ok') comecaComProp(p, agora); else proximo(agora);
+          } else proximo(agora);
+        }
       } else if (estado === 'senta') {
         mostra(Math.floor(t / 700) % 2 ? 'sentaB' : 'sentaA');
       } else if (estado === 'mia') {
         mostra(t < 900 ? 'mia' : 'sentaA');
       } else if (estado === 'pula') {
         const k = Math.min(1, t / 650);
-        y = 4 * 9 * px * k * (1 - k);
+        y = 4 * 9 * u * k * (1 - k);
         mostra(k < 0.9 ? 'pula' : 'sentaA');
         if (k >= 1) y = 0;
-      } else if (estado === 'arranha') {
+      } else if (estado === 'arranha' || estado === 'arranhaBotao') {
         mostra(Math.floor(t / 110) % 2 ? 'arranhaB' : 'arranhaA');
       } else if (estado === 'dorme') {
         mostra('dorme');
+      } else if (estado === 'cutuca') {
+        // Cutuca o vaso até ele ir parar na beirada e cair.
+        const vaso = props.find((p) => p.tipo === 'vaso');
+        const ciclo = Math.floor(t / 550);
+        mostra(t % 550 < 300 ? 'pataB' : 'pataA');
+        if (vaso && ciclo > toques) {
+          toques = ciclo;
+          if (vaso.estado === 'ok') {
+            vaso.ox = Math.max(0, vaso.ox + vaso.lado * 1.5 * u);
+            if (toques >= 4) { vaso.estado = 'balanca'; vaso.t0 = agora; }
+          }
+        }
+        if (vaso && vaso.estado === 'quebrado') {
+          fala('ops', 1400);
+          muda('senta', agora);
+          fim = agora + 1500; // e foge da cena do crime
+          ultimoSalto = -1e9;
+          setTimeout(() => { if (estado === 'senta' && sup) salta(escolhePlataforma(), performance.now()); }, 1500);
+        }
+        if (!vaso || vaso.sup !== sup) muda('senta', agora);
+      } else if (estado === 'olha') {
+        // Fica vidrado no peixe; de vez em quando bate no vidro.
+        const bate = Math.floor(t / 1800) % 3 === 2 && t % 1800 < 300;
+        mostra(bate ? 'pataA' : Math.floor(t / 700) % 2 ? 'sentaB' : 'sentaA');
+        if (bate && t % 1800 < 30) fala('tum', 600);
+      } else if (estado === 'come') {
+        mostra(Math.floor(t / 220) % 2 ? 'comeB' : 'comeA');
+        if (agora >= fim) {
+          const pote = props.find((p) => p.tipo === 'racao');
+          if (pote) { pote.nivel = Math.max(0, pote.nivel - 1); pote.t0 = agora; }
+          fala('prrr', 1200);
+        }
+      } else if (estado === 'empurra') {
+        // Empurra o botão até ele entortar (ou despencar).
+        const b = sup as HTMLElement;
+        const ciclo = Math.floor(t / 500);
+        mostra(t % 500 < 250 ? 'pataB' : 'pataA');
+        if (ciclo > toques) toques = ciclo;
+        const precisa = travessura === 'derruba' ? 4 : 3;
+        if (toques >= precisa && b && !b.dataset.gatoFez) {
+          b.dataset.gatoFez = travessura;
+          baguncas++;
+          const lado = olhaDireita ? 1 : -1;
+          if (travessura === 'derruba') {
+            entorta(b, 9 * lado, true);
+            fala('!', 900);
+            salta(escolhePlataforma(), agora);
+            requestAnimationFrame(passo);
+            return;
+          }
+          entorta(b, 3 * lado, false);
+          fala('ops', 1400);
+          muda('senta', agora);
+        }
       }
+      if (estado === 'arranhaBotao' && agora >= fim && sup instanceof HTMLElement && !sup.dataset.gatoFez) {
+        sup.dataset.gatoFez = 'arranha';
+        baguncas++;
+        marcaArranhao(sup);
+      }
+
       if (sup) ox = x - sup.getBoundingClientRect().left;
       if (agora >= fim) {
         if (estado === 'dorme') balao.hidden = true;
