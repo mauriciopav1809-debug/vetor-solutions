@@ -62,16 +62,32 @@ const schema = [
             {p.sobre.map((t) => <p>{t}</p>)}
           </div>
           <div>
-            <h2 class="h3" style="margin-bottom:14px">{p.servico ? 'O que você recebe' : 'O que foi entregue'}</h2>
+            <h2 class="h3" style="margin-bottom:14px">{p.rotuloEntregas ?? (p.servico ? 'O que você recebe' : 'O que foi entregue')}</h2>
             <ul class="rules">{p.entregas.map((e) => <li>{e}</li>)}</ul>
           </div>
+          {p.autoria && <p class="case__autoria">Criação: {p.autoria}</p>}
           <div class="case__actions">
             {p.link && <a class="btn" href={p.link} target="_blank" rel="noopener">{p.rotuloLink || 'Abrir'} <Arrow /></a>}
-            <a class:list={['btn', p.link && 'btn--ghost']} href={wa(mensagens.trabalho.replace('{trabalho}', p.titulo))} target="_blank" rel="noopener">Quero um trabalho assim <Arrow /></a>
+            <a class:list={['btn', p.link && 'btn--ghost']} href={wa(p.mensagem ?? mensagens.trabalho.replace('{trabalho}', p.titulo))} target="_blank" rel="noopener">{p.rotuloContato ?? 'Quero um trabalho assim'} <Arrow /></a>
             {pagina && <a class="link" href={`/${pagina.slug}/`}>Como funciona: {pagina.titulo} <Arrow /></a>}
           </div>
         </div>
       </div>
+      {p.telas && (
+        <div class="telas">
+          <h2 class="h3">As telas</h2>
+          <div class="telas__grade">
+            {p.telas.map((t, n) => (
+              <figure class="tela" data-reveal style={`--r:${n % 2}`}>
+                <a href={t.src} target="_blank" rel="noopener" aria-label={`Abrir em tamanho real: ${t.alt}`}>
+                  <img src={t.src} alt={t.alt} width="1536" height="864" loading="lazy" decoding="async" />
+                </a>
+                {t.legenda && <figcaption>{t.legenda}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
       <nav class="pager" aria-label="Outros trabalhos">
         <a class="link" href={`/trabalhos/${prev.slug}/`}>Anterior: {prev.titulo}</a>
         <a class="link" href={`/trabalhos/${next.slug}/`}>Próximo: {next.titulo} <Arrow /></a>

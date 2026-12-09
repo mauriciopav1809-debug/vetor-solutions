@@ -85,6 +85,7 @@ export const servicos = [
  *  - sobre:     parágrafos da página do trabalho
  *  - entregas:  lista "o que foi entregue"
  *  - link / rotuloLink: botão para abrir o trabalho (opcional)
+ *  - telas:     capturas mostradas na seção "As telas" (opcional)
  * categoria: 'design' | 'foto-video' | 'solucoes'
  */
 export const portfolio: {
@@ -101,6 +102,16 @@ export const portfolio: {
   rotuloLink?: string;
   /** true = o cartão descreve um serviço, não um trabalho já entregue (muda os títulos da página). */
   servico?: boolean;
+  /** Galeria "As telas" na página do trabalho: capturas em  public/portfolio/<slug>/  (16:9). */
+  telas?: { src: string; alt: string; legenda?: string }[];
+  /** Nome de quem criou, mostrado na página do trabalho. */
+  autoria?: string;
+  /** Texto do botão de WhatsApp (padrão: "Quero um trabalho assim"). */
+  rotuloContato?: string;
+  /** Mensagem própria do WhatsApp (padrão: mensagens.trabalho). */
+  mensagem?: string;
+  /** Título da lista de entregas (padrão: "O que foi entregue" ou "O que você recebe"). */
+  rotuloEntregas?: string;
 }[] = [
   {
     slug: 'convite-interativo',
@@ -296,24 +307,39 @@ export const portfolio: {
     entregas: ['Site de uma página com a cara do negócio', 'Pensado primeiro para o celular', 'Publicado e com link para compartilhar'],
   },
   {
-    slug: 'cabine',
-    titulo: 'Cabine',
-    descricao: 'Mesa de vinhetas e locução para eventos',
+    slug: 'mesa-de-vinhetas',
+    titulo: 'Mesa de Vinhetas',
+    descricao: 'Painel de vinhetas para o locutor de provas hípicas e eventos',
     categoria: 'solucoes',
     arte: 'cabine',
+    imagem: '/portfolio/mesa-de-vinhetas.jpg',
+    alt: 'Mesa de Vinhetas no computador: o painel de vinhetas com duas tocando, o microfone no ar e a música abaixada, e o editor de um botão',
     sobre: [
-      'A Cabine é um programa de computador para quem faz o som de um evento: locutor, DJ, igreja, rodeio, prova esportiva. Cada vinheta vira um botão na tela. Um clique e ela toca na hora, sem procurar arquivo.',
-      'Na hora de falar, a música de fundo abaixa sozinha e volta quando você termina. Dá para acionar por botão, pela barra de espaço ou só falando no microfone.',
-      'O microfone passa por filtros que seguram a microfonia, o chiado e o estouro da voz. E a mesa comanda a música de fundo, da própria lista ou do Spotify, YouTube Music e Apple Music.',
+      'A Mesa de Vinhetas é um programa para Windows feito para quem anuncia uma prova hípica ou um evento: locutor, cronometragem, júri. Cada vinheta vira um botão grande na tela, com nome, cor e tempo. Um clique ou uma tecla e ela toca na hora, sem procurar arquivo.',
+      'Na hora de falar, a música de fundo abaixa sozinha e volta quando você termina: segurando o espaço ou só falando no microfone. O microfone ao vivo corta a microfonia na nota exata que apitar, tira o ronco e segura a voz que estoura.',
+      'A mesa também comanda a música do intervalo, da própria lista ou do Spotify, YouTube Music e Apple Music, e abaixa o volume deles junto. Funciona sem internet e mostra de relance o que está tocando, se o microfone está no ar e se a música está abaixada.',
     ],
+    rotuloEntregas: 'Os recursos',
     entregas: [
-      'Vinhetas em botões, organizadas por abas',
-      'Música que abaixa sozinha na locução',
-      'Microfone ao vivo com filtro contra microfonia',
-      'Cada vinheta entra e sai suave, sem corte seco',
-      'Mixagem automática entre as músicas',
-      'Faz o papel de um programa de automação de rádio em eventos',
+      'Até 20 vinhetas por aba, uma em cada tecla (1 a 0 e Q a P)',
+      'Abas por momento da prova: aberturas, lideranças, desempate, premiação',
+      'Locução que abaixa a música: no espaço ou pela voz no microfone',
+      'Microfone ao vivo com anti-microfonia, corte de graves e limitador',
+      'Música de fundo da própria lista ou do Spotify, YouTube Music e Apple Music',
+      'Saída de som separada para vinhetas, música e microfone',
+      'Entrada e saída suaves, volume e repetição em cada vinheta',
+      'Funciona sem internet, no notebook da cabine',
     ],
+    telas: [
+      { src: '/portfolio/mesa-de-vinhetas/ao-vivo.jpg', alt: 'Painel no ar: duas vinhetas tocando com a contagem regressiva, microfone aberto e música abaixada', legenda: 'No ar: duas vinhetas tocando, microfone aberto e música abaixada.' },
+      { src: '/portfolio/mesa-de-vinhetas/inicial.jpg', alt: 'Painel em repouso, na aba de aberturas, com as vinhetas e o tempo de cada uma', legenda: 'Em repouso: cada vinheta com nome, tecla, categoria e tempo.' },
+      { src: '/portfolio/mesa-de-vinhetas/editor.jpg', alt: 'Editor de botão com nome, cor, arquivo de áudio, volume e tempos de entrada e saída', legenda: 'Editor do botão: cor, volume, entrada e saída suaves.' },
+      { src: '/portfolio/mesa-de-vinhetas/ajustes.jpg', alt: 'Tela de ajustes da locução e do microfone ao vivo, com anti-microfonia', legenda: 'Ajustes da locução e do microfone ao vivo.' },
+      { src: '/portfolio/mesa-de-vinhetas/v1-ao-vivo.jpg', alt: 'Primeira versão do painel, em tema escuro com destaque verde nas vinhetas tocando', legenda: 'A primeira versão, com o visual escuro de estúdio.' },
+    ],
+    autoria: 'Maurício Pereira do Amaral Veiga',
+    rotuloContato: 'Quero a Mesa de Vinhetas',
+    mensagem: 'Olá! Vi a Mesa de Vinhetas no site da Vetor e quero usar na minha prova ou evento.',
   },
   {
     slug: 'cronometragem-de-provas',

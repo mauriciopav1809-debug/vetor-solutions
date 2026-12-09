@@ -1339,6 +1339,57 @@ html.intro .logo--intro .lg-sol {
   padding-top: 20px;
   margin-top: clamp(48px, 8vw, 88px);
 }
+/* autoria e galeria "As telas" (opcionais, ver portfolio em site.ts) */
+.case__autoria {
+  font-size: 0.95rem;
+  color: var(--graphite);
+}
+.telas {
+  margin-top: clamp(48px, 8vw, 88px);
+}
+.telas__grade {
+  display: grid;
+  gap: 36px 40px;
+  margin-top: 24px;
+}
+.tela {
+  margin: 0;
+}
+.tela a {
+  display: block;
+  background: var(--red);
+}
+.tela img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 4px solid var(--ink);
+  background: var(--ink);
+  transform: translate(-8px, -8px);
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tela a:hover img,
+.tela a:focus-visible img {
+  transform: translate(-12px, -12px);
+}
+.tela figcaption {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  color: var(--graphite);
+}
+@media (min-width: 860px) {
+  .telas__grade {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tela:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tela img {
+    transition: none;
+  }
+}
 @media (min-width: 860px) {
   .case {
     grid-template-columns: minmax(0, 440px) 1fr;

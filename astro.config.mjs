@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://vetorsolutions.dev.br',
   trailingSlash: 'always',
-  // O mapa interno (src/pages/mapa-v7k3q.astro) não entra no sitemap.
-  integrations: [sitemap({ filter: (page) => !page.includes('/mapa-') })],
+  // O mapa interno (src/pages/mapa-v7k3q.astro) e o redirecionamento da antiga Cabine não entram no sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/mapa-') && !page.includes('/trabalhos/cabine/') })],
   build: { inlineStylesheets: 'always' },
 });
