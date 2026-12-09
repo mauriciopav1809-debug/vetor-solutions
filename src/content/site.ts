@@ -278,10 +278,10 @@ export const portfolio: {
     alt: 'Tela inicial do jogo Insônia no celular: uma cidade à noite à beira-mar, com a lua, as janelas acesas e o botão Começar',
     arte: 'noite',
     sobre: [
-      'Um jogo ao contrário: não tem pontos, não tem erro e não tem pressa, e você ganha quando para de jogar. Deitado, você respira junto com a maré enquanto as luzes de uma cidade se apagam, solta o corpo parte por parte e, de olhos fechados, ouve coisas soltas para imaginar.',
-      'Cada parte vem de uma técnica estudada pela ciência do sono: respiração lenta, relaxamento do corpo e distração por imagens. Quando os toques param, a voz e o som do mar vão sumindo sozinhos e a tela apaga. O jogo explica, com as fontes, o que cada estudo mostrou e o que ainda não se sabe.',
+      'Um jogo ao contrário: não tem pontos, não tem erro e não tem pressa, e você ganha quando para de jogar. Deitado, você diz como está a cabeça. Se estiver a mil, primeiro anota o que ficou para amanhã e apaga as luzes de uma cidade num jogo de memória que vai ficando mais curto e mais lento. Depois respira junto com a maré, solta o corpo parte por parte e, de olhos fechados, leva um lugar ou uma palavra para imaginar.',
+      'Cada escolha foi tirada da ciência do sono, da cor da tela (âmbar-alaranjado sem azul, sobre preto) à ausência de voz e de relógio. Quando os toques param, o som do mar vai sumindo sozinho e a tela apaga. O jogo explica, com as fontes, o que cada estudo mostrou e o que ainda não se sabe.',
     ],
-    entregas: ['Jogo completo para celular, com som e voz gerados no próprio aparelho', 'Tela preta, sem azul, pensada para o escuro', 'Explicação das técnicas com as fontes científicas'],
+    entregas: ['Jogo completo para celular, com som gerado no próprio aparelho', 'Dois caminhos: cabeça quieta ou cabeça a mil', 'Explicação das técnicas com as fontes científicas'],
     link: '/jogos/insonia/',
     rotuloLink: 'Jogar agora',
   },
