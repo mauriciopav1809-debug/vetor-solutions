@@ -60,7 +60,7 @@ h1,h2,h3,p{margin:0}
 .step[aria-selected=true] b{background:var(--pri);color:#fff}
 #btn-saved{white-space:nowrap}
 @media (max-width:420px){.chip.has-t #status-t,.chip.has-t #status-sep{display:none}.bar1{gap:8px}.logo{font-size:16px;gap:8px}.logo svg{width:26px;height:26px}.chip{font-size:12px;padding:3px 8px}#btn-saved{padding:6px 10px;font-size:14px}.step{font-size:14px;gap:6px}}
-@media (max-width:420px){.tab{flex:1 1 0;padding:8px 2px;font-size:14px}#ibar button{padding:8px 12px;font-size:15px}#ibar .in{gap:8px}}
+@media (max-width:420px){.tab{flex:1 1 0;padding:8px 2px;font-size:14px}#ibar #bar-end{padding:8px 12px;font-size:15px}#ibar .in{gap:8px}}
 @media (max-width:350px){.logo h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.step{font-size:13px;gap:4px}.step b{width:20px;height:20px}}
 
 /* blocos */
@@ -149,10 +149,13 @@ details.help ol{margin:0;padding:0 16px 16px 36px;display:grid;gap:8px;font-size
 /* barra fixa da interrupção */
 #ibar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--red);color:#fff;padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
 #ibar .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:12px}
-#ibar .tx{flex:1;line-height:1.25;font-size:14px;overflow:hidden}
+#ibar .tx{flex:1;line-height:1.25;font-size:14px;overflow:hidden;background:none;color:#fff;text-align:left;padding:0;font-weight:400;min-height:0}
+#ibar[data-on=false]{background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(28,43,42,.08)}
+#ibar #bar-start{flex:1;background:var(--red);color:#fff;min-height:56px;font-size:17px;font-weight:700;border:0;border-radius:10px}
+#ibar .tx{border:0}
 #ibar .tx b{display:block;font-size:22px}
 #ibar .tx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ibar button{min-height:52px;padding:8px 18px;border-radius:10px;border:0;background:#fff;color:var(--red);font-weight:700;font-size:16px;flex:none}
+#ibar #bar-end{min-height:52px;padding:8px 18px;border-radius:10px;border:0;background:#fff;color:var(--red);font-weight:700;font-size:16px;flex:none}
 
 /* resultados */
 .kpis{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
@@ -249,7 +252,7 @@ footer a{color:var(--mut)}
       <ol>
         <li><b>Preparar:</b> preencha os dados do plantão e da unidade (pode completar depois).</li>
         <li><b>Cronometrar:</b> inicie a contagem quando a passagem de plantão começar. A cada paciente, toque no leito. O tempo total nunca para.</li>
-        <li><b>Interrupção:</b> quando alguém ou algo interromper, toque no motivo. Quando acabar, toque em "Encerrar interrupção". Esse tempo é descontado do tempo útil.</li>
+        <li><b>Interrupção:</b> quando alguém ou algo interromper, toque em "Iniciar interrupção" na barra de baixo (o motivo pode ser escolhido depois) ou direto no motivo. Quando acabar, toque em "Encerrar interrupção". Esse tempo é descontado do tempo útil.</li>
         <li><b>Resultados:</b> ao encerrar o plantão, confira os registros, preencha o NAS de cada leito se ainda faltar e baixe a planilha. Tudo fica salvo neste aparelho; em <b>Salvos</b> há a planilha com todos os plantões e a cópia de segurança.</li>
       </ol>
     </details>
@@ -434,7 +437,8 @@ footer a{color:var(--mut)}
 
 <div id="ibar" hidden>
   <div class="in">
-    <div class="tx"><b id="bar-t">00:00</b><span id="bar-tag">Interrupção</span></div>
+    <button type="button" id="bar-start">Iniciar interrupção</button>
+    <button type="button" class="tx" id="bar-tx" aria-label="Ver motivos da interrupção"><b id="bar-t">00:00</b><span id="bar-tag">Interrupção</span></button>
     <button type="button" id="bar-end">Encerrar interrupção</button>
   </div>
 </div>
@@ -493,6 +497,7 @@ const PESSOAS = new Set(['Técnico de enfermagem','Equipe médica','Multiprofiss
 const CATS = ['Pessoas', 'Situações e equipamentos', 'Outros motivos'];
 const catOf = t => { t = String(t || '').trim(); return PESSOAS.has(t) ? CATS[0] : TAGS.includes(t) ? CATS[1] : CATS[2]; };
 const K_SESS = 'chronouti_saved_sessions_v2', K_CUR = 'chronouti2_atual_v1';
+const GERAL = 'Interrupção Geral';
 const FORA = 'Fora de Leito/Admissão (Geral)';
 const FIELDS = ['meta-shift-name','meta-shift-period','meta-observed-nurse','meta-tcle-signed','meta-characterization-done','meta-date','meta-observer','meta-start-hour','meta-end-hour','unit-total-beds','unit-admitted-patients','unit-nurses-count','unit-residents-count','next-bed-input','current-bed-nas','current-bed-note','interruption-custom-desc'];
 const $ = id => document.getElementById(id);
@@ -674,8 +679,14 @@ function startCustomInt() {
   if (idleOrDone()) startMaster();
   const d = $('interruption-custom-desc').value.trim();
   if (S.activeInt) { if (d) S.activeInt.tag = d; toast(d ? `Motivo trocado para: ${d}.` : 'Escreva o motivo no campo ao lado.', !!d); }
-  else { newInt(d || 'Interrupção Geral', nowSec()); toast('Interrupção iniciada.', true); }
+  else { newInt(d || GERAL, nowSec()); toast('Interrupção iniciada.', true); }
   refresh();
+}
+function quickInt() {
+  if (S.activeInt || idleOrDone()) return;
+  snap(); buzz();
+  newInt(GERAL, nowSec());
+  refresh(); toast('Interrupção iniciada. Escolha o motivo quando der.', true);
 }
 function endInt() {
   if (!S.activeInt) return;
@@ -733,7 +744,7 @@ function metrics(o) { // sem argumento: coleta atual; com um plantão salvo: os 
 function setTab(k, quiet) {
   tab = k;
   ['prep', 'cron', 'res'].forEach(t => { const on = t === k; $('st-' + t).setAttribute('aria-selected', on); $('st-' + t).tabIndex = on ? 0 : -1; $('p-' + t).hidden = !on; });
-  if (!quiet) { if (k === 'res') refresh(); else persist(); window.scrollTo(0, 0); }
+  if (!quiet) { refresh(); window.scrollTo(0, 0); }
 }
 function buildChips() {
   const n = Math.min(40, Math.max(10, intVal('unit-total-beds') || 10));
@@ -817,12 +828,15 @@ function refresh(opts = {}) {
 
   $('interrupcao').dataset.on = String(on);
   $('h-int').textContent = on ? 'Interrupção em andamento' : 'Interrupção';
-  $('int-src').textContent = on ? `Motivo: ${S.activeInt.tag}. Toque em outro motivo para trocar.` : 'Toque no motivo quando acontecer. O tempo total continua.';
+  $('int-src').textContent = on ? S.activeInt.tag === GERAL ? 'Sem motivo ainda. Toque em um motivo para classificar.' : `Motivo: ${S.activeInt.tag}. Toque em outro motivo para trocar.` : 'Toque no motivo quando acontecer. O tempo total continua.';
   $('t-int').hidden = !on; $('btn-int-end').hidden = !on;
   $('btn-int').textContent = on ? 'Trocar para este texto' : 'Iniciar com este texto';
   document.querySelectorAll('.tag').forEach(b => b.setAttribute('aria-pressed', String(on && S.activeInt.tag === b.dataset.tag)));
-  $('ibar').hidden = !on; document.body.classList.toggle('has-bar', on);
-  if (on) $('bar-tag').textContent = S.activeInt.tag;
+  // Barra fixa: com a contagem andando, um toque inicia a interrupção sem escolher motivo; depois, encerra.
+  const bar = on || (tab === 'cron' && run);
+  $('ibar').hidden = !bar; $('ibar').dataset.on = String(on); document.body.classList.toggle('has-bar', bar);
+  $('bar-start').hidden = on; $('bar-tx').hidden = $('bar-end').hidden = !on;
+  if (on) $('bar-tag').textContent = S.activeInt.tag === GERAL ? 'Sem motivo · toque para escolher' : S.activeInt.tag;
 
   renderRecent(m);
   renderUnit();
@@ -1330,6 +1344,8 @@ function build() {
   $('btn-endbed').onclick = endBedOnly;
   $('btn-int').onclick = startCustomInt;
   $('btn-int-end').onclick = endInt; $('bar-end').onclick = endInt;
+  $('bar-start').onclick = quickInt;
+  $('bar-tx').onclick = () => { if (tab !== 'cron') setTab('cron'); $('interrupcao').scrollIntoView({ block: 'start' }); };
   $('toast-undo').onclick = undo;
   $('btn-xlsx').onclick = downloadXlsx;
   $('btn-copy').onclick = () => copyText(tsv(), 'Tabela copiada. Abra uma planilha do Google e cole (Ctrl+V) na célula A1.');

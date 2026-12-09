@@ -1,5 +1,5 @@
 // ChronoUTI: funciona sem internet depois da primeira visita.
-const C = 'chronouti2-v3';
+const C = 'chronouti2-v4';
 const CORE = ['./', '/fonts/inter-latin-wght-normal.woff2', 'icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('chronouti2-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
