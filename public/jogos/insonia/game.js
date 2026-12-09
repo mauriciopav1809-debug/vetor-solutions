@@ -45,7 +45,7 @@
   const N_JANELAS_MIL = 42;     // cabeça a mil: as luzes se apagam no jogo de memória
   const RODADAS = [3, 4, 5, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1]; // prédios por rodada: sobe um pouco, depois só desce
   const RESP_MIL = 24;          // respirações da primeira parte quando a cidade já chegou apagada
-  const MAX_TRECHOS = 8;        // alvos do jogo de memória (menos em tela estreita: cada um com 52 px ou mais)
+  const MAX_TRECHOS = 8;        // alvos do jogo de memória (menos em tela estreita: cada um com 56 px ou mais)
   const SEM_JOGAR = 55;         // sem tocar por esse tempo no jogo de memória: a cidade termina de se apagar sozinha
   const PARTES = ['os pés', 'as pernas', 'o quadril', 'a barriga', 'as mãos e os braços', 'os ombros', 'o rosto e a mandíbula', 'os olhos e a testa'];
   const RESP_POR_PARTE = 2;
@@ -216,24 +216,39 @@
 
   // ---------- a cena: cidade à beira-mar, à noite ----------
   const cx = el.cena.getContext('2d');
-  let LW = 96, LH = 200, PX = 4, horizonte = 0, mareAlta = 0, mareBaixa = 0;
+  let LW = 96, LH = 200, PX = 4, desloc = 0, horizonte = 0, mareAlta = 0, mareBaixa = 0;
   let predios = [], janelas = [], ceu = [], lua = { x: 0, y: 0 }, gato = null, nTrechos = 0;
+  // Faixas do jogo de memória: a tela inteira, de ponta a ponta, dividida em colunas iguais, uma por trecho.
+  const quadra = { x0: 0, w: 1, chave: '' };
   const sorteio = (semente) => { let s = semente >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; };
   const acesas = () => janelas.reduce((n, j) => n + (j.alvo > 0 ? 1 : 0), 0);
+  // Margens do entalhe e das bordas arredondadas (celular deitado): a cidade fica dentro delas.
+  const sonda = document.createElement('div');
+  sonda.setAttribute('aria-hidden', 'true');
+  sonda.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)';
+  document.body.append(sonda);
+  const margens = () => { const s = getComputedStyle(sonda); return { l: parseFloat(s.paddingLeft) || 0, r: parseFloat(s.paddingRight) || 0 }; };
   const mede = () => {
     const w = innerWidth, h = innerHeight;
-    PX = Math.max(2, Math.round(Math.min(w / 96, h / 150)));
-    LW = Math.ceil(w / PX);
+    // Cada ponto da cena vale um número inteiro de pixels do aparelho. Com 4 px de CSS num celular de
+    // densidade 2,625 (comum no Android), cada ponto teria 10 ou 11 pixels de verdade, e as janelas e
+    // as beiradas dos prédios saíam tortas.
+    const dpr = devicePixelRatio || 1;
+    PX = Math.max(1, Math.round(Math.max(2, Math.round(Math.min(w / 96, h / 150))) * dpr)) / dpr;
+    LW = Math.ceil(w / PX) + 1; // um ponto a mais: o quadro pode deslizar até um ponto para centrar a cidade
     LH = Math.ceil(h / PX);
     el.cena.width = LW;
     el.cena.height = LH;
     el.cena.style.width = `${LW * PX}px`;
     el.cena.style.height = `${LH * PX}px`;
     // A cidade é refeita no tamanho novo; o que já estava apagado continua apagado.
+    const chaveAntes = quadra.chave, alvos = janelas.map((j) => [j.alvo, j.a]);
     const jaApagadas = emSessao() || estado === 'fim' ? janelas.length - acesas() : 0;
     montaCena();
-    janelas.forEach((j, i) => { if (i < jaApagadas) { j.alvo = 0; j.a = 0; } });
-    if (estado === 'apagar') { M.brilho = Array(nTrechos).fill(0); if (!M.sozinho) { M.t = M.fase === 'pausa' ? Math.max(M.t, T + 2) : T + 2; M.fase = 'pausa'; rot(''); } }
+    const mesma = quadra.chave === chaveAntes && alvos.length === janelas.length;
+    if (mesma) janelas.forEach((j, i) => { [j.alvo, j.a] = alvos[i]; }); // só mudou a altura (barra do navegador): nada muda de lugar
+    else janelas.forEach((j, i) => { if (i < jaApagadas) { j.alvo = 0; j.a = 0; } });
+    if (estado === 'apagar' && !mesma) { M.brilho = Array(nTrechos).fill(0); if (!M.sozinho) { M.t = M.fase === 'pausa' ? Math.max(M.t, T + 2) : T + 2; M.fase = 'pausa'; rot(''); } }
     preto = false;
   };
   const montaCena = () => {
@@ -243,24 +258,59 @@
     mareBaixa = Math.round(LH * 0.86);
     predios = [];
     const todas = [];
-    let x = 1 + Math.floor(r() * 3);
-    while (x < LW - 8) {
-      const w = 9 + Math.floor(r() * 3) * 4;
-      const h = 13 + Math.floor(r() * 5) * 5;
-      if (x + w > LW - 1) break;
-      const cols = Math.floor((w - 1) / 4), lins = Math.floor((h - 3) / 5);
-      for (let l = 0; l < lins; l++) for (let c = 0; c < cols; c++) todas.push({ x: x + 2 + c * 4, y: horizonte - h + 3 + l * 5, k: r(), p: predios.length, a: 1, alvo: 1 });
-      predios.push({ x, w, h });
-      x += w + 1 + Math.floor(r() * 3);
+    // A cidade ocupa a largura visível (fora do entalhe), centrada, em quadras de mesma largura.
+    // Cada quadra é um trecho do jogo de memória e tem no mínimo 56 px de CSS: o alvo do toque é a
+    // coluna inteira da quadra, de cima a baixo, sem vão nem sobreposição com a vizinha.
+    const m = margens();
+    const x0 = Math.ceil(m.l / PX), util = Math.max(24, Math.floor((innerWidth - m.r) / PX) - x0);
+    const n = Math.max(1, Math.min(MAX_TRECHOS, Math.floor((util * PX) / 56), Math.floor((util - 2) / 14)));
+    const B = Math.floor((util - 2) / n);
+    quadra.x0 = x0 + Math.floor((util - n * B) / 2);
+    quadra.w = B;
+    quadra.chave = `${LW}|${n}|${quadra.x0}|${B}|${modo}`;
+    nTrechos = n;
+    for (let g = 0; g < n; g++) {
+      // Dentro da quadra: um ou dois prédios colados (1 ponto de vão); entre quadras, 3 pontos de vão.
+      const A = B - 3;
+      const k = Math.max(1, Math.floor((A + 1) / 13));
+      const ws = Array(k).fill(10);
+      let resto = A - (k - 1) - 10 * k;
+      // Prédio sozinho na quadra (celular em pé): largura sorteada, para a fileira não ficar toda igual.
+      if (k === 1) { ws[0] = Math.min(22, 10 + 2 * Math.floor(r() * (Math.floor((A - 10) / 2) + 1))); resto = 0; }
+      for (let tent = 0; resto >= 2 && tent < 40; tent++) {
+        const i = Math.floor(r() * k);
+        if (ws[i] < 18 || (k === 1 && ws[i] < 22)) { ws[i] += 2; resto -= 2; }
+      }
+      const larg = ws.reduce((s, w) => s + w, 0) + k - 1;
+      let x = quadra.x0 + g * B + Math.floor((B - larg) / 2);
+      for (const w of ws) {
+        // Larguras e alturas pares em relação à grade das janelas: as janelas ficam centradas no prédio.
+        const h = 14 + Math.floor(r() * 5) * 5;
+        const cols = Math.floor((w - 2) / 4), lins = (h - 4) / 5;
+        const mx = (w - (cols * 4 - 2)) / 2;
+        const p = { x, w, h, g, vagas: [] };
+        for (let l = 0; l < lins; l++) for (let c = 0; c < cols; c++) {
+          const v = { x: x + mx + c * 4, y: horizonte - h + 3 + l * 5 };
+          p.vagas.push(v);
+          todas.push({ ...v, k: r(), p: predios.length, g, a: 1, alvo: 1 });
+        }
+        predios.push(p);
+        x += w + 1;
+      }
     }
-    // No jogo de memória os prédios valem em trechos: no máximo 8, para o alvo do toque ser largo
-    // mesmo com o celular deitado, quando a cidade tem mais de vinte prédios.
-    nTrechos = Math.max(1, Math.min(predios.length, MAX_TRECHOS, Math.floor(innerWidth / 52)));
-    predios.forEach((p, i) => { p.g = Math.floor(i * nTrechos / predios.length); });
-    for (const j of todas) j.g = predios[j.p].g;
+    // Centra a cidade na tela com precisão de um pixel do aparelho: a grade de pontos anda inteira e
+    // o quadro desliza a fração que falta (sempre para a esquerda, e ele é um ponto mais largo que a tela).
+    const ult = predios[predios.length - 1];
+    const d = (m.l + innerWidth - m.r) / 2 - ((predios[0].x + ult.x + ult.w) / 2) * PX;
+    const s = Math.ceil(d / PX - 1e-6), dpr = devicePixelRatio || 1;
+    desloc = Math.round((d - s * PX) * dpr) / dpr;
+    el.cena.style.left = `${desloc}px`;
+    quadra.x0 += s;
+    for (const p of predios) { p.x += s; for (const v of p.vagas) v.x += s; }
+    for (const j of todas) j.x += s;
     // Só algumas ficam acesas; a ordem em que se apagam sozinhas é fixa.
     janelas = todas.sort((a, b) => a.k - b.k).slice(0, modo === 'mil' ? N_JANELAS_MIL : N_JANELAS);
-    lua = { x: Math.round(LW * 0.76), y: Math.round(LH * 0.06) };
+    lua = { x: quadra.x0 + Math.round(n * B * 0.76), y: Math.round(LH * 0.06) };
     const alto = Math.max(...predios.map((p) => p.h));
     ceu = [];
     const rc = sorteio(5);
@@ -294,7 +344,13 @@
     LUA.forEach((l, j) => [...l].forEach((c, i) => { if (c === 'X') ret(corLua, lua.x + i, lua.y + j, 1, 1); }));
     // prédios e janelas
     const noJogo = estado === 'apagar';
-    for (const p of predios) ret(noJogo && M.brilho[p.g] > 0 ? mistura(COR.predio, COR.predioAceso, M.brilho[p.g]) : COR.predio, p.x, horizonte - p.h, p.w, p.h);
+    for (const p of predios) {
+      const b = noJogo ? M.brilho[p.g] || 0 : 0;
+      ret(b > 0 ? mistura(COR.predio, COR.predioAceso, b) : COR.predio, p.x, horizonte - p.h, p.w, p.h);
+      // Quando a quadra pisca, até as janelas apagadas acendem de leve: dá para ver qual foi mesmo
+      // quando ela já tem poucas luzes.
+      if (b > 0) for (const v of p.vagas) ret(mistura(COR.janelaApagada, COR.janela, 0.45 * b), v.x, v.y, 2, 3);
+    }
     for (const j of janelas) {
       const b = noJogo ? M.brilho[j.g] || 0 : 0;
       ret(mistura(COR.janelaApagada, b > 0 ? mistura(COR.janela, COR.janelaAcesa, b) : COR.janela, j.a), j.x, j.y, 2, 3);
@@ -377,15 +433,8 @@
   };
 
   // ---------- jogo de memória: a cidade acende trechos numa ordem; você repete e apaga as janelas ----------
-  const trechoEm = (xTela) => {
-    const x = xTela / PX;
-    let melhor = -1, dist = 1e9;
-    for (const p of predios) {
-      const d = x < p.x ? p.x - x : x > p.x + p.w ? x - (p.x + p.w) : 0;
-      if (d < dist) { dist = d; melhor = p.g; }
-    }
-    return dist <= 5 ? melhor : -1;
-  };
+  // A coluna da quadra inteira conta, e as das pontas vão até a borda da tela: nada de alvo estreito nem de vão morto.
+  const trechoEm = (xTela) => Math.max(0, Math.min(nTrechos - 1, Math.floor(((xTela - desloc) / PX - quadra.x0) / quadra.w)));
   const novaSeq = (n) => {
     const resto = Array.from({ length: nTrechos }, (_, i) => janelas.reduce((s, j) => s + (j.g === i && j.alvo > 0 ? 1 : 0), 0));
     const seq = [];
@@ -781,6 +830,8 @@
   addEventListener('blur', () => { dedos.clear(); dedo = false; });
   addEventListener('contextmenu', (e) => { if (estado !== 'ciencia' && estado !== 'guardar') e.preventDefault(); });
   addEventListener('resize', mede);
+  // Alguns celulares avisam do giro antes de trocar a medida da tela: mede de novo logo depois.
+  addEventListener('orientationchange', () => { setTimeout(mede, 250); });
 
   if (!navigator.wakeLock) $('#sem-trava').hidden = false;
   marca();
@@ -796,7 +847,7 @@
     get acesas() { return acesas(); }, get janelas() { return janelas.length; }, get estrelas() { return estrelas; }, get parte() { return parte; }, get deriva() { return deriva; },
     get mestre() { return gMestre ? gMestre.gain.value : null; }, get trava() { return !!trava; },
     get memoria() { return { rod: M.rod, fase: M.fase, seq: M.seq.slice(), pos: M.pos, sozinho: M.sozinho }; },
-    get predios() { return Array.from({ length: nTrechos }, (_, g) => { const ps = predios.filter((p) => p.g === g), a = ps[0], b = ps[ps.length - 1]; return { x: (a.x + b.x + b.w) / 2 * PX, y: (horizonte - 6) * PX }; }); },
+    get predios() { return Array.from({ length: nTrechos }, (_, g) => { const ps = predios.filter((p) => p.g === g), a = ps[0], b = ps[ps.length - 1]; return { x: (a.x + b.x + b.w) / 2 * PX + desloc, y: (horizonte - 6) * PX, de: (quadra.x0 + g * quadra.w) * PX + desloc, ate: (quadra.x0 + (g + 1) * quadra.w) * PX + desloc, l: a.x * PX + desloc, r: (b.x + b.w) * PX + desloc }; }); },
     get semente() { return I.tipo === 'lugar' ? I.lugar : I.semente; }, get tipo() { return I.tipo; }, get etapa() { return I.etapa; }, get livre() { return I.livre; }, get lista() { return lista.slice(); },
     imagens: IMAGENS, sementes: SEMENTES,
   };

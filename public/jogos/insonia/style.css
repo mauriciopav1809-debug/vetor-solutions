@@ -25,6 +25,10 @@
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* toque sem a espera do zoom de dois toques, e sem o menu de copiar ao segurar o dedo */
+html, button, a, input { touch-action: manipulation; }
+body { -webkit-touch-callout: none; }
+input, .rolavel { -webkit-touch-callout: default; }
 html, body {
   margin: 0;
   height: 100%;
@@ -43,7 +47,7 @@ noscript { display: block; padding: 24px; }
 ::selection { background: #5a3000; color: #e08d00; }
 :focus-visible { outline: 2px solid #8a4600; outline-offset: 2px; }
 :focus:not(:focus-visible) { outline: 0; }
-.elo--fraco { color: var(--cinza); font-size: 13px; min-height: 36px; padding: 6px 14px; }
+.elo--fraco { color: var(--cinza); font-size: 13px; min-height: 44px; padding: 6px 14px; }
 
 #cena {
   position: fixed;
@@ -65,7 +69,7 @@ noscript { display: block; padding: 24px; }
   align-items: center;
   justify-content: flex-end;
   gap: 14px;
-  padding: max(24px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
   text-align: center;
 }
 .tela.rolavel {
@@ -82,7 +86,7 @@ noscript { display: block; padding: 24px; }
   position: absolute;
   left: 0;
   right: 0;
-  bottom: max(48px, 7vh);
+  bottom: max(48px, 7vh, calc(env(safe-area-inset-bottom) + 40px));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -155,9 +159,13 @@ h3 {
 }
 .assina {
   position: absolute;
-  bottom: max(14px, env(safe-area-inset-bottom));
+  /* o texto fica onde sempre esteve; a área de toque cresce para 44 px de altura */
+  bottom: max(0px, calc(env(safe-area-inset-bottom) - 16px));
   left: 0;
   right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 16px 12px;
   font: 400 10px/1.2 var(--px);
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -278,8 +286,9 @@ h3 {
   left: 0;
   right: 0;
   margin: 0;
-  padding: 0 28px;
+  padding: 0 max(28px, calc(env(safe-area-inset-right) + 12px)) 0 max(28px, calc(env(safe-area-inset-left) + 12px));
   text-align: center;
+  overflow-wrap: break-word;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.7s linear; /* some em 0,7 s, o mesmo tempo que o jogo espera para trocar o texto */
