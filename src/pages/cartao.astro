@@ -1,0 +1,310 @@
+---
+// Cartão de contato da própria Vetor: o link para mandar no WhatsApp (vetorsolutions.dev.br/cartao/).
+// A prévia grande vem de public/cartao/og.png e o contato de public/cartao/vetor-solutions.vcf
+// (os dois gerados por scripts/gen-cartao.mjs). O QR code aponta para /cartao/?o=qr.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Arrow from '../components/Arrow.astro';
+import Trail from '../components/Trail.astro';
+import { empresa, wa } from '../content/site';
+import { iconPath, type IconName } from '../lib/pixel-icons';
+
+const site = empresa.url.replace(/^https:\/\//, '');
+const instagram = `https://www.instagram.com/${empresa.instagram}/`;
+
+interface Item { icone: IconName; rotulo: string; detalhe: string; href: string; externo?: boolean; destaque?: boolean }
+const itens: Item[] = [
+  { icone: 'whatsapp', rotulo: 'WhatsApp', detalhe: empresa.whatsappExibicao, href: wa('Olá! Recebi o cartão da Vetor e quero conversar sobre um trabalho.'), externo: true, destaque: true },
+  { icone: 'instagram', rotulo: 'Instagram', detalhe: `@${empresa.instagram}`, href: instagram, externo: true },
+  { icone: 'site', rotulo: 'Site oficial', detalhe: site, href: '/?o=cartao' },
+  { icone: 'trabalhos', rotulo: 'Trabalhos', detalhe: 'Convites, cardápios, logos e jogos', href: '/?o=cartao#portfolio' },
+  { icone: 'contato', rotulo: 'Salvar contato', detalhe: 'Guarda a Vetor na sua agenda', href: '/cartao/vetor-solutions.vcf'},
+];
+const ano = new Date().getFullYear();
+---
+<Base
+  title={`${empresa.nome} · Cartão de contato`}
+  description={`Design, convites, cardápios, sites e Starlink em ${empresa.cidade}, ${empresa.uf}. WhatsApp, Instagram e site num toque.`}
+  ogImage="/cartao/og.png"
+  ogAlt={`Cartão de contato da ${empresa.nome}: logo, WhatsApp ${empresa.whatsappExibicao}, Instagram @${empresa.instagram} e ${site}`}
+  enxuto
+>
+  <section class="cc">
+    <Trail n={7} />
+    <div class="cc__col">
+      <div class="cc__card">
+        <a class="cc__logo" href="/?o=cartao" aria-label={`${empresa.nome}: ir para o site`}><Logo label="" /></a>
+        <p class="cc__slogan">{empresa.slogan}</p>
+        <p class="cc__txt">Logomarca, convites, cardápios de mesa, sites e aluguel de Starlink em {empresa.cidade}, {empresa.uf}. Você fala direto com quem faz.</p>
+      </div>
+
+      <ul class="cc__links">
+        {itens.map((i) => (
+          <li>
+            <a
+              class:list={['cc__link', i.destaque && 'cc__link--main']}
+              href={i.href}
+              target={i.externo ? '_blank' : undefined}
+              rel={i.externo ? 'noopener' : undefined}
+            >
+              <svg class="cc__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d={iconPath(i.icone)} /></svg>
+              <span class="cc__t">
+                <b>{i.rotulo}</b>
+                <span>{i.detalhe}</span>
+              </span>
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="cc__acoes">
+        <button class="cc__acao" type="button" data-share hidden>
+          <svg class="cc__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d={iconPath('compartilhar')} /></svg>
+          <span data-share-txt>Compartilhar</span>
+        </button>
+        <button class="cc__acao" type="button" data-qr aria-expanded="false" aria-controls="qr">
+          <svg class="cc__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d={iconPath('qr')} /></svg>
+          <span>QR code</span>
+        </button>
+      </div>
+      <div class="cc__qrbox" id="qr" hidden>
+        <img src="/cartao/qr.svg" width="220" height="220" alt={`QR code que abre este cartão: ${site}/cartao`} loading="lazy" />
+        <p>Aponte a câmera do celular para abrir este cartão.</p>
+      </div>
+
+      <p class="cc__fim">© {ano} {empresa.nome} · {empresa.cidade}, {empresa.uf}</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // QR code: abre e fecha o quadro embaixo dos botões.
+  const qrBtn = document.querySelector<HTMLButtonElement>('[data-qr]');
+  const qr = document.getElementById('qr');
+  if (qrBtn && qr) {
+    qrBtn.addEventListener('click', () => {
+      const abrir = qr.hidden;
+      qr.hidden = !abrir;
+      qrBtn.setAttribute('aria-expanded', String(abrir));
+      if (abrir) qr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  // Compartilhar: menu do celular quando existe; no computador, copia o link.
+  const btn = document.querySelector<HTMLButtonElement>('[data-share]');
+  const txt = document.querySelector<HTMLElement>('[data-share-txt]');
+  if (btn && txt) {
+    const url = `${location.origin}/cartao/`;
+    const dados = { title: 'Vetor Solutions', text: 'Cartão de contato da Vetor Solutions', url };
+    const podeCopiar = !!navigator.clipboard;
+    if (navigator.share || podeCopiar) btn.hidden = false;
+    if (!navigator.share) txt.textContent = 'Copiar link';
+    btn.addEventListener('click', async () => {
+      if (navigator.share) {
+        try { await navigator.share(dados); } catch {}
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        txt.textContent = 'Link copiado';
+        setTimeout(() => (txt.textContent = 'Copiar link'), 2200);
+      } catch {}
+    });
+  }
+</script>
+
+<style>
+  .cc {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    min-height: 100svh;
+    padding: clamp(28px, 7vw, 64px) var(--gutter) 32px;
+  }
+  .cc :global(.trail) {
+    right: -6%;
+    bottom: 0;
+    width: clamp(220px, 58vw, 460px);
+  }
+  .cc__col {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  /* o "cartão": papel, borda preta e degrau vermelho a 45° */
+  .cc__card {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--red);
+    padding: 28px 24px 26px;
+    margin-right: 8px;
+  }
+  .cc__logo {
+    display: block;
+    width: min(100%, 300px);
+  }
+  .cc__logo :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .cc__slogan {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 2px solid var(--ink);
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: clamp(22px, 6.4vw, 28px);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+  .cc__txt {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .cc__links {
+    margin-top: 32px;
+    display: grid;
+    gap: 12px;
+  }
+  .cc__link {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    min-height: 72px;
+    padding: 12px 18px 12px 14px;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .cc__link:hover,
+  .cc__link:focus-visible {
+    transform: translate(calc(var(--step) * -1), calc(var(--step) * -1));
+    box-shadow: var(--step) var(--step) 0 var(--red);
+  }
+  .cc__link:active {
+    transform: none;
+    box-shadow: none;
+  }
+  .cc__link--main {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--paper);
+  }
+  .cc__link--main:hover,
+  .cc__link--main:focus-visible {
+    box-shadow: var(--step) var(--step) 0 var(--ink);
+  }
+  .cc__ico {
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+    flex: none;
+  }
+  .cc__link .cc__ico {
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    color: var(--red);
+    background: var(--pixel);
+  }
+  .cc__link--main .cc__ico {
+    color: var(--red);
+    background: var(--paper);
+  }
+  .cc__t {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .cc__t b {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cc__t span {
+    font-size: 16px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .cc__link > :global(svg:last-child) {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+  }
+
+  .cc__acoes {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .cc__acoes:has([data-share][hidden]) [data-qr] {
+    grid-column: 1 / -1;
+  }
+  .cc__acao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font: 600 13px/1.1 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+  .cc__acao[hidden] {
+    display: none;
+  }
+  .cc__acao .cc__ico {
+    width: 20px;
+    height: 20px;
+  }
+  .cc__acao[aria-expanded='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .cc__qrbox[hidden] {
+    display: none;
+  }
+  .cc__qrbox {
+    margin-top: 12px;
+    padding: 20px;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--graphite);
+  }
+  .cc__qrbox img {
+    width: 220px;
+    height: 220px;
+    image-rendering: pixelated;
+  }
+  .cc__fim {
+    margin-top: 36px;
+    font-size: 13px;
+    color: var(--graphite);
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cc__link { transition: none; }
+    .cc__link:hover, .cc__link:focus-visible { transform: none; }
+  }
+</style>
