@@ -1,0 +1,74 @@
+---
+/**
+ * Página de destino dos anúncios: sem menu nem rodapé, só o pedido.
+ * O cliente escolhe serviço e prazo; o botão abre o WhatsApp com a mensagem montada.
+ * Não entra no Google (noindex) nem no sitemap.
+ */
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Arrow from '../components/Arrow.astro';
+import { empresa, mensagens, pedido, wa } from '../content/site';
+
+const monta = (servico: string, prazo: string) => mensagens.orcamento.replace('{servico}', servico).replace('{prazo}', prazo);
+const inicial = monta(pedido.servicos[0], pedido.prazos[1]);
+---
+<Base
+  title={`Peça seu orçamento · ${empresa.nome}`}
+  description={`Logomarca, convite, cardápio, site, foto e vídeo em ${empresa.cidade}, ${empresa.uf}. Escolha o serviço e fale direto pelo WhatsApp.`}
+  enxuto
+  noindex
+>
+  <section class="page-head" style="min-height:100vh">
+    <div class="wrap" style="max-width:640px">
+      <div style="width:min(220px,60%);margin-bottom:40px"><Logo label="Vetor Solutions" /></div>
+      <p class="eyebrow">{empresa.cidade}, {empresa.uf}</p>
+      <h1 class="h1">Peça seu orçamento</h1>
+      <p class="lead">Escolha o que você precisa e fale direto com quem faz. Valor e prazo por escrito, sem compromisso.</p>
+
+      <form class="calc" data-pedido data-msg={mensagens.orcamento} style="margin-top:40px" onsubmit="return false">
+        <fieldset class="plans">
+          <legend class="calc__label">O que você precisa?</legend>
+          {pedido.servicos.map((s, i) => (
+            <label class="plan">
+              <input type="radio" name="servico" value={s} checked={i === 0} />
+              <span class="plan__box"><b>{s}</b></span>
+            </label>
+          ))}
+        </fieldset>
+        <fieldset class="plans" style="margin-top:28px">
+          <legend class="calc__label">Para quando?</legend>
+          {pedido.prazos.map((p, i) => (
+            <label class="plan">
+              <input type="radio" name="prazo" value={p} checked={i === 1} />
+              <span class="plan__box"><b>{p}</b></span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="after" style="margin-top:32px">
+          <a class="btn" href={wa(inicial)} target="_blank" rel="noopener" data-pedido-link>Pedir pelo WhatsApp <Arrow /></a>
+        </div>
+        <p class="pedido__note" style="margin-top:20px">Nada fica salvo no site. As escolhas vão só na sua mensagem do WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-pedido]');
+  const link = document.querySelector<HTMLAnchorElement>('[data-pedido-link]');
+  if (form && link) {
+    const render = () => {
+      const servico = (form.elements.namedItem('servico') as RadioNodeList).value;
+      const prazo = (form.elements.namedItem('prazo') as RadioNodeList).value;
+      const u = new URL(link.href);
+      // ?o=google-ads marca a origem no fim da mensagem (mesma regra de src/scripts/ui.ts)
+      const o = new URLSearchParams(location.search).get('o');
+      const origem = o && /^[a-z0-9-]{1,24}$/.test(o) ? o : sessionStorage.getItem('origem');
+      const texto = form.dataset.msg!.replace('{servico}', servico).replace('{prazo}', prazo);
+      u.searchParams.set('text', origem ? `${texto} (${origem})` : texto);
+      link.href = u.href;
+    };
+    form.addEventListener('change', render);
+    render();
+  }
+</script>

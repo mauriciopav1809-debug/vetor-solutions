@@ -6,8 +6,8 @@ import Fab from '../components/Fab.astro';
 import Gato from '../components/Gato.astro';
 import { analytics, empresa, seo, servicos, starlink, totalStarlink } from '../content/site';
 
-interface Props { title?: string; description?: string; intro?: boolean; schema?: object[] }
-const { title = seo.titulo, description = seo.descricao, intro = false, schema = [] } = Astro.props;
+interface Props { title?: string; description?: string; intro?: boolean; schema?: object[]; enxuto?: boolean; noindex?: boolean }
+const { title = seo.titulo, description = seo.descricao, intro = false, schema = [], enxuto = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, empresa.url).href;
 const og = new URL('/og-v2.png', empresa.url).href;
 
@@ -41,6 +41,7 @@ const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: empre
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#DB3833" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -75,13 +76,13 @@ const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: empre
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-    <Header />
+    {!enxuto && <Header />}
     <main id="conteudo">
       <slot />
     </main>
-    <Footer />
-    <Fab />
-    <Gato />
+    {!enxuto && <Footer />}
+    {!enxuto && <Fab />}
+    {!enxuto && <Gato />}
     <script>
       import '../scripts/ui.ts';
     </script>

@@ -40,7 +40,7 @@ const schema = [
     <Trail n={7} />
     <div class="wrap">
       <nav class="crumbs" aria-label="Você está em">
-        <a href="/">Início</a><span aria-hidden="true">/</span><a href="/#portfolio">Portfólio</a><span aria-hidden="true">/</span><span aria-current="page">{p.titulo}</span>
+        <a href="/">Início</a><span aria-hidden="true">/</span>{p.categoria === 'jogos' ? <a href="/lab/">Lab</a> : <a href="/#portfolio">Portfólio</a>}<span aria-hidden="true">/</span><span aria-current="page">{p.titulo}</span>
       </nav>
       <p class="eyebrow">{servico?.titulo ?? (p.categoria === 'jogos' ? 'Jogos' : '')}</p>
       <h1 class:list={['h1', p.titulo.split(' ').some((w) => w.length > 11) && 'h1--long']}>{p.titulo}</h1>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Trail from '../components/Trail.astro';
+import PixelArt from '../components/PixelArt.astro';
+import { empresa, portfolio } from '../content/site';
+
+// Jogos e experimentos: saem da vitrine da home e ficam reunidos aqui.
+const lab = portfolio.filter((p) => p.categoria === 'jogos');
+---
+<Base
+  title={`Lab · Jogos e experimentos · ${empresa.nome}`}
+  description="Jogos e experimentos da Vetor Solutions que abrem direto no navegador, sem instalar nada."
+>
+  <section class="page-head">
+    <Trail n={7} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Lab</span>
+      </nav>
+      <p class="eyebrow">Lab</p>
+      <h1 class="h1">Jogos e experimentos</h1>
+      <p class="lead">O que a Vetor faz por conta própria para testar ideias. Abrem direto no navegador, sem instalar nada.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap">
+      <ul class="works">
+        {lab.map((p, i) => (
+          <li class="work" data-reveal style={`--r:${i % 4}`}>
+            <a class="work__link" href={`/trabalhos/${p.slug}/`}>
+              <span class="work__frame">
+                <span class="work__in">
+                  {p.imagem ? (
+                    <img src={p.imagem} alt={p.alt || p.titulo} loading="lazy" decoding="async" width="1200" height="1500" />
+                  ) : (
+                    <PixelArt nome={p.arte} />
+                  )}
+                </span>
+              </span>
+              <span class="work__cap">
+                <b>{p.titulo}<Arrow /></b>
+                <span>{p.descricao}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="after" data-reveal>
+        <a class="btn btn--ghost" href="/#portfolio">Ver os trabalhos para clientes <Arrow /></a>
+      </div>
+    </div>
+  </section>
+</Base>

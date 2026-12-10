@@ -98,7 +98,7 @@ document.querySelectorAll<HTMLElement>('[data-calc]').forEach((calc) => {
       // Dados do mini formulário: só entram na mensagem, nada é guardado nem enviado a outro lugar.
       const extra = [...calc.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-lead]')]
         .map((f) => {
-          let v = f.value.trim().replace(/\s+/g, ' ');
+          let v = f.value.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().replace(/\s+/g, ' ').slice(0, 80);
           if (f.type === 'date' && v) v = v.split('-').reverse().join('/');
           return v ? `${f.dataset.lead}: ${v}` : '';
         })

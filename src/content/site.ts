@@ -18,9 +18,9 @@ export const empresa = {
 };
 
 export const seo = {
-  titulo: 'Vetor Solutions · Logomarca, identidade visual e design em Três Corações, MG',
+  titulo: 'Vetor Solutions · Logomarca, convites, sites e foto em Três Corações, MG',
   descricao:
-    'Logomarca, identidade visual, cartão de visitas, convite de casamento interativo, sites e aluguel de Starlink Mini em Três Corações, MG. Orçamento pelo WhatsApp.',
+    'Logomarca, identidade visual, convite digital, cardápio, sites, foto e vídeo em Três Corações, MG. Aluguel de Starlink Mini. Orçamento pelo WhatsApp.',
 };
 
 /**
@@ -32,6 +32,8 @@ export const analytics = { cloudflareToken: '4889d007adde485d92ae0806ef466925' }
 /** Mensagem do botão fixo de WhatsApp e dos CTAs gerais. */
 export const mensagens = {
   geral: 'Olá! Vim pelo site da Vetor e quero pedir um orçamento.',
+  /** Página /orcamento/ (anúncios): {servico} e {prazo} vêm do seletor. */
+  orcamento: 'Olá! Vim pelo site da Vetor e quero um orçamento de {servico}. Prazo: {prazo}.',
   portfolio: 'Olá! Vi os trabalhos no site da Vetor e quero pedir um orçamento.',
   /** {trabalho} é trocado pelo nome do trabalho. */
   trabalho: 'Olá! Vi "{trabalho}" no site da Vetor e quero um trabalho assim.',
@@ -51,7 +53,7 @@ export const servicos = [
     numero: '01',
     titulo: 'Design',
     resumo: 'Da logo ao manual de marca: nítida no cartão, na fachada, no Instagram e na tela.',
-    itens: ['Logomarcas', 'Identidade visual', 'Cartão de visitas', 'Cartão de contato digital', 'Convites', 'Artes para redes e Canva', 'Vetorização', 'Folders e adesivos'],
+    itens: ['Logomarcas', 'Identidade visual', 'Cartão de visitas', 'Cartão de contato digital', 'Convites', 'Cardápios e papelaria de evento', 'Artes para redes e Canva', 'Vetorização', 'Folders e adesivos'],
     cta: 'Orçar design',
     mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de design.',
   },
@@ -610,6 +612,39 @@ export const paginas: {
     trabalhos: ['cartao-de-visitas', 'cartao-de-contato-digital'],
   },
   {
+    slug: 'cardapio-e-papelaria-de-evento',
+    item: 'Cardápios e papelaria de evento',
+    categoria: 'design',
+    titulo: 'Cardápio e papelaria de evento',
+    tituloSeo: 'Cardápio, QR code e papelaria de evento · Três Corações, MG',
+    descricao:
+      'Cardápio impresso e digital com QR code, identificação dos pratos e papelaria de evento para restaurante, buffet e festa. Em Três Corações, MG.',
+    intro:
+      'Para restaurante, buffet, lanchonete e festa: o cardápio que o cliente lê na mesa ou no celular, a identificação dos pratos no balcão e toda a papelaria do evento com a mesma cara.',
+    arte: 'convite',
+    inclui: [
+      'Cardápio para imprimir, com a sua marca',
+      'Cardápio digital que abre por QR code, sem instalar nada',
+      'Identificação dos pratos para mesa, buffet e balcão',
+      'Convites, menu de mesa e papelaria do evento',
+      'Identidade visual do evento ou do estabelecimento',
+    ],
+    passos: [
+      { numero: '01', titulo: 'Conte sobre o negócio', texto: 'O tipo de casa ou de evento, os pratos e o estilo que você quer.' },
+      { numero: '02', titulo: 'Receba a proposta', texto: 'Valor e prazo por escrito, sem compromisso.' },
+      { numero: '03', titulo: 'Aprove a arte', texto: 'Você confere nomes, preços e textos e pede os ajustes.' },
+      { numero: '04', titulo: 'Receba os arquivos', texto: 'Arquivo para a gráfica, link do cardápio digital e QR code.' },
+    ],
+    duvidas: [
+      { pergunta: 'Dá para trocar os preços depois?', resposta: 'Dá. No cardápio digital a mudança aparece para todos na hora, sem reimprimir. No impresso, a Vetor atualiza o arquivo para a gráfica.' },
+      { pergunta: 'Vocês imprimem?', resposta: 'A Vetor entrega o arquivo pronto para impressão, que você leva à gráfica de sua preferência. Se precisar de indicação, é só pedir.' },
+      { pergunta: 'Fazem para um evento só, como casamento ou aniversário?', resposta: 'Sim. Menu de mesa, identificação dos pratos e convites saem com a mesma identidade do evento.' },
+    ],
+    cta: 'Orçar cardápio ou evento',
+    mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de cardápio, identificação dos pratos ou papelaria de evento.',
+    trabalhos: ['convite-interativo', 'convite'],
+  },
+  {
     slug: 'cronometragem-de-provas-hipicas',
     item: 'Cronometragem de provas',
     categoria: 'solucoes',
@@ -779,6 +814,15 @@ export const menu = [
   { rotulo: 'Starlink', href: '/starlink/' },
   { rotulo: 'Dúvidas', href: '/#faq' },
 ];
+
+/**
+ * PÁGINA /orcamento/ (para anúncios): o cliente escolhe o serviço e o prazo,
+ * e o botão abre o WhatsApp com a mensagem montada. A página não entra no Google (noindex).
+ */
+export const pedido = {
+  servicos: ['logomarca', 'identidade visual', 'convite', 'cardápio ou papelaria de evento', 'site', 'foto ou vídeo', 'outro serviço'],
+  prazos: ['urgente', 'nas próximas semanas', 'sem pressa'],
+};
 
 /* ---------- utilitários (não precisa mexer) ---------- */
 

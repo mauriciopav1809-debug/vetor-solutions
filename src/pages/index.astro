@@ -13,6 +13,8 @@ const paginaDe: Record<string, string> = Object.fromEntries(paginas.map((p) => [
 paginaDe['Aluguel de Starlink Mini'] = '/starlink/';
 
 const nomes: Record<string, string> = Object.fromEntries(servicos.map((s) => [s.id, s.titulo]));
+// Jogos e experimentos ficam no /lab/; a home mostra só os serviços.
+const trabalhos = portfolio.filter((p) => p.categoria !== 'jogos');
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -69,10 +71,9 @@ const faqSchema = {
       <div class="filters" role="group" aria-label="Filtrar portfólio por serviço">
         <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
         {servicos.map((s) => <button class="filter" type="button" data-filter={s.id} aria-pressed="false">{s.titulo}</button>)}
-        {portfolio.some((p) => p.categoria === 'jogos') && <button class="filter" type="button" data-filter="jogos" aria-pressed="false">Jogos</button>}
       </div>
       <ul class="works">
-        {portfolio.map((p, i) => (
+        {trabalhos.map((p, i) => (
           <li class="work" data-cat={p.categoria} data-reveal style={`--r:${i % 4}`}>
             <a class="work__link" href={`/trabalhos/${p.slug}/`}>
               <span class="work__frame">
@@ -95,6 +96,7 @@ const faqSchema = {
       <div class="after" data-reveal>
         <a class="btn" href={wa(mensagens.portfolio)} target="_blank" rel="noopener">Quero um trabalho assim <Arrow /></a>
         <a class="link" href={`https://instagram.com/${empresa.instagram}`} target="_blank" rel="noopener">Ver mais no Instagram <Arrow /></a>
+        <a class="link" href="/lab/">Lab: jogos e experimentos <Arrow /></a>
       </div>
     </div>
   </section>
