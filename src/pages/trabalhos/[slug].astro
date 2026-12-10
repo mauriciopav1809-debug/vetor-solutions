@@ -53,7 +53,9 @@ const schema = [
       <div class="case">
         <div class="case__art" data-reveal>
           <span class="work__in">
-            {p.imagem ? <img src={p.imagem} alt={p.alt || p.titulo} width="1200" height="1500" /> : <PixelArt nome={p.arte} />}
+            {p.video ? (
+              <video class="case__video" src={p.video} poster={p.video.replace('.mp4', '-poster.jpg')} autoplay muted loop playsinline preload="metadata" width="600" height="750" aria-label={`Demonstração: ${p.alt || p.titulo}`} />
+            ) : p.imagem ? <img src={p.imagem} alt={p.alt || p.titulo} width="1200" height="1500" /> : <PixelArt nome={p.arte} />}
           </span>
         </div>
         <div class="case__body" data-reveal style="--r:1">

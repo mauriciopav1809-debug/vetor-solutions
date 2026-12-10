@@ -1,8 +1,9 @@
 ---
 import Arrow from './Arrow.astro';
 import { comprarStarlink, reais, starlink as s, totalStarlink, wa } from '../content/site';
-interface Props { level?: 'h1' | 'h2'; more?: boolean }
-const { level = 'h2', more = false } = Astro.props;
+/** compacto: só o preço e os pontos principais, com botão para /starlink/ (usado na home). */
+interface Props { level?: 'h1' | 'h2'; more?: boolean; compacto?: boolean }
+const { level = 'h2', more = false, compacto = false } = Astro.props;
 const H = level;
 const p0 = s.planos[0];
 const total = totalStarlink(s.minimoDias);
@@ -17,6 +18,18 @@ const config = { min: s.minimoDias, max: s.maximoDias, ciclo: s.cicloDias, kit: 
     <p class="star__price"><small>A partir de</small>{reais(total)}<small>/{s.minimoDias} dias</small></p>
     <p class="star__call">Equipamento e internet inclusos no valor.</p>
   </div>
+  {compacto ? (
+  <div class="star__b">
+    <p class="lead" style="margin:0">{s.texto}</p>
+    <ul class="rules">
+      <li>Plano de internet incluso no valor.</li>
+      <li>Mínimo de {s.minimoDias} dias. Do 8º dia em diante, a diária cai.</li>
+      <li>Retirada em Três Corações, com caução devolvida na entrega.</li>
+    </ul>
+    <a class="btn" href="/starlink/">Simular meu aluguel <Arrow /></a>
+    <a class="link" href={wa(msg)} target="_blank" rel="noopener" style="align-self:flex-start">Reservar direto pelo WhatsApp <Arrow /></a>
+  </div>
+  ) : (
   <div class="star__b">
     <div class="calc" data-calc data-config={JSON.stringify(config)}>
       <fieldset class="plans">
@@ -61,4 +74,5 @@ const config = { min: s.minimoDias, max: s.maximoDias, ciclo: s.cicloDias, kit: 
     <a class="btn" href={wa(msg)} target="_blank" rel="noopener" data-calc-link>{s.cta} <Arrow /></a>
     {more && <a class="link" href="/starlink/" style="align-self:flex-start">Ver preços e como funciona <Arrow /></a>}
   </div>
+  )}
 </div>

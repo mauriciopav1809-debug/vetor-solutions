@@ -1613,3 +1613,13 @@ html.intro .logo--intro .lg-sol {
   height: 100%;
   object-fit: cover;
 }
+
+/* vídeo curto em loop na página do trabalho (ex.: convite virando a página) */
+.case__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

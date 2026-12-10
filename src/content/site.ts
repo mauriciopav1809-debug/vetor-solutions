@@ -98,6 +98,8 @@ export const portfolio: {
   arte: string;
   imagem?: string;
   alt?: string;
+  /** Vídeo curto em loop (mp4, 4:5) mostrado na página do trabalho no lugar da imagem. */
+  video?: string;
   sobre: string[];
   entregas: string[];
   link?: string;
@@ -122,6 +124,7 @@ export const portfolio: {
     categoria: 'design',
     arte: 'convite',
     imagem: '/portfolio/convite-interativo.jpg',
+    video: '/portfolio/convite-interativo.mp4',
     alt: 'Exemplo de convite de casamento digital aberto no celular: o envelope com lacre e a página Save the Date',
     sobre: [
       'Um convite de casamento que abre como um livro no celular. O convidado toca no lacre, o envelope se abre e as páginas viram com o dedo, com música de fundo.',
@@ -138,6 +141,29 @@ export const portfolio: {
     ],
     link: '/convites/exemplo/',
     rotuloLink: 'Abrir a demonstração',
+  },
+  {
+    slug: 'cardapio-digital',
+    titulo: 'Menu de mesa digital',
+    descricao: 'Cardápio do evento no celular do convidado, aberto por QR code',
+    categoria: 'design',
+    arte: 'convite',
+    imagem: '/portfolio/cardapio-digital.jpg',
+    alt: 'Exemplo de menu de mesa digital aberto no celular, em dois estilos: verde com ramos de oliveira e preto com dourado',
+    sobre: [
+      'O cardápio da festa aberto no celular do convidado: ele aponta a câmera para o QR code da mesa e vê a entrada, o prato principal, a sobremesa e as bebidas, com o nome dos noivos e a data.',
+      'O menu segue o estilo do evento, do clássico com lacre de cera ao preto com dourado, e conversa com o menu impresso, a identificação dos pratos e o número da mesa. Para buffet, restaurante ou casamento.',
+      'As imagens e a demonstração usam um buffet, um casal e um cardápio fictícios.',
+    ],
+    entregas: [
+      'Menu digital que abre por QR code, sem instalar nada',
+      'Estilo combinando com o convite e a decoração',
+      'Menu impresso, identificação dos pratos e número de mesa',
+      'Troca de pratos sem reimprimir',
+    ],
+    link: '/cardapios/exemplo/',
+    rotuloLink: 'Abrir a demonstração',
+    mensagem: 'Olá! Vi o menu de mesa digital no site da Vetor e quero um para o meu evento ou buffet.',
   },
   {
     slug: 'identidade-visual',
@@ -642,7 +668,7 @@ export const paginas: {
     ],
     cta: 'Orçar cardápio ou evento',
     mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de cardápio, identificação dos pratos ou papelaria de evento.',
-    trabalhos: ['convite-interativo', 'convite'],
+    trabalhos: ['cardapio-digital', 'convite-interativo'],
   },
   {
     slug: 'cronometragem-de-provas-hipicas',
