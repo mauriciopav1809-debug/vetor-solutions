@@ -189,6 +189,10 @@ footer p{margin:0}
 .phone.tall{width:300px;height:620px}
 iframe.screen{border:0;display:block;background:#ebe4d3}
 @media (max-width:860px){.livro{grid-template-columns:1fr}.livro figure{justify-self:center}}
+.tm-fig{display:grid;grid-template-columns:230px 250px;gap:28px;align-items:end}
+@media (max-width:860px){.tm-fig{justify-self:center}}
+@media (max-width:560px){.tm-fig{grid-template-columns:1fr;max-width:260px;justify-self:center}}
+
 @media (max-width:380px){.phone.tall{width:270px;height:560px}}
 /* ---------- Peças de papel (escala pelo tamanho do papel) ---------- */
 .paper{position:relative;container-type:inline-size;background:var(--pb);color:var(--t);box-shadow:0 1px 2px rgba(30,20,10,.10),0 12px 34px -8px rgba(40,25,10,.22);border-radius:2px;overflow:hidden}
@@ -259,7 +263,7 @@ iframe.screen{border:0;display:block;background:#ebe4d3}
 .seal.real{filter:drop-shadow(0 .05em .06em rgba(0,0,0,.35)) drop-shadow(0 .22em .3em rgba(0,0,0,.18))}
 .ramo{position:absolute;z-index:0;pointer-events:none}
 .ramo img{display:block;width:100%;height:auto}
-.in>*:not(.ramo):not(.fr):not(.wm):not(.deco){position:relative;z-index:1}
+.in>*:not(.ramo):not(.fr):not(.wm):not(.deco):not(.lim){position:relative;z-index:1}
 .menu .ramo.r1{width:72%;right:-27%;top:-3.5%}
 .menu .ramo.r2{width:72%;left:-27%;bottom:-3.5%;transform:rotate(180deg)}
 .mesa .ramo.r1{width:66%;right:-22%;top:-5%}
@@ -422,6 +426,22 @@ iframe.screen{border:0;display:block;background:#ebe4d3}
 .menu .secs{flex:1 0 auto;justify-content:center}
 .st-azul.menu .az-body{display:flex;flex-direction:column}
 
+/* Limão Siciliano: exemplo temático, aquarela de limões */
+.lim{position:absolute;z-index:0;pointer-events:none}
+.lim img{display:block;width:100%;height:auto}
+.st-limao.menu .lim.top{width:108%;left:-4%;top:-3cqw}
+.st-limao.menu .in{padding-top:59cqw}
+.st-limao.mesa .lim.top{width:108%;left:-2%;top:-2cqw}
+.st-limao.mesa .in{padding-top:57cqw}
+.st-limao.dish .lim.side{width:40%;left:-3%;top:2%;transform:rotate(-8deg)}
+.st-limao.dish .in{padding-left:36%;padding-right:6%}
+.st-limao .nm{color:var(--n)}
+.st-limao .kick{color:var(--h)}
+.st-limao .sec p{color:var(--t)}
+.st-limao .foot .dash{background:var(--o)}
+.dg.st-limao .dg-head{padding-top:0}
+.dg.st-limao .lim.dgt{position:relative;width:100%;max-width:340px;margin:0 auto -.4em;z-index:0}
+
 </style>
 </head>
 <body>
@@ -504,6 +524,25 @@ iframe.screen{border:0;display:block;background:#ebe4d3}
      </div>
     </div>
    </div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="temas">
+ <div class="wrap livro temas">
+  <div>
+   <p class="eyebrow">Feito para cada festa</p>
+   <h2 class="t">O menu acompanha a comida e o tema</h2>
+   <p class="lead">Cada menu é desenhado a partir do cardápio e da decoração do evento. O desenho, as cores e as seções mudam com o que vai ser servido e com o tema que o casal escolheu.</p>
+   <ul class="pts">
+    <li><b>Pelo tema:</b> num casamento com limões sicilianos na decoração, os limões entram no menu e na identificação dos pratos, como no risoto de limão siciliano deste exemplo.</li>
+    <li><b>Pela comida:</b> numa noite de massas, num churrasco ou num coquetel, as seções e os desenhos acompanham o cardápio.</li>
+   </ul>
+   <p class="note">Exemplo com o mesmo casal e o mesmo cardápio dos modelos acima.</p>
+  </div>
+  <div class="tm-fig">
+   <figure class="piece tm-menu"><div id="tMenu"></div><figcaption><b>Menu de mesa</b> · tema limão siciliano</figcaption></figure>
+   <figure class="piece tm-dish"><div id="tDish"></div><figcaption><b>Identificação de prato</b> · 10 × 7 cm</figcaption></figure>
   </div>
  </div>
 </section>
@@ -591,6 +630,7 @@ const STY = {
   branco:{nome:'Branco Minimalista', desc:'Minimalista: um ramo em traço contínuo, texto à esquerda e muito respiro.', pb:'#FFFFFF', t:'#383838', n:'#383838', h:'#A88B57', m:'#8C8C8C', o:'#CDB98E', leaf:'#CDB98E', wax:'#D9C8A2', fr:'transparent', min:true},
   preto:{nome:'Preto Luxo', desc:'Art déco: leque e cantoneiras escalonadas em dourado sobre o preto.', pb:'#151517', t:'#EDE5D3', n:'#D9B76E', h:'#C9A85C', m:'#A79D89', o:'#C9A85C', leaf:'#C9A85C', wax:'#B38B3B', fr:'rgba(201,168,92,.75)', dark:true}
 };
+STY.limao = {nome:'Limão Siciliano', desc:'Tema do casamento: limões e folhas em aquarela, verde-oliva e amarelo.', pb:'#FFFEF9', t:'#38432C', n:'#5C7A33', h:'#B08419', m:'#8B8C78', o:'#D8BF6A', leaf:'#6E8F45', wax:'#C9A227', fr:'rgba(176,132,25,.3)'};
 const ORDER = ['vermelho','verde','azul','branco','preto'];
 for (const k in STY) STY[k].key = k;
 const RAMO = {vermelho:'natural', verde:'natural', azul:'prata', preto:'ouro'};
@@ -603,6 +643,7 @@ const MENU = {
   ex:[['Entrada','Bruschetta de tomate confit e manjericão'],['Prato Principal','Filé mignon ao molho madeira com arroz de amêndoas'],['Sobremesa','Bolo de casamento e doces finos'],['Bebidas','Espumante, vinho tinto e suco natural']],
   bf:[['Bebidas','Cerveja Heineken, Coca-Cola e Guaraná (comum e diet), água mineral com e sem gás e suco'],['Frios','Seleção de queijos finos, favo de mel, terrines, quiches, presunto parma, salaminho, copa e pães'],['Árabe','Quibe cru, quibe frito, charuto, pasta de berinjela, esfirras, pão sírio, pasta de grão de bico, tabule, torre árabe e coalhada seca'],['Cantinho Mineiro','Pernil assado, pão de queijo, torresminho à pururuca, mandioquinha frita, feijão tropeiro, calabresa acebolada, linguiça caseira e cachacinha mineira'],['Coquetel Volante','Salgados e finger foods variados'],['Prato Principal','Filé mignon ao molho madeira com arroz de amêndoas'],['Sobremesa','Bolo de casamento e doces finos'],['Lanchinho da Madrugada','Caldo de feijão, pastel de carne e mini hambúrguer']]
 };
+MENU.lim = MENU.ex.map(x=>x[0]==='Prato Principal'?[x[0],'Risoto de limão siciliano']:x);
 const DEF = {e:'vermelho', a:'Ana', b:'Pedro', d:'20 de Dezembro de 2026', c:'ex'};
 const BLOB = 'M96.5 50.0C96.5 54.0 92.7 58.0 91.4 62.1C90.0 66.3 90.5 71.3 88.3 74.6C86.1 78.0 81.3 79.6 78.0 82.3C74.7 85.0 72.2 88.6 68.7 90.9C65.1 93.2 60.8 96.0 56.6 96.2C52.5 96.4 48.1 93.1 43.9 92.2C39.7 91.3 35.0 92.5 31.4 90.8C27.7 89.1 25.2 85.0 22.1 82.2C19.0 79.4 15.2 77.3 12.6 74.0C10.0 70.8 7.5 66.8 6.6 62.7C5.7 58.7 7.0 54.2 7.2 50.0C7.3 45.8 6.7 41.7 7.4 37.5C8.0 33.3 8.6 28.3 11.0 24.9C13.4 21.6 18.5 20.3 21.8 17.5C25.2 14.7 27.3 10.3 30.9 8.2C34.5 6.1 39.2 5.8 43.5 5.1C47.8 4.3 52.5 2.9 56.7 3.5C60.9 4.2 65.0 6.7 68.8 8.9C72.5 11.1 75.2 14.1 79.0 16.5C82.8 18.9 89.7 19.6 91.7 23.2C93.7 26.8 90.1 33.5 90.9 38.0C91.7 42.5 96.4 46.0 96.5 50.0Z';
 let UID = 0;
@@ -711,6 +752,12 @@ const LAY = {
     mesa:(st,s)=>`${lineArt(st.o)}<p class="kick">Mesa</p><p class="ms-num">7</p><span class="bar"></span><p class="ms-cpl">${esc(s.a)} &amp; ${esc(s.b)}</p>`,
     dg:(st,s)=>`${lineArt(st.o,'dgl')}<div class="dg-head"><p class="kick">Menu de Mesa</p><p class="nm">${namesHTML(s)}</p><p class="dt">${esc(s.d)}</p><span class="bar"></span></div><div class="dg-secs">${secsHTML(s)}</div>`
   },
+  limao:{
+    menu:(st,s)=>`<div class="lim top" aria-hidden="true"><img src="${ASSET}assets/limao-a.webp" alt=""></div><p class="kick">Menu de Mesa</p><p class="nm">${namesHTML(s)}</p><p class="dt">${esc(s.d)}</p>${rule(st)}${secsHTML(s)}<div class="foot"><span class="dash"></span></div>`,
+    dish:(st,s,n)=>`<div class="lim side" aria-hidden="true"><img src="${ASSET}assets/limao-b.webp" alt=""></div><p class="d-name">${esc(n)}</p>${rule(st).replace('class="rule"','class="rule d-rule"')}<p class="d-cpl">${namesHTML(s)}</p>`,
+    mesa:(st,s)=>`<div class="lim top" aria-hidden="true"><img src="${ASSET}assets/limao-a.webp" alt=""></div><p class="ms-word">Mesa</p><p class="ms-num">7</p>${rule(st)}<p class="ms-cpl">${esc(s.a)} &amp; ${esc(s.b)}</p>`,
+    dg:(st,s)=>`<div class="dg-head"><div class="lim dgt" aria-hidden="true"><img src="${ASSET}assets/limao-a.webp" alt=""></div><p class="kick">Menu de Mesa</p><p class="nm">${namesHTML(s)}</p><p class="dt">${esc(s.d)}</p>${rule(st)}</div><div class="dg-secs">${secsHTML(s)}</div>`
+  },
   preto:{
     menu:(st,s)=>`${decoCorners()}<div class="fr"></div>${decoFan(s)}<p class="kick">Menu de Mesa</p><p class="nm foil">${namesHTML(s)}</p><p class="dt">${esc(s.d)}</p>${chevron()}${secsHTML(s)}<div class="foot">${chevron('sm')}</div>`,
     dish:(st,s,n)=>`${decoCorners()}<div class="fr"></div><p class="d-name foil">${esc(n)}</p>${chevron()}<p class="d-cpl">${esc(s.a)} &amp; ${esc(s.b)}</p>`,
@@ -778,6 +825,8 @@ function renderKit(){
   $('kMenu').innerHTML = paper('menu',k,menuInner(st,state));
   $('kDish').innerHTML = DISHES.map(d=>`<figure class="piece">${paper('dish',k,dishInner(st,state,d))}<figcaption><b>Identificação de prato</b> · 10 × 7 cm</figcaption></figure>`).join('');
   $('kMesa').innerHTML = paper('mesa',k,mesaInner(st,state));
+  $('tMenu').innerHTML = paper('menu','limao',menuInner(STY.limao,Object.assign({},state,{c:state.c==='ex'?'lim':state.c})));
+  $('tDish').innerHTML = paper('dish','limao',dishInner(STY.limao,state,'Risoto de limão siciliano'));
   $('kPhone').innerHTML = `<div class="dg st-${k}${st.dark?' dark':''}" style="${vars(st)}">${digitalInner(st,state)}</div>`;
   $('kPhone').scrollTop = 0;
   $('openDigital').href = 'menu-digital/index.html' + hashOf(state);
@@ -785,7 +834,7 @@ function renderKit(){
   $('giftStack').innerHTML = paper('dish',k,dishInner(st,state,DISHES[0])) + paper('menu',k,menuInner(st,state)) + paper('mesa',k,mesaInner(st,state));
 }
 function fitAll(){
-  document.querySelectorAll('#cat .paper .in, #kit .paper .in').forEach(fit);
+  document.querySelectorAll('#cat .paper .in, #kit .paper .in, #temas .paper .in').forEach(fit);
   /* capa e presente ficam girados: usam o mesmo ajuste das peças retas do kit */
   const k = sel => { const e=document.querySelector(sel); return e ? e.style.getPropertyValue('--k') : ''; };
   const km=k('#kMenu .in'), kd=k('#kDish .in'), kt=k('#kMesa .in');
