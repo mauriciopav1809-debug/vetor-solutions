@@ -222,6 +222,32 @@ export const portfolio: {
     entregas: ['Página com os seus contatos e redes', 'Botão para salvar o contato no celular', 'QR code para imprimir no cartão ou no crachá'],
   },
   {
+    slug: 'figurinhas-whatsapp',
+    titulo: 'Figurinhas de WhatsApp',
+    descricao: 'Pacote de figurinhas com a cara da sua marca para conversar com clientes',
+    categoria: 'design',
+    arte: 'redes',
+    imagem: '/portfolio/figurinhas-whatsapp.jpg',
+    alt: 'Conversa de WhatsApp com figurinhas da Vetor: Recebido!, Aprovado!, Obrigado!, Arte pronta! e Boa noite!, com o gatinho pixelado e o cursor da marca',
+    sobre: [
+      'As mensagens que você manda para todo cliente, como bom dia, recebido, um minutinho, aprovado e obrigado, viram figurinhas com o seu logo, as suas cores, a sua fonte e o seu mascote. A conversa fica mais leve e o cliente reconhece a sua marca até no WhatsApp.',
+      'O pacote da própria Vetor tem 20 figurinhas com o nosso gatinho pixelado e o cursor da marca. Para o seu negócio, as frases saem do seu atendimento: pedido recebido, saiu para entrega, mesa reservada, orçamento enviado.',
+      'A conversa das imagens é fictícia.',
+    ],
+    entregas: [
+      'Até 30 figurinhas com as frases do seu atendimento',
+      'Mascote, logo, cores e fonte da sua marca',
+      'Arquivos no formato do WhatsApp, com fundo transparente',
+      'Ícone do pacote',
+      'Passo a passo para instalar no celular',
+    ],
+    telas: [
+      { src: '/portfolio/figurinhas-whatsapp/pacote.jpg', alt: 'As 20 figurinhas do pacote da Vetor lado a lado, de Bom dia! a Bom fim de semana!', legenda: 'As 20 figurinhas do pacote da Vetor.' },
+      { src: '/portfolio/figurinhas-whatsapp/conversa.jpg', alt: 'Duas conversas com as figurinhas Um minutinho e Arquivo enviado respondendo a cliente', legenda: 'Na conversa: uma figurinha responde no lugar de uma frase pronta.' },
+    ],
+    mensagem: 'Olá! Vi as figurinhas de WhatsApp no site da Vetor e quero um pacote com a cara do meu negócio.',
+  },
+  {
     slug: 'artes-para-redes',
     titulo: 'Artes para redes',
     descricao: 'Posts e modelos editáveis no Canva',
