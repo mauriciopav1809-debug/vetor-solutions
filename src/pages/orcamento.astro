@@ -25,7 +25,7 @@ const inicial = monta(pedido.servicos[0], pedido.prazos[1]);
       <h1 class="h1">Peça seu orçamento</h1>
       <p class="lead">Escolha o que você precisa e fale direto com quem faz. Valor e prazo por escrito, sem compromisso.</p>
 
-      <form class="calc" data-pedido data-msg={mensagens.orcamento} style="margin-top:40px" onsubmit="return false">
+      <form class="calc" data-pedido data-msg={mensagens.orcamento} data-atalhos={JSON.stringify(pedido.atalhos)} style="margin-top:40px" onsubmit="return false">
         <fieldset class="plans">
           <legend class="calc__label">O que você precisa?</legend>
           {pedido.servicos.map((s, i) => (
@@ -68,6 +68,9 @@ const inicial = monta(pedido.servicos[0], pedido.prazos[1]);
       u.searchParams.set('text', origem ? `${texto} (${origem})` : texto);
       link.href = u.href;
     };
+    // ?s=convite (atalho do anúncio) já deixa o serviço marcado
+    const atalho = JSON.parse(form.dataset.atalhos!)[new URLSearchParams(location.search).get('s') ?? ''];
+    if (atalho) [...form.querySelectorAll<HTMLInputElement>('input[name="servico"]')].forEach((r) => (r.checked = r.value === atalho));
     form.addEventListener('change', render);
     render();
   }

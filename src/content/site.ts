@@ -793,6 +793,16 @@ export const faq = [
       'Você escolhe o plano de internet e a quantidade de dias, com mínimo de 4. O valor já inclui o plano de internet. A retirada é feita com caução de R$ 200, devolvida quando você entrega o equipamento, e termo de responsabilidade.',
   },
   {
+    pergunta: 'Como funciona o convite de casamento digital?',
+    resposta:
+      'Ele abre como um livro no celular, com música, contagem regressiva, como chegar, confirmação de presença e lista de presentes com Pix. Cada convidado recebe o link pelo WhatsApp, sem instalar nada. Também entregamos a versão para imprimir.',
+  },
+  {
+    pergunta: 'Vocês fazem cardápio e identificação dos pratos para buffet e restaurante?',
+    resposta:
+      'Sim. Cardápio para imprimir, cardápio digital por QR code, identificação dos pratos para mesa e balcão e a papelaria do evento, tudo com a mesma identidade. A arte vai pronta para a gráfica.',
+  },
+  {
     pergunta: 'Vocês vetorizam uma logo que só tenho em foto ou print?',
     resposta: 'Sim. Mande a imagem que você tem. Redesenhamos em vetor, pronta para qualquer tamanho.',
   },
@@ -820,6 +830,8 @@ export const menu = [
  * e o botão abre o WhatsApp com a mensagem montada. A página não entra no Google (noindex).
  */
 export const pedido = {
+  /** Atalhos para anúncios: /orcamento/?s=convite já deixa o serviço marcado. */
+  atalhos: { logo: 'logomarca', identidade: 'identidade visual', convite: 'convite', cardapio: 'cardápio ou papelaria de evento', site: 'site', foto: 'foto ou vídeo' } as Record<string, string>,
   servicos: ['logomarca', 'identidade visual', 'convite', 'cardápio ou papelaria de evento', 'site', 'foto ou vídeo', 'outro serviço'],
   prazos: ['urgente', 'nas próximas semanas', 'sem pressa'],
 };
