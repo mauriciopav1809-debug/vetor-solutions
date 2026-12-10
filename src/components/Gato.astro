@@ -1,306 +1,650 @@
 ---
-// O gato da Vetor: figurante em pixel que vive pelo site. Anda, senta, pula de botão
-// em botão enquanto a página rola, mia, afia as unhas, cochila, derruba o vaso,
-// olha o peixe, come ração e às vezes apronta com os botões. Toque nele para ele miar.
-// Todos os quadros do gato têm 18 × 11 pixels, apoiados no chão e virados para a esquerda.
-const W = 18;
-const H = 11;
-const pad = (rows: string[], dx = 0) => {
-  const r = rows.map((l) => ('.'.repeat(dx) + l).padEnd(W, '.').slice(0, W));
-  while (r.length < H) r.unshift('.'.repeat(W));
-  return r;
-};
-const setPx = (rows: string[], pts: [number, number][], ch = 'K') =>
-  rows.map((r, y) => [...r].map((c, x) => (pts.some(([px, py]) => px === x && py === y) ? ch : c)).join(''));
-const corpo = [
-  '.K...K............',
-  '.KK.KK..........K.',
-  '.KKKKK...........K',
-  '.KWKWK...........K',
-  'KKKKKKKKKKKKKKKKK.',
-  '..KKKKKKKKKKKKKKK.',
-  '..KKKKKKKKKKKKKKK.',
-];
-const sentado = (cauda: string[], boca = '.KKKKK......') => [
-  '.K...K......',
-  '.KK.KK......',
-  '.KKKKK......',
-  '.KWKWK......',
-  boca,
-  '..KKKKK.....',
-  '..KKKKKK....',
-  ...cauda,
-];
-const deitado = (patas: string) => [
-  '...............K..',
-  '..............K...',
-  '..........KKKKK...',
-  '.........KKKKKKK..',
-  '.K...K.KKKKKKKKK..',
-  '.KK.KKKKKKKKKKKK..',
-  '.KKKKKKKK.....KK..',
-  '.KWKWKK.......K.K.',
-  patas + 'KKKKK........K.K.',
-];
-const caudaA = ['..KKKKKKK..K', '..KKKKKKKKKK', '..K.K..KKK..'];
-const sentaA = pad(sentado(caudaA));
-// Comendo: cabeça baixa, olhos fechados.
-const comeA = [
-  '..................',
-  '................K.',
-  '.................K',
-  '.................K',
-  '......KKKKKKKKKKK.',
-  '.K...KKKKKKKKKKKK.',
-  '.KK.KKKKKKKKKKKKK.',
-  '.KKKKK.KKKKKKKKKK.',
-  '.KKKKK..K.....K.K.',
-  '..KKK...K.....K.K.',
-  '........K.....K.K.',
-];
-const comeB = comeA.map((r, y) => {
-  const cabeca = y === 5 ? '.....' : y >= 6 ? comeA[y - 1].slice(0, 5) : r.slice(0, 5);
-  return cabeca + r.slice(5);
-});
+// O gato da Vetor: figurante em pixel que vive pelo site. Anda, trota, senta, se lambe, pisca,
+// se espreguiça, pula de botão em botão acompanhando a rolagem, brinca com um novelo de lã no rodapé,
+// mia, afia as unhas, cochila, derruba o vaso, olha o peixe e come ração. Toque nele para ele miar.
+// Quadros de 32 × 20 pixels, gerados de um boneco articulado (corpo, cabeça, orelhas, pernas e rabo),
+// apoiados no chão e virados para a esquerda. K corpo, D pernas do lado de lá, Y olhos, L bigode.
+const W = 32;
+const H = 20;
 const quadros: Record<string, string[]> = {
-  // Andar em 4 quadros (contato, passagem com o corpo 1 px acima, contato, passagem), corrida,
-  // preparo do pulo (rebolado), subida, descida, aterrissagem, espreguiçada, piscada e banho.
   andaA: [
-    '..................',
-    '..................',
-    '.K...K............',
-    '.KK.KK..........K.',
-    '.KKKKK...........K',
-    '.KWKWK...........K',
-    'KKKKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..K..K.......K..K.',
-    '.K....K.....K....K',
+    '................................',
+    '............................K...',
+    '..........................KKK...',
+    '....K.....K...............KK....',
+    '....KK...KK...............KK....',
+    '....KKK.KKK...............KK....',
+    '....KKKKKKK...............KK....',
+    '...KKKKKKKKK..............KK....',
+    '....KKKKKKKK.............KKK....',
+    '.L.KKYYKYYKK.KKKKKKKKK..KKK.....',
+    '..LKKKKKKKKKKKKKKKKKKKKKKK......',
+    '...LKKKKKKKKKKKKKKKKKKKKK.......',
+    '..L......KKKKKKKKKKKKKKKK.......',
+    '..........KKKKKKKKKKKKKKK.......',
+    '..........KKKKKKKKKKKKKKD.......',
+    '..........KK.DKKKKKKK..KK.......',
+    '.........KKK.DD........KKD......',
+    '.........KK..DD........KK.......',
+    '.........KK...DD.......KK.......',
+    '........KK....DD......DKK.......',
   ],
   andaB: [
-    '..................',
-    '.K...K...........K',
-    '.KK.KK...........K',
-    '.KKKKK...........K',
-    '.KWKWK...........K',
-    'KKKKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..K.K.........K.K.',
-    '..K.K.........K.K.',
-    '..K.K.........K.K.',
+    '................................',
+    '...........................KK...',
+    '..........................KK....',
+    '....K.....K...............KK....',
+    '....KK...KK...............KK....',
+    '....KKKKKKK...............KK....',
+    '....KKKKKKK...............KK....',
+    '...KKKKKKKKK..............KK....',
+    '...KKKKKKKKK...KKKKK.....KKK....',
+    '.L.KKYYKYYKKKKKKKKKKKKKKKKK.....',
+    '..LKKKKKKKKKKKKKKKKKKKKKKK......',
+    '...LKKKKKKKKKKKKKKKKKKKKK.......',
+    '..L......KKKKKKKKKKKKKKKK.......',
+    '..........KKKKKKKKKKKKKKD.......',
+    '..........KKKKKKKKKKKKKKD.......',
+    '..........KKDD.........KKD......',
+    '..........KKDD.........KKD......',
+    '..........KKDD.........KKD......',
+    '..........KKDD........KKDD......',
+    '..........KKDD........KKD.......',
   ],
   andaC: [
-    '..................',
-    '..................',
-    '.K...K.........K..',
-    '.KK.KK..........K.',
-    '.KKKKK...........K',
-    '.KWKWK...........K',
-    'KKKKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..K..K.......K..K.',
-    '.K....K.....K....K',
+    '................................',
+    '............................K...',
+    '...........................KK...',
+    '....K.....K................KK...',
+    '....KK...KK................K....',
+    '....KKK.KKK...............KK....',
+    '....KKKKKKK...............KK....',
+    '...KKKKKKKKK..............KK....',
+    '....KKKKKKKK.............KKK....',
+    '.L.KKYYKYYKK.KKKKKKKKK..KKK.....',
+    '..LKKKKKKKKKKKKKKKKKKKKKKK......',
+    '...LKKKKKKKKKKKKKKKKKKKKK.......',
+    '..L......KKKKKKKKKKKKKKKK.......',
+    '..........KKKKKKKKKKKKKKK.......',
+    '...........KKKKKKKKKKKKKD.......',
+    '...........KKDKKKKKKK.KKDD......',
+    '...........KKD........KKKD......',
+    '...........KK.........KK.DD.....',
+    '...........KK........KK..DD.....',
+    '...........KK.......KK...DD.....',
   ],
   andaD: [
-    '..................',
-    '.K...K...........K',
-    '.KK.KK...........K',
-    '.KKKKK...........K',
-    '.KWKWK...........K',
-    'KKKKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..K.K.........K.K.',
-    '..K.K.........K.K.',
-    '..K.K.........K.K.',
+    '................................',
+    '............................KK..',
+    '...........................KK...',
+    '....K.....K................K....',
+    '....KK...KK...............KK....',
+    '....KKKKKKK...............KK....',
+    '....KKKKKKK...............KK....',
+    '...KKKKKKKKK..............KK....',
+    '...KKKKKKKKK...KKKKK.....KKK....',
+    '.L.KKYYKYYKKKKKKKKKKKKKKKKK.....',
+    '..LKKKKKKKKKKKKKKKKKKKKKKK......',
+    '...LKKKKKKKKKKKKKKKKKKKKK.......',
+    '..L......KKKKKKKKKKKKKKKK.......',
+    '..........KKKKKKKKKKKKKKD.......',
+    '..........KKKKKKKKKKKKKKD.......',
+    '..........KKDD.........KKD......',
+    '..........KKDD.........KKD......',
+    '..........KKDD.........KKD......',
+    '..........KKDD........KKDD......',
+    '..........KKDD........KKD.......',
   ],
   correA: [
-    '..................',
-    '..................',
-    '..................',
-    '.K...K............',
-    '.KK.KK............',
-    '.KKKKK............',
-    '.KWKWK...........K',
-    'KKKKKKKKKKKKKKKKKK',
-    '..KKKKKKKKKKKKKK..',
-    '.KK...........KK..',
-    'KK..............KK',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '.......K........................',
+    '......KK.KK.....................',
+    '....KKKKKKK.....................',
+    '...KKKKKKKK...................KK',
+    '...KKKKKKKKKKKKKKKKKKKK.KKKKKKKK',
+    'L..KKYYKYYKKKKKKKKKKKKKKKKKKKK..',
+    '.LLKKKKKKKKKKKKKKKKKKKKKKK......',
+    '..LKKKKKKKKKKKKKKKKKKKKKK.......',
+    '.L.....KKKKKKKKKKKKKKKKKKK......',
+    '......KKKKDD...KKKK.....KKKK....',
+    '.....KKK.DD..............KKKK...',
+    '....KKK.DD.................KKK..',
+    '....KK.DD..................DKKK.',
+    '.......D....................DD..',
   ],
   correB: [
-    '..................',
-    '..................',
-    '..................',
-    '.K...K............',
-    '.KK.KK............',
-    '.KKKKK...KKKKK..K.',
-    '.KWKWKKKKKKKKKKK.K',
-    'KKKKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKK...',
-    '....KK....KK......',
-    '.....KK..KK.......',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '.......KK..K....................',
+    '......KKKKKK..KKKKKK............',
+    '.....KKKKKKKKKKKKKKKKK.KKKKKKK..',
+    '....KKKKKKKKKKKKKKKKKKKKKKKKKK..',
+    '....KKYYKYYKKKKKKKKKKKKK........',
+    '..L.KKKKKKKKKKKKKKKKKKKK........',
+    '...LKKKKKKKKKKKKKKKKKKKK........',
+    '....L.KKKK.KKKKKKKKKKKK.........',
+    '...L........KKKKKKKKKKD.........',
+    '............KKKD...KKD..........',
+    '.............KKKD.KKKD..........',
+    '..............KKKKKDD...........',
+    '...............KKKDD............',
   ],
-  agachaA: [
-    '..................',
-    '..................',
-    '..................',
-    '..................',
-    '..................',
-    '.K...K............',
-    '.KK.KK............',
-    '.KKKKK......KKKK..',
-    '.KWKWKKKKKKKKKKKKK',
-    'KKKKKKKKKKKKKKKKK.',
-    '.KK.........KK....',
+  sentaA: [
+    '................................',
+    '................................',
+    '......KK....KK..................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKYYKYYK..................',
+    '.....LKKKKKKKK.K................',
+    '......LKKKKKKKKKKK..............',
+    '.....L....KKKKKKKKK.............',
+    '...........KKKKKKKKK............',
+    '...........KKKKKKKKK............',
+    '..........KKKKKKKKKK............',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK.....KK....',
+    '...........KKKKKKKKKK....KKK....',
+    '...........KKKKKKKKKKKKKKKK.....',
+    '..........KKDD.KKKKKKKKKK.......',
   ],
-  agachaB: [
-    '..................',
-    '..................',
-    '..................',
-    '..................',
-    '..................',
-    '.K...K............',
-    '.KK.KK............',
-    '.KKKKK.......KKKK.',
-    '.KWKWKKKKKKKKKKKK.',
-    'KKKKKKKKKKKKKKKKKK',
-    '.KK..........KK...',
-  ],
-  sobe: [
-    '.K...K............',
-    '.KK.KK............',
-    '.KKKKK............',
-    '.KWKWKK...........',
-    'KKKKKKKKK.........',
-    '..KKKKKKKKK.......',
-    '..K..KKKKKKKK.....',
-    '.K....KKKKKKKKK...',
-    '...........KKKKK..',
-    '..............KKK.',
-    '................KK',
-  ],
-  desce: [
-    '................K.',
-    '...............K..',
-    '..............K...',
-    '.......KKKKKKKK...',
-    '.....KKKKKKKKKK...',
-    '.K..KKKKKKKKKKK...',
-    '.KK.KKKKKKK.KK....',
-    '.KKKKK......K.....',
-    '.KWKWK............',
-    '.KKK..............',
-    '.K.K..............',
-  ],
-  aterra: [
-    '..................',
-    '..................',
-    '..................',
-    '..................',
-    '..................',
-    '.K...K............',
-    '.KK.KK...........K',
-    '.KKKKK..........K.',
-    '.KWKWKKKKKKKKKKKK.',
-    'KKKKKKKKKKKKKKKKK.',
-    '.K.K.........K.K..',
-  ],
-  estica: [
-    '..................',
-    '..................',
-    '.............K....',
-    '.............K....',
-    '..........KKKK....',
-    '........KKKKKKK...',
-    '.K...KKKKKKKKKK...',
-    '.KK.KKKKKKKKKKK...',
-    '.KKKKKKKK....KK...',
-    '.KWKWK.......K.K..',
-    'KKKKKKKK.....K.K..',
+  sentaB: [
+    '................................',
+    '................................',
+    '......KK....KK..................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKYYKYYK..................',
+    '.....LKKKKKKKK.K................',
+    '......LKKKKKKKKKKK..............',
+    '.....L....KKKKKKKKK.............',
+    '...........KKKKKKKKK............',
+    '...........KKKKKKKKK............',
+    '..........KKKKKKKKKK............',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK......KK...',
+    '...........KKKKKKKKKKKKKKKKKK...',
+    '..........KKDD.KKKKKKKKKKKK.....',
   ],
   pisca: [
-    '..................',
-    '.K...K............',
-    '.KK.KK............',
-    '.KKKKK............',
-    '.KKKKK............',
-    '.KKKKK............',
-    '..KKKKK...........',
-    '..KKKKKK..........',
-    '..KKKKKKK..K......',
-    '..KKKKKKKKKK......',
-    '..K.K..KKK........',
+    '................................',
+    '................................',
+    '......KK....KK..................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKDDKDDK..................',
+    '.....LKKKKKKKK.K................',
+    '......LKKKKKKKKKKK..............',
+    '.....L....KKKKKKKKK.............',
+    '...........KKKKKKKKK............',
+    '...........KKKKKKKKK............',
+    '..........KKKKKKKKKK............',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK.....KK....',
+    '...........KKKKKKKKKK....KKK....',
+    '...........KKKKKKKKKKKKKKKK.....',
+    '..........KKDD.KKKKKKKKKK.......',
+  ],
+  mia: [
+    '................................',
+    '................................',
+    '......KK....KK..................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKYYKYYK..................',
+    '.....LKKKKKKKK.K................',
+    '......LKKLLKKKKKKK..............',
+    '.....L....KKKKKKKKK.............',
+    '...........KKKKKKKKK............',
+    '...........KKKKKKKKK............',
+    '..........KKKKKKKKKK............',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK.....KK....',
+    '...........KKKKKKKKKK....KKK....',
+    '...........KKKKKKKKKKKKKKKK.....',
+    '..........KKDD.KKKKKKKKKK.......',
   ],
   lambeA: [
-    '..................',
-    '.K...K............',
-    '.KK.KK............',
-    '.KKKKK............',
-    '.KKKKK............',
-    'KKKKKK............',
-    'KKKKKK............',
-    '..KKKKK...........',
-    '..KKKKKKK..K......',
-    '..KKKKKKKKKK......',
-    '..K.K..KKK........',
+    '................................',
+    '................................',
+    '................................',
+    '......KK....KK..................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKDDKDDKKK................',
+    '.....LKKKKKKKKKKKK..............',
+    '......LKKKKKKKKKKKK.............',
+    '.....L.KKKKKKKKKKKKK............',
+    '........KKKKKKKKKKKK............',
+    '..........KKKKKKKKKK............',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK.....KK....',
+    '...........KKKKKKKKKK....KKK....',
+    '............KKKKKKKKKKKKKKK.....',
+    '............DD.KKKKKKKKKK.......',
   ],
   lambeB: [
-    '..................',
-    '..K...K...........',
-    '..KK.KK...........',
-    '..KKKKK...........',
-    '..KKKKK...........',
-    '.KKKKKK...........',
-    '..KKKKK...........',
-    '..KKKKKK..........',
-    '..KKKKKKK..K......',
-    '..KKKKKKKKKK......',
-    '..K.K..KKK........',
+    '................................',
+    '................................',
+    '......KK....K...................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKDDKDDK..................',
+    '.....LKKKKKKKK.K................',
+    '......LKKKKKKKKKKK..............',
+    '.....L..K.KKKKKKKKK.............',
+    '.......KKKKKKKKKKKKK............',
+    '........KKKKKKKKKKKK............',
+    '..........KKKKKKKKKK............',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK.....KK....',
+    '...........KKKKKKKKKK....KKK....',
+    '............KKKKKKKKKKKKKKK.....',
+    '............DD.KKKKKKKKKK.......',
+  ],
+  pataA: [
+    '................................',
+    '................................',
+    '......KK....KK..................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKYYKYYK..................',
+    '.....LKKKKKKKK.K................',
+    '......LKKKKKKKKKKK..............',
+    '.....L....KKKKKKKKK.............',
+    '..........KKKKKKKKKK............',
+    '.........KKKKKKKKKKK............',
+    '......KKKKKKKKKKKKKK............',
+    '.....KKKK..KKKKKKKKKK...........',
+    '......K....KKKKKKKKKK.....KK....',
+    '...........KKKKKKKKKK....KKK....',
+    '............KKKKKKKKKKKKKKK.....',
+    '............DD.KKKKKKKKKK.......',
+  ],
+  pataB: [
+    '................................',
+    '................................',
+    '......KK....KK..................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKYYKYYK..................',
+    '.....LKKKKKKKK.K................',
+    '......LKKKKKKKKKKK..............',
+    '.....L..K.KKKKKKKKK.............',
+    '.......KKKKKKKKKKKKK............',
+    '........KKKKKKKKKKKK............',
+    '..........KKKKKKKKKK............',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK.....KK....',
+    '...........KKKKKKKKKK....KKK....',
+    '............KKKKKKKKKKKKKKK.....',
+    '............DD.KKKKKKKKKK.......',
+  ],
+  agachaA: [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '....K.....K.....................',
+    '....KK...KK.....................',
+    '....KKK.KKK.....................',
+    '....KKKKKKKK....................',
+    '....KKKKKKKK......KKKK..........',
+    '....KKKKKKKK.KKKKKKKKKKKKKK.....',
+    '.L..KYYKYYKKKKKKKKKKKKKKKKKKKKKK',
+    '..LKKKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    '...LKKKKKKKKKKKKKKKKKKKKKKD..K..',
+    '..L......KKKKKKKKKKKKK..KKD.....',
+    '........KKKD...K.......KKKD.....',
+    '........KKDD...........KKD......',
+  ],
+  agachaB: [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '....K.....K.....................',
+    '....KK...KK.....................',
+    '....KKK.KKK.....................',
+    '....KKKKKKKK....................',
+    '....KKKKKKKK.....KKKKKK..K......',
+    '....KKKKKKKK..KKKKKKKKKKKKK...KK',
+    '.L..KYYKYYKKKKKKKKKKKKKKKKKKKKK.',
+    '..LKKKKKKKKKKKKKKKKKKKKKKDKKKK..',
+    '...LKKKKKKKKKKKKKKKKKKKKKKD.....',
+    '..L......KKKKKKKKKKKKK..KKD.....',
+    '........KKKD..KKKK.....KKKD.....',
+    '........KKDD...........KKD......',
+  ],
+  sobe: [
+    '....KK....K.....................',
+    '....KK...KK.....................',
+    '....KKKKKKK.....................',
+    '....KKKKKKKK....................',
+    '....KKKKKKKK....................',
+    '....KKKKKKKK....................',
+    '.L.KKYYKYYKKKKKK................',
+    '..LLKKKKKKKKKKKKKK..............',
+    '...L.KKKKKKKKKKKKKKK............',
+    '..L.....KKKKKKKKKKKKKK..........',
+    '.......KK.DKKKKKKKKKKKK.........',
+    '.......KKDDD.KKKKKKKKKKK........',
+    '.........DD....KKKKKKKKKKKK.....',
+    '.................KKKKKKKKKKK....',
+    '......................KKK.KKKKK.',
+    '.......................KKK..KKK.',
+    '........................KKK.....',
+    '.........................KKKK...',
+    '...........................KKK..',
+    '............................KD..',
+  ],
+  pula: [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '...KK....KK.....................',
+    '...KKK..KKK.....................',
+    '...KKKKKKKK.....................',
+    '...KKKKKKKK...................KK',
+    '...KKKKKKKK..KKKKKKKK....KKKKKK.',
+    '...KKKKKKKKKKKKKKKKKKKKKKKKKKK..',
+    '.L.KKYYKYYKKKKKKKKKKKKKKKK......',
+    '..LKKKKKKKKKKKKKKKKKKKKKK.......',
+    '...LKKKKKKKKKKKKKKKKKKKKK.......',
+    '..L..KKKKKKKKKKKKKKKKKKKKKK.....',
+    '........KDD..............KKKK...',
+    '........DD................DKKK..',
+    '............................KD..',
+    '................................',
+    '................................',
+    '................................',
+  ],
+  desce: [
+    '................................',
+    '..........................KKK...',
+    '.........................KKK....',
+    '.........................KK.....',
+    '.........................KK.....',
+    '........................KKK.....',
+    '.......................KKK......',
+    '...................KKKKKK.......',
+    '.....K.....K....KKKKKKKKK.......',
+    '.....KK...KK..KKKKKKKKKKK.......',
+    '.....KKKKKKK.KKKKKKKKKKKKD......',
+    '.....KKKKKKKKKKKKKKKKKKKKD......',
+    '....KKKKKKKKKKKKKKKKKKKKKD......',
+    '....KKKKKKKKKKKKKKKK..KKD.......',
+    '..L.KKYYKYYKKKKKKK....K.........',
+    '...LKKKKKKKKKKK.................',
+    '....LKKKKKKKD...................',
+    '...L.....KKDD...................',
+    '.........KKDD...................',
+    '.........KK.....................',
+  ],
+  aterra: [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '....K.....K..................KK.',
+    '....KK...KK.................KKK.',
+    '....KKK.KKK................KKK..',
+    '....KKKKKKKK...............KK...',
+    '....KKKKKKKK..............KKK...',
+    '....KKKKKKKKKKKKKKKKKKK..KKK....',
+    '.L..KYYKYYKKKKKKKKKKKKKKKKK.....',
+    '..LKKKKKKKKKKKKKKKKKKKKKKK......',
+    '...LKKKKKKKKKKKKKKKKKKKKKK......',
+    '..L.......KKKKKKKKKKKKKKKK......',
+    '.........KKKKKKKKKKKKKKKKKK.....',
+    '.........KKD............KKD.....',
+    '........KKDD...........KKDD.....',
+  ],
+  estica: [
+    '................................',
+    '...........................KK...',
+    '..........................KK....',
+    '..........................KK....',
+    '..........................KK....',
+    '..........................KK....',
+    '..........................KK....',
+    '.........................KKK....',
+    '.........................KK.....',
+    '..........K........KKKKKKKK.....',
+    '....K....KK......KKKKKKKKK......',
+    '....KK..KKK....KKKKKKKKKKK......',
+    '...KKKKKKKK..KKKKKKKKKKKKD......',
+    '...KKKKKKKK.KKKKKKKKKKKKKD......',
+    '...KKKKKKKKKKKKKKKKKKKKKKDD.....',
+    '...KKYYKYYKKKKKKKKKKK...KKD.....',
+    '.L.KKKKKKKKKKKKKKKK.....KDD.....',
+    '..LKKKKKKKKKKD.........KKDD.....',
+    '...LKKKKKKDD...........KKDD.....',
+    '..LKKKKKDD.............KKDD.....',
+  ],
+  dorme: [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '......K....KK...................',
+    '......KK...KK...................',
+    '......KKKKKKK.KKKKKKKK..........',
+    '.....KKKKKKKKKKKKKKKKKKK........',
+    '.....KKKKKKKKKKKKKKKKKKK........',
+    '.....KKKKKKKKKKKKKKKKKKKK.......',
+    '.....KKDDKDDKKKKKKKKKKKKKK......',
+    '.....KKKKKKKKKKKKKKKKKKKKKK.....',
+    '......KKKKKKKKKKKKKKKKKKKKK.....',
+    '........KKKKKKKKKKKKKKKKKKK.....',
+  ],
+  comeA: [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '...........................KKK..',
+    '...........................KK...',
+    '..........................KK....',
+    '..........................KK....',
+    '................KKKKKKK..KKK....',
+    '.....K....KK.KKKKKKKKKKKKKK.....',
+    '.....KK...KKKKKKKKKKKKKKKK......',
+    '.....KKKKKKKKKKKKKKKKKKKK.......',
+    '.....KKKKKKKKKKKKKKKKKKKK.......',
+    '....KKKKKKKKKKKKKKKKKKKKKD......',
+    '.....KKKKKKKKKKKKKKKK..KKD......',
+    '....KKDDKDDKKD.........KKD......',
+    '....KKKKKKKKDD.........KKD......',
+    '......KKKKKKDD.........KKD......',
+    '..........KKDD........KKDD......',
+  ],
+  comeB: [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '...........................KKK..',
+    '...........................KK...',
+    '..........................KK....',
+    '..........................KK....',
+    '................KKKKKKK..KKK....',
+    '.....K.....K.KKKKKKKKKKKKKK.....',
+    '.....KK...KKKKKKKKKKKKKKKK......',
+    '.....KKK.KKKKKKKKKKKKKKKK.......',
+    '.....KKKKKKKKKKKKKKKKKKKK.......',
+    '.....KKKKKKKKKKKKKKKKKKKKD......',
+    '....KKKKKKKKKKKKKKKKK..KKD......',
+    '....KKDDKDDKKD.........KKD......',
+    '....KKKKKKKKDD.........KKD......',
+    '.....KKKKKKKDD.........KKD......',
+    '.......KKKKKDD........KKDD......',
+  ],
+  arranhaA: [
+    '................................',
+    '.......K....KK..................',
+    '.......KK..KKK..................',
+    '.......KKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKYYKYYKK.................',
+    '.....LKKKKKKKKKKKK..............',
+    '......LKKKKKKKKKKKKK............',
+    '.....L..DKDKKKKKKKKKKK..........',
+    '.......DDDDDKKKKKKKKKKK.........',
+    '.............KKKKKKKKKK.........',
+    '..............KKKKKKKKKK........',
+    '................KKKKKKKKKKK.....',
+    '..................KKKKKKKKKK....',
+    '.......................KKKKKKK..',
+    '........................KKD.KKKK',
+    '.......................KKD...KKK',
+    '......................KKKD......',
+  ],
+  arranhaB: [
+    '................................',
+    '.......K....KK..................',
+    '.......KK..KKK..................',
+    '.......KKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKYYKYYKK.................',
+    '.....LKKKKKKKKKKKK..............',
+    '......LKKKKKKKKKKKKK............',
+    '.....L.....KKKKKKKKKKK..........',
+    '..........DDKKKKKKKKKKK.........',
+    '........DDDD.KKKKKKKKKK.........',
+    '........D.....KKKKKKKKKK........',
+    '................KKKKKKKKKKK.....',
+    '..................KKKKKKKKKK....',
+    '.......................KKKKKKK..',
+    '........................KKD.KKKK',
+    '.......................KKD...KKK',
+    '......................KKKD......',
   ],
   olhaTras: [
-    '..................',
-    '..................',
-    '.K...K............',
-    '.KK.KK..........K.',
-    '.KKKKK...........K',
-    '.KKWKW...........K',
-    'KKKKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..KKKKKKKKKKKKKKK.',
-    '..K.K.........K.K.',
-    '..K.K.........K.K.',
+    '................................',
+    '...........................KK...',
+    '..........................KK....',
+    '....K.....K...............KK....',
+    '....KK...KK...............KK....',
+    '....KKKKKKK...............KK....',
+    '....KKKKKKK...............KK....',
+    '...KKKKKKKKK..............KK....',
+    '...KKKKKKKKK...KKKKK.....KKK....',
+    '.L.KKKKYKKYYKKKKKKKKKKKKKKK.....',
+    '..LKKKKKKKKKKKKKKKKKKKKKKK......',
+    '...LKKKKKKKKKKKKKKKKKKKKK.......',
+    '..L......KKKKKKKKKKKKKKKK.......',
+    '..........KKKKKKKKKKKKKKD.......',
+    '..........KKKKKKKKKKKKKKD.......',
+    '..........KKDD.........KKD......',
+    '..........KKDD.........KKD......',
+    '..........KKDD.........KKD......',
+    '..........KKDD........KKDD......',
+    '..........KKDD........KKD.......',
   ],
-  sentaA,
-  sentaB: pad(sentado(['..KKKKKKK...', '..KKKKKKKKK.', '..K.K..KKKKK'])),
-  mia: pad(sentado(caudaA, '.KKWKK......')),
-  pula: pad([
-    '.K...K............',
-    '.KK.KK...........K',
-    '.KKKKK..........K.',
-    '.KWKWK.........K..',
-    'KKKKKKKKKKKKKKKK..',
-    '..KKKKKKKKKKKKK...',
-    '.KK..........KK...',
-    'K..............K..',
-  ]),
-  // Pata esticada (cutucando) e pata levantada.
-  pataA: setPx(sentaA, [[0, 7], [1, 7]]),
-  pataB: setPx(sentaA, [[1, 6], [0, 5]]),
-  comeA,
-  comeB,
-  arranhaA: pad(deitado('K')),
-  arranhaB: pad(deitado('.')),
-  dorme: pad([
-    '..K...K.........',
-    '..KK.KK.........',
-    '..KKKKKKKKKKKK..',
-    '..KKKKKKKKKKKKK.',
-    '.KKKKKKKKKKKKKKK',
-    'KKKKKKKKKKKKKKKK',
-  ]),
+  brincaA: [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '....K.....K.....................',
+    '....KK...KK.....................',
+    '....KKK.KKK.....................',
+    '....KKKKKKKK....................',
+    '....KKKKKKKK......KKKK..........',
+    '....KKKKKKKK.KKKKKKKKKKKKKK.....',
+    '.L..KYYKYYKKKKKKKKKKKKKKKKKKKKKK',
+    '..LKKKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    '...LKKKKKKKKKKKKKKKKKKKKKKD..K..',
+    '..L........KKKKKKKKKKK..KKD.....',
+    '..........DD...K.......KKKD.....',
+    '..........DD...........KKD......',
+  ],
+  brincaB: [
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '................................',
+    '....K.....K.....................',
+    '....KK...KK.....................',
+    '....KKK.KKK.....................',
+    '....KKKKKKKK....................',
+    '....KKKKKKKK.....KKKKKK..K......',
+    '....KKKKKKKK..KKKKKKKKKKKKK...KK',
+    '.L..KYYKYYKKKKKKKKKKKKKKKKKKKKK.',
+    '..LKKKKKKKKKKKKKKKKKKKKKKDKKKK..',
+    '...LKKKKKKKKKKKKKKKKKKKKKKD.....',
+    '..L........KKKKKKKKKKK..KKD.....',
+    '..........DD..KKKK.....KKKD.....',
+    '..........DD...........KKD......',
+  ],
 };
 
 // Objetos espalhados pelo site.
@@ -319,11 +663,12 @@ const AQUARIO = [
   'KKKKKKKKKKKKKK',
 ];
 const PEIXE = ['.RR.R', 'RKRRR', '.RR.R'];
+const NOVELO = ['..RRR..', '.RRERR.', 'RERRERR', 'RRERRER', 'RERREER', '.RREER.', '..RRR..'];
 const POTE = ['........', '........', 'RRRRRRRR', '.RRRRRR.', '..RRRR..'];
 const RACAO1 = ['........', '.GGGGGG.'];
 const RACAO2 = ['..G.GG..', '........'];
 
-const cores: Record<string, string> = { K: '#141414', W: '#FFFFFF', R: '#DB3833', G: '#5C5C5C', P: '#EDEDED' };
+const cores: Record<string, string> = { K: '#141414', D: '#4A4A4A', Y: '#F4D35E', L: '#A8A8A8', W: '#FFFFFF', R: '#DB3833', E: '#A82622', G: '#5C5C5C', P: '#EDEDED' };
 const svg = (rows: string[]) => {
   let s = '';
   rows.forEach((row, y) => {
@@ -355,6 +700,10 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
   </div>
 </div>
 
+<div class="gato-novelo" aria-hidden="true" data-novelo hidden>
+  <svg viewBox={`0 0 ${tam(NOVELO).w} ${tam(NOVELO).h}`} shape-rendering="crispEdges" set:html={svg(NOVELO)} />
+</div>
+
 <div class="gato-cena" aria-hidden="true" data-cena hidden>
   <div class="gato-prop" data-prop="vaso" data-w={tam(VASO).w} data-h={tam(VASO).h}>
     <svg class="gato-prop__inteiro" viewBox={`0 0 ${tam(VASO).w} ${tam(VASO).h}`} shape-rendering="crispEdges" set:html={svg(VASO)} />
@@ -377,19 +726,22 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 </div>
 
 <style>
+  .gato, .gato-novelo {
+    --px: 2px; /* tamanho de cada pixel do gato */
+    --u: calc(var(--px) * 32 / 18); /* unidade dos objetos (vaso, aquário, novelo) */
+  }
+  @media (min-width: 700px) {
+    .gato, .gato-novelo { --px: 2.5px; }
+  }
   .gato {
-    --px: 3px;
     position: fixed;
     left: 0;
     top: 0;
     z-index: 45; /* abaixo do cabeçalho (50) e do botão do WhatsApp (60) */
-    width: calc(18 * var(--px));
-    height: calc(11 * var(--px));
+    width: calc(32 * var(--px));
+    height: calc(20 * var(--px));
     pointer-events: none;
     will-change: transform;
-  }
-  @media (min-width: 700px) {
-    .gato { --px: 4px; }
   }
   .gato-corpo {
     position: absolute;
@@ -399,7 +751,18 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
   }
   .gato-corpo.vira { transform: scaleX(-1); }
   /* Contorno branco de 1 pixel: o gato preto continua visível nas seções escuras. */
-  .gato-corpo, .gato-prop {
+  .gato-novelo {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 44;
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    pointer-events: none;
+  }
+  .gato-novelo[hidden] { display: none; }
+  .gato-novelo svg { display: block; width: 100%; height: 100%; }
+  .gato-corpo, .gato-prop, .gato-novelo {
     filter: drop-shadow(1px 0 0 #FFFFFF) drop-shadow(-1px 0 0 #FFFFFF) drop-shadow(0 1px 0 #FFFFFF) drop-shadow(0 -1px 0 #FFFFFF);
   }
   .gato-q {
@@ -413,10 +776,10 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
   .gato-q[hidden], .gato-risco[hidden], .gato-balao[hidden], .gato-cena[hidden], .gato-prop [hidden] { display: none; }
   .gato-risco {
     position: absolute;
-    left: calc(-6 * var(--px));
-    bottom: 0;
-    width: calc(7 * var(--px));
-    height: calc(5 * var(--px));
+    left: calc(-6 * var(--u));
+    bottom: calc(9 * var(--px));
+    width: calc(7 * var(--u));
+    height: calc(5 * var(--u));
     fill: #5C5C5C;
   }
   .gato-balao {
@@ -475,7 +838,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     transform: none;
   }
   @media print {
-    .gato, .gato-cena { display: none; }
+    .gato, .gato-cena, .gato-novelo { display: none; }
   }
 </style>
 
@@ -503,6 +866,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     const balao = el.querySelector<HTMLElement>('[data-balao]')!;
     const risco = el.querySelector<SVGElement>('[data-risco]')!;
     const balaoCena = cena.querySelector<HTMLElement>('[data-balao-cena]')!;
+    const novelo = document.querySelector<HTMLElement>('[data-novelo]');
     const quadros = new Map<string, SVGElement>();
     el.querySelectorAll<SVGElement>('[data-q]').forEach((q) => quadros.set(q.dataset.q!, q));
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -686,6 +1050,11 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     let piscaEm = performance.now() + rand(2500, 6000);
     let voltas = 0; // idas e vindas da corrida doida
     const parado = (agora: number) => agora - ultimoScroll > 450;
+    let pressa = false; // pulo de emergência enquanto a página rola (preparo curto, não desiste)
+    let dirRolagem = 1;
+    let rolagemAnt = scrollY;
+    // Novelo de lã no rodapé: posição na tela, velocidade e quando aparece/some.
+    let nx = -100, nvx = 0, ngiro = 0, novoVisivel = false, noveloAte = 0, tapas = 0;
     // Interação em curso: com um objeto ou com um botão.
     let alvoProp: Prop | null = null;
     let olhando: Prop | null = null;
@@ -706,8 +1075,8 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
         ladoFixo = null;
         fim = Infinity;
         trote = false;
-      } else if (novo === 'senta') fim = agora + rand(2500, 6000);
-      else if (novo === 'lambe') fim = agora + rand(3500, 6500);
+      } else if (novo === 'senta') fim = agora + rand(1500, 3800);
+      else if (novo === 'lambe') fim = agora + rand(2200, 3800);
       else if (novo === 'estica') fim = agora + 1700;
       else if (novo === 'aterra') fim = agora + 170;
       else if (novo === 'zoom') {
@@ -774,17 +1143,25 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       const podeAprontar = sup instanceof HTMLElement && sup.matches(BOTOES) && !sup.dataset.gatoFez && baguncas < 3;
       const quieto = agora - ultimoMovimento > 12000;
       const noChao = !sup;
+      const podePular = parado(agora) && agora - ultimoSalto > 2500;
       const opcoes: [string, number][] = [
-        ['anda', 34], ['senta', 20], ['lambe', 12], ['estica', 4], ['pula', 3], ['arranha', 9], ['mia', 9],
-        ['dorme', quieto ? 14 : 2], ['zoom', noChao ? (quieto ? 5 : 1.5) : 0],
-        ['sobe', noChao && parado(agora) && agora - ultimoSalto > 6000 ? 10 : 0],
+        ['anda', 34], ['senta', 14], ['lambe', 9], ['estica', 3], ['pula', 3], ['arranha', 7], ['mia', 7],
+        ['dorme', quieto ? 12 : 1], ['zoom', noChao ? (quieto ? 5 : 2) : 0],
+        ['sobe', podePular ? (noChao ? 22 : 18) : 0],
+        ['brinca', noChao ? (quieto ? 12 : 7) : 0],
         ['apronta', podeAprontar ? 25 : 0],
       ];
       let r = Math.random() * opcoes.reduce((s, [, n]) => s + n, 0);
       for (const [nome, n] of opcoes) {
         if ((r -= n) > 0) continue;
         if (nome === 'apronta') return apronta(agora);
-        if (nome === 'sobe') { const p = escolhePlataforma(); if (p) return prepara(p, agora); return muda('senta', agora); }
+        if (nome === 'sobe') {
+          // Do chão sobe num botão; de um botão vai para outro ou desce para o chão.
+          const p = escolhePlataforma();
+          if (p || !noChao) return prepara(p && Math.random() < 0.8 ? p : null, agora);
+          return muda('senta', agora);
+        }
+        if (nome === 'brinca') return comecaBrincar(agora);
         if (nome === 'anda') { muda('anda', agora); trote = Math.random() < 0.25; return; }
         return muda(nome, agora);
       }
@@ -796,7 +1173,8 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     const destinoY = () => chaoDe(destino) + scrollY;
     const gravidade = () => 260 * unidade(); // px/s²: um gato cai rápido
     // Antes de pular, o gato olha o alvo e rebola o quadril. Rolou a página no meio? Desiste.
-    const prepara = (p: Element | null, agora: number) => {
+    const prepara = (p: Element | null, agora: number, urgente = false) => {
+      pressa = urgente;
       alvoSalto = p;
       alvoSaltoChao = !p;
       alvoProp = null;
@@ -804,9 +1182,9 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       risco.setAttribute('hidden', '');
       const r = p?.getBoundingClientRect();
       olhaDireita = r ? r.left + r.width / 2 > x + largura() / 2 : olhaDireita;
-      estado = 'mira';
+      estado = urgente ? 'agacha' : 'mira';
       inicio = agora;
-      fim = agora + rand(350, 750);
+      fim = agora + (urgente ? 130 : rand(350, 750));
     };
     const salta = (p: Element | null, agora: number) => {
       if (estado === 'dorme') balao.hidden = true;
@@ -820,7 +1198,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       const perto = Math.min(b, Math.max(a, x));
       dox = (p ? rand(a, b) : perto) - (p ? p.getBoundingClientRect().left : 0);
       const dist = Math.hypot(destinoX() - sx, destinoY() - sy);
-      duracao = Math.min(820, Math.max(380, 300 + dist * 0.55));
+      duracao = Math.min(pressa ? 520 : 820, Math.max(pressa ? 340 : 380, 300 + dist * (pressa ? 0.35 : 0.55)));
       const T = duracao / 1000;
       vy0 = (destinoY() - sy - 0.5 * gravidade() * T * T) / T;
       sup = null;
@@ -845,6 +1223,66 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       return perto.length ? sorteia(perto).p : null;
     };
 
+    // Plataforma para onde pular enquanto a página rola: uma que vai continuar à vista.
+    const plataformaNaRolagem = () => {
+      const topo = topoCabecalho() + altura() + 24;
+      const ok = [...document.querySelectorAll(PLATAFORMAS)].filter((p) => {
+        if (p === sup || !cabe(p)) return false;
+        const r = p.getBoundingClientRect();
+        // Rolando para baixo, prefere botões na metade de baixo da tela (que demoram a sumir).
+        return dirRolagem > 0 ? r.top > innerHeight * 0.5 : r.top > topo && r.top < innerHeight * 0.55;
+      }).map((p) => {
+        const r = p.getBoundingClientRect();
+        return { p, d: Math.abs(r.left + r.width / 2 - x) + Math.abs(r.top - chaoDe(sup)) * 0.5 };
+      }).sort((a, b) => a.d - b.d);
+      return ok.length ? sorteia(ok.slice(0, 2)).p : null;
+    };
+
+    // ---------- novelo de lã ----------
+    const larguraNovelo = () => 7 * unidade();
+    const limiteNovelo = () => Math.max(40, innerWidth - larguraNovelo() - (innerWidth < 700 ? 170 : 200));
+    const comecaBrincar = (agora: number) => {
+      if (!novelo || sup) return muda('senta', agora);
+      if (!novoVisivel) {
+        // O novelo aparece rolando de fora da tela, do lado em que há mais espaço.
+        const daEsquerda = x > innerWidth / 2;
+        nx = daEsquerda ? -larguraNovelo() : innerWidth;
+        nvx = (daEsquerda ? 1 : -1) * rand(320, 440) * (unidade() / 4);
+        novoVisivel = true;
+        novelo.hidden = false;
+      }
+      tapas = Math.floor(rand(3, 7));
+      noveloAte = agora + 90000;
+      alvoProp = null;
+      travessura = '';
+      risco.setAttribute('hidden', '');
+      estado = 'brinca';
+      inicio = agora;
+      fim = Infinity;
+      trote = true;
+      vel = 0;
+      if (Math.random() < 0.4) fala('!', 900);
+    };
+    const pertoDoNovelo = () => {
+      // Para do lado do novelo, virado para ele, com a cabeça encostando.
+      const u = unidade();
+      // Fica do lado que deixa o tapa mandar o novelo para onde há mais chão livre.
+      const bateParaEsquerda = nx + larguraNovelo() / 2 > limiteNovelo() / 2;
+      return bateParaEsquerda ? nx + larguraNovelo() - 3 * u : nx - largura() + 3 * u;
+    };
+    const desenhaNovelo = (agora: number, dt: number) => {
+      if (!novelo || !novoVisivel) return;
+      nx += nvx * dt;
+      nvx *= Math.pow(0.22, dt); // o atrito do chão freia o novelo
+      if (Math.abs(nvx) < 4) nvx = 0;
+      if (nx < 4) { nx = 4; nvx = Math.abs(nvx) * 0.5; }
+      if (nx > limiteNovelo()) { nx = limiteNovelo(); nvx = -Math.abs(nvx) * 0.5; }
+      ngiro += (nvx * dt) / (larguraNovelo() / 2) * (180 / Math.PI);
+      novelo.style.transform = `translate3d(${Math.round(nx)}px, ${Math.round(innerHeight - larguraNovelo())}px, 0) rotate(${Math.round(ngiro / 45) * 45}deg)`;
+      const brincando = estado === 'brinca' || estado === 'miraNovelo' || estado === 'bate' || estado === 'bote' || estado === 'observa';
+      if (!brincando && agora > noveloAte) { novelo.hidden = true; novoVisivel = false; }
+    };
+
     corpo.addEventListener('click', () => {
       const agora = performance.now();
       if (estado === 'salta' || estado === 'mira' || estado === 'agacha') return;
@@ -861,8 +1299,10 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       ultimoScroll = agora;
       if (calmo) return;
       if (estado === 'dorme') { balao.hidden = true; fala('?!'); muda('senta', agora); }
-      // Mirando ou rebolando quando a página se mexe: desiste do pulo e fica olhando.
-      if (estado === 'mira' || estado === 'agacha') muda('senta', agora);
+      dirRolagem = scrollY >= rolagemAnt ? 1 : -1;
+      rolagemAnt = scrollY;
+      // Mirando ou rebolando com calma quando a página se mexe: desiste e reavalia.
+      if ((estado === 'mira' || estado === 'agacha') && !pressa) muda('senta', agora);
     }, { passive: true });
 
     const desenhaPagina = (px: number, py: number) => {
@@ -897,6 +1337,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       (window as unknown as { __gato: (a: string) => void }).__gato = (a) => {
         const agora = performance.now();
         if (a === 'sobe') prepara(escolhePlataforma(), agora);
+        else if (a === 'brinca') comecaBrincar(agora);
         else muda(a, agora);
       };
 
@@ -907,6 +1348,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       const t = agora - inicio;
       const u = unidade();
       desenhaProps(agora);
+      desenhaNovelo(agora, dt);
 
       if (estado === 'salta') {
         // Salto balístico: sai rápido, flutua no alto e cai acelerando, na física da página.
@@ -936,6 +1378,29 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
         if (!balao.hidden && agora > balaoAte) balao.hidden = true;
         requestAnimationFrame(passo);
         return;
+      }
+
+      // Acompanha a rolagem pulando: quando o botão dele vai sair da tela, pula para um que vai ficar
+      // à vista; do chão, de vez em quando sobe num botão. Um pulo por vez, nunca emendado no ar.
+      const emSalto = ['mira', 'agacha', 'aterra', 'bate', 'bote'].includes(estado);
+      const entretido = ['cutuca', 'empurra', 'arranhaBotao', 'come', 'olha', 'brinca', 'miraNovelo', 'observa'].includes(estado) || !!alvoProp;
+      if (!parado(agora) && !emSalto && agora - ultimoSalto > 650) {
+        let saindo = false;
+        if (sup) {
+          const r = sup.getBoundingClientRect();
+          saindo = dirRolagem > 0 ? r.top < topoCabecalho() + innerHeight * 0.25 : r.top > innerHeight * 0.82;
+        }
+        // O chão sumindo interrompe qualquer brincadeira; do rodapé só sobe se estiver à toa.
+        if (saindo || (!sup && !entretido && Math.random() < dt * 1.4)) {
+          const p = plataformaNaRolagem();
+          if (p || saindo) {
+            if (estado === 'dorme') balao.hidden = true;
+            olhando = null;
+            prepara(p, agora, true);
+            requestAnimationFrame(passo);
+            return;
+          }
+        }
       }
 
       if (sup) {
@@ -969,11 +1434,11 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
         if (agora >= fim) { estado = 'agacha'; inicio = agora; fim = agora + rand(450, 900); }
       } else if (estado === 'agacha') {
         // Rebolado: o quadril vai e volta enquanto ele calibra o pulo.
-        mostra(Math.floor(t / 95) % 2 ? 'agachaB' : 'agachaA');
+        mostra(pressa ? 'agachaA' : Math.floor(t / 95) % 2 ? 'agachaB' : 'agachaA');
         if (agora >= fim) {
           const p = alvoSalto;
           alvoSalto = null;
-          const ok = alvoSaltoChao || (p && cabe(p));
+          const ok = alvoSaltoChao || (p && (pressa ? aindaCabe(p) : cabe(p)));
           if (ok) { salta(alvoSaltoChao ? null : p, agora); requestAnimationFrame(passo); return; }
           muda('senta', agora);
         }
@@ -1013,6 +1478,60 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
             alvoProp = null;
             if (p.estado === 'ok') comecaComProp(p, agora); else proximo(agora);
           } else proximo(agora);
+        }
+      } else if (estado === 'brinca') {
+        // Vai atrás do novelo, trotando.
+        if (sup) { muda('senta', agora); }
+        else {
+          const alvoB = pertoDoNovelo();
+          const dist = Math.abs(alvoB - x);
+          const quer = Math.min(30 * u, dist * 4 + 3 * u);
+          vel += (quer - vel) * Math.min(1, dt * 6);
+          const d1 = Math.min(vel * dt, dist);
+          olhaDireita = alvoB > x;
+          x += Math.sign(alvoB - x) * d1;
+          passada += d1;
+          mostra(['andaA', 'andaB', 'andaC', 'andaD'][Math.floor(passada / (1.7 * u)) % 4]);
+          if (dist < 1.5 && Math.abs(nvx) < 30) {
+            olhaDireita = nx > x;
+            vel = 0;
+            estado = 'miraNovelo';
+            inicio = agora;
+            fim = agora + rand(250, 700);
+          }
+        }
+      } else if (estado === 'miraNovelo') {
+        mostra(Math.floor(t / 90) % 2 ? 'agachaB' : 'agachaA');
+        if (Math.abs(nvx) > 30) { estado = 'brinca'; inicio = agora; }
+        else if (agora >= fim) {
+          estado = Math.random() < 0.3 ? 'bote' : 'bate';
+          inicio = agora;
+          fim = agora + (estado === 'bote' ? 480 : 300);
+        }
+      } else if (estado === 'bate') {
+        // Tapa com a pata: o novelo sai rolando.
+        mostra(t < 140 ? 'brincaB' : 'brincaA');
+        if (t >= 140 && t - dt * 1000 < 140) {
+          const dir = olhaDireita ? 1 : -1;
+          nvx = dir * rand(160, 340) * (unidade() / 4);
+          tapas--;
+        }
+        if (agora >= fim) { estado = 'observa'; inicio = agora; fim = agora + rand(350, 900); }
+      } else if (estado === 'bote') {
+        // Dá o bote: pulinho por cima do novelo, que espirra para a frente.
+        const k = Math.min(1, t / 480);
+        const dir = olhaDireita ? 1 : -1;
+        x += dir * 14 * u * dt;
+        y = 4 * 6 * u * k * (1 - k);
+        mostra(k < 0.15 ? 'agachaA' : k < 0.5 ? 'sobe' : k < 0.85 ? 'desce' : 'aterra');
+        if (k >= 0.8 && Math.abs(nvx) < 30) { nvx = dir * rand(120, 220) * (unidade() / 4); tapas--; }
+        if (k >= 1) { y = 0; estado = 'observa'; inicio = agora; fim = agora + rand(400, 900); }
+      } else if (estado === 'observa') {
+        olhaDireita = nx > x;
+        mostra(Math.floor(t / 500) % 2 ? 'sentaB' : 'sentaA');
+        if (agora >= fim) {
+          if (tapas > 0) { estado = 'brinca'; inicio = agora; fim = Infinity; vel = 0; }
+          else { noveloAte = agora + 60000; muda(Math.random() < 0.5 ? 'lambe' : 'senta', agora); }
         }
       } else if (estado === 'congela') {
         mostra(t > 300 && t < fim - inicio - 300 ? 'olhaTras' : 'andaB');
