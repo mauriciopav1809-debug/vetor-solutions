@@ -47,7 +47,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" widt
 <rect width="${W}" height="${H}" fill="${COLORS.paper}"/>${trail}
 <g transform="translate(${W / 2 - 149} 84)"><rect width="14" height="14" fill="${COLORS.red}" y="-12"/><text x="26" y="1" font-family="Inter" font-weight="600" font-size="20" letter-spacing="3.4" fill="${COLORS.ink}">CARTÃO DE CONTATO</text></g>
 <g transform="translate(${lx} ${ly}) scale(${S})">${letters}${cursor(-15, 0)}<path d="${SOLUTIONS}" fill="${COLORS.ink}"/></g>
-<text x="${W / 2}" y="${ly + 30 * S + 48}" text-anchor="middle" font-family="Inter" font-weight="500" font-size="24" fill="${COLORS.graphite}">Design, convites, cardápios, sites e Starlink · ${esc(empresa.cidade)}, ${empresa.uf}</text>
+<text x="${W / 2}" y="${ly + 30 * S + 48}" text-anchor="middle" font-family="Inter" font-weight="500" font-size="24" fill="${COLORS.graphite}">Estúdio de design e tecnologia · ${esc(empresa.cidade)}, ${empresa.uf}</text>
 <rect y="${bandY - 8}" width="${W}" height="8" fill="${COLORS.red}"/>
 <rect y="${bandY}" width="${W}" height="${BAND}" fill="${COLORS.ink}"/>${divisores}${cols}
 </svg>`;
@@ -64,7 +64,7 @@ const vcf = [
   `N:;${empresa.nome};;;`,
   `FN:${empresa.nome}`,
   `ORG:${empresa.nome}`,
-  'TITLE:Design\\, convites\\, cardápios\\, sites e Starlink',
+  'TITLE:Estúdio de design e tecnologia',
   `TEL;TYPE=CELL,VOICE:${tel}`,
   `URL:${empresa.url}/`,
   `item1.URL:https://www.instagram.com/${empresa.instagram}/`,
