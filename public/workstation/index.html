@@ -425,7 +425,9 @@ const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 let FECH=new Set();try{FECH=new Set(JSON.parse(localStorage.getItem("ws-fechados")||"[]"))}catch(e){}
 function render(f){
   const n=norm(f||"");let total=0;
-  grid.innerHTML=S.map(s=>{
+  // seções que só existem na planilha (Links adicionados) aparecem como grupo próprio, no fim
+  const SX=S.concat([...new Set(extras.map(x=>x.secao).filter(t=>t&&!S.some(s=>s.t===t)))].map(t=>({t,l:[]})));
+  grid.innerHTML=SX.map(s=>{
     const fora=new Set(retirados.map(r=>r.url));
     const todos=s.l.concat(extras.filter(x=>x.secao===s.t).map(x=>[x.tipo,x.titulo,x.url]));
 const items=todos.filter(([k,t,u])=>!fora.has(u)&&(!n||norm(s.t+" "+t+" "+u).includes(n)));
@@ -575,7 +577,7 @@ $("drSim").onclick=async()=>{if(!rmAlvo||!ehAdmin())return;const b=$("drSim");b.
   catch(err){b.disabled=false;b.textContent="Tentar de novo";$("drTx").textContent="Não foi possível retirar: "+err.message}};
 const tipoDe=u=>u.includes("docs.google.com/spreadsheets")?"sh":(u.includes("drive.google.com")||u.includes("docs.google.com"))?"dr":u.toLowerCase().split(/[?#]/)[0].endsWith(".pdf")?"pdf":u.includes("calendar.google.com")?"cal":"web";
 const urlOk=u=>/^https?:[/][/]/i.test(u);
-function abreAdd(){$("adSec").innerHTML=S.map(s=>"<option>"+esc(s.t)+"</option>").join("");$("adTit").value="";$("adUrl").value="";$("adMsg").textContent="";$("adSim").disabled=false;$("adSim").textContent="Adicionar";$("dlgAdd").showModal();$("adUrl").focus()}
+function abreAdd(){$("adSec").innerHTML=S.map(s=>s.t).concat([...new Set(extras.map(x=>x.secao).filter(t=>t&&!S.some(s=>s.t===t)))]).map(t=>"<option>"+esc(t)+"</option>").join("");$("adTit").value="";$("adUrl").value="";$("adMsg").textContent="";$("adSim").disabled=false;$("adSim").textContent="Adicionar";$("dlgAdd").showModal();$("adUrl").focus()}
 $("adNao").onclick=()=>$("dlgAdd").close();
 $("dlgAdd").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("adSim").click()}});
 $("adSim").onclick=async()=>{if(!ehAdmin())return;const url=$("adUrl").value.trim(),tit=$("adTit").value.trim()||host(url);
