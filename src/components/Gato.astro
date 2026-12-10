@@ -63,8 +63,216 @@ const comeB = comeA.map((r, y) => {
   return cabeca + r.slice(5);
 });
 const quadros: Record<string, string[]> = {
-  andaA: pad([...corpo, '..K.K.........K.K.', '..K.K.........K.K.']),
-  andaB: pad([...corpo, '...KK.........KK..', '..K..K.......K..K.']),
+  // Andar em 4 quadros (contato, passagem com o corpo 1 px acima, contato, passagem), corrida,
+  // preparo do pulo (rebolado), subida, descida, aterrissagem, espreguiçada, piscada e banho.
+  andaA: [
+    '..................',
+    '..................',
+    '.K...K............',
+    '.KK.KK..........K.',
+    '.KKKKK...........K',
+    '.KWKWK...........K',
+    'KKKKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..K..K.......K..K.',
+    '.K....K.....K....K',
+  ],
+  andaB: [
+    '..................',
+    '.K...K...........K',
+    '.KK.KK...........K',
+    '.KKKKK...........K',
+    '.KWKWK...........K',
+    'KKKKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..K.K.........K.K.',
+    '..K.K.........K.K.',
+    '..K.K.........K.K.',
+  ],
+  andaC: [
+    '..................',
+    '..................',
+    '.K...K.........K..',
+    '.KK.KK..........K.',
+    '.KKKKK...........K',
+    '.KWKWK...........K',
+    'KKKKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..K..K.......K..K.',
+    '.K....K.....K....K',
+  ],
+  andaD: [
+    '..................',
+    '.K...K...........K',
+    '.KK.KK...........K',
+    '.KKKKK...........K',
+    '.KWKWK...........K',
+    'KKKKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..K.K.........K.K.',
+    '..K.K.........K.K.',
+    '..K.K.........K.K.',
+  ],
+  correA: [
+    '..................',
+    '..................',
+    '..................',
+    '.K...K............',
+    '.KK.KK............',
+    '.KKKKK............',
+    '.KWKWK...........K',
+    'KKKKKKKKKKKKKKKKKK',
+    '..KKKKKKKKKKKKKK..',
+    '.KK...........KK..',
+    'KK..............KK',
+  ],
+  correB: [
+    '..................',
+    '..................',
+    '..................',
+    '.K...K............',
+    '.KK.KK............',
+    '.KKKKK...KKKKK..K.',
+    '.KWKWKKKKKKKKKKK.K',
+    'KKKKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKK...',
+    '....KK....KK......',
+    '.....KK..KK.......',
+  ],
+  agachaA: [
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '.K...K............',
+    '.KK.KK............',
+    '.KKKKK......KKKK..',
+    '.KWKWKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKK.',
+    '.KK.........KK....',
+  ],
+  agachaB: [
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '.K...K............',
+    '.KK.KK............',
+    '.KKKKK.......KKKK.',
+    '.KWKWKKKKKKKKKKKK.',
+    'KKKKKKKKKKKKKKKKKK',
+    '.KK..........KK...',
+  ],
+  sobe: [
+    '.K...K............',
+    '.KK.KK............',
+    '.KKKKK............',
+    '.KWKWKK...........',
+    'KKKKKKKKK.........',
+    '..KKKKKKKKK.......',
+    '..K..KKKKKKKK.....',
+    '.K....KKKKKKKKK...',
+    '...........KKKKK..',
+    '..............KKK.',
+    '................KK',
+  ],
+  desce: [
+    '................K.',
+    '...............K..',
+    '..............K...',
+    '.......KKKKKKKK...',
+    '.....KKKKKKKKKK...',
+    '.K..KKKKKKKKKKK...',
+    '.KK.KKKKKKK.KK....',
+    '.KKKKK......K.....',
+    '.KWKWK............',
+    '.KKK..............',
+    '.K.K..............',
+  ],
+  aterra: [
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '.K...K............',
+    '.KK.KK...........K',
+    '.KKKKK..........K.',
+    '.KWKWKKKKKKKKKKKK.',
+    'KKKKKKKKKKKKKKKKK.',
+    '.K.K.........K.K..',
+  ],
+  estica: [
+    '..................',
+    '..................',
+    '.............K....',
+    '.............K....',
+    '..........KKKK....',
+    '........KKKKKKK...',
+    '.K...KKKKKKKKKK...',
+    '.KK.KKKKKKKKKKK...',
+    '.KKKKKKKK....KK...',
+    '.KWKWK.......K.K..',
+    'KKKKKKKK.....K.K..',
+  ],
+  pisca: [
+    '..................',
+    '.K...K............',
+    '.KK.KK............',
+    '.KKKKK............',
+    '.KKKKK............',
+    '.KKKKK............',
+    '..KKKKK...........',
+    '..KKKKKK..........',
+    '..KKKKKKK..K......',
+    '..KKKKKKKKKK......',
+    '..K.K..KKK........',
+  ],
+  lambeA: [
+    '..................',
+    '.K...K............',
+    '.KK.KK............',
+    '.KKKKK............',
+    '.KKKKK............',
+    'KKKKKK............',
+    'KKKKKK............',
+    '..KKKKK...........',
+    '..KKKKKKK..K......',
+    '..KKKKKKKKKK......',
+    '..K.K..KKK........',
+  ],
+  lambeB: [
+    '..................',
+    '..K...K...........',
+    '..KK.KK...........',
+    '..KKKKK...........',
+    '..KKKKK...........',
+    '.KKKKKK...........',
+    '..KKKKK...........',
+    '..KKKKKK..........',
+    '..KKKKKKK..K......',
+    '..KKKKKKKKKK......',
+    '..K.K..KKK........',
+  ],
+  olhaTras: [
+    '..................',
+    '..................',
+    '.K...K............',
+    '.KK.KK..........K.',
+    '.KKKKK...........K',
+    '.KKWKW...........K',
+    'KKKKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..KKKKKKKKKKKKKKK.',
+    '..K.K.........K.K.',
+    '..K.K.........K.K.',
+  ],
   sentaA,
   sentaB: pad(sentado(['..KKKKKKK...', '..KKKKKKKKK.', '..K.K..KKKKK'])),
   mia: pad(sentado(caudaA, '.KKWKK......')),
@@ -468,7 +676,16 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     let ultimoMovimento = performance.now();
     let ultimoScroll = -1e9;
     let ultimoSalto = -1e9;
-    let sx = 0, sy = 0, destino: Element | null = null, dox = 0, duracao = 600;
+    let sx = 0, sy = 0, destino: Element | null = null, dox = 0, duracao = 600, vy0 = 0;
+    let alvoSalto: Element | null = null; // plataforma escolhida enquanto mira e rebola
+    let alvoSaltoChao = false;
+    let vel = 0; // velocidade atual ao andar (acelera e freia)
+    let passada = 0; // distância andada, para trocar o quadro no ritmo do passo
+    let trote = false;
+    let retoma = ''; // estado para onde volta depois de congelar
+    let piscaEm = performance.now() + rand(2500, 6000);
+    let voltas = 0; // idas e vindas da corrida doida
+    const parado = (agora: number) => agora - ultimoScroll > 450;
     // Interação em curso: com um objeto ou com um botão.
     let alvoProp: Prop | null = null;
     let olhando: Prop | null = null;
@@ -488,9 +705,20 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
         if (!sup && Math.abs(alvo - x) < 60) alvo = x < b / 2 ? Math.min(b, x + 160) : Math.max(a, x - 160);
         ladoFixo = null;
         fim = Infinity;
+        trote = false;
       } else if (novo === 'senta') fim = agora + rand(2500, 6000);
+      else if (novo === 'lambe') fim = agora + rand(3500, 6500);
+      else if (novo === 'estica') fim = agora + 1700;
+      else if (novo === 'aterra') fim = agora + 170;
+      else if (novo === 'zoom') {
+        // Corrida doida: atravessa o rodapé de um lado ao outro, duas ou três vezes.
+        voltas = Math.floor(rand(3, 5));
+        alvo = x < limite() / 2 ? Math.min(limite(), x + rand(200, 450)) : Math.max(8, x - rand(200, 450));
+        vel = 0;
+        fim = Infinity;
+      }
       else if (novo === 'mia') { fim = agora + 1500; fala(sorteia(MIADOS)); }
-      else if (novo === 'pula') fim = agora + 650;
+      else if (novo === 'pula') fim = agora + 640;
       else if (novo === 'arranha') fim = agora + rand(1800, 3000);
       else if (novo === 'dorme') { fim = agora + rand(9000, 16000); fala('zzz', 99999); }
     };
@@ -545,27 +773,56 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       if (p && Math.random() < 0.6 && vaiAte(p, agora)) return;
       const podeAprontar = sup instanceof HTMLElement && sup.matches(BOTOES) && !sup.dataset.gatoFez && baguncas < 3;
       const quieto = agora - ultimoMovimento > 12000;
-      const opcoes: [string, number][] = [['anda', 40], ['senta', 22], ['pula', 10], ['arranha', 12], ['mia', 12], ['dorme', quieto ? 14 : 2], ['apronta', podeAprontar ? 25 : 0]];
+      const noChao = !sup;
+      const opcoes: [string, number][] = [
+        ['anda', 34], ['senta', 20], ['lambe', 12], ['estica', 4], ['pula', 3], ['arranha', 9], ['mia', 9],
+        ['dorme', quieto ? 14 : 2], ['zoom', noChao ? (quieto ? 5 : 1.5) : 0],
+        ['sobe', noChao && parado(agora) && agora - ultimoSalto > 6000 ? 10 : 0],
+        ['apronta', podeAprontar ? 25 : 0],
+      ];
       let r = Math.random() * opcoes.reduce((s, [, n]) => s + n, 0);
       for (const [nome, n] of opcoes) {
-        if ((r -= n) <= 0) return nome === 'apronta' ? apronta(agora) : muda(nome, agora);
+        if ((r -= n) > 0) continue;
+        if (nome === 'apronta') return apronta(agora);
+        if (nome === 'sobe') { const p = escolhePlataforma(); if (p) return prepara(p, agora); return muda('senta', agora); }
+        if (nome === 'anda') { muda('anda', agora); trote = Math.random() < 0.25; return; }
+        return muda(nome, agora);
       }
       muda('senta', agora);
     };
 
+    // Destino do salto em coordenadas da página: assim a rolagem não entorta o arco.
+    const destinoX = () => (destino ? destino.getBoundingClientRect().left + scrollX : scrollX) + dox;
+    const destinoY = () => chaoDe(destino) + scrollY;
+    const gravidade = () => 260 * unidade(); // px/s²: um gato cai rápido
+    // Antes de pular, o gato olha o alvo e rebola o quadril. Rolou a página no meio? Desiste.
+    const prepara = (p: Element | null, agora: number) => {
+      alvoSalto = p;
+      alvoSaltoChao = !p;
+      alvoProp = null;
+      travessura = '';
+      risco.setAttribute('hidden', '');
+      const r = p?.getBoundingClientRect();
+      olhaDireita = r ? r.left + r.width / 2 > x + largura() / 2 : olhaDireita;
+      estado = 'mira';
+      inicio = agora;
+      fim = agora + rand(350, 750);
+    };
     const salta = (p: Element | null, agora: number) => {
       if (estado === 'dorme') balao.hidden = true;
       alvoProp = null;
       olhando = null;
       travessura = '';
-      sx = x;
-      sy = chaoDe(sup) - y;
+      sx = x + scrollX;
+      sy = chaoDe(sup) - y + scrollY;
       destino = p;
       const [a, b] = faixa(p);
       const perto = Math.min(b, Math.max(a, x));
       dox = (p ? rand(a, b) : perto) - (p ? p.getBoundingClientRect().left : 0);
-      const tx = (p ? p.getBoundingClientRect().left : 0) + dox;
-      duracao = Math.min(900, Math.max(450, 380 + Math.hypot(tx - sx, chaoDe(p) - sy) * 0.6));
+      const dist = Math.hypot(destinoX() - sx, destinoY() - sy);
+      duracao = Math.min(820, Math.max(380, 300 + dist * 0.55));
+      const T = duracao / 1000;
+      vy0 = (destinoY() - sy - 0.5 * gravidade() * T * T) / T;
       sup = null;
       y = 0;
       estado = 'salta';
@@ -590,7 +847,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 
     corpo.addEventListener('click', () => {
       const agora = performance.now();
-      if (estado === 'salta') return;
+      if (estado === 'salta' || estado === 'mira' || estado === 'agacha') return;
       if (estado === 'dorme') { fala('?!'); return muda('senta', agora); }
       alvoProp = null;
       travessura = '';
@@ -604,11 +861,17 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       ultimoScroll = agora;
       if (calmo) return;
       if (estado === 'dorme') { balao.hidden = true; fala('?!'); muda('senta', agora); }
-      if (sup && estado !== 'salta' && !aindaCabe(sup)) salta(escolhePlataforma(), agora);
+      // Mirando ou rebolando quando a página se mexe: desiste do pulo e fica olhando.
+      if (estado === 'mira' || estado === 'agacha') muda('senta', agora);
     }, { passive: true });
 
+    const desenhaPagina = (px: number, py: number) => {
+      el.style.position = 'absolute';
+      el.style.transform = `translate3d(${Math.round(px)}px, ${Math.round(py)}px, 0)`;
+      corpo.classList.toggle('vira', olhaDireita);
+    };
     const desenha = (topo: number) => {
-      const preso = !sup || estado === 'salta';
+      const preso = !sup;
       el.style.position = preso ? 'fixed' : 'absolute';
       const dx = preso ? 0 : scrollX;
       const dy = preso ? 0 : scrollY;
@@ -629,6 +892,13 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 
     cena.hidden = false;
     props.forEach(espalha);
+    // Só para testar: abra o site com ?gato-teste e chame __gato('sobe') no console.
+    if (location.search.includes('gato-teste'))
+      (window as unknown as { __gato: (a: string) => void }).__gato = (a) => {
+        const agora = performance.now();
+        if (a === 'sobe') prepara(escolhePlataforma(), agora);
+        else muda(a, agora);
+      };
 
     let antes = performance.now();
     const passo = (agora: number) => {
@@ -639,56 +909,104 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       desenhaProps(agora);
 
       if (estado === 'salta') {
-        const k = Math.min(1, t / duracao);
-        const tx = (destino ? destino.getBoundingClientRect().left : 0) + dox;
-        const ty = chaoDe(destino);
-        const arco = (ty > sy ? 5 : 14) * u + Math.max(0, sy - ty) * 0.35;
-        x = sx + (tx - sx) * k;
-        // Nunca passa por cima do cabeçalho.
-        const topo = Math.max(topoCabecalho(), sy + (ty - sy) * k - 4 * arco * k * (1 - k));
+        // Salto balístico: sai rápido, flutua no alto e cai acelerando, na física da página.
+        const T = duracao / 1000;
+        const ts = Math.min(t / 1000, T);
+        const k = ts / T;
+        const tx = destinoX();
+        const ty = destinoY();
+        const g = gravidade();
+        // Se o alvo andou (rodapé fixo com a página rolando), o arco se ajusta sem tranco.
+        const vy = (ty - sy - 0.5 * g * T * T) / T;
+        vy0 = vy0 * 0.85 + vy * 0.15;
+        const px = sx + (tx - sx) * k;
+        const py = Math.max(topoCabecalho() + scrollY, sy + vy0 * ts + 0.5 * g * ts * ts);
+        const vv = vy0 + g * ts;
+        const lim = 40 * u;
         olhaDireita = tx > sx;
-        mostra(k < 0.85 ? 'pula' : 'sentaA');
+        mostra(t < 70 ? 'agachaA' : vv < -lim ? 'sobe' : vv > lim ? 'desce' : 'pula');
+        x = px - scrollX;
         if (k >= 1) {
           sup = destino;
+          x = tx - scrollX;
           ox = destino ? x - destino.getBoundingClientRect().left : 0;
-          const p = propDisponivel(sup, agora);
-          if (!(p && vaiAte(p, agora))) {
-            if (Math.random() < 0.3) fala(sorteia(MIADOS), 1200);
-            muda('senta', agora);
-            fim = agora + rand(1500, 4000);
-          }
+          muda('aterra', agora); // amortece antes de qualquer outra coisa
           desenha(chaoDe(sup));
-        } else desenha(topo);
+        } else desenhaPagina(px, py);
         if (!balao.hidden && agora > balaoAte) balao.hidden = true;
         requestAnimationFrame(passo);
         return;
       }
 
       if (sup) {
-        if (!aindaCabe(sup)) {
-          salta(escolhePlataforma(), agora);
+        const r = sup.getBoundingClientRect();
+        if (!aindaCabe(sup) && parado(agora) && estado !== 'mira' && estado !== 'agacha') {
+          const visivel = r.width > 0 && r.bottom > topoCabecalho() && r.top < innerHeight;
+          if (!visivel) {
+            // A plataforma foi embora com a rolagem: o gato reaparece pela lateral, trotando.
+            sup = null;
+            alvoProp = null;
+            travessura = '';
+            x = -largura();
+            muda('anda', agora);
+            trote = true;
+            alvo = rand(40, limite() * 0.6);
+          } else {
+            // Ainda dá para ver, mas está na beirada: escolhe para onde descer e se prepara.
+            prepara(escolhePlataforma(), agora);
+          }
+          desenha(chaoDe(sup));
           requestAnimationFrame(passo);
           return;
         }
-        x = sup.getBoundingClientRect().left + ox;
-      } else if (x > limite()) x = limite();
+        // Enquanto a página rola, o gato vai junto com o botão, como adesivo.
+        if (sup) x = r.left + ox;
+      } else if (x > limite() && estado !== 'anda') x = limite();
 
-      const ocupado = estado === 'cutuca' || estado === 'empurra' || estado === 'arranhaBotao' || estado === 'come' || estado === 'olha' || !!alvoProp;
-      if (!ocupado && agora - ultimoScroll < 350 && agora - ultimoSalto > 1100 && estado !== 'pula' && Math.random() < dt * 2.5) {
-        const p = escolhePlataforma();
-        if (p) { salta(p, agora); requestAnimationFrame(passo); return; }
-      }
-      if (!sup && estado === 'senta' && agora - ultimoSalto > 8000 && Math.random() < dt * 0.12) {
-        const p = escolhePlataforma();
-        if (p) { salta(p, agora); requestAnimationFrame(passo); return; }
-      }
-
-      if (estado === 'anda') {
-        const v = 11 * u * dt;
+      if (estado === 'mira') {
+        // Olha o alvo, parado.
+        mostra('andaB');
+        if (agora >= fim) { estado = 'agacha'; inicio = agora; fim = agora + rand(450, 900); }
+      } else if (estado === 'agacha') {
+        // Rebolado: o quadril vai e volta enquanto ele calibra o pulo.
+        mostra(Math.floor(t / 95) % 2 ? 'agachaB' : 'agachaA');
+        if (agora >= fim) {
+          const p = alvoSalto;
+          alvoSalto = null;
+          const ok = alvoSaltoChao || (p && cabe(p));
+          if (ok) { salta(alvoSaltoChao ? null : p, agora); requestAnimationFrame(passo); return; }
+          muda('senta', agora);
+        }
+      } else if (estado === 'aterra') {
+        mostra('aterra');
+        if (agora >= fim) {
+          const p = propDisponivel(sup, agora);
+          if (!(p && vaiAte(p, agora))) {
+            if (Math.random() < 0.25) fala(sorteia(MIADOS), 1200);
+            muda(Math.random() < 0.3 ? 'lambe' : 'senta', agora); // finge que foi de propósito
+            if ((estado as string) === 'senta') fim = agora + rand(1500, 4000);
+          }
+        }
+      } else if (estado === 'anda') {
+        // Acelera no começo, freia perto do alvo; o quadro troca no ritmo da passada.
+        const dist = Math.abs(alvo - x);
+        const max = (trote ? 30 : 10) * u;
+        const quer = Math.min(max, dist * 3 + 2 * u);
+        vel += (quer - vel) * Math.min(1, dt * 5);
+        const passo1 = Math.min(vel * dt, dist);
         olhaDireita = alvo > x;
-        x += Math.sign(alvo - x) * Math.min(v, Math.abs(alvo - x));
-        mostra(Math.floor(t / 170) % 2 ? 'andaB' : 'andaA');
-        if (Math.abs(alvo - x) < 1) {
+        x += Math.sign(alvo - x) * passo1;
+        passada += passo1;
+        mostra(['andaA', 'andaB', 'andaC', 'andaD'][Math.floor(passada / (1.7 * u)) % 4]);
+        // De vez em quando congela no meio do caminho, como quem ouviu alguma coisa.
+        if (!alvoProp && !trote && dist > 6 * u && Math.random() < dt * 0.25) {
+          retoma = 'anda';
+          estado = 'congela';
+          inicio = agora;
+          fim = agora + rand(700, 2000);
+          vel = 0;
+        } else if (dist < 0.5) {
+          vel = 0;
           if (alvoProp) {
             olhaDireita = !!ladoFixo;
             const p = alvoProp;
@@ -696,14 +1014,41 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
             if (p.estado === 'ok') comecaComProp(p, agora); else proximo(agora);
           } else proximo(agora);
         }
+      } else if (estado === 'congela') {
+        mostra(t > 300 && t < fim - inicio - 300 ? 'olhaTras' : 'andaB');
+        if (agora >= fim) { estado = retoma; inicio = agora; fim = Infinity; }
+      } else if (estado === 'zoom') {
+        // Orelhas para trás e pé na tábua; derrapa na volta.
+        const dist = Math.abs(alvo - x);
+        vel += (95 * u - vel) * Math.min(1, dt * 8);
+        olhaDireita = alvo > x;
+        x += Math.sign(alvo - x) * Math.min(vel * dt, dist);
+        mostra(Math.floor(t / 70) % 2 ? 'correB' : 'correA');
+        if (dist < 1) {
+          vel = 0;
+          if (--voltas > 0) {
+            alvo = x < limite() / 2 ? Math.min(limite(), x + rand(200, 450)) : Math.max(8, x - rand(200, 450));
+            inicio = agora;
+          }
+          else { muda('aterra', agora); fim = agora + 260; }
+        }
       } else if (estado === 'senta') {
-        mostra(Math.floor(t / 700) % 2 ? 'sentaB' : 'sentaA');
+        // Pisca de vez em quando: o olho fecha por um instante.
+        if (agora > piscaEm + 130) piscaEm = agora + rand(2500, 6500);
+        mostra(agora > piscaEm ? 'pisca' : Math.floor(t / 700) % 2 ? 'sentaB' : 'sentaA');
+      } else if (estado === 'lambe') {
+        // Três lambidas na pata, uma pausa olhando o nada, e repete.
+        const c = t % 1800;
+        mostra(c < 1080 ? (Math.floor(c / 180) % 2 ? 'lambeB' : 'lambeA') : 'sentaA');
+      } else if (estado === 'estica') {
+        mostra(t < 1300 ? 'estica' : 'agachaA');
       } else if (estado === 'mia') {
         mostra(t < 900 ? 'mia' : 'sentaA');
       } else if (estado === 'pula') {
-        const k = Math.min(1, t / 650);
-        y = 4 * 9 * u * k * (1 - k);
-        mostra(k < 0.9 ? 'pula' : 'sentaA');
+        // Pulinho no lugar (quando alguém toca nele): agacha, sobe, desce e amortece.
+        const k = Math.min(1, t / 620);
+        y = k < 0.12 ? 0 : 4 * 9 * u * ((k - 0.12) / 0.88) * (1 - (k - 0.12) / 0.88);
+        mostra(k < 0.12 ? 'agachaA' : k < 0.5 ? 'sobe' : k < 0.88 ? 'desce' : 'aterra');
         if (k >= 1) y = 0;
       } else if (estado === 'arranha' || estado === 'arranhaBotao') {
         mostra(Math.floor(t / 110) % 2 ? 'arranhaB' : 'arranhaA');
@@ -726,7 +1071,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
           muda('senta', agora);
           fim = agora + 1500; // e foge da cena do crime
           ultimoSalto = -1e9;
-          setTimeout(() => { if (estado === 'senta' && sup) salta(escolhePlataforma(), performance.now()); }, 1500);
+          setTimeout(() => { if (estado === 'senta' && sup && parado(performance.now())) prepara(escolhePlataforma(), performance.now()); }, 1500);
         }
         if (!vaso || vaso.sup !== sup) muda('senta', agora);
       } else if (estado === 'olha') {
@@ -772,9 +1117,9 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 
       if (sup) ox = x - sup.getBoundingClientRect().left;
       if (agora >= fim) {
-        if (estado === 'dorme') balao.hidden = true;
         y = 0;
-        proximo(agora);
+        if (estado === 'dorme') { balao.hidden = true; muda('estica', agora); }
+        else proximo(agora);
       }
       if (!balao.hidden && agora > balaoAte) balao.hidden = true;
       desenha(chaoDe(sup) - y);
