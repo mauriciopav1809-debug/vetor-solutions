@@ -157,15 +157,19 @@ const aprofunda = async (n) => {
 
 // Tradução automática para o português (serviço gratuito do Google Tradutor, sem chave).
 // Cada notícia é traduzida uma vez e guardada; se a tradução falhar, fica o original e tenta de novo na próxima execução.
+// Português do Brasil; mudar o valor faz tudo ser traduzido de novo uma vez.
+const IDIOMA = 'pt-BR';
+// O tradutor às vezes traduz o nome da empresa ("Antrópico"); volta para o nome certo.
+const nomes = (t) => t.replace(/\bAntt?hropic\b/g, 'Anthropic').replace(/\b[Aa]ntr[óo]pic[oa]s?\b/g, 'Anthropic');
 const traduz = async (t) => {
   if (!t) return '';
-  const u = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q=${encodeURIComponent(t)}`;
+  const u = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt-BR&dt=t&q=${encodeURIComponent(t)}`;
   const r = await fetch(u, { signal: AbortSignal.timeout(15000) });
   if (!r.ok) throw new Error(`tradução HTTP ${r.status}`);
   const j = await r.json();
   const pt = (j[0] || []).map((p) => p[0] || '').join('').trim();
   if (!pt) throw new Error('tradução vazia');
-  return pt;
+  return nomes(pt);
 };
 const guardadas = new Map((antes.itens || []).filter((n) => n.original).map((n) => [n.link, n]));
 let traduzidas = 0, falhas = 0, abertas = 0;
@@ -181,15 +185,15 @@ for (let i = 0; i < final.length; i++) {
   }
   const base = { ...n, original: orig, aprofundado };
   delete base.resumoFeed;
-  if (velha?.traduzido && velha.original.titulo === orig.titulo && velha.original.resumo === orig.resumo) {
-    final[i] = { ...base, titulo: velha.titulo, resumo: velha.resumo, traduzido: true };
+  if (velha?.traduzido === IDIOMA && velha.original.titulo === orig.titulo && velha.original.resumo === orig.resumo) {
+    final[i] = { ...base, titulo: velha.titulo, resumo: velha.resumo, traduzido: IDIOMA };
     continue;
   }
   if (falhas >= 3) { final[i] = { ...base, titulo: orig.titulo, resumo: orig.resumo, traduzido: false }; continue; }
   try {
     const titulo = await traduz(orig.titulo);
     const resumo = await traduz(orig.resumo);
-    final[i] = { ...base, titulo, resumo, traduzido: true };
+    final[i] = { ...base, titulo, resumo, traduzido: IDIOMA };
     traduzidas++;
     await new Promise((ok) => setTimeout(ok, 250));
   } catch (e) {
