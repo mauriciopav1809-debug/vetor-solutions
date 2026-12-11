@@ -1,6 +1,7 @@
 // Notícias do jogo Insônia: lê as fontes e grava public/jogos/insonia/noticias.json.
 // Roda na publicação do site (GitHub Actions), que também tem um agendamento diário, sem servidor e sem chave.
-// Só entra o que a própria fonte publicou: título, resumo, data e link. Nada é escrito ou traduzido aqui.
+// Só entra o que a própria fonte publicou: título, resumo, data e link. Título e resumo passam por tradução automática
+// para o português, e o original fica guardado em "original".
 // Se uma fonte falhar, ficam as notícias dela que já estavam no arquivo. Uso: node scripts/insonia-noticias.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -117,6 +118,43 @@ const final = itens
   .sort((a, b) => b.data.localeCompare(a.data))
   .filter((n) => { const k = n.link.replace(/[?#].*$/, ''); if (vistos.has(k)) return false; vistos.add(k); return true; })
   .filter((n) => (porTema[n.tema] = (porTema[n.tema] || 0) + 1) <= MAX_TEMA);
+
+// Tradução automática para o português (serviço gratuito do Google Tradutor, sem chave).
+// Cada notícia é traduzida uma vez e guardada; se a tradução falhar, fica o original e tenta de novo na próxima execução.
+const traduz = async (t) => {
+  if (!t) return '';
+  const u = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q=${encodeURIComponent(t)}`;
+  const r = await fetch(u, { signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`tradução HTTP ${r.status}`);
+  const j = await r.json();
+  const pt = (j[0] || []).map((p) => p[0] || '').join('').trim();
+  if (!pt) throw new Error('tradução vazia');
+  return pt;
+};
+const jaTraduzidas = new Map((antes.itens || []).filter((n) => n.traduzido && n.original).map((n) => [n.link, n]));
+let traduzidas = 0, falhas = 0;
+for (let i = 0; i < final.length; i++) {
+  const n = final[i];
+  const orig = n.original || { titulo: n.titulo, resumo: n.resumo };
+  const velha = jaTraduzidas.get(n.link);
+  if (velha && velha.original.titulo === orig.titulo && velha.original.resumo === orig.resumo) {
+    final[i] = { ...n, titulo: velha.titulo, resumo: velha.resumo, original: orig, traduzido: true };
+    continue;
+  }
+  if (falhas >= 3) { final[i] = { ...n, titulo: orig.titulo, resumo: orig.resumo, traduzido: false }; continue; }
+  try {
+    const titulo = await traduz(orig.titulo);
+    const resumo = await traduz(orig.resumo);
+    final[i] = { ...n, titulo, resumo, original: orig, traduzido: true };
+    traduzidas++;
+    await new Promise((ok) => setTimeout(ok, 250));
+  } catch (e) {
+    falhas++;
+    final[i] = { ...n, titulo: orig.titulo, resumo: orig.resumo, traduzido: false };
+    console.log(`tradução falhou: ${e.message || e}`);
+  }
+}
+console.log(`traduzidas agora: ${traduzidas}; sem tradução: ${final.filter((n) => !n.traduzido).length}`);
 
 const algumaOk = relato.some((r) => r.ok);
 const saida = { atualizado: algumaOk ? new Date().toISOString() : antes.atualizado || new Date().toISOString(), fontes: relato, itens: final };

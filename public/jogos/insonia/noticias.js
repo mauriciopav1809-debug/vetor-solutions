@@ -33,13 +33,15 @@
       const li = document.createElement('li');
       const meta = document.createElement('p');
       meta.className = 'meta';
-      meta.textContent = [TEMAS[n.tema], n.fonte, data(n.data)].filter(Boolean).join(' · ');
+      meta.textContent = [TEMAS[n.tema], n.fonte, data(n.data), n.traduzido ? 'tradução automática' : ''].filter(Boolean).join(' · ');
       const h = document.createElement('h3');
       const a = document.createElement('a');
       a.href = link;
       a.target = '_blank';
       a.rel = 'noopener';
       a.textContent = n.titulo;
+      if (n.traduzido && n.original) a.title = n.original.titulo;
+      li.lang = n.traduzido ? 'pt-BR' : 'en';
       h.append(a);
       li.append(meta, h);
       if (n.resumo) { const p = document.createElement('p'); p.className = 'resumo'; p.textContent = n.resumo; li.append(p); }

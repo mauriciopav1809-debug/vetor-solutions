@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-11T04:24:02.894Z",
+ "atualizado": "2026-12-11T04:29:58.797Z",
  "fontes": [
   {
    "fonte": "anthropic",
@@ -30,109 +30,169 @@
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
-   "resumo": "We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.",
+   "titulo": "Atualizando o alinhamento e as avaliações de risco de P&D de IA do nosso Relatório de Risco de agosto",
+   "resumo": "Estamos publicando duas atualizações em nosso Relatório de Risco de agosto de 2026, sobre risco catastrófico de desalinhamento e de pesquisa e desenvolvimento automatizado de IA.",
    "data": "2026-12-10T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/risk-report-updates"
+   "link": "https://www.anthropic.com/news/risk-report-updates",
+   "original": {
+    "titulo": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+    "resumo": "We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development."
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "resumo": "We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.",
+   "titulo": "Declaração conjunta da Anthropic e OpenAI sobre avanços recentes em criptografia",
+   "resumo": "Estamos publicando uma declaração conjunta com a OpenAI sobre os recentes avanços na criptografia, incluindo os pontos fracos que nossos pesquisadores encontraram separadamente ao testar modelos não lançados, e por que apoiamos o apelo do governo dos EUA para avançar rapidamente para padrões pós-quânticos.",
    "data": "2026-12-05T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/joint-statement-cryptography"
+   "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "original": {
+    "titulo": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+    "resumo": "We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards."
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Joint statement on transition to post-quantum cryptography",
+   "titulo": "Declaração conjunta sobre a transição para a criptografia pós-quântica",
    "resumo": "",
    "data": "2026-12-02T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+   "link": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+   "original": {
+    "titulo": "Joint statement on transition to post-quantum cryptography",
+    "resumo": ""
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement",
-   "resumo": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common…",
+   "titulo": "Anthropic anuncia fechamento de oferta pública inicial, incluindo exercício integral da opção dos subscritores de compra de ações adicionais e fechamento de colocação privada simultânea",
+   "resumo": "Hoje a Anthropic, PBC anunciou o fechamento de sua oferta pública inicial de um total de 1.127.000.000 ações ordinárias Classe A a um preço de oferta pública de $ 83,00 por ação, incluindo o exercício integral pelos subscritores de sua opção de comprar 147.000.000 ações ordinárias Classe A adicionais…",
    "data": "2026-11-20T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/ipo-close"
+   "link": "https://www.anthropic.com/news/ipo-close",
+   "original": {
+    "titulo": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement",
+    "resumo": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common…"
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Anthropic prices initial public offering",
-   "resumo": "Today Anthropic, PBC priced its initial public offering of its Class A common stock.",
+   "titulo": "Oferta pública inicial de preços antrópicos",
+   "resumo": "Hoje a Anthropic, PBC precificou sua oferta pública inicial de suas ações ordinárias Classe A.",
    "data": "2026-11-18T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+   "link": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+   "original": {
+    "titulo": "Anthropic prices initial public offering",
+    "resumo": "Today Anthropic, PBC priced its initial public offering of its Class A common stock."
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Anthropic launches roadshow for proposed initial public offering",
-   "resumo": "Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.",
+   "titulo": "Anthropic lança roadshow para proposta de oferta pública inicial",
+   "resumo": "Hoje a Anthropic, PBC lançou o roadshow para sua proposta de oferta pública inicial de suas ações ordinárias Classe A.",
    "data": "2026-11-10T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/roadshow-launch"
+   "link": "https://www.anthropic.com/news/roadshow-launch",
+   "original": {
+    "titulo": "Anthropic launches roadshow for proposed initial public offering",
+    "resumo": "Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock."
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
-   "resumo": "Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.",
+   "titulo": "Apresentando Claude Fable 5.2 e Claude Mythos 5.2",
+   "resumo": "Nossos modelos mais capazes para trabalhos técnicos desafiadores, Claude Fable 5.2 e Claude Mythos 5.2 estabelecem um novo padrão em codificação, finanças e ciências.",
    "data": "2026-11-09T00:00:00.000Z",
-   "link": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   "link": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+   "original": {
+    "titulo": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+    "resumo": "Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences."
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "AI for Science expands to foundations and research institutions",
-   "resumo": "We’re highlighting 20 scientific foundations, institutions, and research groups around the world that we’ve partnered with in an expansion of our AI for Science program.",
+   "titulo": "AI for Science se expande para fundações e instituições de pesquisa",
+   "resumo": "Destacamos 20 fundações científicas, instituições e grupos de pesquisa em todo o mundo com os quais fizemos parceria na expansão do nosso programa AI for Science.",
    "data": "2026-10-28T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions"
+   "link": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+   "original": {
+    "titulo": "AI for Science expands to foundations and research institutions",
+    "resumo": "We’re highlighting 20 scientific foundations, institutions, and research groups around the world that we’ve partnered with in an expansion of our AI for Science program."
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Expanding our partnership with GSA to bring Claude to all levels of government",
-   "resumo": "We are expanding our partnership with the General Services Administration (GSA) through a new agreement that gives government partners a 40% discount on Claude Enterprise, Claude for Government, and the Claude API.",
+   "titulo": "Expandindo nossa parceria com a GSA para levar Claude a todos os níveis de governo",
+   "resumo": "Estamos expandindo nossa parceria com a Administração de Serviços Gerais (GSA) por meio de um novo acordo que dá aos parceiros governamentais um desconto de 40% no Claude Enterprise, no Claude for Government e no Claude API.",
    "data": "2026-10-27T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/expanding-partnership-gsa"
+   "link": "https://www.anthropic.com/news/expanding-partnership-gsa",
+   "original": {
+    "titulo": "Expanding our partnership with GSA to bring Claude to all levels of government",
+    "resumo": "We are expanding our partnership with the General Services Administration (GSA) through a new agreement that gives government partners a 40% discount on Claude Enterprise, Claude for Government, and the Claude API."
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Anthropic files S-1 with the SEC for proposed initial public offering",
-   "resumo": "Today, Anthropic, PBC filed a registration statement on Form S-1 with the U.S. Securities and Exchange Commission relating to its proposed initial public offering of its Class A common stock.",
+   "titulo": "Anthropic arquiva S-1 junto à SEC para proposta de oferta pública inicial",
+   "resumo": "Hoje, a Anthropic, PBC apresentou uma declaração de registro no Formulário S-1 junto à Comissão de Valores Mobiliários dos EUA relativa à sua proposta de oferta pública inicial de suas ações ordinárias Classe A.",
    "data": "2026-10-26T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/s1-sec"
+   "link": "https://www.anthropic.com/news/s1-sec",
+   "original": {
+    "titulo": "Anthropic files S-1 with the SEC for proposed initial public offering",
+    "resumo": "Today, Anthropic, PBC filed a registration statement on Form S-1 with the U.S. Securities and Exchange Commission relating to its proposed initial public offering of its Class A common stock."
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Donating Agent Skills to the Agentic AI Foundation",
-   "resumo": "We’re donating Agent Skills, the open standard that gives AI agents specialized knowledge and workflows, to the Agentic AI Foundation. More than 70 agent platforms, including ChatGPT, Cursor, GitHub Copilot, and VS Code, have integrated Agent Skills since we published the standard in December 2025.",
+   "titulo": "Doando habilidades de agente para a Agentic AI Foundation",
+   "resumo": "Estamos doando Agent Skills, o padrão aberto que fornece fluxos de trabalho e conhecimento especializado aos agentes de IA, para a Agentic AI Foundation. Mais de 70 plataformas de agentes, incluindo ChatGPT, Cursor, GitHub Copilot e VS Code, integraram Agent Skills desde que publicamos o padrão em dezembro de 2025.",
    "data": "2026-10-22T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
+   "link": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
+   "original": {
+    "titulo": "Donating Agent Skills to the Agentic AI Foundation",
+    "resumo": "We’re donating Agent Skills, the open standard that gives AI agents specialized knowledge and workflows, to the Agentic AI Foundation. More than 70 agent platforms, including ChatGPT, Cursor, GitHub Copilot, and VS Code, have integrated Agent Skills since we published the standard in December 2025."
+   },
+   "traduzido": true
   },
   {
    "id": "anthropic",
    "tema": "ia",
    "fonte": "Anthropic",
-   "titulo": "Open call for guest investigators in the life sciences",
-   "resumo": "Today, we’re inviting members of the life sciences community to apply to work with us on special projects.",
+   "titulo": "Chamada aberta para investigadores convidados nas ciências da vida",
+   "resumo": "Hoje, estamos convidando membros da comunidade de ciências biológicas a se candidatarem para trabalhar conosco em projetos especiais.",
    "data": "2026-10-22T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences"
+   "link": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
+   "original": {
+    "titulo": "Open call for guest investigators in the life sciences",
+    "resumo": "Today, we’re inviting members of the life sciences community to apply to work with us on special projects."
+   },
+   "traduzido": true
   }
  ]
 }
