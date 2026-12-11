@@ -51,7 +51,7 @@
     const lv = Math.max(2, Math.round(alt / 7));
     for (let y = 0; y < alt; y++) {
       const fr = y / alt;
-      const meia = Math.floor((y % Math.ceil(alt / lv)) * 0.9 + fr * alt * 0.18) + 1;
+      const meia = Math.floor((y % Math.ceil(alt / lv)) * 0.55 + fr * alt * 0.1) + 1;
       r(cx - meia, base - alt + y, 2 * meia + 1, 1, c);
     }
     r(cx, base - 1, 1, 3, c);
@@ -64,8 +64,8 @@
       monta(rnd) {
         const chao = Math.round(H * 0.62);
         const fundo = [];
-        for (let x = -4; x < W + 6; x += Math.floor(entre(rnd, 5, 9))) fundo.push({ x, a: Math.floor(entre(rnd, H * 0.16, H * 0.3)) });
-        const frente = [{ x: Math.floor(W * 0.05), a: Math.floor(H * 0.62) }, { x: Math.floor(W * 0.95), a: Math.floor(H * 0.58) }];
+        for (let x = -4; x < W + 6; x += Math.floor(entre(rnd, 6, 12))) fundo.push({ x, a: Math.floor(entre(rnd, H * 0.16, H * 0.3)) });
+        const frente = [{ x: Math.floor(W * -0.02), a: Math.floor(H * 0.7) }, { x: Math.floor(W * 1.03), a: Math.floor(H * 0.64) }];
         return { chao, fundo, frente, est: ceu(rnd, Math.round(W * H / 220), 0, chao - H * 0.18), brasas: [], fx: Math.floor(W * 0.56), fy: Math.round(H * 0.8) };
       },
       pinta(s, t, rnd) {
@@ -76,14 +76,14 @@
         const tremor = Math.round(Math.sin(t * 7.3) + Math.sin(t * 3.1));
         halo(s.fx, s.fy, [26 + tremor, 17 + tremor, 10], ['#0c0600', '#130900', '#1c0d00'], s.chao, H);
         // barraca, com o lado virado para o fogo um pouco aceso
-        const bx = Math.floor(W * 0.24), by = Math.round(H * 0.76), ba = Math.floor(W * 0.13);
+        const bx = Math.floor(W * 0.26), by = Math.round(H * 0.77), ba = Math.floor(W * 0.17);
         for (let y = 0; y <= ba; y++) { r(bx - y, by - ba + y, y, 1, '#0d0600'); r(bx, by - ba + y, y, 1, '#1a0c00'); }
         for (let y = Math.floor(ba * 0.45); y <= ba; y++) r(bx - 1, by - ba + y, 2, 1, '#050200');
         // lenha cruzada a 45°
         for (let i = 0; i < 9; i++) { p(s.fx - 4 + i, s.fy + 2 - Math.floor(i / 2), '#2b1400'); p(s.fx + 4 - i, s.fy + 2 - Math.floor(i / 2), '#241100'); }
         // chama: colunas que sobem e descem cada uma no seu ritmo
-        for (let dx = -3; dx <= 3; dx++) {
-          const base = 9 - Math.abs(dx) * 2.4;
+        for (let dx = -4; dx <= 4; dx++) {
+          const base = 12 - Math.abs(dx) * 2.6;
           const h = Math.max(1, Math.round(base + 1.6 * Math.sin(t * (5 + dx * 0.7) + dx * 2) + Math.sin(t * 11.3 + dx)));
           for (let y = 0; y < h; y++) {
             const c = y < h * 0.35 && Math.abs(dx) <= 1 ? '#e8901a' : y < h * 0.7 ? '#c46a00' : '#8f4a00';
@@ -235,7 +235,7 @@
       id: 'cabana', nome: 'Cabana na chuva', sons: ['chuva'],
       monta(rnd) {
         const jx = Math.floor(W * 0.18), jy = Math.round(H * 0.16), jw = Math.floor(W * 0.64), jh = Math.round(H * 0.36);
-        return { jx, jy, jw, jh, pingos: Array.from({ length: Math.round(jw * jh / 18) }, () => ({ x: rnd() * (jw + jh), y: rnd() * jh, v: entre(rnd, 14, 22) })), gotas: Array.from({ length: 9 }, () => ({ x: Math.floor(rnd() * jw), y: rnd() * jh, v: entre(rnd, 0.6, 2), pausa: rnd() * 6 })), arvores: Array.from({ length: 6 }, () => ({ x: Math.floor(rnd() * jw), a: Math.floor(entre(rnd, jh * 0.3, jh * 0.7)) })) };
+        return { jx, jy, jw, jh, pingos: Array.from({ length: Math.round(jw * jh / 28) }, () => ({ x: rnd() * (jw + jh), y: rnd() * jh, v: entre(rnd, 14, 22) })), gotas: Array.from({ length: 9 }, () => ({ x: Math.floor(rnd() * jw), y: rnd() * jh, v: entre(rnd, 0.6, 2), pausa: rnd() * 6 })), arvores: Array.from({ length: 6 }, () => ({ x: Math.floor(rnd() * jw), a: Math.floor(entre(rnd, jh * 0.3, jh * 0.7)) })) };
       },
       pinta(s, t) {
         const { jx, jy, jw, jh } = s;
@@ -253,7 +253,7 @@
         for (const d of s.pingos) {
           const k = (d.y + t * d.v) % jh;
           const x = jx + ((d.x - k) % (jw + jh) + jw + jh) % (jw + jh);
-          for (let i = 0; i < 3; i++) p(x + i, jy + k - i, '#2a1600');
+          for (let i = 0; i < 3; i++) p(x + i, jy + k - i, i ? '#170b00' : '#241200');
         }
         ctx.restore();
         // gotas escorrendo no vidro, aos trancos
@@ -279,9 +279,8 @@
       id: 'lago', nome: 'Barco no lago', sons: ['riacho'],
       monta(rnd) {
         const hz = Math.round(H * 0.5);
-        const serra = [];
-        let y = hz - 6;
-        for (let x = 0; x < W; x++) { y += rnd() < 0.5 ? -1 : 1; y = Math.max(hz - Math.round(H * 0.14), Math.min(hz - 2, y)); serra.push(y); }
+        const picos = Array.from({ length: 4 }, () => ({ x: entre(rnd, -10, W + 10), a: entre(rnd, H * 0.05, H * 0.15) }));
+        const serra = Array.from({ length: W }, (_, x) => hz - Math.max(2, ...picos.map((pk) => Math.round(pk.a - Math.abs(x - pk.x)))));
         return { hz, serra, lx: Math.floor(W * 0.3), ly: Math.round(H * 0.15), est: ceu(rnd, Math.round(W * H / 170), 0, hz - 10), vagal: Array.from({ length: 12 }, () => ({ x: Math.floor(entre(rnd, 2, W - 2)), y: Math.floor(entre(rnd, H * 0.86, H - 3)), f: rnd() * 6.28, v: entre(rnd, 0.15, 0.4) })), rip: Array.from({ length: Math.round(H / 4) }, () => ({ x: entre(rnd, 0, W), y: Math.floor(entre(rnd, hz + 2, H * 0.92)), w: Math.floor(entre(rnd, 2, 6)), v: entre(rnd, 0.2, 0.7) })) };
       },
       pinta(s, t) {
@@ -299,9 +298,10 @@
         }
         // o barco, que sobe e desce de leve
         const bx = Math.floor(W * 0.6), by = Math.round(H * 0.68) + Math.round(Math.sin(t * 1.2));
-        const bl = Math.floor(W * 0.2);
-        for (let y = 0; y < 4; y++) r(bx - bl / 2 + y, by + y, bl - 2 * y, 1, y === 0 ? '#1f0f00' : '#0f0700');
-        for (let k = 0; k < 7; k++) p(bx + 2 + k, by - 1 - Math.floor(k / 2), '#170b00');
+        const bl = Math.floor(W * 0.28);
+        for (let y = 0; y < 5; y++) r(bx - bl / 2 + y, by + y, bl - 2 * y, 1, y === 0 ? '#2b1400' : '#170b00');
+        for (let k = 0; k < 10; k++) p(bx + 3 + k, by - 1 - Math.floor(k / 2), '#241100');
+        r(bx - 6, by - 4, 3, 4, '#170b00'); r(bx - 6, by - 6, 3, 2, '#1c0e00');
         // anéis na água em volta do barco
         const anel = (t * 2) % 8;
         r(bx - bl / 2 - anel, by + 5, bl + 2 * anel, 1, anel < 5 ? '#170b00' : '#0d0600');
@@ -317,7 +317,7 @@
         const morro = [];
         let y = jh * 0.55;
         for (let x = 0; x < 400; x++) { y += rnd() < 0.5 ? -1 : 1; y = Math.max(jh * 0.35, Math.min(jh * 0.8, y)); morro.push(Math.round(y)); }
-        return { jx, jy, jw, jh, morro, luzes: Array.from({ length: 14 }, () => ({ x: rnd() * 400, y: Math.floor(entre(rnd, jh * 0.78, jh * 0.95)), f: rnd() })), est: ceu(rnd, 18, 1, jh * 0.4, 1, jw - 1) };
+        return { jx, jy, jw, jh, morro, luzes: Array.from({ length: 34 }, () => ({ x: rnd() * 400, y: Math.floor(entre(rnd, jh * 0.78, jh * 0.95)), f: rnd() })), est: ceu(rnd, 18, 1, jh * 0.4, 1, jw - 1) };
       },
       pinta(s, t) {
         const { jx, jy, jw, jh } = s;
@@ -328,14 +328,14 @@
         ctx.save(); ctx.translate(jx, jy + sac); ctx.beginPath(); ctx.rect(0, 0, jw, jh); ctx.clip();
         r(0, 0, jw, jh, '#000');
         pintaCeu(s.est, t);
-        lua(Math.floor(jw * 0.8), Math.floor(jh * 0.22), 3, '#5e3300');
+        lua(Math.floor(jw * 0.78), Math.floor(jh * 0.3), 4, '#5e3300');
         // morros longe passam devagar, luzes de casas um pouco mais rápido, postes bem rápido
         const d1 = t * 1.5;
         for (let x = 0; x < jw; x++) { const y = s.morro[Math.floor((x + d1) % 400)]; r(x, y, 1, jh - y, '#060300'); }
         for (const l of s.luzes) { const x = ((l.x - t * 4) % 400 + 400) % 400; if (x < jw) p(x, l.y, Math.sin(t * 0.7 + l.f * 9) > -0.6 ? '#8f4a00' : '#5e3300'); }
         const poste = ((-t * 34) % 90 + 90) % 90;
         if (poste < jw + 4) { r(poste, 2, 2, jh, '#030100'); r(poste - 3, 5, 8, 1, '#030100'); }
-        r(0, Math.floor(jh * 0.18), jw, 1, '#0a0500');
+        r(0, Math.floor(jh * 0.1), jw, 1, '#0a0500');
         ctx.restore();
         r(jx - 3, jy + jh + 3 + sac, jw + 6, 3, '#1a0c00');
         // abajur de leitura apagado, mesinha com xícara e o encosto do banco
@@ -358,7 +358,7 @@
       },
       pinta(s, t, rnd) {
         r(0, 0, W, H, '#000');
-        for (const v of s.via) p(v.x, v.y, '#0e0700');
+        for (const v of s.via) p(v.x, v.y, (v.x + v.y) % 3 ? '#110800' : '#1a0c00');
         pintaCeu(s.est, t);
         // de vez em quando, uma estrela cadente a 45°
         if (!s.cad && t > s.prox) s.cad = { x: entre(rnd, W * 0.3, W), y: entre(rnd, 0, s.hz * 0.4), t0: t };
@@ -369,16 +369,16 @@
         }
         // uma árvore sozinha no horizonte
         const ax = Math.floor(W * 0.78);
-        for (let y = 0; y < 14; y++) { const m = y < 9 ? Math.min(y, 9 - y) + 2 : 0; r(ax - m, s.hz - 18 + y, 2 * m + 1, 1, '#050200'); }
-        r(ax, s.hz - 6, 1, 7, '#050200');
-        r(0, s.hz, W, H - s.hz, '#030100');
+        for (let y = 0; y < 14; y++) { const m = y < 9 ? Math.min(y, 9 - y) + 2 : 0; r(ax - m, s.hz - 18 + y, 2 * m + 1, 1, '#0a0500'); }
+        r(ax, s.hz - 6, 1, 7, '#0a0500');
+        r(0, s.hz, W, H - s.hz, '#070300');
         // capim alto em primeiro plano; o vento passa como uma onda de um lado ao outro
         for (const c of s.capim) {
           const vento = Math.sin(t * 0.8 - c.x * 0.12 + c.f);
           const inc = vento > 0.55 ? 1 : vento < -0.7 ? -1 : 0;
           const topo = H - c.a;
-          r(c.x, topo + Math.ceil(c.a / 2), 1, Math.floor(c.a / 2) + 1, '#0a0500');
-          r(c.x + inc, topo, 1, Math.ceil(c.a / 2), '#0a0500');
+          r(c.x, topo + Math.ceil(c.a / 2), 1, Math.floor(c.a / 2) + 1, '#0e0700');
+          r(c.x + inc, topo, 1, Math.ceil(c.a / 2), '#0e0700');
         }
       },
     },

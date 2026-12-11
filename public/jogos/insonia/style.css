@@ -436,7 +436,7 @@ input[type='range']::-moz-range-thumb { width: 18px; height: 18px; background: #
   z-index: 3;
   align-self: stretch;
   flex: none;
-  margin: calc(-1 * max(28px, env(safe-area-inset-top))) -24px 0;
+  margin: 0 calc(-1 * max(24px, env(safe-area-inset-left))) 4px;
   padding: max(10px, env(safe-area-inset-top)) 24px 10px;
   min-height: 48px;
   background: #000;
@@ -447,11 +447,10 @@ input[type='range']::-moz-range-thumb { width: 18px; height: 18px; background: #
   text-align: left;
   cursor: pointer;
 }
-#sons, #cenarios .cenarios-escolha { padding-top: max(28px, env(safe-area-inset-top)); }
-#sons .topo-volta { margin-bottom: 4px; }
+/* nas telas com o Voltar fixo, quem dá o respiro do topo é o próprio Voltar */
+#sons, #noticias, #opiniao, #cenarios .cenarios-escolha { padding-top: 0 !important; }
 
 /* ---------- sugestões e feedback ---------- */
-#opiniao { padding-top: max(28px, env(safe-area-inset-top)); }
 #opiniao > h2, #opiniao > .nota, #opiniao > .elo { align-self: center; text-align: center; }
 #opiniao > .botao { align-self: center; margin: 4px 0 18px; flex: none; }
 .quadro { flex: none; width: 100%; max-width: 520px; height: 520px; align-self: center; border: 2px solid var(--linha); background: #000; }
