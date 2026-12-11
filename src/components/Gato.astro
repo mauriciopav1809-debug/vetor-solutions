@@ -1028,7 +1028,23 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       const max = r.right - largura();
       return max < r.left ? [r.left + (r.width - largura()) / 2, r.left + (r.width - largura()) / 2] : [r.left, max];
     };
-    const chaoDe = (s: Element | null) => (s ? s.getBoundingClientRect().top : innerHeight) - altura();
+    // Inclinação (graus) de um botão que o gato entortou ou derrubou.
+    const inclinacao = (s: Element | null) => (s instanceof HTMLElement ? parseFloat(s.style.rotate) || 0 : 0);
+    // Altura da superfície onde as patas pisam. Num botão torto, segue a borda de cima inclinada,
+    // medida no meio do gato, para ele não ficar flutuando acima da caixa que envolve o botão girado.
+    const chaoDe = (s: Element | null, px = x) => {
+      if (!s) return innerHeight - altura();
+      const r = s.getBoundingClientRect();
+      const g = inclinacao(s);
+      if (!g) return r.top - altura();
+      const a = (g * Math.PI) / 180;
+      const b = s as HTMLElement;
+      const w = b.offsetWidth, h = b.offsetHeight;
+      const cx = r.left + Math.max(0, h * Math.sin(a)); // canto de cima à esquerda, já girado
+      const cy = r.top + Math.max(0, -w * Math.sin(a));
+      const meio = Math.min(Math.max(px + largura() / 2, r.left), r.right);
+      return cy + (meio - cx) * Math.tan(a) - altura();
+    };
 
     let x = rand(8, limite());
     let y = 0;
@@ -1170,7 +1186,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 
     // Destino do salto em coordenadas da página: assim a rolagem não entorta o arco.
     const destinoX = () => (destino ? destino.getBoundingClientRect().left + scrollX : scrollX) + dox;
-    const destinoY = () => chaoDe(destino) + scrollY;
+    const destinoY = () => chaoDe(destino, destinoX() - scrollX) + scrollY;
     const gravidade = () => 260 * unidade(); // px/s²: um gato cai rápido
     // Antes de pular, o gato olha o alvo e rebola o quadril. Rolou a página no meio? Desiste.
     const prepara = (p: Element | null, agora: number, urgente = false) => {
@@ -1315,7 +1331,9 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       el.style.position = preso ? 'fixed' : 'absolute';
       const dx = preso ? 0 : scrollX;
       const dy = preso ? 0 : scrollY;
-      el.style.transform = `translate3d(${Math.round(x + dx)}px, ${Math.round(topo + dy)}px, 0)`;
+      const g = preso ? 0 : inclinacao(sup);
+      el.style.transformOrigin = '50% 100%';
+      el.style.transform = `translate3d(${Math.round(x + dx)}px, ${Math.round(topo + dy)}px, 0)${g ? ` rotate(${g}deg)` : ''}`;
       corpo.classList.toggle('vira', olhaDireita);
     };
 
