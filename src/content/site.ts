@@ -116,6 +116,10 @@ export const portfolio: {
   mensagem?: string;
   /** Título da lista de entregas (padrão: "O que foi entregue" ou "O que você recebe"). */
   rotuloEntregas?: string;
+  /** Prévia grande própria (WhatsApp, Instagram etc.), 1200 × 630. Sem ela, a página usa a logo do site. */
+  og?: string;
+  /** Texto alternativo da prévia grande. */
+  ogAlt?: string;
 }[] = [
   {
     slug: 'convite-interativo',
@@ -349,6 +353,8 @@ export const portfolio: {
     entregas: ['Jogo completo para celular, com som gerado no próprio aparelho', 'Dois caminhos: cabeça quieta ou cabeça a mil', 'Explicação das técnicas com as fontes científicas'],
     link: '/jogos/insonia/',
     rotuloLink: 'Jogar agora',
+    og: '/jogos/insonia/og.png',
+    ogAlt: 'Insônia: o jogo que você ganha quando para de jogar. Cidade à noite com janelas acesas e a lua',
   },
   {
     slug: 'sites-para-negocios',
