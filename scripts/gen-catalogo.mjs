@@ -33,6 +33,12 @@ extras.vetor = [
   '....KWWWWWWK....', '.....KWKKWK.....', '......KKKK......', '.......KK.......', '................',
   '................', '.RR.GGGGGGGG.RR.', '.RR..........RR.', '................', '................',
 ];
+extras.conversa = [
+  '................', '................', '..KKKKKKKKKKKK..', '..KWWWWWWWWWWK..', '..KWGGGGGGGWWK..',
+  '..KWWWWWWWWWWK..', '..KWGGGGWWWWWK..', '..KWWWWWWWWWWK..', '..KKKKKKKKKKKK..', '...KK...........',
+  '...K............', '................', '......KKKKKKKKK.', '......KRRRRRRRK.', '......KRWWWWRRK.',
+  '......KRRRRRRRK.', '......KKKKKKKKK.', '............KK..', '.............K..', '................',
+];
 const artes = { ...ilustracoes, ...extras };
 
 // id do item na planilha → arte e título curto da capa
@@ -50,6 +56,11 @@ export const capas = [
   { id: 'pacote-logo-cartao', artes: ['logomarca', 'cartao'], titulo: 'Logo + cartão' },
   { id: 'pacote-vetorizacao-cartao', artes: ['vetor', 'cartao'], titulo: 'Vetorização + cartão' },
   { id: 'pacote-negocio-novo', artes: ['logomarca', 'cartao', 'site'], titulo: 'Logo + cartão + site' },
+  { id: 'whatsapp-business', arte: 'conversa', titulo: 'WhatsApp Business' },
+  { id: 'instagram-repaginado', arte: 'redes', titulo: 'Instagram repaginado' },
+  { id: 'pacote-whatsapp-instagram', artes: ['conversa', 'redes'], titulo: 'WhatsApp + Instagram' },
+  { id: 'pacote-whatsapp-figurinhas', artes: ['conversa', 'figurinha'], titulo: 'WhatsApp + figurinhas' },
+  { id: 'pacote-marca-nas-redes', artes: ['logomarca', 'redes', 'conversa'], titulo: 'Logo + Insta + WhatsApp' },
 ];
 
 const cor = { R: COLORS.red, K: COLORS.ink, W: COLORS.paper, G: COLORS.graphite };
