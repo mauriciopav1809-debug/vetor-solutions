@@ -377,7 +377,7 @@ export const portfolio: {
     categoria: 'solucoes',
     arte: 'cabine',
     imagem: '/portfolio/mesa-de-vinhetas.jpg',
-    alt: 'Mesa de Vinhetas no computador: o painel de vinhetas com duas tocando, o microfone no ar e a música abaixada, e o editor de um botão',
+    alt: 'Mesa de Vinhetas no computador: o painel de vinhetas com duas tocando, o microfone no ar e a música abaixada',
     sobre: [
       'A Mesa de Vinhetas é um programa para Windows feito para quem anuncia uma prova hípica ou um evento: locutor, cronometragem, júri. Cada vinheta vira um botão grande na tela, com nome, cor e tempo. Um clique ou uma tecla e ela toca na hora, sem procurar arquivo.',
       'Na hora de falar, a música de fundo abaixa sozinha e volta quando você termina: segurando o espaço ou só falando no microfone. O microfone ao vivo corta a microfonia na nota exata que apitar, tira o ronco e segura a voz que estoura.',
