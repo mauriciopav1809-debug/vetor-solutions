@@ -1,7 +1,9 @@
 ---
+import { CORES_GATO } from './gatoPelagem';
 // O gato da Vetor: figurante em pixel que vive pelo site. Anda, trota, senta, se lambe, pisca,
 // se espreguiça, pula de botão em botão acompanhando a rolagem, brinca com um novelo de lã no rodapé,
 // mia, afia as unhas, cochila, derruba o vaso, olha o peixe e come ração. Toque nele para ele miar.
+// Mão chegando rápido deixa ele ouriçado; encostar assim leva um tapa; carinho devagar, ele ronrona.
 // Quadros de 32 × 20 pixels, gerados de um boneco articulado (corpo, cabeça, orelhas, pernas e rabo),
 // apoiados no chão e virados para a esquerda. K corpo, D pernas do lado de lá, Y olhos, L bigode.
 const W = 32;
@@ -645,6 +647,94 @@ const quadros: Record<string, string[]> = {
     '..........DD..KKKK.....KKKD.....',
     '..........DD...........KKD......',
   ],
+  ourica: [
+    '................................',
+    '..........................K..K..',
+    '.............K.K.K.K......KKKK..',
+    '............KKKKKKKKK....KKKKKK.',
+    '...........KKKKKKKKKKK....KKKKK.',
+    '..........KKKKKKKKKKKKK..KKKKKK.',
+    '..K....K.KKKKKKKKKKKKKKK..KKKK..',
+    '..KK..KKKKKKKKKKKKKKKKKKKKKKK...',
+    '..KKKKKKKKKKKKKKKKKKKKKKKKKK....',
+    '..KKKKKKKKKKK...KKKKKKKKKKKK....',
+    '.LKYYKYYKKKK......KKKKKKKKK.....',
+    '..LKKKKKKKKK.......KKKKKKKK.....',
+    '.LKWKKWKKKK.........KKKKKD......',
+    '...KKKKKKKK.........KKKKKD......',
+    '.L....KKKD..........KKK.DD......',
+    '......KKKD..........KKK.DD......',
+    '......KK.D..........KK..DD......',
+    '......KK.D..........KK..DD......',
+    '......KK.D..........KK..DD......',
+    '.....KKK.DD........KKK..DD......',
+  ],
+  ataca: [
+    '................................',
+    '..........................K..K..',
+    '.............K.K.K.K......KKKK..',
+    '............KKKKKKKKK....KKKKKK.',
+    '...........KKKKKKKKKKK....KKKKK.',
+    '..........KKKKKKKKKKKKK..KKKKKK.',
+    '..K....K.KKKKKKKKKKKKKKK..KKKK..',
+    '..KK..KKKKKKKKKKKKKKKKKKKKKKK...',
+    '..KKKKKKKKKKKKKKKKKKKKKKKKKK....',
+    '..KKKKKKKKKKK...KKKKKKKKKKKK....',
+    '.LKYYKYYKKKK......KKKKKKKKK.....',
+    '..LKKKKKKKKK.......KKKKKKKK.....',
+    '.LKWKKWKKKK.........KKKKKD......',
+    'L..KKKKKKKK.........KKKKKD......',
+    '.LKKKKKKKKD..........KK.DD......',
+    'LKKKKK...D...........KK.DD......',
+    '.L.......D...........KK.DD......',
+    '.........D...........KK.DD......',
+    '.........D...........KK.DD......',
+    '.........DD.........KKK.DD......',
+  ],
+  ronronaA: [
+    '................................',
+    '................................',
+    '......KK....KK..................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKDDKDDK..................',
+    '.....LKKKKKKKK.K................',
+    '......LKKKKKKKKKKK..............',
+    '.....L....KKKKKKKKK.............',
+    '...........KKKKKKKKK............',
+    '...........KKKKKKKKK............',
+    '..........KKKKKKKKKK............',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK.....KK....',
+    '...........KKKKKKKKKK....KKK....',
+    '...........KKKKKKKKKKKKKKKK.....',
+    '..........KKDD.KKKKKKKKKK.......',
+  ],
+  ronronaB: [
+    '................................',
+    '................................',
+    '......KK....KK..................',
+    '......KKK..KKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '......KKKKKKKK..................',
+    '....L.KKDDKDDK..................',
+    '.....LKKKKKKKK.K................',
+    '......LKKKKKKKKKKK..............',
+    '.....L....KKKKKKKKK.............',
+    '...........KKKKKKKKK............',
+    '...........KKKKKKKKK............',
+    '..........KKKKKKKKKK............',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK......KK...',
+    '...........KKKKKKKKKKKKKKKKKK...',
+    '..........KKDD.KKKKKKKKKKKK.....',
+  ],
 };
 
 // Objetos espalhados pelo site.
@@ -668,7 +758,7 @@ const POTE = ['........', '........', 'RRRRRRRR', '.RRRRRR.', '..RRRR..'];
 const RACAO1 = ['........', '.GGGGGG.'];
 const RACAO2 = ['..G.GG..', '........'];
 
-const cores: Record<string, string> = { K: '#141414', D: '#4A4A4A', Y: '#F4D35E', L: '#A8A8A8', W: '#FFFFFF', R: '#DB3833', E: '#A82622', G: '#5C5C5C', P: '#EDEDED' };
+const cores: Record<string, string> = { ...CORES_GATO, R: '#DB3833', E: '#A82622', G: '#5C5C5C', P: '#EDEDED' };
 const svg = (rows: string[]) => {
   let s = '';
   rows.forEach((row, y) => {
@@ -748,6 +838,10 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     inset: 0;
     pointer-events: auto;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
   .gato-corpo.vira { transform: scaleX(-1); }
   /* Contorno branco de 1 pixel: o gato preto continua visível nas seções escuras. */
@@ -764,6 +858,11 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
   .gato-novelo svg { display: block; width: 100%; height: 100%; }
   .gato-corpo, .gato-prop, .gato-novelo {
     filter: drop-shadow(1px 0 0 #FFFFFF) drop-shadow(-1px 0 0 #FFFFFF) drop-shadow(0 1px 0 #FFFFFF) drop-shadow(0 -1px 0 #FFFFFF);
+  }
+  /* Gato claro (branco, siamês) ganha contorno escuro; a cor vem da pelagem sorteada. */
+  .gato-corpo {
+    filter: drop-shadow(1px 0 0 var(--gato-contorno, #FFFFFF)) drop-shadow(-1px 0 0 var(--gato-contorno, #FFFFFF))
+      drop-shadow(0 1px 0 var(--gato-contorno, #FFFFFF)) drop-shadow(0 -1px 0 var(--gato-contorno, #FFFFFF));
   }
   .gato-q {
     position: absolute;
@@ -843,6 +942,8 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 </style>
 
 <script>
+  import { CONTORNO, CORES_GATO, PELAGENS, svgPintado, type Pelagem } from './gatoPelagem';
+
   const raiz = document.querySelector<HTMLElement>('[data-gato]');
   const cena = document.querySelector<HTMLElement>('[data-cena]');
   if (raiz && cena) iniciar(raiz, cena);
@@ -861,6 +962,17 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     lado: number;
   };
 
+  function escolhePelagem(): Pelagem {
+    const CHAVE = 'vetor-gato-pelagem';
+    const valida = (v: string | null): v is Pelagem => !!v && (PELAGENS as readonly string[]).includes(v);
+    const pedida = new URLSearchParams(location.search).get('gato');
+    let guardada: string | null = null;
+    try { guardada = sessionStorage.getItem(CHAVE); } catch { /* navegação privada sem armazenamento */ }
+    const escolhida = valida(pedida) ? pedida : valida(guardada) ? guardada : PELAGENS[Math.floor(Math.random() * PELAGENS.length)];
+    try { sessionStorage.setItem(CHAVE, escolhida); } catch { /* sem armazenamento: sorteia de novo a cada página */ }
+    return escolhida;
+  }
+
   function iniciar(el: HTMLElement, cena: HTMLElement) {
     const corpo = el.querySelector<HTMLElement>('[data-corpo]')!;
     const balao = el.querySelector<HTMLElement>('[data-balao]')!;
@@ -870,6 +982,23 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     const quadros = new Map<string, SVGElement>();
     el.querySelectorAll<SVGElement>('[data-q]').forEach((q) => quadros.set(q.dataset.q!, q));
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Cada visita, um gato: a pelagem é sorteada ao abrir o site e fica a mesma ao trocar de página.
+    // Para ver uma específica: ?gato=preto, laranja, alaska, frajola ou siames.
+    const pelagem = escolhePelagem();
+    if (pelagem !== 'preto') {
+      const letra = Object.fromEntries(Object.entries(CORES_GATO).map(([l, cor]) => [cor.toLowerCase(), l]));
+      quadros.forEach((q) => {
+        const grade = Array.from({ length: 20 }, () => Array<string>(32).fill('.'));
+        q.querySelectorAll('rect').forEach((r) => {
+          const l = letra[(r.getAttribute('fill') ?? '').toLowerCase()];
+          const rx = Number(r.getAttribute('x')), ry = Number(r.getAttribute('y')), rw = Number(r.getAttribute('width'));
+          if (l) for (let i = 0; i < rw; i++) grade[ry][rx + i] = l;
+        });
+        q.innerHTML = svgPintado(grade.map((g) => g.join('')), pelagem);
+      });
+    }
+    el.style.setProperty('--gato-contorno', CONTORNO[pelagem]);
 
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
     const sorteia = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
@@ -1106,6 +1235,9 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       else if (novo === 'pula') fim = agora + 640;
       else if (novo === 'arranha') fim = agora + rand(1800, 3000);
       else if (novo === 'dorme') { fim = agora + rand(9000, 16000); fala('zzz', 99999); }
+      else if (novo === 'ourica') { fim = Infinity; fala(sorteia(['fff!', 'hsss!', 'ffft!']), 1400); }
+      else if (novo === 'ataca') { fim = agora + 650; fala(sorteia(['HSSS!', 'pft!', 'tsc!']), 900); }
+      else if (novo === 'ronrona') { fim = agora + 1600; fala('prrr', 1600); }
     };
 
     // Vai até o objeto e começa a mexer com ele.
@@ -1299,9 +1431,34 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       if (!brincando && agora > noveloAte) { novelo.hidden = true; novoVisivel = false; }
     };
 
+    // Reação à mão (cursor ou dedo), como um gato de verdade: chegou rápido perto, ele ouriça;
+    // encostou nele ouriçado, ou veio com tudo, ele dá um tapa e foge; passou devagar por cima,
+    // indo e voltando, é carinho e ele ronrona. No celular, segurar o dedo nele é carinho.
+    const AGITADO = ['salta', 'mira', 'agacha', 'aterra', 'bate', 'bote', 'zoom', 'pula', 'brinca', 'miraNovelo', 'observa', 'ataca'];
+    let ameacaEm = 0, tapaEm = -1e9, soltouCarinho = -1e9;
+    const larga = () => {
+      if (estado === 'dorme') balao.hidden = true;
+      alvoProp = null;
+      olhando = null;
+      travessura = '';
+      vel = 0;
+      y = 0;
+    };
+    const assusta = (agora: number) => { larga(); ameacaEm = agora; muda('ourica', agora); };
+    const daTapa = (agora: number) => { larga(); tapaEm = agora; muda('ataca', agora); };
+    const acaricia = (agora: number) => {
+      if (estado === 'ronrona') { fim = Math.max(fim, agora + 1400); fala('prrr', 1600); return; }
+      larga();
+      muda('ronrona', agora);
+    };
+
     corpo.addEventListener('click', () => {
       const agora = performance.now();
       if (estado === 'salta' || estado === 'mira' || estado === 'agacha') return;
+      if (agora - soltouCarinho < 700) return; // foi carinho de dedo, não toque
+      if (estado === 'ataca') return;
+      if (estado === 'ourica') return daTapa(agora);
+      if (estado === 'ronrona') { fim = Math.max(fim, agora + 1200); return fala('prrr', 1600); }
       if (estado === 'dorme') { fala('?!'); return muda('senta', agora); }
       alvoProp = null;
       travessura = '';
@@ -1345,11 +1502,70 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       addEventListener('resize', fixa);
       setInterval(() => { if (!balao.hidden && performance.now() > balaoAte) balao.hidden = true; }, 300);
       corpo.addEventListener('click', () => mostra('mia'));
+      corpo.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') { mostra('ronronaA'); fala('prrr', 1500); } });
+      corpo.addEventListener('pointerleave', () => mostra('sentaA'));
       return;
     }
 
     cena.hidden = false;
     props.forEach(espalha);
+
+    let mx = 0, my = 0, mt = 0, dAnt = Infinity, rapidez = 0, carinho = 0;
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const agora = performance.now();
+      const voltou = agora - mt > 200; // mouse parado que voltou a mexer: sem velocidade ainda
+      const dt = Math.max(8, agora - mt) / 1000;
+      const mov = voltou ? 0 : Math.hypot(e.clientX - mx, e.clientY - my);
+      rapidez = voltou ? 0 : rapidez * 0.6 + (mov / dt) * 0.4; // px/s, suavizado
+      mx = e.clientX; my = e.clientY; mt = agora;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const d = Math.hypot(mx - cx, my - (r.top + r.height * 0.6));
+      const aproxima = voltou || !Number.isFinite(dAnt) ? 0 : (dAnt - d) / dt; // px/s na direção do gato
+      dAnt = d;
+      if (AGITADO.includes(estado) || agora - tapaEm < 2500) { carinho = 0; return; }
+      const L = largura();
+      const encostou = mx > r.left + r.width * 0.12 && mx < r.right - r.width * 0.12 && my > r.top + r.height * 0.15 && my < r.bottom;
+      if (estado === 'ourica') {
+        olhaDireita = mx > cx;
+        if (encostou) daTapa(agora);
+        else if (d < 2.5 * L) ameacaEm = agora; // a mão continua rondando: segue ouriçado
+        return;
+      }
+      if (encostou) {
+        if (rapidez > 1700) { olhaDireita = mx > cx; return daTapa(agora); } // chegou com tudo
+        if (rapidez > 900) { if (estado === 'ronrona') { olhaDireita = mx > cx; assusta(agora); } carinho = 0; return; }
+        carinho += mov;
+        if (estado === 'ronrona' || carinho > 0.9 * L) acaricia(agora);
+        return;
+      }
+      if (d > 1.5 * L) carinho = 0;
+      if (estado !== 'ronrona' && d < 3 * L && aproxima > 1000 && rapidez > 1100) { olhaDireita = mx > cx; assusta(agora); }
+    }, { passive: true });
+
+    let segura = 0, mantem = 0, segurando = false, tx = 0, ty = 0;
+    const largaDedo = () => {
+      clearTimeout(segura);
+      clearInterval(mantem);
+      if (segurando) soltouCarinho = performance.now();
+      segurando = false;
+    };
+    corpo.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      largaDedo();
+      tx = e.clientX; ty = e.clientY;
+      segura = window.setTimeout(() => {
+        if (AGITADO.includes(estado) || estado === 'ourica') return;
+        segurando = true;
+        acaricia(performance.now());
+        mantem = window.setInterval(() => { if (estado === 'ronrona') acaricia(performance.now()); }, 400);
+      }, 450);
+    });
+    corpo.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' && Math.hypot(e.clientX - tx, e.clientY - ty) > 12) largaDedo(); });
+    corpo.addEventListener('pointerup', largaDedo);
+    corpo.addEventListener('pointercancel', largaDedo);
+    corpo.addEventListener('contextmenu', (e) => e.preventDefault());
     // Só para testar: abra o site com ?gato-teste e chame __gato('sobe') no console.
     if (location.search.includes('gato-teste'))
       (window as unknown as { __gato: (a: string) => void }).__gato = (a) => {
@@ -1401,7 +1617,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       // Acompanha a rolagem pulando: quando o botão dele vai sair da tela, pula para um que vai ficar
       // à vista; do chão, de vez em quando sobe num botão. Um pulo por vez, nunca emendado no ar.
       const emSalto = ['mira', 'agacha', 'aterra', 'bate', 'bote'].includes(estado);
-      const entretido = ['cutuca', 'empurra', 'arranhaBotao', 'come', 'olha', 'brinca', 'miraNovelo', 'observa'].includes(estado) || !!alvoProp;
+      const entretido = ['cutuca', 'empurra', 'arranhaBotao', 'come', 'olha', 'brinca', 'miraNovelo', 'observa', 'ourica', 'ataca', 'ronrona'].includes(estado) || !!alvoProp;
       if (!parado(agora) && !emSalto && agora - ultimoSalto > 650) {
         let saindo = false;
         if (sup) {
@@ -1591,6 +1807,23 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
         mostra(Math.floor(t / 110) % 2 ? 'arranhaB' : 'arranhaA');
       } else if (estado === 'dorme') {
         mostra('dorme');
+      } else if (estado === 'ourica') {
+        // Costas arqueadas e pelo em pé até a mão sumir de perto.
+        mostra('ourica');
+        if (agora - ameacaEm > 2200) { fala('...', 900); muda('senta', agora); }
+      } else if (estado === 'ataca') {
+        mostra(Math.floor(t / 110) % 2 ? 'ourica' : 'ataca');
+        if (agora >= fim) {
+          // Bateu e foge: de um botão pula para outro (ou para o chão); no chão, sai em disparada.
+          if (sup) { salta(escolhePlataforma(), agora); requestAnimationFrame(passo); return; }
+          const praDireita = !olhaDireita;
+          muda('zoom', agora);
+          voltas = 1;
+          alvo = praDireita ? Math.min(limite(), x + rand(220, 420)) : Math.max(8, x - rand(220, 420));
+        }
+      } else if (estado === 'ronrona') {
+        mostra(Math.floor(t / 600) % 2 ? 'ronronaB' : 'ronronaA');
+        if (agora >= fim) { balao.hidden = true; muda('senta', agora); }
       } else if (estado === 'cutuca') {
         // Cutuca o vaso até ele ir parar na beirada e cair.
         const vaso = props.find((p) => p.tipo === 'vaso');
