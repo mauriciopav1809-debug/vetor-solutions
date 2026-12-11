@@ -160,7 +160,33 @@ const aprofunda = async (n) => {
 // Português do Brasil; mudar o valor faz tudo ser traduzido de novo uma vez.
 const IDIOMA = 'pt-BR';
 // O tradutor às vezes traduz o nome da empresa ("Antrópico"); volta para o nome certo.
-const nomes = (t) => t.replace(/\bAntt?hropic\b/g, 'Anthropic').replace(/\b[Aa]ntr[óo]pic[oa]s?\b/g, 'Anthropic');
+// O serviço gratuito entrega português de Portugal mesmo pedindo pt-BR; aqui o texto é passado para o jeito do Brasil.
+const MESES = 'Janeiro|Fevereiro|Março|Abril|Maio|Junho|Julho|Agosto|Setembro|Outubro|Novembro|Dezembro';
+// Bordas de palavra que entendem acento (o \b comum não entende).
+const P = (txt) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${txt})(?![\\p{L}\\p{N}])`, 'gu');
+const TROCAS = [
+  // "estamos a fazer" → "estamos fazendo"
+  [P('(estou|está|estás|estamos|estão|estava|estavam|esteve|estiveram|estar|esteja|estejam|continua|continuam|continuamos|continuar|anda|andam|ficou|fica|ficam)\\s+a\\s+(\\p{L}+?)(ar|er|ir)'),
+    (_, v, r, f) => `${v} ${r}${{ ar: 'ando', er: 'endo', ir: 'indo' }[f]}`],
+  [/(\p{L})ámos(?!\p{L})/gu, '$1amos'],                                    // publicámos → publicamos
+  [/([óéÓÉ])([mn][aeiouáéíóú])/gu, (_, a, b) => ({ ó: 'ô', é: 'ê', Ó: 'Ô', É: 'Ê' })[a] + b], // insónia → insônia
+  [new RegExp(`(?<![\\p{L}])(de|desde|em|até|para|a)\\s+(${MESES})(?![\\p{L}])`, 'giu'), (_, p, m) => `${p} ${m.toLowerCase()}`],
+  [P('reforma antecipada'), 'aposentadoria precoce'],
+  [P('equipa'), 'equipe'], [P('equipas'), 'equipes'], [P('Equipa'), 'Equipe'],
+  [P('investigador'), 'pesquisador'], [P('investigadores'), 'pesquisadores'], [P('investigadora'), 'pesquisadora'],
+  [P('Investigadores'), 'Pesquisadores'], [P('investigação'), 'pesquisa'], [P('investigações'), 'pesquisas'],
+  [/(?<!\p{L})partilh/gu, 'compartilh'], [/(?<!\p{L})Partilh/gu, 'Compartilh'],
+  [/(?<!\p{L})regist(?=[aeo])/gu, 'registr'],
+  [P('fiável'), 'confiável'], [P('fiáveis'), 'confiáveis'],
+  [P('demasiado'), 'muito'], [P('demasiada'), 'muita'], [P('demasiados'), 'muitos'], [P('demasiadas'), 'muitas'],
+  [P('facto'), 'fato'], [P('factos'), 'fatos'], [P('contacto'), 'contato'], [P('contactos'), 'contatos'],
+  [P('connosco'), 'conosco'], [P('utilizador'), 'usuário'], [P('utilizadores'), 'usuários'],
+  [P('ficheiro'), 'arquivo'], [P('ficheiros'), 'arquivos'],
+  [P('telemóvel'), 'celular'], [P('telemóveis'), 'celulares'], [P('cancro'), 'câncer'],
+  [P('perceção'), 'percepção'], [P('receção'), 'recepção'],
+];
+const brasil = (t) => TROCAS.reduce((s, [de, para]) => s.replace(de, para), t);
+const nomes = (t) => brasil(t.replace(/\bAntt?hropic\b/g, 'Anthropic').replace(/\b[Aa]ntr[óo]pic[oa]s?\b/g, 'Anthropic'));
 const traduz = async (t) => {
   if (!t) return '';
   const u = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt-BR&dt=t&q=${encodeURIComponent(t)}`;
@@ -186,7 +212,7 @@ for (let i = 0; i < final.length; i++) {
   const base = { ...n, original: orig, aprofundado };
   delete base.resumoFeed;
   if (velha?.traduzido === IDIOMA && velha.original.titulo === orig.titulo && velha.original.resumo === orig.resumo) {
-    final[i] = { ...base, titulo: velha.titulo, resumo: velha.resumo, traduzido: IDIOMA };
+    final[i] = { ...base, titulo: nomes(velha.titulo), resumo: nomes(velha.resumo), traduzido: IDIOMA };
     continue;
   }
   if (falhas >= 3) { final[i] = { ...base, titulo: orig.titulo, resumo: orig.resumo, traduzido: false }; continue; }
