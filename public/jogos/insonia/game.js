@@ -5,6 +5,7 @@
    1. respirar  — respiração lenta guiada pelo mar (de 11 para 6 por minuto, soltando o ar por mais tempo);
    2. corpo     — soltar o corpo parte por parte;
    3. imagens   — "embaralhamento cognitivo" feito pela própria pessoa, de olhos fechados.
+   Cada parte é um jogo que a pessoa escolhe sozinho; o "caminho completo" junta tudo em sequência.
    Não há pontos, erro, pressa, relógio nem voz. Parar de tocar é o sinal de que deu certo:
    o mar vai baixando sozinho e a tela é solta para o aparelho apagar. */
 (() => {
@@ -25,9 +26,14 @@
 
   // ---------- preferências ----------
   const CHAVE = 'insonia:v1';
-  const cfg = { som: true };
-  try { const g = JSON.parse(localStorage.getItem(CHAVE) || '{}'); if (typeof g.som === 'boolean') cfg.som = g.som; } catch { /* sem armazenamento */ }
-  const salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ som: cfg.som })); } catch { /* idem */ } };
+  const JOGOS = ['apagar', 'respirar', 'corpo', 'imagens', 'completo'];
+  const cfg = { som: true, jogo: '' };
+  try {
+    const g = JSON.parse(localStorage.getItem(CHAVE) || '{}');
+    if (typeof g.som === 'boolean') cfg.som = g.som;
+    if (JOGOS.includes(g.jogo)) cfg.jogo = g.jogo;
+  } catch { /* sem armazenamento */ }
+  const salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ som: cfg.som, jogo: cfg.jogo })); } catch { /* idem */ } };
 
   // ---------- lista para amanhã: fica só neste aparelho ----------
   const CHAVE_LISTA = 'insonia:lista';
@@ -92,16 +98,21 @@
   const I = { tipo: 'palavra', semente: '', lugar: '', etapa: 0, prox: 0, exemplos: [], curto: false, livre: false };
   let fila = [], ultimoToque = 0, deriva = -1, ganhoMar = 1;
   let guardarNaSessao = false;
+  // O que vem depois de cada parte: só o caminho completo tem sequência; um jogo escolhido sozinho termina no escuro.
+  let plano = [];
+  const segue = () => { const i = plano.indexOf(estado); vai(i >= 0 && i < plano.length - 1 ? plano[i + 1] : 'fim'); };
+  const temProxima = () => { const i = plano.indexOf(estado); return i >= 0 && i < plano.length - 1; };
 
   // ---------- telas ----------
   const el = {
     cena: $('#cena'), inicio: $('#inicio'), preparo: $('#preparo'), ciencia: $('#ciencia'), guardar: $('#guardar'), sessao: $('#sessao'),
+    sons: $('#sons'), noticias: $('#noticias'), cabeca: $('#cabeca'), maisImagens: $('#mais-imagens'),
     rotulo: $('#rotulo'), fala: $('#fala'), palavra: $('#palavra'), exemplo: $('#exemplo'), acordou: $('#acordou'), escolha: $('#escolha'),
     som: $('#op-som'), pular: $('#pular'), abreLista: $('#abre-lista'), item: $('#item'), itens: $('#itens'),
     guardei: $('#guardei'), voltaGuardar: $('#volta-guardar'), limpa: $('#limpa-lista'),
   };
   const mostra = (nome) => {
-    for (const k of ['inicio', 'preparo', 'ciencia', 'guardar', 'sessao']) el[k].hidden = k !== nome;
+    for (const k of ['inicio', 'preparo', 'ciencia', 'guardar', 'sessao', 'sons', 'noticias']) el[k].hidden = k !== nome;
   };
   // O prazo de cada texto corre no tempo do jogo (T), que para quando a tela some: quem sai e volta ainda o encontra.
   const texto = (alvo, s, dura = 0) => {
@@ -197,7 +208,7 @@
   };
   const solta = () => { try { trava?.release(); } catch { /* idem */ } trava = null; };
   let saiuEm = 0;
-  const dormeSom = () => setTimeout(() => { if (!emSessao() && AC && AC.state === 'running') AC.suspend?.(); }, 2500);
+  const dormeSom = (ms = 2500) => setTimeout(() => { if (!emSessao() && AC && AC.state === 'running') AC.suspend?.(); }, ms);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       if (!emSessao()) return;
@@ -409,10 +420,10 @@
       const junto = tocou && (somaIn / (R.per * INSPIRA) + somaEx / (R.per * (1 - INSPIRA))) / 2 >= 0.6;
       if (junto) estrelas = Math.min(ceu.length, estrelas + 2);
       respN++;
-      if (modo === 'mil') { if (respN >= RESP_MIL) vai('corpo'); return; }
+      if (modo === 'mil') { if (respN >= RESP_MIL) segue(); return; }
       const j = janelas.find((w) => w.alvo > 0);
       if (j) j.alvo = 0;
-      if (!acesas()) vai('corpo');
+      if (!acesas()) segue();
     } else if (estado === 'corpo') {
       respNaParte++;
       if (parte >= 0) estrelasSomem = Math.min(estrelas, Math.ceil(estrelas * (parte * RESP_POR_PARTE + respNaParte) / (PARTES.length * RESP_POR_PARTE)));
@@ -420,7 +431,7 @@
         parte++;
         respNaParte = 0;
         falouParte = false;
-        if (parte >= PARTES.length) vai('imagens');
+        if (parte >= PARTES.length) segue();
       }
     }
   };
@@ -456,7 +467,7 @@
     if (M.sozinho) {
       if (T >= M.t) {
         const j = janelas.find((w) => w.alvo > 0);
-        if (!j) { vai('respirar'); return; }
+        if (!j) { segue(); return; }
         j.alvo = 0; // sem nota e sem brilho: quem parou de jogar pode já estar cochilando
         M.t = T + 3;
       }
@@ -464,7 +475,7 @@
     }
     if (M.fase === 'pausa') {
       if (T < M.t) return;
-      if (!acesas()) { vai('respirar'); return; }
+      if (!acesas()) { segue(); return; }
       M.seq = novaSeq(Math.min(RODADAS[Math.min(M.rod, RODADAS.length - 1)], acesas()));
       M.i = 0;
       M.fase = 'mostra';
@@ -535,14 +546,14 @@
       estrelas = 0; estrelasSomem = 0;
       Object.assign(M, { rod: 0, seq: [], i: 0, pos: 0, fase: 'pausa', t: T + 17, erros: 0, sozinho: false, brilho: Array(nTrechos).fill(0) });
       el.cena.classList.remove('some', 'fundo');
-      el.pular.hidden = false;
+      el.pular.hidden = !temProxima();
       comecaRespiracao();
       texto(el.fala, 'A cidade vai piscar alguns prédios, um de cada vez. Depois, toque neles na mesma ordem para apagar as janelas. Não tem erro nem pressa.', 16);
       volumeMar(0.5, 8);
     } else if (novo === 'respirar') {
       estrelas = 0; estrelasSomem = 0; respN = 0;
       el.cena.classList.remove('some', 'fundo');
-      el.pular.hidden = false;
+      el.pular.hidden = !temProxima();
       if (veio === 'apagar') {
         // O mar já vinha subindo e descendo: só começa a desacelerar daqui.
         for (const j of janelas) j.alvo = 0;
@@ -556,6 +567,15 @@
     } else if (novo === 'corpo') {
       parte = -1; respNaParte = 0; falouParte = false;
       for (const j of janelas) j.alvo = 0;
+      el.cena.classList.remove('some', 'fundo');
+      el.pular.hidden = !temProxima();
+      if (veio !== 'respirar') {
+        // Começou por aqui: a respiração já entra no ritmo lento, com algumas estrelas no céu.
+        comecaRespiracao();
+        R.base = T - DESCIDA; R.per = 60 / RITMO_FIM;
+        estrelas = 8; estrelasSomem = 0;
+        volumeMar(0.5, 8);
+      }
       const comNota = cfg.som && AC && AC.state === 'running';
       texto(el.fala, `Agora deixe o corpo pesar ao soltar o ar, uma parte de cada vez, dos pés à testa. Pode fechar os olhos: ${comNota ? 'a cada nota, suba uma parte' : 'fique duas respirações em cada parte'}.`, R.per * RESP_POR_PARTE - 2);
     } else if (novo === 'imagens') {
@@ -570,14 +590,18 @@
       I.prox = T;
       I.curto = false;
       I.livre = false;
+      if (veio !== 'corpo') { comecaRespiracao(); R.base = T - DESCIDA; R.per = 60 / RITMO_FIM; } // começou por aqui: o mar já no ritmo lento
       el.cena.classList.add('some');
       el.pular.hidden = true;
       volumeMar(0.4, 20);
     } else if (novo === 'fim') {
       texto(el.fala, '');
-      volumeMar(0, 2);
+      // Vindo das imagens o mar já sumiu; vindo de outro jogo ele leva um minuto para sumir.
+      volumeMar(0, veio === 'imagens' ? 2 : 60);
+      el.cena.classList.add('some');
+      el.maisImagens.textContent = plano.includes('imagens') ? 'Voltar a imaginar' : 'Jogar de novo';
       solta();
-      dormeSom();
+      dormeSom(veio === 'imagens' ? 2500 : 62000);
     }
   };
   // De olhos fechados o jogo é da pessoa: ela leva uma palavra (embaralhamento) ou um lugar (cena imaginada).
@@ -702,8 +726,7 @@
     const cheia = lista.length >= MAX_ITENS;
     el.item.disabled = cheia;
     el.item.placeholder = cheia ? 'Lista cheia: tire algo antes' : 'Ex.: ligar ao dentista';
-    el.abreLista.hidden = !lista.length;
-    el.abreLista.textContent = `Lista para amanhã (${lista.length})`;
+    el.abreLista.textContent = lista.length ? `Lista para amanhã (${lista.length})` : 'Lista para amanhã';
     el.limpa.hidden = lista.length < 2;
     el.limpa.textContent = 'Limpar a lista';
     limpaEm = -1e9;
@@ -739,13 +762,33 @@
   // ---------- comandos ----------
   const marca = () => { el.som.setAttribute('aria-pressed', String(cfg.som)); };
   el.som.addEventListener('click', () => { cfg.som = !cfg.som; salva(); marca(); });
-  $('#comecar').addEventListener('click', () => { estado = 'preparo'; mostra('preparo'); el.cena.classList.add('fundo'); });
+  // Menu de jogos: cada um vale sozinho; o último escolhido fica marcado para a próxima noite.
+  const botoesJogo = [...document.querySelectorAll('[data-jogo]')];
+  const marcaJogo = () => {
+    for (const b of botoesJogo) b.setAttribute('aria-current', String(b.dataset.jogo === cfg.jogo));
+    el.cabeca.hidden = cfg.jogo !== 'completo';
+  };
+  for (const b of botoesJogo) b.addEventListener('click', () => {
+    cfg.jogo = b.dataset.jogo;
+    salva();
+    marcaJogo();
+    if (cfg.jogo === 'completo') { el.cabeca.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    modo = cfg.jogo === 'apagar' ? 'mil' : 'calma'; // a cidade do jogo de memória tem mais luzes acesas
+    comecaSessao(cfg.jogo);
+  });
+  $('#comecar').addEventListener('click', () => { estado = 'preparo'; marcaJogo(); mostra('preparo'); el.preparo.scrollTop = 0; el.cena.classList.add('fundo'); });
   $('#volta-preparo').addEventListener('click', () => { estado = 'inicio'; mostra('inicio'); el.cena.classList.remove('fundo'); });
+  $('#abre-sons').addEventListener('click', () => { estado = 'sons'; mostra('sons'); el.sons.scrollTop = 0; el.cena.classList.add('fundo'); });
+  $('#fecha-sons').addEventListener('click', () => { estado = 'inicio'; mostra('inicio'); el.cena.classList.remove('fundo'); });
+  $('#abre-noticias').addEventListener('click', () => { estado = 'noticias'; mostra('noticias'); el.noticias.scrollTop = 0; });
+  $('#fecha-noticias').addEventListener('click', () => { estado = 'inicio'; mostra('inicio'); });
   $('#abre-ciencia').addEventListener('click', () => { estado = 'ciencia'; mostra('ciencia'); el.ciencia.scrollTop = 0; });
   $('#fecha-ciencia').addEventListener('click', () => { estado = 'inicio'; mostra('inicio'); });
   el.abreLista.addEventListener('click', () => { el.cena.classList.add('fundo'); abreGuardar(false); });
   // Estes toques são os que liberam o som e a tela acesa no celular.
   const comecaSessao = (primeira) => {
+    if (cfg.jogo !== 'completo') plano = [primeira];
+    else plano = modo === 'mil' ? ['apagar', 'respirar', 'corpo', 'imagens'] : ['respirar', 'corpo', 'imagens'];
     ligaSom();
     montaCena(); // as luzes acesas dependem do modo
     mostra('sessao');
@@ -753,8 +796,8 @@
     vai(primeira);
     prende();
   };
-  $('#deitei').addEventListener('click', () => { modo = 'calma'; comecaSessao('respirar'); });
-  $('#a-mil').addEventListener('click', () => { modo = 'mil'; abreGuardar(true); });
+  $('#deitei').addEventListener('click', () => { modo = 'calma'; cfg.jogo = 'completo'; comecaSessao('respirar'); });
+  $('#a-mil').addEventListener('click', () => { modo = 'mil'; cfg.jogo = 'completo'; abreGuardar(true); });
   el.guardei.addEventListener('click', () => {
     guardaItem();
     el.item.blur();
@@ -796,12 +839,14 @@
     if (performance.now() - pulouEm < 600) return;
     pulouEm = performance.now();
     texto(el.fala, '');
-    if (estado === 'apagar') vai('respirar');
-    else if (estado === 'respirar') { const f = (T - R.ini) / R.per; R.base = T - DESCIDA; R.per = 60 / RITMO_FIM; R.ini = T - f * R.per; estrelas = Math.max(estrelas, 8); vai('corpo'); }
-    else if (estado === 'corpo') vai('imagens');
+    if (!temProxima()) return;
+    if (estado === 'apagar') segue();
+    else if (estado === 'respirar') { const f = (T - R.ini) / R.per; R.base = T - DESCIDA; R.per = 60 / RITMO_FIM; R.ini = T - f * R.per; estrelas = Math.max(estrelas, 8); segue(); }
+    else if (estado === 'corpo') segue();
   });
   $('#mais-imagens').addEventListener('click', () => {
     if (!menuPronto()) return;
+    if (!plano.includes('imagens')) { comecaSessao(plano[0]); return; }
     ligaSom();
     comecaRespiracao();
     R.base = T - DESCIDA;
@@ -828,7 +873,7 @@
   addEventListener('pointerup', soltaDedo);
   addEventListener('pointercancel', soltaDedo);
   addEventListener('blur', () => { dedos.clear(); dedo = false; });
-  addEventListener('contextmenu', (e) => { if (estado !== 'ciencia' && estado !== 'guardar') e.preventDefault(); });
+  addEventListener('contextmenu', (e) => { if (estado !== 'ciencia' && estado !== 'guardar' && estado !== 'noticias') e.preventDefault(); });
   addEventListener('resize', mede);
   // Alguns celulares avisam do giro antes de trocar a medida da tela: mede de novo logo depois.
   addEventListener('orientationchange', () => { setTimeout(mede, 250); });
@@ -848,6 +893,7 @@
     get mestre() { return gMestre ? gMestre.gain.value : null; }, get trava() { return !!trava; },
     get memoria() { return { rod: M.rod, fase: M.fase, seq: M.seq.slice(), pos: M.pos, sozinho: M.sozinho }; },
     get predios() { return Array.from({ length: nTrechos }, (_, g) => { const ps = predios.filter((p) => p.g === g), a = ps[0], b = ps[ps.length - 1]; return { x: (a.x + b.x + b.w) / 2 * PX + desloc, y: (horizonte - 6) * PX, de: (quadra.x0 + g * quadra.w) * PX + desloc, ate: (quadra.x0 + (g + 1) * quadra.w) * PX + desloc, l: a.x * PX + desloc, r: (b.x + b.w) * PX + desloc }; }); },
+    get plano() { return plano.slice(); },
     get semente() { return I.tipo === 'lugar' ? I.lugar : I.semente; }, get tipo() { return I.tipo; }, get etapa() { return I.etapa; }, get livre() { return I.livre; }, get lista() { return lista.slice(); },
     imagens: IMAGENS, sementes: SEMENTES,
   };

@@ -39,13 +39,20 @@
 <main id="inicio" class="tela">
   <h1>Insônia</h1>
   <p class="lema">O jogo que você ganha quando para de jogar.</p>
-  <button id="comecar" class="botao" type="button">Começar</button>
-  <button id="abre-lista" class="elo" type="button" hidden>Lista para amanhã</button>
+  <button id="comecar" class="botao" type="button">Escolher um jogo</button>
+  <div class="dupla">
+    <button id="abre-sons" class="botao botao--fraco" type="button">Sons</button>
+    <button id="abre-noticias" class="botao botao--fraco" type="button">Notícias</button>
+  </div>
   <div class="rodape">
   <div class="opcoes">
     <button id="op-som" class="chave" type="button" aria-pressed="true">Som do mar</button>
   </div>
-  <button id="abre-ciencia" class="elo" type="button">Como funciona</button>
+  <div class="elos">
+    <button id="abre-lista" class="elo" type="button">Lista para amanhã</button>
+    <button id="abre-ciencia" class="elo" type="button">Como funciona</button>
+    <a id="feedback" class="elo" href="https://wa.me/5535984323278?text=Feedback%20do%20Ins%C3%B4nia%3A%20" target="_blank" rel="noopener">Sugestões e feedback</a>
+  </div>
   </div>
   <a class="assina" href="/" rel="noopener">Feito pela Vetor Solutions</a>
 </main>
@@ -60,13 +67,55 @@
     <li id="sem-trava" hidden>Se a tela costuma apagar sozinha em menos de dois minutos, aumente esse tempo: este navegador não deixa o jogo segurá-la acesa.</li>
   </ol>
   <p class="aviso">Não tente dormir. Só jogue, devagar.</p>
-  <p class="pergunta">Deitou? Como está a cabeça?</p>
-  <div class="dupla">
-    <button id="deitei" class="botao" type="button">Quieta</button>
-    <button id="a-mil" class="botao" type="button">A mil</button>
+  <p class="pergunta">Qual jogo hoje?</p>
+  <ul class="jogos" aria-label="Jogos">
+    <li><button class="jogo" type="button" data-jogo="apagar"><b>Apagar a cidade</b><span>Jogo de memória lento, bom para a cabeça a mil.</span></button></li>
+    <li><button class="jogo" type="button" data-jogo="respirar"><b>Respirar com o mar</b><span>Segure o dedo na tela enquanto a maré sobe.</span></button></li>
+    <li><button class="jogo" type="button" data-jogo="corpo"><b>Soltar o corpo</b><span>Uma parte de cada vez, dos pés à testa.</span></button></li>
+    <li><button class="jogo" type="button" data-jogo="imagens"><b>Imaginar</b><span>De olhos fechados, um lugar ou uma palavra.</span></button></li>
+    <li><button class="jogo" type="button" data-jogo="completo"><b>Caminho completo</b><span>Tudo em sequência, do mar até as imagens.</span></button></li>
+  </ul>
+  <div id="cabeca" class="cabeca" hidden>
+    <p class="pergunta">Como está a cabeça?</p>
+    <div class="dupla">
+      <button id="deitei" class="botao" type="button">Quieta</button>
+      <button id="a-mil" class="botao" type="button">A mil</button>
+    </div>
+    <p class="nota">A mil: antes de respirar, você esvazia a cabeça e apaga a cidade num jogo de memória.</p>
   </div>
-  <p class="nota">A mil: antes de respirar, você esvazia a cabeça e apaga a cidade num jogo de memória.</p>
   <button id="volta-preparo" class="elo" type="button">Voltar</button>
+</section>
+
+<section id="sons" class="tela" hidden>
+  <h2>Sons</h2>
+  <p class="nota">Toque para ligar. Dá para misturar, e eles continuam tocando enquanto você joga ou lê.</p>
+  <ul id="lista-sons" class="sons" aria-label="Sons de fundo"></ul>
+  <p class="pergunta">Desligar sozinho</p>
+  <div id="timer" class="timer" role="group" aria-label="Desligar sozinho">
+    <button class="chave" type="button" data-min="0" aria-pressed="true">Não</button>
+    <button class="chave" type="button" data-min="15" aria-pressed="false">15 min</button>
+    <button class="chave" type="button" data-min="30" aria-pressed="false">30 min</button>
+    <button class="chave" type="button" data-min="60" aria-pressed="false">1 h</button>
+    <button class="chave" type="button" data-min="90" aria-pressed="false">1 h 30</button>
+  </div>
+  <p id="timer-falta" class="nota" aria-live="polite"></p>
+  <p class="nota nota--fraca">Em alguns celulares o som para quando a tela bloqueia.</p>
+  <button id="fecha-sons" class="elo" type="button">Voltar</button>
+</section>
+
+<section id="noticias" class="tela rolavel" hidden>
+  <h2>Notícias</h2>
+  <p class="nota">Notícias de ciência do sono e da Anthropic, atualizadas todo dia de manhã. Vêm das fontes originais, em inglês.</p>
+  <div class="filtros" role="group" aria-label="Assunto">
+    <button class="chave" type="button" data-tema="" aria-pressed="true">Tudo</button>
+    <button class="chave" type="button" data-tema="sono" aria-pressed="false">Sono</button>
+    <button class="chave" type="button" data-tema="ia" aria-pressed="false">IA</button>
+    <button id="letra" class="chave" type="button" aria-pressed="false">Letra grande</button>
+  </div>
+  <p id="noticias-status" class="nota" aria-live="polite">Carregando...</p>
+  <ol id="lista-noticias" class="noticias"></ol>
+  <a class="elo" href="https://wa.me/5535984323278?text=Feedback%20do%20Ins%C3%B4nia%3A%20" target="_blank" rel="noopener">Sugestões e feedback</a>
+  <button id="fecha-noticias" class="botao" type="button">Voltar</button>
 </section>
 
 <section id="guardar" class="tela" hidden>
@@ -148,6 +197,8 @@
   </div>
 </div>
 
+<script src="./sons.js"></script>
+<script src="./noticias.js"></script>
 <script src="./game.js"></script>
 </body>
 </html>
