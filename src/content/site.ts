@@ -396,10 +396,6 @@ export const portfolio: {
     ],
     telas: [
       { src: '/portfolio/mesa-de-vinhetas/ao-vivo.jpg', alt: 'Painel no ar: duas vinhetas tocando com a contagem regressiva, microfone aberto e música abaixada', legenda: 'No ar: duas vinhetas tocando, microfone aberto e música abaixada.' },
-      { src: '/portfolio/mesa-de-vinhetas/inicial.jpg', alt: 'Painel em repouso, na aba de aberturas, com as vinhetas e o tempo de cada uma', legenda: 'Em repouso: cada vinheta com nome, tecla, categoria e tempo.' },
-      { src: '/portfolio/mesa-de-vinhetas/editor.jpg', alt: 'Editor de botão com nome, cor, arquivo de áudio, volume e tempos de entrada e saída', legenda: 'Editor do botão: cor, volume, entrada e saída suaves.' },
-      { src: '/portfolio/mesa-de-vinhetas/ajustes.jpg', alt: 'Tela de ajustes da locução e do microfone ao vivo, com anti-microfonia', legenda: 'Ajustes da locução e do microfone ao vivo.' },
-      { src: '/portfolio/mesa-de-vinhetas/v1-ao-vivo.jpg', alt: 'Primeira versão do painel, em tema escuro com destaque verde nas vinhetas tocando', legenda: 'A primeira versão, com o visual escuro de estúdio.' },
     ],
     autoria: 'Maurício Pereira do Amaral Veiga',
     rotuloContato: 'Quero a Mesa de Vinhetas',
