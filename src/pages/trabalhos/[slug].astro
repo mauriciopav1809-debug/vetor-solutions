@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import Trail from '../../components/Trail.astro';
 import PixelArt from '../../components/PixelArt.astro';
+import { existsSync } from 'node:fs';
 import { empresa, mensagens, paginas, portfolio, servicos, wa } from '../../content/site';
 
 export function getStaticPaths() {
@@ -15,6 +16,10 @@ const next = portfolio[(i + 1) % portfolio.length];
 const servico = servicos.find((s) => s.id === p.categoria);
 const pagina = paginas.find((pg) => pg.trabalhos.includes(p.slug));
 const title = `${p.titulo} · Portfólio · ${empresa.nome}`;
+// Prévia grande: a do próprio trabalho (og em site.ts) ou a gerada por scripts/gen-og-trabalhos.mjs; sem nenhuma, a logo do site.
+const ogGerada = ['jpg', 'png'].map((e) => `/portfolio/og/${p.slug}.${e}`).find((f) => existsSync(`public${f}`));
+const ogImage = p.og ?? ogGerada;
+const ogAlt = p.ogAlt ?? (ogImage ? `${p.titulo}: ${p.descricao}` : undefined);
 // Description: corta na última frase inteira que cabe em 155 caracteres.
 const bruto = `${p.descricao}. ${p.sobre[0]}`;
 const frases = bruto.match(/[^.!?]+[.!?]+/g) ?? [bruto];
@@ -35,7 +40,7 @@ const schema = [
   },
 ];
 ---
-<Base title={title} description={description} schema={schema} ogImage={p.og} ogAlt={p.ogAlt}>
+<Base title={title} description={description} schema={schema} ogImage={ogImage} ogAlt={ogAlt}>
   <section class="page-head">
     <Trail n={7} />
     <div class="wrap">

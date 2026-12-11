@@ -289,6 +289,7 @@ export const portfolio: {
     entregas: ['Jogo completo para celular e computador', 'Ranking online entre todos os jogadores', 'Cinco pilotos do folclore brasileiro para escolher'],
     link: '/jogos/abducao/',
     rotuloLink: 'Jogar agora',
+    og: '/jogos/abducao/og.png',
   },
   {
     slug: 'prumo',
@@ -305,6 +306,7 @@ export const portfolio: {
     entregas: ['Jogo completo para celular e computador', 'Ranking online entre todos os jogadores', 'Abre em tela cheia quando fixado na tela de início'],
     link: '/jogos/prumo/',
     rotuloLink: 'Jogar agora',
+    og: '/jogos/prumo/og.png',
   },
   {
     slug: 'coral',
@@ -321,6 +323,7 @@ export const portfolio: {
     entregas: ['Jogo completo para celular e computador', 'Ranking online entre todos os jogadores', 'Controle por toque ou teclado'],
     link: '/jogos/coral/',
     rotuloLink: 'Jogar agora',
+    og: '/jogos/coral/og.png',
   },
   {
     slug: 'zero-grau',
@@ -337,6 +340,7 @@ export const portfolio: {
     entregas: ['Jogo completo para celular e computador', 'Progresso salvo no próprio aparelho', 'Estações geradas sem fim, cada uma com sua regra'],
     link: '/jogos/zero-grau/',
     rotuloLink: 'Jogar agora',
+    og: '/jogos/zero-grau/og.png',
   },
   {
     slug: 'insonia',
@@ -423,6 +427,8 @@ export const portfolio: {
     entregas: ['App que funciona sem internet', 'Planilha pronta para a análise', 'Estatísticas e gráficos de todos os plantões'],
     link: '/chronouti-v2/',
     rotuloLink: 'Abrir o app',
+    og: '/chronouti-v2/og.png',
+    ogAlt: 'ChronoUTI: tempos e movimentos na passagem de plantão',
   },
   {
     slug: 'simulador-falcon-iii',
