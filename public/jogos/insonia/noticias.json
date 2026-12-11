@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-11T04:22:02.689Z",
+ "atualizado": "2026-12-11T04:24:02.894Z",
  "fontes": [
   {
    "fonte": "anthropic",
@@ -87,7 +87,7 @@
    "titulo": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
    "resumo": "Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.",
    "data": "2026-11-09T00:00:00.000Z",
-   "link": "https://www.anthropic.com/news/announcements"
+   "link": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
   },
   {
    "id": "anthropic",

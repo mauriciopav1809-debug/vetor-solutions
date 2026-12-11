@@ -5,11 +5,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ARQ = new URL('../public/jogos/insonia/noticias.json', import.meta.url);
+// Os feeds de sono às vezes trazem outros assuntos de saúde: fica só o que fala de sono.
+const SONO = /sleep|insomni|melatonin|circadian|\bnap|dream|apn(o)?ea|night owl|wakeful|snor|bedtime|chronotype|drows|slumber/i;
 const FONTES = [
   { id: 'anthropic', tema: 'ia', fonte: 'Anthropic', url: 'https://www.anthropic.com/news', tipo: 'anthropic', max: 12 },
-  { id: 'sciencedaily-sono', tema: 'sono', fonte: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/mind_brain/sleep_disorders.xml', tipo: 'rss', max: 10 },
-  { id: 'sciencedaily-saude-sono', tema: 'sono', fonte: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/health_medicine/sleep_disorders.xml', tipo: 'rss', max: 10 },
-  { id: 'nature-sono', tema: 'sono', fonte: 'Nature', url: 'https://www.nature.com/subjects/sleep.rss', tipo: 'rss', max: 8 },
+  { id: 'sciencedaily-sono', tema: 'sono', fonte: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/mind_brain/sleep_disorders.xml', tipo: 'rss', max: 10, filtro: SONO },
+  { id: 'sciencedaily-saude-sono', tema: 'sono', fonte: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/health_medicine/sleep_disorders.xml', tipo: 'rss', max: 10, filtro: SONO },
+  { id: 'nature-sono', tema: 'sono', fonte: 'Nature', url: 'https://www.nature.com/subjects/sleep.rss', tipo: 'rss', max: 8, filtro: SONO },
 ];
 const MAX_TEMA = 15;
 const RESUMO = 320;
@@ -65,7 +67,8 @@ const leAnthropic = (fonte, html) => {
   const vistos = new Set();
   const itens = [];
   for (const l of linhas) {
-    const href = (l.match(/href="(\/news\/[a-z0-9-]+)"/i) || [])[1];
+    // O link da notícia é o que envolve o título (os outros links da linha são de categoria).
+    const href = (l.match(/<a\b[^>]*href="(\/[a-z0-9\/-]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?<h3/i) || [])[1];
     if (!href || vistos.has(href)) continue;
     vistos.add(href);
     itens.push({
@@ -84,6 +87,7 @@ const busca = async (fonte) => {
   const corpo = await r.text();
   const itens = (fonte.tipo === 'anthropic' ? leAnthropic : leRss)(fonte, corpo)
     .filter((n) => n.titulo && n.link && n.data)
+    .filter((n) => !fonte.filtro || (fonte.filtro.test(`${n.titulo} ${n.resumo}`) && !/^(author )?correction/i.test(n.titulo)))
     .sort((a, b) => b.data.localeCompare(a.data))
     .slice(0, fonte.max)
     .map((n) => ({ id: fonte.id, tema: fonte.tema, fonte: fonte.fonte, ...n }));
