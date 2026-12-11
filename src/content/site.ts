@@ -18,9 +18,9 @@ export const empresa = {
 };
 
 export const seo = {
-  titulo: 'Vetor Solutions · Logomarca, convites, sites e foto em Três Corações, MG',
+  titulo: 'Vetor Solutions · Logomarca, convites e sites em Três Corações, MG',
   descricao:
-    'Logomarca, identidade visual, convite digital, cardápio, sites, foto e vídeo em Três Corações, MG. Aluguel de Starlink Mini. Orçamento pelo WhatsApp.',
+    'Logomarca, identidade visual, convite digital, cardápio, sites e edição de fotos e vídeos em Três Corações, MG. Aluguel de Starlink Mini. Orçamento pelo WhatsApp.',
 };
 
 /**
@@ -60,11 +60,11 @@ export const servicos = [
   {
     id: 'foto-video',
     numero: '02',
-    titulo: 'Foto e vídeo',
-    resumo: 'Fotos de produto, evento e pessoas, entregues tratadas.',
-    itens: ['Fotografia', 'Filmagem'],
-    cta: 'Orçar foto e vídeo',
-    mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de foto e vídeo.',
+    titulo: 'Edição de foto e vídeo',
+    resumo: 'Você manda as fotos e os vídeos, a Vetor edita e entrega pronto para postar.',
+    itens: ['Edição de fotos', 'Edição de vídeos', 'Mini clipes'],
+    cta: 'Orçar edição',
+    mensagem: 'Olá! Vim pelo site da Vetor e quero um orçamento de edição de fotos ou vídeos.',
   },
   {
     id: 'solucoes',
@@ -792,7 +792,7 @@ export const faq = [
   {
     pergunta: 'Vocês atendem fora de Três Corações?',
     resposta:
-      'Sim. Fazemos design, convites, sites e planilhas a distância, para qualquer cidade. Fotografia e a retirada do Starlink são em Três Corações e região.',
+      'Sim. Fazemos design, convites, sites, planilhas e edição de fotos e vídeos a distância, para qualquer cidade. Só a retirada do Starlink é em Três Corações e região.',
   },
   {
     pergunta: 'Em que formato recebo minha logomarca?',
@@ -847,8 +847,8 @@ export const menu = [
  */
 export const pedido = {
   /** Atalhos para anúncios: /orcamento/?s=convite já deixa o serviço marcado. */
-  atalhos: { logo: 'logomarca', identidade: 'identidade visual', convite: 'convite', cardapio: 'cardápio ou papelaria de evento', site: 'site', foto: 'foto ou vídeo' } as Record<string, string>,
-  servicos: ['logomarca', 'identidade visual', 'convite', 'cardápio ou papelaria de evento', 'site', 'foto ou vídeo', 'outro serviço'],
+  atalhos: { logo: 'logomarca', identidade: 'identidade visual', convite: 'convite', cardapio: 'cardápio ou papelaria de evento', site: 'site', foto: 'edição de foto ou vídeo' } as Record<string, string>,
+  servicos: ['logomarca', 'identidade visual', 'convite', 'cardápio ou papelaria de evento', 'site', 'edição de foto ou vídeo', 'outro serviço'],
   prazos: ['urgente', 'nas próximas semanas', 'sem pressa'],
 };
 

@@ -1623,3 +1623,6 @@ html.intro .logo--intro .lg-sol {
   object-fit: cover;
   display: block;
 }
+
+/* versão do site, discreta no canto do rodapé */
+.footer__v { margin-left: 10px; font-size: 11px; opacity: .3; }
