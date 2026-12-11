@@ -21,6 +21,9 @@
     estrela: '#5e3300', lua: '#7a4400', luaDedo: '#a65c00',
     predio: '#0d0600', predioAceso: '#2b1400',
     janela: '#8f4a00', janelaAcesa: '#c46a00', janelaApagada: '#140900',
+    // quando um prédio pisca no jogo de memória: luz quente e forte, com um halo em volta
+    predioPisca: '#4a2400', janelaPisca: '#ffa31a', halo: '#3a1a00', erro: '#5c2a00',
+    guia: '#ffa31a', guiaLonge: '#7a3d00',
     gato: '#1c0e00', areia: '#060300', mar: '#0e0600', espuma: '#452000', marola: '#261200', reflexo: '#1f0f00',
   };
 
@@ -51,7 +54,7 @@
   const N_JANELAS_MIL = 42;     // cabeça a mil: as luzes se apagam no jogo de memória
   const RODADAS = [3, 4, 5, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1]; // prédios por rodada: sobe um pouco, depois só desce
   const RESP_MIL = 24;          // respirações da primeira parte quando a cidade já chegou apagada
-  const MAX_TRECHOS = 8;        // alvos do jogo de memória (menos em tela estreita: cada um com 56 px ou mais)
+  const MAX_TRECHOS = 6;        // alvos do jogo de memória (menos em tela estreita: cada um com 72 px ou mais)
   const SEM_JOGAR = 55;         // sem tocar por esse tempo no jogo de memória: a cidade termina de se apagar sozinha
   const PARTES = ['os pés', 'as pernas', 'o quadril', 'a barriga', 'as mãos e os braços', 'os ombros', 'o rosto e a mandíbula', 'os olhos e a testa'];
   const RESP_POR_PARTE = 2;
@@ -87,11 +90,13 @@
   // respiração
   const R = { ini: 0, per: 60 / RITMO_INI, n: 0, base: 0, nivel: 0, inspira: true, f: 0 };
   let dedo = false, tocou = false, somaIn = 0, somaEx = 0, respN = 0;
+  // respirar com o mar: o dedo (ou o mouse, ou as setas) acompanha a luz que sobe e desce
+  let altDedo = -1, perto = 0, setaCima = false, setaBaixo = false, somaJunto = 0;
   const dedos = new Set();
   let preto = false;
   let estrelas = 0, estrelasSomem = 0;
   // jogo de memória
-  const M = { rod: 0, seq: [], i: 0, pos: 0, fase: 'pausa', t: 0, dicaEm: 0, erros: 0, ultimoToque: 0, sozinho: false, brilho: [] };
+  const M = { rod: 0, seq: [], i: 0, pos: 0, fase: 'pausa', t: 0, dicaEm: 0, erros: 0, ultimoToque: 0, sozinho: false, brilho: [], pisca: [], forca: [], erro: [] };
   // corpo
   let parte = -1, respNaParte = 0, falouParte = false;
   // imagens
@@ -106,13 +111,13 @@
   // ---------- telas ----------
   const el = {
     cena: $('#cena'), inicio: $('#inicio'), preparo: $('#preparo'), ciencia: $('#ciencia'), guardar: $('#guardar'), sessao: $('#sessao'),
-    sons: $('#sons'), noticias: $('#noticias'), cabeca: $('#cabeca'), maisImagens: $('#mais-imagens'),
+    sons: $('#sons'), noticias: $('#noticias'), opiniao: $('#opiniao'), cenarios: $('#cenarios'), cabeca: $('#cabeca'), maisImagens: $('#mais-imagens'),
     rotulo: $('#rotulo'), fala: $('#fala'), palavra: $('#palavra'), exemplo: $('#exemplo'), acordou: $('#acordou'), escolha: $('#escolha'),
     som: $('#op-som'), pular: $('#pular'), abreLista: $('#abre-lista'), item: $('#item'), itens: $('#itens'),
     guardei: $('#guardei'), voltaGuardar: $('#volta-guardar'), limpa: $('#limpa-lista'),
   };
   const mostra = (nome) => {
-    for (const k of ['inicio', 'preparo', 'ciencia', 'guardar', 'sessao', 'sons', 'noticias']) el[k].hidden = k !== nome;
+    for (const k of ['inicio', 'preparo', 'ciencia', 'guardar', 'sessao', 'sons', 'noticias', 'opiniao', 'cenarios']) el[k].hidden = k !== nome;
   };
   // O prazo de cada texto corre no tempo do jogo (T), que para quando a tela some: quem sai e volta ainda o encontra.
   const texto = (alvo, s, dura = 0) => {
@@ -259,7 +264,7 @@
     const mesma = quadra.chave === chaveAntes && alvos.length === janelas.length;
     if (mesma) janelas.forEach((j, i) => { [j.alvo, j.a] = alvos[i]; }); // só mudou a altura (barra do navegador): nada muda de lugar
     else janelas.forEach((j, i) => { if (i < jaApagadas) { j.alvo = 0; j.a = 0; } });
-    if (estado === 'apagar' && !mesma) { M.brilho = Array(nTrechos).fill(0); if (!M.sozinho) { M.t = M.fase === 'pausa' ? Math.max(M.t, T + 2) : T + 2; M.fase = 'pausa'; rot(''); } }
+    if (estado === 'apagar' && !mesma) { zeraBrilho(); if (!M.sozinho) { M.t = M.fase === 'pausa' ? Math.max(M.t, T + 2) : T + 2; M.fase = 'pausa'; rot(''); } }
     preto = false;
   };
   const montaCena = () => {
@@ -270,11 +275,11 @@
     predios = [];
     const todas = [];
     // A cidade ocupa a largura visível (fora do entalhe), centrada, em quadras de mesma largura.
-    // Cada quadra é um trecho do jogo de memória e tem no mínimo 56 px de CSS: o alvo do toque é a
+    // Cada quadra é um trecho do jogo de memória e tem no mínimo 72 px de CSS: o alvo do toque é a
     // coluna inteira da quadra, de cima a baixo, sem vão nem sobreposição com a vizinha.
     const m = margens();
     const x0 = Math.ceil(m.l / PX), util = Math.max(24, Math.floor((innerWidth - m.r) / PX) - x0);
-    const n = Math.max(1, Math.min(MAX_TRECHOS, Math.floor((util * PX) / 56), Math.floor((util - 2) / 14)));
+    const n = Math.max(1, Math.min(MAX_TRECHOS, Math.floor((util * PX) / 72), Math.floor((util - 2) / 14)));
     const B = Math.floor((util - 2) / n);
     quadra.x0 = x0 + Math.floor((util - n * B) / 2);
     quadra.w = B;
@@ -351,20 +356,34 @@
     const nEstrelas = !emJogo ? 14 : Math.max(0, estrelas - estrelasSomem);
     for (let i = 0; i < Math.min(nEstrelas, ceu.length); i++) ret(COR.estrela, ceu[i].x, ceu[i].y, 1, 1);
     // lua
-    const corLua = dedo && estado === 'respirar' ? COR.luaDedo : COR.lua;
+    const corLua = estado === 'respirar' && perto > 0.5 ? COR.luaDedo : COR.lua;
     LUA.forEach((l, j) => [...l].forEach((c, i) => { if (c === 'X') ret(corLua, lua.x + i, lua.y + j, 1, 1); }));
     // prédios e janelas
     const noJogo = estado === 'apagar';
+    const bq = noJogo ? Array.from({ length: nTrechos }, (_, g) => brilhoDe(g)) : [];
+    // Halo em volta da quadra que pisca, desenhado antes, para os prédios ficarem por cima.
+    if (noJogo) for (const p of predios) {
+      const b = bq[p.g];
+      if (b <= 0) continue;
+      ret(mistura('#000000', COR.halo, 0.55 * b), p.x - 3, horizonte - p.h - 3, p.w + 6, p.h + 3);
+      ret(mistura('#000000', COR.halo, b), p.x - 1, horizonte - p.h - 1, p.w + 2, p.h + 1);
+    }
     for (const p of predios) {
-      const b = noJogo ? M.brilho[p.g] || 0 : 0;
-      ret(b > 0 ? mistura(COR.predio, COR.predioAceso, b) : COR.predio, p.x, horizonte - p.h, p.w, p.h);
-      // Quando a quadra pisca, até as janelas apagadas acendem de leve: dá para ver qual foi mesmo
+      const b = noJogo ? bq[p.g] : 0;
+      ret(b > 0 ? mistura(COR.predio, COR.predioPisca, b) : COR.predio, p.x, horizonte - p.h, p.w, p.h);
+      // Quando a quadra pisca, todas as janelas dela acendem forte: dá para ver qual foi mesmo
       // quando ela já tem poucas luzes.
-      if (b > 0) for (const v of p.vagas) ret(mistura(COR.janelaApagada, COR.janela, 0.45 * b), v.x, v.y, 2, 3);
+      if (b > 0) for (const v of p.vagas) ret(mistura(COR.janelaApagada, COR.janelaPisca, b), v.x, v.y, 2, 3);
+      // Toque fora: um contorno fraco que some em meio segundo.
+      const e = noJogo ? 1 - (T - (M.erro[p.g] ?? -1e9)) / 0.5 : 0;
+      if (e > 0 && b <= 0) {
+        const c = mistura(COR.predio, COR.erro, e);
+        ret(c, p.x, horizonte - p.h, p.w, 1); ret(c, p.x, horizonte - p.h, 1, p.h); ret(c, p.x + p.w - 1, horizonte - p.h, 1, p.h);
+      }
     }
     for (const j of janelas) {
-      const b = noJogo ? M.brilho[j.g] || 0 : 0;
-      ret(mistura(COR.janelaApagada, b > 0 ? mistura(COR.janela, COR.janelaAcesa, b) : COR.janela, j.a), j.x, j.y, 2, 3);
+      const b = noJogo ? bq[j.g] : 0;
+      ret(mistura(COR.janelaApagada, b > 0 ? mistura(COR.janela, COR.janelaPisca, b) : COR.janela, Math.max(j.a, b)), j.x, j.y, 2, 3);
     }
     if (gato) GATO.forEach((l, j) => [...l].forEach((c, i) => { if (c === 'K') ret(COR.gato, gato.x + i, gato.y + j, 1, 1); }));
     // areia e mar: a maré sobe quando você inspira e desce quando solta o ar
@@ -374,6 +393,27 @@
     ret(COR.espuma, 0, y, LW, 1);
     for (let i = 0; i < LW; i += 6) ret(COR.marola, (i + Math.round(nivel * 4)) % LW, y + 2, 3, 1);
     for (let j = y + 4; j < LH; j += 3) ret(COR.reflexo, lua.x + 1 + ((j % 2) ? 1 : 0), j, 3, 1);
+    // Respirar com o mar: a luz-guia sobe ao inspirar e desce ao soltar; o traço do dedo fica ao lado.
+    if (estado === 'respirar') {
+      const gx = Math.round(LW / 2), topo = guiaTopo(), base = guiaBase();
+      for (let j = topo; j <= base; j += 4) ret(COR.marola, gx, j, 1, 1);
+      const gy = Math.round(base - nivel * (base - topo));
+      const cor = altDedo < 0 ? COR.guiaLonge : mistura(COR.guiaLonge, COR.guia, perto);
+      ret(mistura('#000000', COR.halo, 0.6 + 0.4 * perto), gx - 4, gy - 2, 9, 5);
+      ret(cor, gx - 3, gy - 1, 7, 3);
+      if (altDedo >= 0) {
+        const dy = Math.round(base - altDedo * (base - topo));
+        const cd = mistura(COR.guiaLonge, COR.luaDedo, perto);
+        ret(cd, gx - 9, dy, 4, 1); ret(cd, gx + 6, dy, 4, 1);
+      }
+    }
+  };
+  // Faixa da tela que o dedo percorre: do alto do céu até o mar.
+  const guiaTopo = () => Math.round(LH * 0.16);
+  const guiaBase = () => Math.round(LH * 0.88);
+  const alturaDoDedo = (clientY) => {
+    const yl = clientY / PX, topo = guiaTopo(), base = guiaBase();
+    return Math.max(0, Math.min(1, (base - yl) / (base - topo)));
   };
   // toque registrado: um quadradinho que se abre e some, bem fraco
   const onda = (x, y) => {
@@ -388,7 +428,7 @@
   // ---------- respiração ----------
   const suave = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x)));
   const ritmo = () => (estado === 'apagar' ? RITMO_INI : RITMO_INI - (RITMO_INI - RITMO_FIM) * Math.min(1, (T - R.base) / DESCIDA));
-  const comecaRespiracao = () => { R.base = T; R.ini = T; R.n = 0; R.per = 60 / RITMO_INI; somaIn = somaEx = 0; tocou = false; };
+  const comecaRespiracao = () => { R.base = T; R.ini = T; R.n = 0; R.per = 60 / RITMO_INI; somaIn = somaEx = 0; somaJunto = 0; tocou = false; };
   const respira = (dt) => {
     let f = (T - R.ini) / R.per;
     while (f >= 1) {
@@ -396,15 +436,21 @@
       R.ini += R.per;
       R.n++;
       R.per = 60 / ritmo();
-      somaIn = somaEx = 0;
-      tocou = dedo;
+      somaIn = somaEx = 0; somaJunto = 0;
+      tocou = dedo || altDedo >= 0;
       f = (T - R.ini) / R.per;
     }
     const era = R.inspira;
     R.f = f;
     R.inspira = f < INSPIRA;
     R.nivel = R.inspira ? suave(f / INSPIRA) : 1 - suave((f - INSPIRA) / (1 - INSPIRA));
-    if (R.inspira) { if (dedo) somaIn += dt; } else if (!dedo) somaEx += dt;
+    if (estado === 'respirar') {
+      if (setaCima || setaBaixo) { altDedo = Math.max(0, Math.min(1, (altDedo < 0 ? R.nivel : altDedo) + (setaCima ? 1 : -1) * dt * 0.9)); tocou = true; }
+      // Quão perto o dedo está da luz: retorno suave, sem placar.
+      const alvo = altDedo < 0 ? 0 : 1 - Math.abs(altDedo - R.nivel) / 0.22;
+      perto += (Math.max(0, Math.min(1, alvo)) - perto) * Math.min(1, dt * 4);
+      if (altDedo >= 0 && Math.abs(altDedo - R.nivel) < 0.2) somaJunto += dt;
+    } else if (R.inspira) { if (dedo) somaIn += dt; } else if (!dedo) somaEx += dt;
     if (era && !R.inspira) viraExpiracao();
     if (AC && gMar && AC.state === 'running' && performance.now() - ultMar > 90) {
       ultMar = performance.now();
@@ -417,7 +463,7 @@
   };
   const fimDaRespiracao = () => {
     if (estado === 'respirar') {
-      const junto = tocou && (somaIn / (R.per * INSPIRA) + somaEx / (R.per * (1 - INSPIRA))) / 2 >= 0.6;
+      const junto = tocou && somaJunto / R.per >= 0.6;
       if (junto) estrelas = Math.min(ceu.length, estrelas + 2);
       respN++;
       if (modo === 'mil') { if (respN >= RESP_MIL) segue(); return; }
@@ -462,6 +508,19 @@
   };
   // Cada rodada é mais lenta que a anterior.
   const passoM = () => 1.0 + 0.9 * (1 - acesas() / Math.max(1, janelas.length));
+  // Piscada: acende forte por 0,7 s, dá uma pausa curta, acende de novo por 0,7 s e some devagar.
+  const ACESO = 0.7, VAO = 0.3, SOME = 0.5, PISCADA = 2 * ACESO + VAO + SOME;
+  const envelope = (d) => {
+    if (d < 0 || d > PISCADA) return 0;
+    const sobe = (x) => Math.min(1, x / 0.12);
+    if (d < ACESO) return sobe(d);
+    if (d < ACESO + VAO) return 0.12;
+    if (d < 2 * ACESO + VAO) return Math.max(0.12, sobe(d - ACESO - VAO));
+    return 1 - (d - 2 * ACESO - VAO) / SOME;
+  };
+  const pisca = (g, forca = 1) => { M.pisca[g] = T; M.forca[g] = forca; };
+  const brilhoDe = (g) => Math.max(M.brilho[g] || 0, (M.forca[g] || 0) * envelope(T - (M.pisca[g] ?? -1e9)));
+  const zeraBrilho = () => { M.brilho = Array(nTrechos).fill(0); M.pisca = Array(nTrechos).fill(-1e9); M.forca = Array(nTrechos).fill(0); M.erro = Array(nTrechos).fill(-1e9); };
   const apagaJanela = (g) => { const j = janelas.find((w) => w.g === g && w.alvo > 0); if (j) j.alvo = 0; };
   const apagar = () => {
     if (M.sozinho) {
@@ -485,9 +544,9 @@
       if (T < M.t) return;
       if (M.i < M.seq.length) {
         const b = M.seq[M.i++];
-        M.brilho[b] = 1;
+        pisca(b);
         nota(b);
-        M.t = T + passoM();
+        M.t = T + PISCADA + 0.4 + 0.6 * (1 - acesas() / Math.max(1, janelas.length));
       } else {
         M.fase = 'vez';
         M.pos = 0;
@@ -505,7 +564,7 @@
         texto(el.fala, '');
         return;
       }
-      if (T >= M.dicaEm) { M.brilho[M.seq[M.pos]] = 0.55; M.dicaEm = T + 12; }
+      if (T >= M.dicaEm) { pisca(M.seq[M.pos], 0.7); M.dicaEm = T + 12; }
     }
   };
   const toqueApagar = (e) => {
@@ -514,7 +573,8 @@
     if (M.fase !== 'vez') return;
     M.ultimoToque = T;
     const certo = M.seq[M.pos];
-    if (trechoEm(e.clientX) === certo) {
+    const tocado = trechoEm(e.clientX);
+    if (tocado === certo) {
       apagaJanela(certo);
       M.brilho[certo] = 1;
       nota(certo);
@@ -522,18 +582,20 @@
       M.erros = 0;
       M.dicaEm = T + 12;
       if (M.pos >= M.seq.length) { M.rod++; M.fase = 'pausa'; M.t = T + 2.5 + passoM(); rot(''); }
-    } else if (++M.erros >= 2) {
-      // Não existe erro: no segundo toque fora, o prédio certo se mostra de novo.
-      M.brilho[certo] = 0.55;
-      M.dicaEm = T + 12;
+    } else {
+      // Não existe erro: o prédio tocado só ganha um contorno fraco, e no segundo toque fora o certo pisca de novo.
+      M.erro[tocado] = T;
+      if (++M.erros >= 2) { pisca(certo, 0.7); M.erros = 0; M.dicaEm = T + 12; }
     }
   };
 
   // ---------- partes ----------
   const embaralha = (l) => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let ultimoJogo = '';
   const vai = (novo) => {
     const veio = estado;
     estado = novo;
+    if (JOGOS.includes(novo)) ultimoJogo = novo;
     t0 = T;
     el.acordou.hidden = true;
     el.escolha.hidden = true;
@@ -544,24 +606,25 @@
     texto(el.exemplo, '');
     if (novo === 'apagar') {
       estrelas = 0; estrelasSomem = 0;
-      Object.assign(M, { rod: 0, seq: [], i: 0, pos: 0, fase: 'pausa', t: T + 17, erros: 0, sozinho: false, brilho: Array(nTrechos).fill(0) });
+      Object.assign(M, { rod: 0, seq: [], i: 0, pos: 0, fase: 'pausa', t: T + 17, erros: 0, sozinho: false });
+      zeraBrilho();
       el.cena.classList.remove('some', 'fundo');
       el.pular.hidden = !temProxima();
       comecaRespiracao();
-      texto(el.fala, 'A cidade vai piscar alguns prédios, um de cada vez. Depois, toque neles na mesma ordem para apagar as janelas. Não tem erro nem pressa.', 16);
+      texto(el.fala, 'A cidade vai acender alguns prédios, um de cada vez, piscando duas vezes. Depois, toque neles na mesma ordem para apagar as janelas. Não tem erro nem pressa.', 16);
       volumeMar(0.5, 8);
     } else if (novo === 'respirar') {
-      estrelas = 0; estrelasSomem = 0; respN = 0;
+      estrelas = 0; estrelasSomem = 0; respN = 0; altDedo = -1; perto = 0;
       el.cena.classList.remove('some', 'fundo');
       el.pular.hidden = !temProxima();
       if (veio === 'apagar') {
         // O mar já vinha subindo e descendo: só começa a desacelerar daqui.
         for (const j of janelas) j.alvo = 0;
-        R.base = T; somaIn = somaEx = 0; tocou = false;
-        texto(el.fala, 'A cidade apagou. Agora respire com o mar: segure o dedo na tela enquanto ele sobe, solte quando descer. Leve, sem forçar.', 24);
+        R.base = T; somaIn = somaEx = 0; somaJunto = 0; tocou = false;
+        texto(el.fala, 'A cidade apagou. Agora respire com o mar: acompanhe a luz com o dedo, subindo ao puxar o ar e descendo ao soltar. Leve, sem forçar.', 24);
       } else {
         comecaRespiracao();
-        texto(el.fala, 'Segure o dedo na tela enquanto o mar sobe. Solte quando ele descer. Respire leve, sem forçar.', 26);
+        texto(el.fala, 'Acompanhe a luz com o dedo: suba junto quando ela subir e puxe o ar, desça junto quando ela descer e solte. Leve, sem forçar.', 26);
       }
       volumeMar(0.5, 8);
     } else if (novo === 'corpo') {
@@ -682,7 +745,7 @@
       for (const a of [el.fala, el.palavra, el.exemplo]) if (a._ate && T >= a._ate) { a._ate = 0; a.classList.remove('vis'); }
       for (const j of janelas) if (j.a !== j.alvo) j.a = j.a < j.alvo ? Math.min(j.alvo, j.a + dt / 1.2) : Math.max(j.alvo, j.a - dt / 1.2);
       if (estado === 'apagar') {
-        const cai = dt / (0.75 * passoM());
+        const cai = dt / 0.6; // o retorno do toque certo: acende e apaga em pouco mais de meio segundo
         for (let i = 0; i < M.brilho.length; i++) if (M.brilho[i] > 0) M.brilho[i] = Math.max(0, M.brilho[i] - cai);
         apagar();
       } else if (estado === 'respirar') {
@@ -691,7 +754,7 @@
       } else if (estado === 'imagens') imagens();
     }
     // De olhos fechados e no fim a tela fica preta e parada: pinta uma vez só.
-    const tudoPreto = estado === 'fim' || (estado === 'imagens' && T - t0 > 24);
+    const tudoPreto = estado === 'fim' || estado === 'cenarios' || (estado === 'imagens' && T - t0 > 24);
     if (!tudoPreto) { desenha(); preto = false; } else if (!preto) { desenha(); preto = true; }
     requestAnimationFrame(quadro);
   };
@@ -782,6 +845,27 @@
   $('#fecha-sons').addEventListener('click', () => { estado = 'inicio'; mostra('inicio'); el.cena.classList.remove('fundo'); });
   $('#abre-noticias').addEventListener('click', () => { estado = 'noticias'; mostra('noticias'); el.noticias.scrollTop = 0; });
   $('#fecha-noticias').addEventListener('click', () => { estado = 'inicio'; mostra('inicio'); });
+  $('#abre-cenarios').addEventListener('click', () => { estado = 'cenarios'; mostra('cenarios'); el.cenarios.scrollTop = 0; });
+  $('#fecha-cenarios').addEventListener('click', () => { estado = 'inicio'; mostra('inicio'); });
+  $('#versao').textContent = 'v' + (self.INSONIA_VERSAO || '');
+  // Botão Voltar fixo no alto das telas compridas: faz o mesmo que o Voltar do fim da tela.
+  for (const b of document.querySelectorAll('[data-volta]')) b.addEventListener('click', () => $('#' + b.dataset.volta).click());
+  // Sugestões e feedback: formulário anônimo (servido pelo Apps Script) dentro do próprio jogo.
+  const FORM_OPINIAO = 'https://script.google.com/macros/s/AKfycbyw5t9DogO93QWFygdNZ9bk7ZOrWlCxe3xj6n1Q2r6ct8flJNktzb_viDOqWiN1e3tFGA/exec?p=insonia-feedback&de=';
+  const NOMES = { inicio: 'menu', noticias: 'notícias', sons: 'sons', cenarios: 'cenários', apagar: 'apagar a cidade', respirar: 'respirar com o mar', corpo: 'soltar o corpo', imagens: 'imagens soltas', completo: 'caminho completo' };
+  let voltaOpiniao = 'inicio';
+  for (const b of document.querySelectorAll('[data-feedback]')) b.addEventListener('click', () => {
+    voltaOpiniao = estado === 'noticias' ? 'noticias' : 'inicio';
+    const de = (NOMES[estado] || estado) + (ultimoJogo && estado === 'inicio' ? ', depois de ' + (NOMES[ultimoJogo] || ultimoJogo) : '');
+    const url = FORM_OPINIAO + encodeURIComponent(de);
+    $('#opiniao-quadro').src = url;
+    $('#opiniao-aba').href = url;
+    estado = 'opiniao'; mostra('opiniao'); el.opiniao.scrollTop = 0;
+  });
+  $('#fecha-opiniao').addEventListener('click', () => {
+    $('#opiniao-quadro').src = 'about:blank';
+    estado = voltaOpiniao; mostra(voltaOpiniao);
+  });
   $('#abre-ciencia').addEventListener('click', () => { estado = 'ciencia'; mostra('ciencia'); el.ciencia.scrollTop = 0; });
   $('#fecha-ciencia').addEventListener('click', () => { estado = 'inicio'; mostra('inicio'); });
   el.abreLista.addEventListener('click', () => { el.cena.classList.add('fundo'); abreGuardar(false); });
@@ -862,18 +946,28 @@
     if (e.target.closest('button')) return;
     if (emSessao() && AC && AC.state !== 'running') AC.resume?.();
     if (estado === 'apagar') toqueApagar(e);
-    else if (estado === 'respirar') { dedos.add(e.pointerId); dedo = true; tocou = true; }
+    else if (estado === 'respirar') { dedos.add(e.pointerId); dedo = true; tocou = true; altDedo = alturaDoDedo(e.clientY); }
     else if (estado === 'imagens') toqueNasImagens(e);
     else if (estado === 'fim') {
       abreMenuDoFim();
     }
   });
   addEventListener('keydown', (e) => { if (estado === 'fim' && el.acordou.hidden && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abreMenuDoFim(); } });
+  // Arrastar o dedo (ou o mouse, mesmo sem apertar) para cima e para baixo; as setas também servem.
+  el.sessao.addEventListener('pointermove', (e) => {
+    if (estado !== 'respirar') return;
+    if (e.pointerType === 'mouse' || dedos.has(e.pointerId)) { altDedo = alturaDoDedo(e.clientY); tocou = true; }
+  });
+  addEventListener('keydown', (e) => {
+    if (estado !== 'respirar') return;
+    if (e.key === 'ArrowUp') { setaCima = true; e.preventDefault(); } else if (e.key === 'ArrowDown') { setaBaixo = true; e.preventDefault(); }
+  });
+  addEventListener('keyup', (e) => { if (e.key === 'ArrowUp') setaCima = false; else if (e.key === 'ArrowDown') setaBaixo = false; });
   const soltaDedo = (e) => { dedos.delete(e.pointerId); dedo = dedos.size > 0; };
   addEventListener('pointerup', soltaDedo);
   addEventListener('pointercancel', soltaDedo);
   addEventListener('blur', () => { dedos.clear(); dedo = false; });
-  addEventListener('contextmenu', (e) => { if (estado !== 'ciencia' && estado !== 'guardar' && estado !== 'noticias') e.preventDefault(); });
+  addEventListener('contextmenu', (e) => { if (estado !== 'ciencia' && estado !== 'guardar' && estado !== 'noticias' && estado !== 'opiniao') e.preventDefault(); });
   addEventListener('resize', mede);
   // Alguns celulares avisam do giro antes de trocar a medida da tela: mede de novo logo depois.
   addEventListener('orientationchange', () => { setTimeout(mede, 250); });

@@ -123,64 +123,65 @@
   const liga = (...nos) => { for (let i = 0; i < nos.length - 1; i++) nos[i].connect(nos[i + 1]); return nos[nos.length - 1]; };
 
   // Cada som monta seu circuito até "saida" e devolve o que precisa começar e parar.
+  // Ganhos acertados para todos soarem com a mesma intensidade (medida de loudness, cerca de -23,5 LUFS cada).
   const SONS = [
     { id: 'chuva', rotulo: 'Chuva', monta: (saida) => {
       const a = fonte('rosa'), b = fonte('gotas');
-      liga(a, filtro('highpass', 350), filtro('lowpass', 6500), ganho(0.55), saida);
-      liga(b, filtro('highpass', 1800), filtro('lowpass', 9000), ganho(0.35), saida);
+      liga(a, filtro('highpass', 350), filtro('lowpass', 6500), ganho(0.5), saida);
+      liga(b, filtro('highpass', 1800), filtro('lowpass', 9000), ganho(0.32), saida);
       return [a, b];
     } },
     { id: 'oceano', rotulo: 'Oceano', monta: (saida) => {
-      const a = fonte('marrom'), lp = filtro('lowpass', 520), g = ganho(0.55);
+      const a = fonte('marrom'), lp = filtro('lowpass', 520), g = ganho(0.5);
       liga(a, lp, g, saida);
       // duas ondas de ritmos diferentes: as ondas do mar nunca ficam iguais
-      const o1 = onda(g.gain, 0.071, 0.32), o2 = onda(g.gain, 0.113, 0.14), o3 = onda(lp.frequency, 0.071, 280);
+      const o1 = onda(g.gain, 0.071, 0.29), o2 = onda(g.gain, 0.113, 0.13), o3 = onda(lp.frequency, 0.071, 280);
       return [a, o1, o2, o3];
     } },
     { id: 'floresta', rotulo: 'Floresta', monta: (saida) => {
       const v = fonte('rosa'), f = fonte('branco', 0.97), p = fonte('passaros');
-      const bv = filtro('bandpass', 520, 0.6), gv = ganho(0.5);
+      const bv = filtro('bandpass', 520, 0.6), gv = ganho(0.73);
       liga(v, bv, gv, saida);
-      const gf = ganho(0.05);
+      const gf = ganho(0.07);
       liga(f, filtro('highpass', 2600), filtro('lowpass', 7000), gf, saida);
-      liga(p, ganho(0.8), saida);
-      return [v, f, p, onda(gv.gain, 0.05, 0.25), onda(bv.frequency, 0.037, 160), onda(gf.gain, 0.23, 0.035)];
+      liga(p, ganho(1.15), saida);
+      return [v, f, p, onda(gv.gain, 0.05, 0.36), onda(bv.frequency, 0.037, 160), onda(gf.gain, 0.23, 0.05)];
     } },
     { id: 'grilos', rotulo: 'Grilos', monta: (saida) => {
       const g = fonte('grilos'), v = fonte('marrom');
-      liga(g, ganho(0.7), saida);
-      liga(v, filtro('lowpass', 300), ganho(0.25), saida);
+      liga(g, ganho(2.6), saida);
+      liga(v, filtro('lowpass', 300), ganho(0.3), saida);
       return [g, v];
     } },
     { id: 'riacho', rotulo: 'Riacho', monta: (saida) => {
       const a = fonte('branco'), b = fonte('rosa', 1.03);
-      const b1 = filtro('bandpass', 1700, 0.9), g1 = ganho(0.09);
+      const b1 = filtro('bandpass', 1700, 0.9), g1 = ganho(0.17);
       liga(a, b1, g1, saida);
-      const g2 = ganho(0.35);
+      const g2 = ganho(0.66);
       liga(b, filtro('bandpass', 620, 0.8), g2, saida);
-      return [a, b, onda(g1.gain, 0.61, 0.035), onda(b1.frequency, 1.3, 300), onda(g2.gain, 0.37, 0.12)];
+      return [a, b, onda(g1.gain, 0.61, 0.066), onda(b1.frequency, 1.3, 300), onda(g2.gain, 0.37, 0.23)];
     } },
     { id: 'lareira', rotulo: 'Lareira', monta: (saida) => {
       const r = fonte('marrom'), e = fonte('estalos');
-      const gr = ganho(0.5);
+      const gr = ganho(0.58);
       liga(r, filtro('lowpass', 260), gr, saida);
-      liga(e, filtro('highpass', 1200), filtro('lowpass', 7000), ganho(0.45), saida);
-      return [r, e, onda(gr.gain, 0.19, 0.12)];
+      liga(e, filtro('highpass', 1200), filtro('lowpass', 7000), ganho(0.52), saida);
+      return [r, e, onda(gr.gain, 0.19, 0.14)];
     } },
     { id: 'ventilador', rotulo: 'Ventilador', monta: (saida) => {
       const a = fonte('rosa'), b = fonte('marrom');
-      liga(a, filtro('lowpass', 1100), filtro('peaking', 180, 1.2), ganho(0.45), saida);
-      liga(b, filtro('lowpass', 400), ganho(0.3), saida);
+      liga(a, filtro('lowpass', 1100), filtro('peaking', 180, 1.2), ganho(0.5), saida);
+      liga(b, filtro('lowpass', 400), ganho(0.34), saida);
       return [a, b];
     } },
     { id: 'marrom', rotulo: 'Ruído marrom', monta: (saida) => {
       const a = fonte('marrom');
-      liga(a, filtro('lowpass', 700), ganho(0.6), saida);
+      liga(a, filtro('lowpass', 700), ganho(0.47), saida);
       return [a];
     } },
     { id: 'rosa', rotulo: 'Ruído rosa', monta: (saida) => {
       const a = fonte('rosa');
-      liga(a, filtro('lowpass', 5000), ganho(0.4), saida);
+      liga(a, filtro('lowpass', 5000), ganho(0.47), saida);
       return [a];
     } },
   ];
@@ -250,7 +251,9 @@
     r.min = '5'; r.max = '100'; r.step = '1';
     r.value = String(Math.round(volume(s.id) * 100));
     r.setAttribute('aria-label', `Volume: ${s.rotulo}`);
-    b.addEventListener('click', () => {
+    // A linha inteira liga e desliga; só a barra de volume fica de fora.
+    li.addEventListener('click', (e) => {
+      if (e.target === r) return;
       if (tocando.has(s.id)) desliga1(s.id); else liga1(s);
       marcaTimer();
       pinta();
@@ -280,5 +283,10 @@
   };
   pinta();
 
-  window.__insoniaSons = { get tocando() { return [...tocando.keys()]; }, get fimEm() { return fimEm; }, sons: SONS.map((s) => s.id) };
+  window.__insoniaSons = {
+    get tocando() { return [...tocando.keys()]; }, get fimEm() { return fimEm; }, sons: SONS.map((s) => s.id),
+    // usados pela aba Cenários para ligar o som que combina com cada lugar
+    liga: (id) => { const s = SONS.find((x) => x.id === id); if (s) { liga1(s); marcaTimer(); pinta(); } },
+    desliga: (id) => { if (tocando.has(id)) { desliga1(id); marcaTimer(); pinta(); } },
+  };
 })();

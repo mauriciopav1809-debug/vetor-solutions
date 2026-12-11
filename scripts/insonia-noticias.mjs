@@ -55,7 +55,7 @@ const leRss = (fonte, xml) => {
     if (!link) { const r = b.match(/rdf:about="([^"]+)"/i); link = r ? r[1] : ''; }
     return {
       titulo: texto(campo(b, 'title')),
-      resumo: corta(texto(campo(b, 'description', 'summary', 'content', 'content:encoded'))),
+      resumo: texto(campo(b, 'description', 'summary', 'content', 'content:encoded')),
       data: dataIso(campo(b, 'pubDate', 'dc:date', 'published', 'updated', 'prism:publicationDate')),
       link: linkDa(fonte, link),
     };
@@ -74,7 +74,7 @@ const leAnthropic = (fonte, html) => {
     vistos.add(href);
     itens.push({
       titulo: texto((l.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1]),
-      resumo: corta(texto((l.match(/<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1])),
+      resumo: texto((l.match(/<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1]),
       data: dataIso((l.match(/<time[^>]*>([\s\S]*?)<\/time>/i) || [])[1] || ''),
       link: linkDa(fonte, href),
     });
@@ -119,6 +119,42 @@ const final = itens
   .filter((n) => { const k = n.link.replace(/[?#].*$/, ''); if (vistos.has(k)) return false; vistos.add(k); return true; })
   .filter((n) => (porTema[n.tema] = (porTema[n.tema] || 0) + 1) <= MAX_TEMA);
 
+// Resumo mais desenvolvido: abre a página da matéria e usa o texto mais completo que ela oferece (descrição da
+// página ou os primeiros parágrafos), até umas 150 palavras, cortado no fim de uma frase. É só o começo da matéria:
+// o resto se lê na fonte, pelo link. Cada matéria é aberta uma vez só; depois fica guardado no arquivo.
+const PALAVRAS = 150;
+const atePalavras = (t) => {
+  const p = t.split(/\s+/);
+  if (p.length <= PALAVRAS) return t;
+  const c = p.slice(0, PALAVRAS).join(' ');
+  const f = Math.max(c.lastIndexOf('. '), c.lastIndexOf('? '), c.lastIndexOf('! '));
+  return f > c.length * 0.5 ? c.slice(0, f + 1) : `${c}…`;
+};
+const LIXO = /cookie|subscribe|newsletter|sign up|copyright|©|all rights reserved|javascript|advertisement|related stories|share this|log in|download pdf|cite this/i;
+const meta = (html, nome) => (html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${nome}["'][^>]*content=["']([^"']+)["']`, 'i'))
+  || html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']${nome}["']`, 'i')) || [])[1] || '';
+const aprofunda = async (n) => {
+  const r = await fetch(n.link, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; VetorSolutions-Insonia/1.0; +https://vetorsolutions.dev.br/jogos/insonia/)' }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  let html = await r.text();
+  const desc = texto(meta(html, 'og:description') || meta(html, 'description'));
+  html = html.replace(/<(script|style|nav|header|footer|aside|form|figure|noscript)\b[\s\S]*?<\/\1>/gi, ' ');
+  const corpo = (html.match(/<(article|main)\b[\s\S]*<\/\1>/i) || [html])[0];
+  const paras = [];
+  let palavras = 0;
+  for (const m of corpo.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const t = texto(m[1]);
+    if (t.length < 60 || LIXO.test(t) || paras.includes(t)) continue;
+    paras.push(t);
+    palavras += t.split(/\s+/).length;
+    if (palavras >= PALAVRAS) break;
+  }
+  const inicio = paras.join(' ');
+  // Fica o mais completo entre o resumo do feed, a descrição da página e o começo do texto.
+  const melhor = [n.resumoFeed, desc, inicio].filter(Boolean).sort((x, y) => y.length - x.length)[0] || '';
+  return atePalavras(melhor);
+};
+
 // Tradução automática para o português (serviço gratuito do Google Tradutor, sem chave).
 // Cada notícia é traduzida uma vez e guardada; se a tradução falhar, fica o original e tenta de novo na próxima execução.
 const traduz = async (t) => {
@@ -131,30 +167,38 @@ const traduz = async (t) => {
   if (!pt) throw new Error('tradução vazia');
   return pt;
 };
-const jaTraduzidas = new Map((antes.itens || []).filter((n) => n.traduzido && n.original).map((n) => [n.link, n]));
-let traduzidas = 0, falhas = 0;
+const guardadas = new Map((antes.itens || []).filter((n) => n.original).map((n) => [n.link, n]));
+let traduzidas = 0, falhas = 0, abertas = 0;
 for (let i = 0; i < final.length; i++) {
   const n = final[i];
-  const orig = n.original || { titulo: n.titulo, resumo: n.resumo };
-  const velha = jaTraduzidas.get(n.link);
-  if (velha && velha.original.titulo === orig.titulo && velha.original.resumo === orig.resumo) {
-    final[i] = { ...n, titulo: velha.titulo, resumo: velha.resumo, original: orig, traduzido: true };
+  const velha = guardadas.get(n.link);
+  const orig = { titulo: (n.original || n).titulo, resumo: (n.original || n).resumo };
+  let aprofundado = false;
+  if (velha?.aprofundado && velha.original.titulo === orig.titulo) { orig.resumo = velha.original.resumo; aprofundado = true; }
+  else {
+    try { orig.resumo = await aprofunda({ link: n.link, resumoFeed: orig.resumo }); aprofundado = true; abertas++; }
+    catch (e) { console.log(`matéria não abriu (${n.link}): ${e.message || e}`); orig.resumo = atePalavras(orig.resumo); }
+  }
+  const base = { ...n, original: orig, aprofundado };
+  delete base.resumoFeed;
+  if (velha?.traduzido && velha.original.titulo === orig.titulo && velha.original.resumo === orig.resumo) {
+    final[i] = { ...base, titulo: velha.titulo, resumo: velha.resumo, traduzido: true };
     continue;
   }
-  if (falhas >= 3) { final[i] = { ...n, titulo: orig.titulo, resumo: orig.resumo, traduzido: false }; continue; }
+  if (falhas >= 3) { final[i] = { ...base, titulo: orig.titulo, resumo: orig.resumo, traduzido: false }; continue; }
   try {
     const titulo = await traduz(orig.titulo);
     const resumo = await traduz(orig.resumo);
-    final[i] = { ...n, titulo, resumo, original: orig, traduzido: true };
+    final[i] = { ...base, titulo, resumo, traduzido: true };
     traduzidas++;
     await new Promise((ok) => setTimeout(ok, 250));
   } catch (e) {
     falhas++;
-    final[i] = { ...n, titulo: orig.titulo, resumo: orig.resumo, traduzido: false };
+    final[i] = { ...base, titulo: orig.titulo, resumo: orig.resumo, traduzido: false };
     console.log(`tradução falhou: ${e.message || e}`);
   }
 }
-console.log(`traduzidas agora: ${traduzidas}; sem tradução: ${final.filter((n) => !n.traduzido).length}`);
+console.log(`matérias abertas agora: ${abertas}; traduzidas agora: ${traduzidas}; sem tradução: ${final.filter((n) => !n.traduzido).length}`);
 
 const algumaOk = relato.some((r) => r.ok);
 const saida = { atualizado: algumaOk ? new Date().toISOString() : antes.atualizado || new Date().toISOString(), fontes: relato, itens: final };

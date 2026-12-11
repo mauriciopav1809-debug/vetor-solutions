@@ -1,6 +1,7 @@
 /* Insônia: guarda uma cópia dos arquivos para o jogo abrir sem rede. A rede vem sempre primeiro. */
-const C = 'vj-insonia-v4';
-const ARQ = ['./', './game.js', './sons.js', './noticias.js', './style.css', './icon.svg', '/fonts/silkscreen-latin-400-normal.woff2', '/fonts/inter-latin-wght-normal.woff2'];
+importScripts('./versao.js'); // a versão mora em versao.js
+const C = 'vj-insonia-v' + self.INSONIA_VERSAO;
+const ARQ = ['./', './game.js', './sons.js', './noticias.js', './cenarios.js', './versao.js', './style.css', './icon.svg', '/fonts/silkscreen-latin-400-normal.woff2', '/fonts/inter-latin-wght-normal.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(ARQ)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('vj-insonia-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

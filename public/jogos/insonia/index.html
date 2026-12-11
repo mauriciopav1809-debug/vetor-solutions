@@ -44,6 +44,7 @@
     <button id="abre-sons" class="botao botao--fraco" type="button">Sons</button>
     <button id="abre-noticias" class="botao botao--fraco" type="button">Notícias</button>
   </div>
+  <button id="abre-cenarios" class="botao botao--fraco botao--largo" type="button">Cenários</button>
   <div class="rodape">
   <div class="opcoes">
     <button id="op-som" class="chave" type="button" aria-pressed="true">Som do mar</button>
@@ -51,7 +52,7 @@
   <div class="elos">
     <button id="abre-lista" class="elo" type="button">Lista para amanhã</button>
     <button id="abre-ciencia" class="elo" type="button">Como funciona</button>
-    <a id="feedback" class="elo" href="https://wa.me/5535984323278?text=Feedback%20do%20Ins%C3%B4nia%3A%20" target="_blank" rel="noopener">Sugestões e feedback</a>
+    <button class="elo" type="button" data-feedback>Sugestões e feedback</button>
   </div>
   </div>
   <a class="assina" href="/" rel="noopener">Feito pela Vetor Solutions</a>
@@ -70,7 +71,7 @@
   <p class="pergunta">Qual jogo hoje?</p>
   <ul class="jogos" aria-label="Jogos">
     <li><button class="jogo" type="button" data-jogo="apagar"><b>Apagar a cidade</b><span>Jogo de memória lento, bom para a cabeça a mil.</span></button></li>
-    <li><button class="jogo" type="button" data-jogo="respirar"><b>Respirar com o mar</b><span>Segure o dedo na tela enquanto a maré sobe.</span></button></li>
+    <li><button class="jogo" type="button" data-jogo="respirar"><b>Respirar com o mar</b><span>Acompanhe com o dedo a luz que sobe e desce.</span></button></li>
     <li><button class="jogo" type="button" data-jogo="corpo"><b>Soltar o corpo</b><span>Uma parte de cada vez, dos pés à testa.</span></button></li>
     <li><button class="jogo" type="button" data-jogo="imagens"><b>Imaginar</b><span>De olhos fechados, um lugar ou uma palavra.</span></button></li>
     <li><button class="jogo" type="button" data-jogo="completo"><b>Caminho completo</b><span>Tudo em sequência, do mar até as imagens.</span></button></li>
@@ -87,6 +88,7 @@
 </section>
 
 <section id="sons" class="tela" hidden>
+  <button class="topo-volta" type="button" data-volta="fecha-sons">‹ Voltar</button>
   <h2>Sons</h2>
   <p class="nota">Toque para ligar. Dá para misturar, e eles continuam tocando enquanto você joga ou lê.</p>
   <ul id="lista-sons" class="sons" aria-label="Sons de fundo"></ul>
@@ -104,6 +106,7 @@
 </section>
 
 <section id="noticias" class="tela rolavel" hidden>
+  <button class="topo-volta" type="button" data-volta="fecha-noticias">‹ Voltar</button>
   <h2>Notícias</h2>
   <p class="nota">Notícias de ciência do sono e da Anthropic, atualizadas todo dia de manhã. Vêm das fontes originais, com tradução automática para o português. O link abre a matéria original.</p>
   <div class="filtros" role="group" aria-label="Assunto">
@@ -114,8 +117,33 @@
   </div>
   <p id="noticias-status" class="nota" aria-live="polite">Carregando...</p>
   <ol id="lista-noticias" class="noticias"></ol>
-  <a class="elo" href="https://wa.me/5535984323278?text=Feedback%20do%20Ins%C3%B4nia%3A%20" target="_blank" rel="noopener">Sugestões e feedback</a>
+  <button class="elo" type="button" data-feedback>Sugestões e feedback</button>
   <button id="fecha-noticias" class="botao" type="button">Voltar</button>
+</section>
+
+<section id="cenarios" class="tela" hidden>
+  <canvas id="cenario-tela" hidden aria-hidden="true"></canvas>
+  <div id="cenarios-escolha" class="cenarios-escolha">
+    <button class="topo-volta" type="button" data-volta="fecha-cenarios">‹ Voltar</button>
+    <h2>Cenários</h2>
+    <p class="nota">Escolha um lugar calmo para olhar até o sono chegar. Toque na tela para ver os botões.</p>
+    <ul id="lista-cenarios" class="lista-cenarios" aria-label="Cenários"></ul>
+    <button id="cenario-som" class="chave" type="button" aria-pressed="true">Ligar o som que combina</button>
+    <button id="fecha-cenarios" class="botao" type="button">Voltar</button>
+  </div>
+  <div id="cenario-barra" class="cenario-barra">
+    <button id="cenario-volta" class="elo" type="button">‹ Cenários</button>
+    <span id="cenario-nome" class="cenario-nome"></span>
+  </div>
+</section>
+
+<section id="opiniao" class="tela rolavel" hidden>
+  <button class="topo-volta" type="button" data-volta="fecha-opiniao">‹ Voltar</button>
+  <h2>Sugestões e feedback</h2>
+  <p class="nota">Sem nome, sem e-mail, sem telefone: ninguém fica sabendo quem escreveu.</p>
+  <iframe id="opiniao-quadro" class="quadro" title="Formulário de sugestões e feedback" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  <a id="opiniao-aba" class="elo elo--fraco" href="#" target="_blank" rel="noopener">O formulário não apareceu? Abrir em outra aba</a>
+  <button id="fecha-opiniao" class="botao" type="button">Voltar</button>
 </section>
 
 <section id="guardar" class="tela" hidden>
@@ -197,7 +225,10 @@
   </div>
 </div>
 
+<p id="versao" class="versao" aria-hidden="true"></p>
+<script src="./versao.js"></script>
 <script src="./sons.js"></script>
+<script src="./cenarios.js"></script>
 <script src="./noticias.js"></script>
 <script src="./game.js"></script>
 </body>
