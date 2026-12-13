@@ -1,0 +1,175 @@
+/* Di Ferreira (prévia Vetor) — assinatura visual própria.
+   Botões retos, borda grossa, caixa-alta; no hover o botão desloca a 45° (cima-esquerda)
+   e ganha um degrau de sombra dura na cor de destaque. Mesmo gesto dos botões do site da Vetor,
+   com a paleta do café (espresso/caramelo) no lugar de preto/vermelho. */
+
+.btnv {
+  border-radius: 0;
+  border: 2px solid #1e1512;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 0 0 #b86b35;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btnv:hover,
+.btnv:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 #b86b35;
+}
+.btnv:active {
+  transform: none;
+  box-shadow: 0 0 0 #b86b35;
+}
+.btnv--caramelo:hover,
+.btnv--caramelo:focus-visible {
+  box-shadow: 3px 3px 0 #1e1512;
+}
+.btnv .arr45 {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+.btnv:focus-visible {
+  outline: 3px solid #1e1512;
+  outline-offset: 2px;
+}
+
+/* Filtros e abas: mesma linguagem, em tamanho menor */
+.chipv {
+  border-radius: 0;
+  border: 2px solid #1e1512;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.18s,
+    color 0.18s;
+}
+.chipv:hover,
+.chipv:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 2px 2px 0 #b86b35;
+}
+.chipv:active {
+  transform: none;
+  box-shadow: 0 0 0 #b86b35;
+}
+
+/* Rótulo de seção com o quadradinho da marca (gesto do .eyebrow da Vetor) */
+.eyebrowv {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.eyebrowv::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: #b86b35;
+  flex: none;
+}
+
+/* Menu principal: sublinhado que cresce, página atual sublinhada por inteiro */
+.navlink {
+  position: relative;
+  display: inline-block;
+  padding: 10px 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3b2820;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navlink::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  bottom: 4px;
+  width: 0;
+  height: 3px;
+  background: #b86b35;
+  transition: width 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.navlink:hover::after,
+.navlink[aria-current='page']::after {
+  width: calc(100% - 4px);
+}
+.navlink[aria-current='page'] {
+  color: #1e1512;
+}
+
+/* Campos retos com borda forte */
+.moagem-select,
+select.chipv,
+input[type='text'] {
+  border-radius: 0;
+}
+.moagem-select {
+  border: 2px solid #1e1512;
+  background-color: #fff;
+  font-weight: 500;
+}
+
+/* Cards de produto: moldura reta; a foto desloca a 45° e revela o fundo caramelo */
+#catalogGrid article,
+#featuredGrid article {
+  border: 2px solid #e5dacb;
+  border-radius: 0;
+  background: #fff;
+}
+#catalogGrid article:hover,
+#featuredGrid article:hover {
+  border-color: #1e1512;
+}
+#catalogGrid article .relative,
+#featuredGrid article .relative {
+  background: #b86b35;
+}
+#catalogGrid article img,
+#featuredGrid article img {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#catalogGrid article:hover img,
+#featuredGrid article:hover img {
+  transform: translate(-6px, -6px);
+}
+
+/* Âncora de produto vinda da página inicial (ex.: /catalogo/#cafe-frescor-cereja) */
+article[id^='cafe-'] {
+  scroll-margin-top: 130px;
+}
+
+/* Controles do cronômetro que ficam sobre fundo escuro */
+#timerResetBtn,
+#timerSoundToggle {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnv,
+  .chipv,
+  #catalogGrid article img,
+  #featuredGrid article img {
+    transition: none;
+  }
+  .btnv:hover,
+  .btnv:focus-visible,
+  .chipv:hover,
+  .chipv:focus-visible,
+  #catalogGrid article:hover img,
+  #featuredGrid article:hover img {
+    transform: none;
+  }
+}

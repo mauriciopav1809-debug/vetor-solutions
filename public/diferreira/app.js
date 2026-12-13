@@ -1,0 +1,660 @@
+// Di Ferreira — código compartilhado por todas as páginas.
+// Dados da loja, sacola/pedido, menu, drawer e o som ambiente do cabeçalho.
+const RAIZ_REL = ((document.querySelector('link[rel="stylesheet"][href$="tailwind.css"]')?.getAttribute('href') || '').includes('../') ? '../' : '');
+
+const CONFIG = {
+      marca: 'Di.Ferreira · Especial Coffee Uai',
+      cidade: 'Três Corações, MG',
+      endereco: 'Av. do Centenário, 772 · Treviso · Três Corações/MG · CEP 37417-550',
+      razaoSocial: 'Carolina Florêncio Alexandre Pereira',
+      documento: 'CPF 097.165.266-01',
+      mapa: '50318',
+      horario: 'Seg a sáb · 8h às 18h',
+      email: 'dfpcafeicultura@gmail.com',
+      // Formato internacional sem espaços: 55 + DDD + número
+      whatsapp: '5535991598535',
+      instagram: 'https://instagram.com/diferreiracoffeeuai',
+      facebook: 'https://www.facebook.com/profile.php?id=61595616381347',
+      linktree: 'https://linktr.ee/diferreiracoffeeuai',
+      lojaOficial: 'https://vinhalab.com/sites/di-ferreira-cafe/',
+      spotifyPlaylistUrl: 'https://open.spotify.com/search/cafe%20especial%20calm%20instrumental',
+      youtubePlaylistUrl: 'https://music.youtube.com/search?q=cafe+calm+instrumental',
+    };
+
+    // Catálogo real da loja (Vinha Lab, 12/2026). Preços por pacote de 250 g.
+    const PRODUTOS = [
+      {
+        id: 'frescor-abacaxi',
+        nome: 'Frescor Abacaxi',
+        categoria: 'Especiais',
+        preco: 44.9,
+        pontos: '86',
+        img: 'img/cafe-ok/abacaxi.webp',
+        badge: 'Destaque',
+        notas: ['Frutas amarelas', 'Abacaxi', 'Final doce'],
+        perfil: { docura: 5, acidez: 3, corpo: 3 },
+        descricao: 'Frutado, com frutas amarelas maduras, abacaxi marcante e finalização longa e doce.',
+        permiteMoagem: true,
+      },
+      {
+        id: 'frescor-cereja',
+        nome: 'Frescor Cereja',
+        categoria: 'Especiais',
+        preco: 45.9,
+        pontos: '88',
+        img: 'img/cafe-ok/cereja.webp',
+        badge: '88 pontos',
+        notas: ['Frutas vermelhas', 'Hibisco', 'Refrescante'],
+        perfil: { docura: 4, acidez: 5, corpo: 3 },
+        descricao: 'Complexo, com frutas negras e vermelhas, hibisco, acidez muito pronunciada e refrescante — lembra cereja.',
+        permiteMoagem: true,
+      },
+      {
+        id: 'mel-laranjeira',
+        nome: 'Mel de Laranjeira',
+        categoria: 'Especiais',
+        preco: 45.9,
+        pontos: '',
+        img: 'img/cafe-ok/laranja.webp',
+        badge: 'Fermentado',
+        notas: ['Mel de jataí', 'Flor de laranjeira', 'Capim-limão'],
+        perfil: { docura: 5, acidez: 4, corpo: 4 },
+        descricao: 'Fermentado de torra média, com notas de mel de abelha jataí, flor de laranjeira e capim-limão.',
+        permiteMoagem: true,
+      },
+      {
+        id: 'frutas-amarelas',
+        nome: 'Frutas Amarelas e Melaço',
+        categoria: 'Especiais',
+        preco: 45.9,
+        pontos: '',
+        img: 'img/cafe-ok/frutas.webp',
+        badge: 'Fermentado',
+        notas: ['Chocolate', 'Laranja', 'Melaço'],
+        perfil: { docura: 5, acidez: 4, corpo: 4 },
+        descricao: 'Fermentado de corpo cremoso, com chocolate, laranja, ameixa amarela e melaço. Final doce.',
+        permiteMoagem: true,
+      },
+      {
+        id: 'alto-caparao',
+        nome: 'Alto do Caparaó',
+        categoria: 'Especiais',
+        preco: 44.9,
+        pontos: '',
+        img: 'img/cafe-ok/caparao.webp',
+        badge: 'Serra do Caparaó',
+        notas: ['Chocolate ao leite', 'Avelã', 'Cítrico'],
+        perfil: { docura: 5, acidez: 3, corpo: 4 },
+        descricao: '100% arábica da Serra do Caparaó, torra média, com chocolate ao leite, avelã e um toque cítrico.',
+        permiteMoagem: true,
+      },
+      {
+        id: 'moranguete',
+        nome: 'Moranguete',
+        categoria: 'Especiais',
+        preco: 44.9,
+        pontos: '',
+        img: 'img/cafe-ok/morango.webp',
+        badge: 'Vinoso',
+        notas: ['Chocolate suíço', 'Frutas vermelhas', 'Licoroso'],
+        perfil: { docura: 4, acidez: 4, corpo: 4 },
+        descricao: 'Perfil vinoso e licoroso, com notas de chocolate suíço e frutas vermelhas.',
+        permiteMoagem: true,
+      },
+      {
+        id: 'premium-gourmet',
+        nome: 'Café Premium Gourmet',
+        categoria: 'Gourmet',
+        preco: 44.9,
+        pontos: '',
+        img: 'img/cafe-ok/gourmet.webp',
+        badge: 'Dia a dia',
+        notas: ['Chocolate', 'Caramelo', 'Final marcante'],
+        perfil: { docura: 4, acidez: 2, corpo: 5 },
+        descricao: 'Encorpado, com notas de chocolate e caramelo. Vai bem no café do dia a dia e no espresso.',
+        permiteMoagem: true,
+      },
+      {
+        id: 'tradicional',
+        nome: 'Café Tradicional',
+        categoria: 'Tradicional',
+        preco: 34.9,
+        pontos: '',
+        img: 'img/cafe-ok/tradicional.webp',
+        badge: 'Da roça',
+        notas: ['Da roça'],
+        descricao: 'Aquele cafezinho que faz lembrar da roça.',
+        permiteMoagem: true,
+      },
+    ];
+
+
+    const MOAGENS = ['Grãos inteiros', 'Moído · V60 / Melitta', 'Moído · Prensa Francesa', 'Moído · Moka / Italiana', 'Moído · Espresso'];
+
+    
+const SOUNDSCAPES = [
+      {
+        id: 'manha',
+        nome: 'Manhã em Minas',
+        desc: 'Acordes quentes de piano elétrico suave',
+        chords: [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [196.00, 246.94, 293.66, 349.23], // G7
+        ],
+        tempoMs: 4200,
+      },
+      {
+        id: 'cafeteria',
+        nome: 'Cafeteria Lo-Fi',
+        desc: 'Harmonia jazz calma e atmosfera acolhedora',
+        chords: [
+          [293.66, 349.23, 440.00, 523.25], // Dm7
+          [196.00, 246.94, 329.63, 349.23], // G13
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 440.00], // Am7
+        ],
+        tempoMs: 3600,
+      },
+      {
+        id: 'silencio',
+        nome: 'Foco Silencioso',
+        desc: 'Notas lentas e profundas para passar café em paz',
+        chords: [
+          [174.61, 261.63, 329.63], // Fmaj7 open
+          [164.81, 246.94, 329.63], // Em
+          [146.83, 220.00, 293.66], // Dm
+          [130.81, 196.00, 246.94], // Cmaj7 low
+        ],
+        tempoMs: 5200,
+      },
+    ];
+
+    // ==================== ESTADO ====================
+    
+const state = {
+      catalogFilter: 'Todos',
+      cardSelections: {},
+      cart: [],
+      methodId: 'v60',
+      waterMl: 240,
+      strength: 'equilibrado',
+      timerSeconds: 0,
+      timerRunning: false,
+      timerSound: true,
+      timerInterval: null,
+      lastPhaseIdx: -1,
+      recipeFilter: 'Todas',
+      selectedRecipeId: 'espresso-tonica',
+      recipeServings: 1,
+      checkedIngredients: {},
+      soundscapeId: 'manha',
+      ambientPlaying: false,
+      ambientVolume: 0.6,
+      rainEnabled: true,
+    };
+
+    // Inicializar seleções padrão dos cards do catálogo
+    PRODUTOS.forEach((c) => {
+      state.cardSelections[c.id] = {
+        moagem: c.permiteMoagem ? MOAGENS[0] : 'Sachês individuais',
+      };
+    });
+
+    // Recuperar sacola do localStorage com segurança
+    try {
+      const saved = localStorage.getItem('di_ferreira_cart');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) state.cart = parsed;
+      }
+    } catch (e) {}
+
+    function saveCart() {
+      try {
+        localStorage.setItem('di_ferreira_cart', JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    // ==================== UTILITÁRIOS ====================
+    
+function formatBRL(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toastText');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // ==================== CATÁLOGO ====================
+    
+function renderCatalogFilters() {
+      const cats = ['Todos', 'Especiais', 'Gourmet', 'Tradicional'];
+      const container = document.getElementById('catalogFilters');
+      if (!container) return;
+      container.innerHTML = cats.map((cat) => {
+        const active = state.catalogFilter === cat;
+        return `<button type="button" data-cat="${cat}" class="cat-filter-btn chipv px-4 py-2 rounded-none text-xs sm:text-sm font-medium whitespace-nowrap transition-colors min-h-[38px] ${
+          active
+            ? 'bg-espresso text-creme shadow-sm'
+            : 'bg-creme text-torra border border-areia hover:border-caramelo'
+        }">${cat}</button>`;
+      }).join('');
+
+      container.querySelectorAll('.cat-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.catalogFilter = btn.dataset.cat;
+          renderCatalogFilters();
+          renderCatalogGrid();
+        });
+      });
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('catalogGrid');
+      if (!grid) return;
+      const list = state.catalogFilter === 'Todos'
+        ? PRODUTOS
+        : PRODUTOS.filter((c) => c.categoria === state.catalogFilter);
+
+      grid.innerHTML = list.map((cafe) => {
+        const sel = state.cardSelections[cafe.id];
+        return `
+          <article id="cafe-${cafe.id}" class="rounded-none bg-white border border-areia overflow-hidden flex flex-col justify-between hover:border-caramelo/60 hover:shadow-md transition-all">
+            <div>
+              <div class="relative aspect-[4/5] overflow-hidden bg-creme">
+                <img src="${RAIZ_REL}${cafe.img}" alt="Pacote do café ${cafe.nome} da Di.Ferreira" class="w-full h-full object-cover" width="900" height="1125" loading="lazy" decoding="async">
+                <div class="absolute top-3 left-3 flex flex-col items-start gap-1.5">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-none bg-white/95 backdrop-blur text-[11px] font-semibold text-torra shadow-sm">${cafe.badge}</span>
+                  ${cafe.pontos ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-none bg-espresso/90 text-creme text-[11px] font-semibold shadow-sm"><i data-lucide="award" class="w-3 h-3 text-carameloClaro"></i>${cafe.pontos} pontos SCA</span>` : ''}
+                </div>
+              </div>
+
+              <div class="p-5 space-y-3">
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramelo">${cafe.categoria}</p>
+                  <h3 class="font-display text-xl font-semibold text-espresso leading-snug">${cafe.nome}</h3>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  ${cafe.notas.map((n) => `<span class="px-2.5 py-1 rounded-none bg-creme text-[11px] font-medium text-torra border border-areia/70">${n}</span>`).join('')}
+                </div>
+
+                <p class="text-xs sm:text-sm text-cinzaQuente leading-relaxed">${cafe.descricao}</p>
+              </div>
+            </div>
+
+            <!-- Escolha e compra -->
+            <div class="p-5 pt-0 space-y-3">
+              ${cafe.permiteMoagem ? `
+                <div>
+                  <label for="moagem-${cafe.id}" class="block text-[11px] font-medium text-cinzaQuente mb-1">Moagem</label>
+                  <select id="moagem-${cafe.id}" data-cafe="${cafe.id}" class="moagem-select w-full px-3 py-2 rounded-none bg-creme border border-areia text-xs text-espresso focus:outline-none focus:border-caramelo min-h-[40px]">
+                    ${MOAGENS.map((m) => `<option value="${m}" ${sel.moagem === m ? 'selected' : ''}>${m}</option>`).join('')}
+                  </select>
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <div>
+                  <span class="text-[11px] text-cinzaQuente block">250 g</span>
+                  <span class="font-display text-xl font-semibold text-espresso">${formatBRL(cafe.preco)}</span>
+                </div>
+                <button type="button" data-add="${cafe.id}" class="add-cart-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-caramelo hover:bg-carameloEscuro btnv btnv--caramelo text-white text-xs sm:text-sm font-semibold transition-colors min-h-[44px] shadow-xs">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.moagem-select').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          state.cardSelections[sel.dataset.cafe].moagem = sel.value;
+        });
+      });
+
+      grid.querySelectorAll('.add-cart-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addToCart(btn.dataset.add);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function addToCart(cafeId) {
+      const cafe = PRODUTOS.find((c) => c.id === cafeId);
+      if (!cafe) return;
+      const sel = state.cardSelections[cafeId];
+      const key = `${cafe.id}|${sel.moagem}`;
+
+      const existing = state.cart.find((item) => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          key,
+          cafeId: cafe.id,
+          nome: cafe.nome,
+          peso: '250 g',
+          moagem: sel.moagem,
+          preco: cafe.preco,
+          qty: 1,
+        });
+      }
+      saveCart();
+      renderCart();
+      showToast(`${cafe.nome} adicionado ao pedido`);
+    }
+
+    function renderCart() {
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalValue = state.cart.reduce((sum, i) => sum + i.preco * i.qty, 0);
+
+      const badge = document.getElementById('cartCountBadge');
+      if (badge) badge.textContent = String(totalItems);
+
+      const totalEl = document.getElementById('cartTotalPrice');
+      if (totalEl) totalEl.textContent = formatBRL(totalValue);
+
+      const container = document.getElementById('cartItemsContainer');
+      if (!container) return;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 space-y-3">
+            <div class="w-12 h-12 rounded-none bg-cremeEscuro text-cinzaQuente flex items-center justify-center mx-auto">
+              <i data-lucide="coffee" class="w-5 h-5"></i>
+            </div>
+            <p class="font-medium text-sm text-espresso">Sua sacola está vazia</p>
+            <p class="text-xs text-cinzaQuente">Escolha um ou mais cafés do catálogo para montar seu pedido pelo WhatsApp.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="rounded-none bg-white border border-areia p-3.5 flex items-start justify-between gap-3">
+            <div class="space-y-0.5 min-w-0">
+              <p class="font-semibold text-sm text-espresso truncate">${item.nome}</p>
+              <p class="text-xs text-cinzaQuente">${item.peso} · ${item.moagem}</p>
+              <p class="text-xs font-semibold text-caramelo pt-1">${formatBRL(item.preco * item.qty)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-dec="${idx}" class="cart-dec w-8 h-8 rounded-none border border-areia bg-creme hover:bg-cremeEscuro flex items-center justify-center text-espresso font-semibold">−</button>
+              <span class="w-6 text-center text-xs font-semibold text-espresso">${item.qty}</span>
+              <button type="button" data-inc="${idx}" class="cart-inc w-8 h-8 rounded-none border border-areia bg-creme hover:bg-cremeEscuro flex items-center justify-center text-espresso font-semibold">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.cart-dec').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.dec);
+            if (state.cart[idx].qty > 1) {
+              state.cart[idx].qty -= 1;
+            } else {
+              state.cart.splice(idx, 1);
+            }
+            saveCart();
+            renderCart();
+          });
+        });
+
+        container.querySelectorAll('.cart-inc').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.inc);
+            state.cart[idx].qty += 1;
+            saveCart();
+            renderCart();
+          });
+        });
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function buildOrderMessage() {
+      if (state.cart.length === 0) return '';
+      const nome = (document.getElementById('customerName')?.value || '').trim();
+      const total = state.cart.reduce((s, i) => s + i.preco * i.qty, 0);
+      const linhas = [
+        `Olá! Vim pelo site do *${CONFIG.marca}* e gostaria de fazer um pedido:`,
+        '',
+        ...state.cart.map((i) => `• ${i.qty}x ${i.nome} (${i.peso} | ${i.moagem}) — ${formatBRL(i.preco * i.qty)}`),
+        '',
+        `*Total estimado:* ${formatBRL(total)}`,
+      ];
+      if (nome) linhas.push(`*Nome:* ${nome}`);
+      linhas.push('', 'Como combinamos a entrega?');
+      return linhas.join('\n');
+    }
+
+    // ==================== MÉTODOS & CRONÔMETRO ====================
+    
+let ambientMasterGain = null;
+    let rainGainNode = null;
+    let rainSourceNode = null;
+    let chordInterval = null;
+    let chordIdx = 0;
+
+    function createRainNoise(ctx) {
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        output[i] = (b0 + b1 + b2) * 0.25;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 950;
+
+      const gain = ctx.createGain();
+      gain.gain.value = state.rainEnabled ? 0.22 : 0.0;
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ambientMasterGain);
+      src.start();
+      return { src, gain };
+    }
+
+    function playWarmChord(ctx, freqs, durationSec) {
+      if (!ambientMasterGain) return;
+      const now = ctx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+
+        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(750, now);
+
+        const peak = idx === 0 ? 0.12 : 0.055;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(peak, now + 0.65);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(ambientMasterGain);
+
+        osc.start(now + idx * 0.06);
+        osc.stop(now + durationSec + 0.1);
+      });
+    }
+
+    function startAmbient() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      stopAmbient();
+
+      ambientMasterGain = ctx.createGain();
+      ambientMasterGain.gain.value = state.ambientVolume * 0.65;
+      ambientMasterGain.connect(ctx.destination);
+
+      const rain = createRainNoise(ctx);
+      rainSourceNode = rain.src;
+      rainGainNode = rain.gain;
+
+      const sc = SOUNDSCAPES.find((s) => s.id === state.soundscapeId) || SOUNDSCAPES[0];
+      chordIdx = 0;
+
+      const trigger = () => {
+        const chord = sc.chords[chordIdx % sc.chords.length];
+        playWarmChord(ctx, chord, sc.tempoMs / 1000 + 0.6);
+        chordIdx += 1;
+      };
+
+      trigger();
+      chordInterval = setInterval(trigger, sc.tempoMs);
+      state.ambientPlaying = true;
+      updateAmbientUI();
+    }
+
+    function stopAmbient() {
+      clearInterval(chordInterval);
+      chordInterval = null;
+      if (rainSourceNode) {
+        try { rainSourceNode.stop(); } catch (e) {}
+        rainSourceNode = null;
+      }
+      if (ambientMasterGain) {
+        try { ambientMasterGain.disconnect(); } catch (e) {}
+        ambientMasterGain = null;
+      }
+      rainGainNode = null;
+      state.ambientPlaying = false;
+      updateAmbientUI();
+    }
+
+    function toggleAmbient() {
+      if (state.ambientPlaying) {
+        stopAmbient();
+      } else {
+        startAmbient();
+      }
+    }
+
+    
+function updateAmbientUI() {
+      const playLabel = document.getElementById('ambientPlayLabel');
+      const headerLabel = document.getElementById('headerAudioLabel');
+      const eq = document.getElementById('eqVisualizer');
+      const sc = SOUNDSCAPES.find((s) => s.id === state.soundscapeId) || SOUNDSCAPES[0];
+
+      if (playLabel) playLabel.textContent = state.ambientPlaying ? 'Pausar som' : 'Tocar agora';
+      if (headerLabel) headerLabel.textContent = state.ambientPlaying ? 'Som Calm · tocando' : 'Som Calm';
+      const headerBtn = document.getElementById('headerAudioBtn');
+      if (headerBtn) headerBtn.setAttribute('aria-pressed', String(!!state.ambientPlaying));
+      if (document.getElementById('ambientTitle')) document.getElementById('ambientTitle').textContent = sc.nome;
+      if (eq) eq.classList.toggle('eq-paused', !state.ambientPlaying);
+    }
+
+    
+function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Resumo do pedido copiado!');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    
+// ==================== EVENTOS GLOBAIS ====================
+function bindGlobais() {
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  mobileMenuBtn?.addEventListener('click', () => {
+    const aberto = mobileMenu.classList.toggle('hidden') === false;
+    mobileMenuBtn.setAttribute('aria-expanded', String(aberto));
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const cartOverlay = document.getElementById('cartOverlay');
+  document.getElementById('openCartBtn')?.addEventListener('click', () => cartOverlay?.classList.remove('hidden'));
+  document.getElementById('closeCartBtn')?.addEventListener('click', () => cartOverlay?.classList.add('hidden'));
+  document.getElementById('cartBackdrop')?.addEventListener('click', () => cartOverlay?.classList.add('hidden'));
+
+  document.getElementById('sendWhatsappBtn')?.addEventListener('click', () => {
+    const msg = buildOrderMessage();
+    if (!msg) {
+      showToast('Adicione pelo menos um café primeiro');
+      return;
+    }
+    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  });
+
+  document.getElementById('copyOrderBtn')?.addEventListener('click', () => {
+    const msg = buildOrderMessage();
+    if (!msg) {
+      showToast('Adicione pelo menos um café primeiro');
+      return;
+    }
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(msg)
+        .then(() => showToast('Resumo do pedido copiado!'))
+        .catch(() => fallbackCopy(msg));
+    } else {
+      fallbackCopy(msg);
+    }
+  });
+
+  document.getElementById('headerAudioBtn')?.addEventListener('click', toggleAmbient);
+  document.getElementById('heroQuickPlayBtn')?.addEventListener('click', () => {
+    if (!state.ambientPlaying) startAmbient();
+    showToast('Som calm ligado · ajuste na página Playlist');
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderCart();
+  bindGlobais();
+  updateAmbientUI();
+  if (window.lucide) lucide.createIcons();
+});

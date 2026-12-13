@@ -1,6 +1,10 @@
-/** Config do Tailwind só para a página /diferreira/ (public/diferreira/index.html). */
+/** Config do Tailwind só para a página /diferreira/ (public/diferreira/). */
 module.exports = {
-  content: ['./public/diferreira/index.html'],
+  content: [
+    './public/diferreira/index.html',
+    './public/diferreira/*/index.html',
+    './public/diferreira/*.js',
+  ],
   theme: {
     extend: {
       colors: {
