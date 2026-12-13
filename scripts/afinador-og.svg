@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1C1C1E"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="28%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#DB3833" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#DB3833" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#DB3833" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B9098"/>
+      <stop offset="28%" stop-color="#F7F8FA"/>
+      <stop offset="48%" stop-color="#D5D8DE"/>
+      <stop offset="72%" stop-color="#9AA0A8"/>
+      <stop offset="100%" stop-color="#5E646C"/>
+    </linearGradient>
+    <linearGradient id="metalEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#DB3833" stroke-width="2" opacity="0.85"/>
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.14"/>
+
+  <!-- Diapasão: duas hastes abertas em Y e cabo -->
+  <g transform="translate(168,78)">
+    <path fill="url(#metal)" d="
+      M78 474
+      H118
+      V292
+      C118 248 154 228 154 168
+      V58
+      C154 28 122 28 122 58
+      V168
+      C122 196 108 214 98 214
+      C88 214 74 196 74 168
+      V58
+      C74 28 42 28 42 58
+      V168
+      C42 228 78 248 78 292
+      Z"/>
+    <path fill="url(#metalEdge)" opacity="0.55" d="
+      M86 470
+      H98
+      V300
+      C98 262 128 244 128 176
+      V64
+      C128 48 114 46 112 62
+      V172
+      C112 190 104 202 98 202
+      C92 202 84 190 84 172
+      V62
+      C82 46 68 48 68 64
+      V176
+      C68 244 98 262 98 300
+      Z"/>
+    <!-- Ondas do tom, à direita das hastes -->
+    <g fill="none" stroke="#DB3833" stroke-linecap="round">
+      <path d="M176 118 C198 138 198 168 176 188" stroke-width="5"/>
+      <path d="M198 96 C232 128 232 178 198 210" stroke-width="4" opacity="0.72"/>
+      <path d="M220 74 C266 118 266 188 220 232" stroke-width="3" opacity="0.42"/>
+    </g>
+  </g>
+
+  <text x="560" y="228" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="8" fill="#DB3833">VETOR SOLUTIONS</text>
+  <text x="556" y="338" font-family="Arial, Helvetica, sans-serif" font-size="108" font-weight="800" letter-spacing="2" fill="#F5F5F5">AFINADOR</text>
+  <line x1="560" y1="372" x2="760" y2="372" stroke="#DB3833" stroke-width="4"/>
+  <text x="560" y="432" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#C8C8CC">Afine o violão no celular</text>
+  <text x="560" y="492" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="6" fill="#8A8A90">E   A   D   G   B   E</text>
+</svg>
