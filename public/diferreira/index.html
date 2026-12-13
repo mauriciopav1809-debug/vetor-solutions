@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Di Ferreira · Café especial do Sul de Minas — catálogo, métodos, receitas e playlist</title>
+  <meta name="description" content="Cafés especiais selecionados por Di Ferreira, em Três Corações, MG. Catálogo de lotes com pedido pelo WhatsApp, calculadora e cronômetro de métodos de preparo, receitas, notícias do café e playlist calm para passar o seu." />
+  <link rel="canonical" href="https://vetorsolutions.dev.br/diferreira/" />
+  <meta name="theme-color" content="#1E1512" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Di Ferreira · Especial Coffee Uai" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://vetorsolutions.dev.br/diferreira/" />
+  <meta property="og:title" content="Di Ferreira · Café especial do Sul de Minas" />
+  <meta property="og:description" content="Catálogo de lotes, métodos de preparo com cronômetro, receitas, notícias do café e playlist calm. Pedido direto pelo WhatsApp." />
+  <meta property="og:image" content="https://vetorsolutions.dev.br/diferreira/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Café especial sendo passado no V60 com a marca Di Ferreira" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="tailwind.css" />
+  <script src="vendor/lucide.min.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Di Ferreira · Especial Coffee Uai",
+      "description": "Cafés especiais do Sul de Minas: catálogo de lotes, métodos de preparo, receitas e playlist.",
+      "url": "https://vetorsolutions.dev.br/diferreira/",
+      "image": "https://vetorsolutions.dev.br/diferreira/og.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Três Corações",
+        "addressRegion": "MG",
+        "addressCountry": "BR"
+      },
+      "areaServed": "BR",
+      "priceRange": "$$",
+      "sameAs": []
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8F4EE;
+      color: #1E1512;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .glass-nav {
+      background: rgba(248, 244, 238, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBar 1.1s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation: none;
+      transform: scaleY(0.25);
+    }
+    /* Hide scrollbar for horizontal chip rows */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Linhas com rolagem horizontal (filtros, abas) não podem esticar a página no celular */
+    .grid > * { min-width: 0; }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden selection:bg-caramelo/20 selection:text-espresso">
+
+  <!-- ==================== NAVEGAÇÃO ==================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-areia/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-9 h-9 rounded-full bg-espresso text-creme flex items-center justify-center shadow-sm group-hover:bg-caramelo transition-colors">
+          <i data-lucide="coffee" class="w-4 h-4"></i>
+        </span>
+        <div class="leading-tight">
+          <span class="font-display font-semibold text-base sm:text-lg tracking-tight block text-espresso">Di Ferreira</span>
+          <span class="text-[11px] uppercase tracking-[0.14em] text-cinzaQuente block -mt-0.5">Especial Coffee Uai</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-0.5 text-sm font-medium text-torra">
+        <a href="#catalogo" class="whitespace-nowrap px-2.5 py-2 rounded-full hover:bg-cremeEscuro transition-colors">Catálogo</a>
+        <a href="#metodos" class="whitespace-nowrap px-2.5 py-2 rounded-full hover:bg-cremeEscuro transition-colors">Métodos</a>
+        <a href="#receitas" class="whitespace-nowrap px-2.5 py-2 rounded-full hover:bg-cremeEscuro transition-colors">Receitas</a>
+        <a href="#playlist" class="whitespace-nowrap px-2.5 py-2 rounded-full hover:bg-cremeEscuro transition-colors">Playlist</a>
+        <a href="#noticias" class="whitespace-nowrap px-2.5 py-2 rounded-full hover:bg-cremeEscuro transition-colors">Notícias</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="headerAudioBtn" type="button" aria-pressed="false" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-full border border-areia bg-white/80 hover:bg-white text-xs font-medium text-torra transition-colors min-h-[40px] whitespace-nowrap">
+          <i data-lucide="headphones" class="w-3.5 h-3.5 text-caramelo"></i>
+          <span id="headerAudioLabel">Som Calm</span>
+        </button>
+
+        <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-espresso text-creme hover:bg-torra transition-colors text-sm font-medium min-h-[42px] shadow-sm">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline whitespace-nowrap">Pedido</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-caramelo text-white text-xs font-semibold">0</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-areia bg-white text-espresso">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-areia bg-creme px-4 py-3 space-y-1">
+      <a href="#catalogo" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-torra hover:bg-cremeEscuro">Catálogo de Cafés</a>
+      <a href="#metodos" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-torra hover:bg-cremeEscuro">Métodos &amp; Cronômetro</a>
+      <a href="#receitas" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-torra hover:bg-cremeEscuro">Receitas de Café</a>
+      <a href="#playlist" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-torra hover:bg-cremeEscuro">Playlist Calm</a>
+      <a href="#noticias" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-torra hover:bg-cremeEscuro">Notícias do Café</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section id="inicio" class="relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-14 sm:pt-12 sm:pb-20">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cremeEscuro border border-areia text-xs font-medium text-torra">
+              <span class="w-2 h-2 rounded-full bg-folha"></span>
+              Sul de Minas · Três Corações, MG
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold leading-[1.08] tracking-tight text-espresso">
+              Café especial passado sem pressa, direto das montanhas de Minas.
+            </h1>
+
+            <p class="text-base sm:text-lg text-cinzaQuente leading-relaxed max-w-xl">
+              Grãos selecionados por <strong class="font-semibold text-torra">Diego Ferreira</strong>, receitas pensadas para cada torra, cronômetro guiado para acertar a extração e uma trilha calma para o ritual do café.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#catalogo" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-creme hover:bg-torra transition-colors font-medium text-sm min-h-[48px] shadow-sm">
+                <span>Ver catálogo de cafés</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#metodos" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white border border-areia hover:border-caramelo text-espresso transition-colors font-medium text-sm min-h-[48px]">
+                <i data-lucide="timer" class="w-4 h-4 text-caramelo"></i>
+                <span>Passar café agora</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-areia/80 max-w-md">
+              <div>
+                <p class="font-display text-xl sm:text-2xl font-semibold text-espresso">100%</p>
+                <p class="text-[11px] leading-tight text-cinzaQuente">Arábica Especial</p>
+              </div>
+              <div>
+                <p class="font-display text-xl sm:text-2xl font-semibold text-espresso">84–89</p>
+                <p class="text-[11px] leading-tight text-cinzaQuente">Pontos SCA</p>
+              </div>
+              <div>
+                <p class="font-display text-xl sm:text-2xl font-semibold text-espresso">Fresh</p>
+                <p class="text-[11px] leading-tight text-cinzaQuente">Torra sob demanda</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-xl border border-areia bg-torra">
+              <img src="img/hero.webp" alt="Café especial sendo passado no método Hario V60 com luz da manhã no Sul de Minas" class="w-full h-auto object-cover aspect-video" width="1280" height="720" fetchpriority="high">
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-end justify-between gap-3">
+                <div class="text-creme">
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-creme/80">Ritual do Dia</p>
+                  <p class="font-display text-lg sm:text-xl font-medium">V60 · 15g de café · 240ml · 2:45 min</p>
+                </div>
+                <button id="heroQuickPlayBtn" type="button" class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-creme/95 hover:bg-white text-espresso text-xs font-semibold shadow-md transition-colors min-h-[40px]">
+                  <i data-lucide="play" class="w-3.5 h-3.5 text-caramelo fill-caramelo"></i>
+                  <span>Tocar som calm</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CATÁLOGO DE CAFÉS ==================== -->
+    <section id="catalogo" class="py-14 sm:py-20 bg-white border-y border-areia/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-6 items-end mb-8">
+          <div class="lg:col-span-7 space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-caramelo">Catálogo da Safra</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-espresso">Cafés Di Ferreira</h2>
+            <p class="text-sm sm:text-base text-cinzaQuente max-w-2xl">
+              Escolha o lote, defina se prefere em grãos ou moído para o seu método e monte o pedido direto para o WhatsApp.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex lg:justify-end">
+            <div id="catalogFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <!-- Preenchido via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner editorial do catálogo -->
+        <div class="grid md:grid-cols-12 gap-6 items-center rounded-3xl bg-creme border border-areia p-5 sm:p-6 mb-8">
+          <div class="md:col-span-4 rounded-2xl overflow-hidden border border-areia/80">
+            <img src="img/banner-catalogo.webp" alt="Grãos torrados de café especial arábica e embalagens artesanais" class="w-full h-44 sm:h-48 object-cover" width="900" height="675" loading="lazy" decoding="async">
+          </div>
+          <div class="md:col-span-8 space-y-2.5">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-folha uppercase tracking-wider">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              Torra fresca · Sul de Minas
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-semibold text-espresso">
+              Do grão inteiro à moagem certa para o seu coador
+            </h3>
+            <p class="text-sm text-cinzaQuente leading-relaxed">
+              Cada pacote é embalado com válvula desgaseificadora para manter o aroma vivo. Se não tiver moedor em casa, selecione a opção <strong class="text-torra font-medium">Moído</strong> no card e escolha o seu método de preparo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Grid de produtos -->
+        <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards renderizados via JS -->
+        </div>
+
+        <p class="mt-6 text-xs text-cinzaQuente text-center">
+          * Lotes, pesos e valores podem ser atualizados facilmente no bloco <code class="px-1.5 py-0.5 rounded bg-cremeEscuro text-torra">CONFIG</code> no topo do código antes de publicar.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== MÉTODOS DE PREPARO + CALCULADORA + TIMER ==================== -->
+    <section id="metodos" class="py-14 sm:py-20 bg-creme">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl space-y-2 mb-8">
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-caramelo">Guia Interativo de Extração</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-espresso">Métodos de preparo &amp; cronômetro</h2>
+          <p class="text-sm sm:text-base text-cinzaQuente">
+            Selecione o método, ajuste a quantidade de água e acompanhe os despejos em tempo real com o cronômetro guiado.
+          </p>
+        </div>
+
+        <!-- Seletor de Métodos -->
+        <div id="methodTabs" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-6">
+          <!-- Botões renderizados via JS -->
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Coluna Esquerda: Especificações + Calculadora -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="rounded-3xl bg-white border border-areia p-5 sm:p-7 shadow-sm space-y-6">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <span id="methodTag" class="inline-block px-2.5 py-1 rounded-full bg-cremeEscuro text-torra text-xs font-semibold mb-2">Filtrado</span>
+                  <h3 id="methodTitle" class="font-display text-2xl sm:text-3xl font-semibold text-espresso">Hario V60</h3>
+                  <p id="methodSubtitle" class="text-sm text-cinzaQuente mt-1">Xícara limpa, aromática e com acidez brilhante.</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-medium text-folha bg-folha/10 px-3 py-1.5 rounded-full">
+                  <i data-lucide="thermometer" class="w-3.5 h-3.5"></i>
+                  <span id="methodTemp">92°C – 94°C</span>
+                </div>
+              </div>
+
+              <!-- Badges rápidos -->
+              <div class="grid grid-cols-3 gap-3">
+                <div class="rounded-2xl bg-creme p-3.5 border border-areia/70">
+                  <p class="text-[11px] uppercase tracking-wider text-cinzaQuente">Moagem</p>
+                  <p id="methodGrind" class="text-sm font-semibold text-espresso mt-0.5">Média-fina</p>
+                </div>
+                <div class="rounded-2xl bg-creme p-3.5 border border-areia/70">
+                  <p class="text-[11px] uppercase tracking-wider text-cinzaQuente">Proporção</p>
+                  <p id="methodRatioLabel" class="text-sm font-semibold text-espresso mt-0.5">1 : 16</p>
+                </div>
+                <div class="rounded-2xl bg-creme p-3.5 border border-areia/70">
+                  <p class="text-[11px] uppercase tracking-wider text-cinzaQuente">Tempo médio</p>
+                  <p id="methodTimeLabel" class="text-sm font-semibold text-espresso mt-0.5">2:45 min</p>
+                </div>
+              </div>
+
+              <!-- Calculadora de Proporção -->
+              <div class="pt-4 border-t border-areia space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-semibold text-sm text-espresso flex items-center gap-2">
+                    <i data-lucide="scale" class="w-4 h-4 text-caramelo"></i>
+                    Calculadora de receita
+                  </h4>
+                  <div class="flex items-center gap-1.5" id="waterPresets">
+                    <button type="button" data-ml="200" class="preset-ml px-2.5 py-1 rounded-full text-xs font-medium border border-areia hover:border-caramelo transition-colors">1 xíc. (200ml)</button>
+                    <button type="button" data-ml="350" class="preset-ml px-2.5 py-1 rounded-full text-xs font-medium border border-areia hover:border-caramelo transition-colors">2 xíc. (350ml)</button>
+                    <button type="button" data-ml="500" class="preset-ml px-2.5 py-1 rounded-full text-xs font-medium border border-areia hover:border-caramelo transition-colors">Jarra (500ml)</button>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex justify-between text-xs font-medium text-cinzaQuente">
+                    <label for="waterRange">Volume de água</label>
+                    <span id="waterValueText" class="text-espresso font-semibold">240 ml</span>
+                  </div>
+                  <input id="waterRange" type="range" min="100" max="1000" step="10" value="240" class="w-full accent-caramelo cursor-pointer h-2 bg-cremeEscuro rounded-lg" />
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs text-cinzaQuente mr-1">Intensidade:</span>
+                    <button type="button" data-strength="suave" class="strength-btn px-3 py-1.5 rounded-full text-xs font-medium border border-areia min-h-[34px]">Suave</button>
+                    <button type="button" data-strength="equilibrado" class="strength-btn px-3 py-1.5 rounded-full text-xs font-medium border border-areia min-h-[34px]">Equilibrado</button>
+                    <button type="button" data-strength="intenso" class="strength-btn px-3 py-1.5 rounded-full text-xs font-medium border border-areia min-h-[34px]">Intenso</button>
+                  </div>
+                </div>
+
+                <!-- Resultado calculado -->
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div class="rounded-2xl bg-espresso text-creme p-4 flex items-center justify-between">
+                    <div>
+                      <p class="text-[11px] uppercase tracking-wider text-creme/70">Café moído</p>
+                      <p id="calcCoffeeGrams" class="font-display text-2xl sm:text-3xl font-semibold mt-0.5">15 g</p>
+                    </div>
+                    <i data-lucide="bean" class="w-6 h-6 text-caramelo"></i>
+                  </div>
+                  <div class="rounded-2xl bg-cremeEscuro text-espresso p-4 flex items-center justify-between border border-areia">
+                    <div>
+                      <p class="text-[11px] uppercase tracking-wider text-cinzaQuente">Água total</p>
+                      <p id="calcWaterMl" class="font-display text-2xl sm:text-3xl font-semibold mt-0.5">240 ml</p>
+                    </div>
+                    <i data-lucide="droplets" class="w-6 h-6 text-caramelo"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Cronômetro Guiado + Passos -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-espresso text-creme p-5 sm:p-7 shadow-lg space-y-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-creme/65">Cronômetro Guiado</p>
+                  <p id="timerPhaseName" class="text-sm font-medium text-carameloClaro mt-0.5">Pronto para começar</p>
+                </div>
+                <button id="timerSoundToggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-xs text-creme/90 transition-colors">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span id="timerSoundLabel">Sino ativo</span>
+                </button>
+              </div>
+
+              <div class="text-center py-3 rounded-2xl bg-white/5 border border-white/10">
+                <div id="timerDisplay" class="font-mono text-5xl sm:text-6xl font-semibold tracking-tight text-creme">00:00</div>
+                <div class="mt-3 mx-5 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                  <div id="timerProgressBar" class="h-full bg-caramelo rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button id="timerStartBtn" type="button" class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-caramelo hover:bg-carameloEscuro text-white font-semibold text-sm transition-colors min-h-[50px]">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  <span id="timerStartLabel">Iniciar</span>
+                </button>
+                <button id="timerResetBtn" type="button" class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-creme font-medium text-sm transition-colors min-h-[50px]">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  <span>Zerar</span>
+                </button>
+              </div>
+
+              <div class="pt-2 space-y-2.5">
+                <p class="text-xs uppercase tracking-wider text-creme/60 font-medium">Etapas do preparo (calculadas)</p>
+                <ol id="methodStepsList" class="space-y-2 text-sm">
+                  <!-- Passos renderizados via JS -->
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RECEITAS DE CAFÉ ==================== -->
+    <section id="receitas" class="py-14 sm:py-20 bg-white border-y border-areia/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-6 items-end mb-8">
+          <div class="lg:col-span-7 space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-caramelo">Para Variar no Dia a Dia</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-espresso">Receitas com café especial</h2>
+            <p class="text-sm sm:text-base text-cinzaQuente">
+              Drinks gelados, cafés com leite cremosos e coados aromáticos pensados para realçar as notas dos grãos Di Ferreira.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex lg:justify-end">
+            <div id="recipeFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <!-- Filtros via JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Lista de receitas -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="rounded-3xl overflow-hidden border border-areia relative">
+              <img src="img/receitas.webp" alt="Espresso tônica com laranja e iced latte de caramelo" class="w-full h-52 sm:h-60 object-cover" width="900" height="675" loading="lazy" decoding="async">
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-5 right-5 text-creme">
+                <p class="text-xs uppercase tracking-widest text-creme/80">Destaque da casa</p>
+                <p class="font-display text-xl font-medium">Espresso Tônica com Laranja &amp; Iced Latte de Caramelo</p>
+              </div>
+            </div>
+
+            <div id="recipesGrid" class="grid sm:grid-cols-2 gap-4">
+              <!-- Cards de receitas via JS -->
+            </div>
+          </div>
+
+          <!-- Painel da Receita Selecionada -->
+          <div class="lg:col-span-5">
+            <div id="recipeDetailPanel" class="rounded-3xl bg-creme border border-areia p-5 sm:p-7 space-y-5 lg:sticky lg:top-20">
+              <!-- Renderizado via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLAYLIST CALM PARA PASSAR CAFÉ ==================== -->
+    <section id="playlist" class="py-14 sm:py-20 bg-creme">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl space-y-2 mb-8">
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-caramelo">Trilha Sonora do Ritual</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-espresso">Playlist Calm para passar café</h2>
+          <p class="text-sm sm:text-base text-cinzaQuente">
+            Aperte o play no som ambiente gerado aqui mesmo (funciona sem abrir outro app) ou explore nossa seleção de faixas calmas para acompanhar a extração.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Player Ambiente Sintetizado -->
+          <div class="lg:col-span-6 rounded-3xl bg-espresso text-creme overflow-hidden shadow-lg flex flex-col">
+            <div class="relative h-52 sm:h-56 overflow-hidden">
+              <img src="img/playlist.webp" alt="Xícara de café fumegante ao lado de vitrola de madeira na luz da manhã" class="w-full h-full object-cover" width="900" height="675" loading="lazy" decoding="async">
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/40 to-transparent"></div>
+              <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-carameloClaro font-semibold">Player Ambiente</span>
+                  <h3 id="ambientTitle" class="font-display text-2xl font-semibold text-creme">Manhã em Minas</h3>
+                </div>
+                <div id="eqVisualizer" class="eq-paused flex items-end gap-1 h-7 px-2">
+                  <span class="eq-bar w-1 h-full bg-caramelo rounded-full" style="animation-delay:0s"></span>
+                  <span class="eq-bar w-1 h-full bg-caramelo rounded-full" style="animation-delay:0.2s"></span>
+                  <span class="eq-bar w-1 h-full bg-caramelo rounded-full" style="animation-delay:0.4s"></span>
+                  <span class="eq-bar w-1 h-full bg-caramelo rounded-full" style="animation-delay:0.15s"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5 flex-1 flex flex-col justify-between">
+              <div class="space-y-2.5">
+                <p class="text-xs uppercase tracking-wider text-creme/60">Escolha o clima sonoro</p>
+                <div id="soundscapeButtons" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <!-- Botões de soundscape via JS -->
+                </div>
+              </div>
+
+              <div class="space-y-3 pt-2 border-t border-white/10">
+                <div class="flex items-center gap-3">
+                  <button id="ambientPlayBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-caramelo hover:bg-carameloEscuro text-white font-semibold text-sm transition-colors min-h-[48px] shrink-0">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                    <span id="ambientPlayLabel">Tocar agora</span>
+                  </button>
+
+                  <div class="flex-1 space-y-1">
+                    <div class="flex justify-between text-[11px] text-creme/70">
+                      <label for="ambientVolume">Volume</label>
+                      <span id="ambientVolumeText">60%</span>
+                    </div>
+                    <input id="ambientVolume" type="range" min="5" max="100" value="60" class="w-full accent-caramelo cursor-pointer h-1.5 bg-white/15 rounded-lg" />
+                  </div>
+                </div>
+
+                <label class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer text-xs text-creme/85">
+                  <span class="flex items-center gap-2">
+                    <i data-lucide="cloud-rain" class="w-4 h-4 text-carameloClaro"></i>
+                    Som suave de chuva na janela
+                  </span>
+                  <input id="rainToggle" type="checkbox" checked class="w-4 h-4 accent-caramelo rounded" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Curadoria de Faixas Calm -->
+          <div class="lg:col-span-6 rounded-3xl bg-white border border-areia p-5 sm:p-7 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-display text-xl font-semibold text-espresso">Seleção Calm · Di Ferreira</h3>
+                  <p class="text-xs text-cinzaQuente">Bossa nova, jazz instrumental e folk acústico para começar o dia leve.</p>
+                </div>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-cremeEscuro text-torra">8 faixas</span>
+              </div>
+
+              <ul id="playlistTracks" class="divide-y divide-areia/70">
+                <!-- Faixas via JS -->
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-areia flex flex-wrap gap-2.5">
+              <a id="spotifyPlaylistLink" href="https://open.spotify.com/search/bossa%20nova%20coffee%20morning%20calm" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-espresso text-creme hover:bg-torra text-xs sm:text-sm font-medium transition-colors min-h-[46px]">
+                <i data-lucide="music" class="w-4 h-4 text-carameloClaro"></i>
+                <span>Abrir no Spotify</span>
+              </a>
+              <a id="youtubePlaylistLink" href="https://music.youtube.com/search?q=calm+coffee+morning+bossa+nova+lofi" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-creme border border-areia hover:border-caramelo text-espresso text-xs sm:text-sm font-medium transition-colors min-h-[46px]">
+                <i data-lucide="play-circle" class="w-4 h-4 text-caramelo"></i>
+                <span>YouTube Music</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NOTÍCIAS DO CAFÉ ==================== -->
+    <section id="noticias" class="py-14 sm:py-20 bg-white border-y border-areia/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-6 items-end mb-8">
+          <div class="lg:col-span-8 space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-caramelo">Do Mundo do Café</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-espresso">Notícias para quem vive de café</h2>
+            <p class="text-sm sm:text-base text-cinzaQuente">
+              Safra, preço, pesquisa e curiosidade: o que saiu na imprensa do café, com link direto para a fonte. A lista se atualiza sozinha todo dia.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <p id="newsUpdated" class="text-xs text-cinzaQuente"></p>
+          </div>
+        </div>
+
+        <div id="newsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Notícias via JS (public/diferreira/noticias.json) -->
+        </div>
+
+        <p id="newsFallback" class="hidden text-sm text-cinzaQuente">
+          As notícias não carregaram agora. Tente recarregar a página em instantes.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="bg-espresso text-creme/80 py-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <p class="font-display text-lg font-semibold text-creme">Di Ferreira · Especial Coffee Uai</p>
+        <p class="text-xs text-creme/65">Cafés especiais do Sul de Minas · Três Corações, MG</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs">
+        <a href="#catalogo" class="hover:text-creme transition-colors">Catálogo</a>
+        <a href="#metodos" class="hover:text-creme transition-colors">Métodos</a>
+        <a href="#receitas" class="hover:text-creme transition-colors">Receitas</a>
+        <a href="#playlist" class="hover:text-creme transition-colors">Playlist</a>
+        <a href="#noticias" class="hover:text-creme transition-colors">Notícias</a>
+        <span class="text-creme/30">·</span>
+        <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer" class="text-creme/75 hover:text-caramelo transition-colors">
+          Hospedado por <strong class="font-semibold text-creme">Vetor Solutions</strong>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DRAWER DA SACOLA DE PEDIDO ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-espresso/50 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-creme shadow-2xl flex flex-col border-l border-areia">
+      <div class="p-5 border-b border-areia flex items-center justify-between bg-white">
+        <div>
+          <h3 class="font-display text-xl font-semibold text-espresso">Seu pedido</h3>
+          <p class="text-xs text-cinzaQuente">Monte sua sacola e envie direto pelo WhatsApp</p>
+        </div>
+        <button id="closeCartBtn" type="button" aria-label="Fechar sacola" class="w-10 h-10 rounded-full hover:bg-cremeEscuro flex items-center justify-center text-torra">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Itens via JS -->
+      </div>
+
+      <div class="p-5 bg-white border-t border-areia space-y-4">
+        <div class="space-y-2">
+          <label for="customerName" class="block text-xs font-medium text-cinzaQuente">Seu nome (opcional)</label>
+          <input id="customerName" type="text" placeholder="Ex.: Maurício" class="w-full px-3.5 py-2.5 rounded-xl border border-areia bg-creme/50 text-sm text-espresso focus:outline-none focus:border-caramelo" />
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-sm text-cinzaQuente">Total estimado</span>
+          <span id="cartTotalPrice" class="font-display text-2xl font-semibold text-espresso">R$ 0,00</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2">
+          <button id="sendWhatsappBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-folha hover:bg-folha/90 text-white font-semibold text-sm transition-colors min-h-[48px]">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Enviar pedido no WhatsApp</span>
+          </button>
+          <button id="copyOrderBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl border border-areia bg-creme hover:bg-cremeEscuro text-torra font-medium text-xs transition-colors min-h-[42px]">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copiar resumo do pedido</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== TOAST DE FEEDBACK ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toastText" class="px-4 py-2.5 rounded-full bg-espresso text-creme text-xs sm:text-sm font-medium shadow-lg border border-white/10 whitespace-nowrap">
+      Adicionado ao pedido
+    </div>
+  </div>
+
+  <!-- ==================== LÓGICA DA APLICAÇÃO ==================== -->
+  <script>
+    /**
+     * ============================================================
+     * CONFIGURAÇÃO DO SUBSITE — EDITE AQUI ANTES DE PUBLICAR
+     * ============================================================
+     * Troque o número do WhatsApp pelo número do Diego Ferreira,
+     * ajuste os preços/lotes reais e cole o link da playlist oficial.
+     */
+    const CONFIG = {
+      marca: 'Di Ferreira Especial Coffee Uai',
+      cidade: 'Três Corações, MG',
+      // Formato internacional sem espaços: 55 + DDD + número
+      whatsapp: '5535984323278',
+      spotifyPlaylistUrl: 'https://open.spotify.com/search/bossa%20nova%20coffee%20morning%20calm',
+      youtubePlaylistUrl: 'https://music.youtube.com/search?q=calm+coffee+morning+bossa+nova+lofi',
+    };
+
+    const CAFES = [
+      {
+        id: 'bourbon-amarelo',
+        nome: 'Bourbon Amarelo · Clássico',
+        categoria: 'Clássicos',
+        pontuacao: '86 pts',
+        torra: 'Torra Média',
+        processo: 'Natural · Sul de Minas',
+        notas: ['Caramelo', 'Chocolate ao leite', 'Avelã'],
+        perfil: { docura: 5, acidez: 3, corpo: 4 },
+        descricao: 'Doce, equilibrado e aveludado. O café coringa que vai bem no coador do dia a dia e na prensa francesa.',
+        opcoesPeso: [
+          { label: '250g', preco: 42 },
+          { label: '500g', preco: 78 },
+          { label: '1kg', preco: 145 },
+        ],
+        permiteMoagem: true,
+        badge: 'Mais pedido',
+      },
+      {
+        id: 'catuai-vermelho',
+        nome: 'Catuaí Vermelho · Serra',
+        categoria: 'Frutados',
+        pontuacao: '87 pts',
+        torra: 'Torra Média-Clara',
+        processo: 'Cereja Descascado',
+        notas: ['Frutas amarelas', 'Mel silvestre', 'Tangerina'],
+        perfil: { docura: 4, acidez: 4, corpo: 3 },
+        descricao: 'Aromático, refrescante e vibrante. Brilha no V60 e em receitas geladas com toque cítrico.',
+        opcoesPeso: [
+          { label: '250g', preco: 46 },
+          { label: '500g', preco: 86 },
+          { label: '1kg', preco: 160 },
+        ],
+        permiteMoagem: true,
+        badge: 'Ideal para V60',
+      },
+      {
+        id: 'mundo-novo',
+        nome: 'Mundo Novo · Encorpado',
+        categoria: 'Clássicos',
+        pontuacao: '84 pts',
+        torra: 'Torra Média-Escura',
+        processo: 'Natural · Sul de Minas',
+        notas: ['Chocolate amargo', 'Castanha', 'Rapadura'],
+        perfil: { docura: 4, acidez: 2, corpo: 5 },
+        descricao: 'Corpo marcante e baixa acidez. Perfeito para espresso, cafeteira italiana (Moka) e café com leite.',
+        opcoesPeso: [
+          { label: '250g', preco: 38 },
+          { label: '500g', preco: 72 },
+          { label: '1kg', preco: 132 },
+        ],
+        permiteMoagem: true,
+        badge: 'Espresso & Leite',
+      },
+      {
+        id: 'microlote-fermentado',
+        nome: 'Microlote Fermentado',
+        categoria: 'Microlote',
+        pontuacao: '89 pts',
+        torra: 'Torra Média-Clara',
+        processo: 'Fermentação Anaeróbica',
+        notas: ['Frutas vermelhas', 'Melaço', 'Floral'],
+        perfil: { docura: 5, acidez: 5, corpo: 4 },
+        descricao: 'Safra limitada de alta complexidade sensorial. Doçura intensa e finalização prolongada.',
+        opcoesPeso: [
+          { label: '250g', preco: 58 },
+          { label: '500g', preco: 110 },
+        ],
+        permiteMoagem: true,
+        badge: 'Edição limitada',
+      },
+      {
+        id: 'drip-coffee',
+        nome: 'Drip Coffee · Sachês',
+        categoria: 'Drip',
+        pontuacao: '86 pts',
+        torra: 'Torra Média',
+        processo: 'Bourbon Amarelo · 10g/un.',
+        notas: ['Caramelo', 'Chocolate', 'Final limpo'],
+        perfil: { docura: 4, acidez: 3, corpo: 4 },
+        descricao: 'Café especial filtrado direto na caneca, sem precisar de coador. Ótimo para viagem e trabalho.',
+        opcoesPeso: [
+          { label: 'Caixa 10 un.', preco: 36 },
+          { label: 'Caixa 20 un.', preco: 68 },
+        ],
+        permiteMoagem: false,
+        badge: 'Prático',
+      },
+    ];
+
+    const MOAGENS = ['Grãos inteiros', 'Moído · V60 / Melitta', 'Moído · Prensa Francesa', 'Moído · Moka / Italiana', 'Moído · Espresso'];
+
+    const METODOS = [
+      {
+        id: 'v60',
+        nome: 'Hario V60',
+        tag: 'Filtrado',
+        subtitulo: 'Xícara limpa, aromática e com acidez equilibrada.',
+        moagem: 'Média-fina',
+        temp: '92°C – 94°C',
+        ratios: { suave: 17, equilibrado: 16, intenso: 14 },
+        tempoTotal: 165,
+        passos: [
+          { inicio: 0, fim: 45, titulo: 'Pré-infusão (Bloom)', pctAgua: 0.18, dica: 'Molhe todo o pó em espiral e aguarde liberar os gases.' },
+          { inicio: 45, fim: 90, titulo: '1º Despejo', pctAgua: 0.60, dica: 'Despeje em fluxo contínuo e suave do centro para as bordas.' },
+          { inicio: 90, fim: 130, titulo: '2º Despejo', pctAgua: 1.00, dica: 'Complete o volume final mantendo o nível constante.' },
+          { inicio: 130, fim: 165, titulo: 'Drenagem final', pctAgua: 1.00, dica: 'Agite levemente a jarra para nivelar a cama de café.' },
+        ],
+      },
+      {
+        id: 'melitta',
+        nome: 'Melitta (Coador)',
+        tag: 'Clássico',
+        subtitulo: 'Corpo macio e doçura pronunciada, perfeito para o dia a dia.',
+        moagem: 'Média',
+        temp: '90°C – 93°C',
+        ratios: { suave: 16, equilibrado: 15, intenso: 13 },
+        tempoTotal: 180,
+        passos: [
+          { inicio: 0, fim: 40, titulo: 'Escaldar e Pré-infusão', pctAgua: 0.20, dica: 'Escalde o filtro antes; depois umedeça todo o café.' },
+          { inicio: 40, fim: 100, titulo: 'Despejo principal', pctAgua: 0.70, dica: 'Movimentos circulares lentos, sem jogar água na parede do filtro.' },
+          { inicio: 100, fim: 145, titulo: 'Finalização', pctAgua: 1.00, dica: 'Complete o volume restante de forma uniforme.' },
+          { inicio: 145, fim: 180, titulo: 'Coagem final', pctAgua: 1.00, dica: 'Retire o coador assim que o fluxo virar gotas lentas.' },
+        ],
+      },
+      {
+        id: 'prensa',
+        nome: 'Prensa Francesa',
+        tag: 'Imersão',
+        subtitulo: 'Bebida encorpada, cremosa e cheia de óleos naturais.',
+        moagem: 'Grossa',
+        temp: '92°C – 95°C',
+        ratios: { suave: 15, equilibrado: 13, intenso: 11 },
+        tempoTotal: 240,
+        passos: [
+          { inicio: 0, fim: 30, titulo: 'Despejo total', pctAgua: 1.00, dica: 'Despeje toda a água garantindo que todo o pó fique submerso.' },
+          { inicio: 30, fim: 60, titulo: 'Quebra da crosta', pctAgua: 1.00, dica: 'Misture delicadamente com uma colher e posicione a tampa sem baixar.' },
+          { inicio: 60, fim: 220, titulo: 'Infusão calma', pctAgua: 1.00, dica: 'Aguarde os sedimentos decantarem no fundo.' },
+          { inicio: 220, fim: 240, titulo: 'Pressionar e servir', pctAgua: 1.00, dica: 'Desça o êmbolo devagar e sirva tudo para não amargar.' },
+        ],
+      },
+      {
+        id: 'aeropress',
+        nome: 'Aeropress',
+        tag: 'Pressão',
+        subtitulo: 'Versátil, doce e limpo, pronto em menos de dois minutos.',
+        moagem: 'Média-fina',
+        temp: '88°C – 92°C',
+        ratios: { suave: 16, equilibrado: 14, intenso: 12 },
+        tempoTotal: 110,
+        passos: [
+          { inicio: 0, fim: 25, titulo: 'Despejo e agitação', pctAgua: 1.00, dica: 'Coloque toda a água e mexa suavemente 5 vezes.' },
+          { inicio: 25, fim: 80, titulo: 'Infusão', pctAgua: 1.00, dica: 'Encaixe o êmbolo no topo para criar vácuo e evitar gotejamento.' },
+          { inicio: 80, fim: 110, titulo: 'Extração sob pressão', pctAgua: 1.00, dica: 'Pressione de forma constante por 30s até ouvir o som de ar.' },
+        ],
+      },
+      {
+        id: 'moka',
+        nome: 'Moka (Italiana)',
+        tag: 'Intenso',
+        subtitulo: 'Café intenso, licoroso e marcante, próximo ao espresso.',
+        moagem: 'Fina-média',
+        temp: 'Água pré-aquecida',
+        ratios: { suave: 11, equilibrado: 9, intenso: 8 },
+        tempoTotal: 180,
+        passos: [
+          { inicio: 0, fim: 45, titulo: 'Montagem com água quente', pctAgua: 1.00, dica: 'Use água já quente na base (abaixo da válvula) para não queimar o pó.' },
+          { inicio: 45, fim: 135, titulo: 'Fogo baixo', pctAgua: 1.00, dica: 'Mantenha a tampa aberta em fogo bem baixo até o café começar a subir.' },
+          { inicio: 135, fim: 180, titulo: 'Resfriar e servir', pctAgua: 1.00, dica: 'Ao borbulhar claro, desligue o fogo e passe a base na água fria.' },
+        ],
+      },
+      {
+        id: 'coldbrew',
+        nome: 'Cold Brew',
+        tag: 'Extração a Frio',
+        subtitulo: 'Refrescante, adocicado e com acidez super baixa.',
+        moagem: 'Bem grossa',
+        temp: 'Fria / Ambiente',
+        ratios: { suave: 12, equilibrado: 10, intenso: 8 },
+        tempoTotal: 60,
+        passos: [
+          { inicio: 0, fim: 30, titulo: 'Mistura inicial', pctAgua: 1.00, dica: 'Misture o café grosso com água filtrada fria em uma jarra com tampa.' },
+          { inicio: 30, fim: 60, titulo: 'Geladeira (12h a 16h)', pctAgua: 1.00, dica: 'Deixe em infusão na geladeira por 12–16h e depois coe no filtro de papel.' },
+        ],
+      },
+    ];
+
+    const RECEITAS = [
+      {
+        id: 'espresso-tonica',
+        nome: 'Espresso Tônica com Laranja',
+        categoria: 'Gelados',
+        tempo: '4 min',
+        cafeRecomendadoId: 'catuai-vermelho',
+        cafeRecomendadoNome: 'Catuaí Vermelho · Serra',
+        resumo: 'Refrescante, borbulhante e cítrico — perfeito para tardes quentes.',
+        ingredientes: [
+          { qtd: 50, unidade: 'ml', item: 'café intenso (espresso, Moka ou coado concentrado)' },
+          { qtd: 120, unidade: 'ml', item: 'água tônica bem gelada' },
+          { qtd: 5, unidade: 'pedras', item: 'gelo cristalino' },
+          { qtd: 1, unidade: 'fatia', item: 'laranja Bahia (ou casca torcida)' },
+        ],
+        preparo: [
+          'Encha um copo alto com gelo e coloque a fatia de laranja na lateral.',
+          'Adicione a água tônica devagar para preservar o gás.',
+          'Despeje o café já levemente resfriado sobre uma pedra de gelo para criar duas camadas bonitas.',
+          'Finalize espremendo uma casquinha de laranja sobre o copo para perfumar.',
+        ],
+      },
+      {
+        id: 'iced-latte-caramelo',
+        nome: 'Iced Latte de Caramelo Salgado',
+        categoria: 'Com Leite',
+        tempo: '5 min',
+        cafeRecomendadoId: 'bourbon-amarelo',
+        cafeRecomendadoNome: 'Bourbon Amarelo · Clássico',
+        resumo: 'Cremoso, equilibrado e com contraste irresistível entre doce e salgado.',
+        ingredientes: [
+          { qtd: 60, unidade: 'ml', item: 'café forte (Moka, espresso ou Aeropress)' },
+          { qtd: 150, unidade: 'ml', item: 'leite gelado (integral ou vegetal de aveia)' },
+          { qtd: 1, unidade: 'colher sopa', item: 'calda de caramelo artesanal' },
+          { qtd: 1, unidade: 'pitada', item: 'flor de sal' },
+          { qtd: 5, unidade: 'pedras', item: 'gelo' },
+        ],
+        preparo: [
+          'Espalhe a calda de caramelo nas paredes internas do copo e salpique a flor de sal.',
+          'Coloque o gelo e complete com o leite bem gelado.',
+          'Finalize despejando o café por cima e mexa suavemente antes de beber.',
+        ],
+      },
+      {
+        id: 'cappuccino-mineiro',
+        nome: 'Cappuccino Cremoso Mineiro',
+        categoria: 'Quentes',
+        tempo: '6 min',
+        cafeRecomendadoId: 'mundo-novo',
+        cafeRecomendadoNome: 'Mundo Novo · Encorpado',
+        resumo: 'Aconchegante e aveludado com um toque sutil de cacau e canela.',
+        ingredientes: [
+          { qtd: 60, unidade: 'ml', item: 'café encorpado quente' },
+          { qtd: 140, unidade: 'ml', item: 'leite integral vaporizado ou batido na prensa' },
+          { qtd: 1, unidade: 'colher chá', item: 'cacau 100% em pó' },
+          { qtd: 1, unidade: 'pitada', item: 'canela em pó' },
+        ],
+        preparo: [
+          'Aqueça o leite até cerca de 60°C (sem ferver) e crie espuma usando vaporizador ou prensa francesa.',
+          'Sirva o café quente na xícara e polvilhe metade do cacau.',
+          'Despeje o leite cremoso fazendo movimentos circulares e finalize com o restante do cacau e a canela.',
+        ],
+      },
+      {
+        id: 'cold-brew-citrico',
+        nome: 'Cold Brew Cítrico com Limão Siciliano',
+        categoria: 'Gelados',
+        tempo: '3 min',
+        cafeRecomendadoId: 'microlote-fermentado',
+        cafeRecomendadoNome: 'Microlote Fermentado',
+        resumo: 'Super leve, aromático e zero amargor, usando base de Cold Brew.',
+        ingredientes: [
+          { qtd: 120, unidade: 'ml', item: 'Cold Brew coado e gelado' },
+          { qtd: 40, unidade: 'ml', item: 'água com gás' },
+          { qtd: 10, unidade: 'ml', item: 'xarope simples ou mel diluído' },
+          { qtd: 1, unidade: 'rodela', item: 'limão siciliano' },
+        ],
+        preparo: [
+          'Misture o Cold Brew com o mel diluído em um copo com bastante gelo.',
+          'Complete com a água com gás e mexa delicadamente uma única vez.',
+          'Decore com a rodela de limão siciliano.',
+        ],
+      },
+      {
+        id: 'affogato-doce-leite',
+        nome: 'Affogato de Doce de Leite',
+        categoria: 'Com Leite',
+        tempo: '4 min',
+        cafeRecomendadoId: 'mundo-novo',
+        cafeRecomendadoNome: 'Mundo Novo · Encorpado',
+        resumo: 'Sobremesa rápida com alma mineira: sorvete de creme, doce de leite e café quente.',
+        ingredientes: [
+          { qtd: 1, unidade: 'bola', item: 'sorvete de creme ou baunilha' },
+          { qtd: 1, unidade: 'colher sopa', item: 'doce de leite mineiro cremoso' },
+          { qtd: 50, unidade: 'ml', item: 'café quente bem concentrado' },
+        ],
+        preparo: [
+          'Coloque o doce de leite no fundo de uma taça baixa ou xícara de vidro.',
+          'Acomode a bola de sorvete bem gelada por cima.',
+          'Despeje o café recém-passado diretamente sobre o sorvete e sirva na hora.',
+        ],
+      },
+      {
+        id: 'coado-especiarias',
+        nome: 'Coado Aromático com Cardamomo',
+        categoria: 'Quentes',
+        tempo: '5 min',
+        cafeRecomendadoId: 'bourbon-amarelo',
+        cafeRecomendadoNome: 'Bourbon Amarelo · Clássico',
+        resumo: 'Um café filtrado de manhã chuvosa, perfumado naturalmente na extração.',
+        ingredientes: [
+          { qtd: 15, unidade: 'g', item: 'café Bourbon Amarelo moído médio' },
+          { qtd: 240, unidade: 'ml', item: 'água a 92°C' },
+          { qtd: 1, unidade: 'fava', item: 'cardamomo levemente esmagado' },
+          { qtd: 1, unidade: 'lasca', item: 'canela em pau' },
+        ],
+        preparo: [
+          'Coloque o cardamomo e a canela misturados ao pó de café no filtro escaldado.',
+          'Faça a pré-infusão com 45 ml de água por 40 segundos para liberar os aromas.',
+          'Finalize a extração normalmente em dois despejos suaves.',
+        ],
+      },
+    ];
+
+    const PLAYLIST_TRACKS = [
+      { titulo: 'Águas de Março (Instrumental)', artista: 'Tom Jobim · Bossa Calm', duracao: '3:32', estilo: 'Bossa Nova' },
+      { titulo: 'Chega de Saudade (Violão Solo)', artista: 'João Gilberto', duracao: '2:01', estilo: 'Bossa Nova' },
+      { titulo: 'Almost Blue', artista: 'Chet Baker', duracao: '4:56', estilo: 'Cool Jazz' },
+      { titulo: 'Peace Piece', artista: 'Bill Evans', duracao: '6:42', estilo: 'Piano Solo' },
+      { titulo: 'White Gloves', artista: 'Khruangbin', duracao: '3:38', estilo: 'Chill Groove' },
+      { titulo: 'Sunrise', artista: 'Norah Jones', duracao: '3:20', estilo: 'Acústico' },
+      { titulo: 'Coffee & Rain', artista: 'Lo-Fi Morning Sessions', duracao: '2:48', estilo: 'Lo-Fi Calm' },
+      { titulo: 'Corcovado (Quiet Nights)', artista: 'Stan Getz & Astrud Gilberto', duracao: '4:15', estilo: 'Bossa Jazz' },
+    ];
+
+    const SOUNDSCAPES = [
+      {
+        id: 'manha',
+        nome: 'Manhã em Minas',
+        desc: 'Acordes quentes de piano elétrico suave',
+        chords: [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [196.00, 246.94, 293.66, 349.23], // G7
+        ],
+        tempoMs: 4200,
+      },
+      {
+        id: 'cafeteria',
+        nome: 'Cafeteria Lo-Fi',
+        desc: 'Harmonia jazz calma e atmosfera acolhedora',
+        chords: [
+          [293.66, 349.23, 440.00, 523.25], // Dm7
+          [196.00, 246.94, 329.63, 349.23], // G13
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 440.00], // Am7
+        ],
+        tempoMs: 3600,
+      },
+      {
+        id: 'silencio',
+        nome: 'Foco Silencioso',
+        desc: 'Notas lentas e profundas para passar café em paz',
+        chords: [
+          [174.61, 261.63, 329.63], // Fmaj7 open
+          [164.81, 246.94, 329.63], // Em
+          [146.83, 220.00, 293.66], // Dm
+          [130.81, 196.00, 246.94], // Cmaj7 low
+        ],
+        tempoMs: 5200,
+      },
+    ];
+
+    // ==================== ESTADO ====================
+    const state = {
+      catalogFilter: 'Todos',
+      cardSelections: {},
+      cart: [],
+      methodId: 'v60',
+      waterMl: 240,
+      strength: 'equilibrado',
+      timerSeconds: 0,
+      timerRunning: false,
+      timerSound: true,
+      timerInterval: null,
+      lastPhaseIdx: -1,
+      recipeFilter: 'Todas',
+      selectedRecipeId: 'espresso-tonica',
+      recipeServings: 1,
+      checkedIngredients: {},
+      soundscapeId: 'manha',
+      ambientPlaying: false,
+      ambientVolume: 0.6,
+      rainEnabled: true,
+    };
+
+    // Inicializar seleções padrão dos cards do catálogo
+    CAFES.forEach((c) => {
+      state.cardSelections[c.id] = {
+        pesoIdx: 0,
+        moagem: c.permiteMoagem ? MOAGENS[0] : 'Sachês individuais',
+      };
+    });
+
+    // Recuperar sacola do localStorage com segurança
+    try {
+      const saved = localStorage.getItem('di_ferreira_cart');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) state.cart = parsed;
+      }
+    } catch (e) {}
+
+    function saveCart() {
+      try {
+        localStorage.setItem('di_ferreira_cart', JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    // ==================== UTILITÁRIOS ====================
+    function formatBRL(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toastText');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // ==================== CATÁLOGO ====================
+    function renderCatalogFilters() {
+      const cats = ['Todos', 'Clássicos', 'Frutados', 'Microlote', 'Drip'];
+      const container = document.getElementById('catalogFilters');
+      container.innerHTML = cats.map((cat) => {
+        const active = state.catalogFilter === cat;
+        return `<button type="button" data-cat="${cat}" class="cat-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors min-h-[38px] ${
+          active
+            ? 'bg-espresso text-creme shadow-sm'
+            : 'bg-creme text-torra border border-areia hover:border-caramelo'
+        }">${cat}</button>`;
+      }).join('');
+
+      container.querySelectorAll('.cat-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.catalogFilter = btn.dataset.cat;
+          renderCatalogFilters();
+          renderCatalogGrid();
+        });
+      });
+    }
+
+    function renderDots(value) {
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        html += `<span class="w-2 h-2 rounded-full ${i <= value ? 'bg-caramelo' : 'bg-areia'}"></span>`;
+      }
+      return html;
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('catalogGrid');
+      const list = state.catalogFilter === 'Todos'
+        ? CAFES
+        : CAFES.filter((c) => c.categoria === state.catalogFilter);
+
+      grid.innerHTML = list.map((cafe) => {
+        const sel = state.cardSelections[cafe.id];
+        const pesoAtual = cafe.opcoesPeso[sel.pesoIdx] || cafe.opcoesPeso[0];
+        return `
+          <article id="cafe-${cafe.id}" class="rounded-3xl bg-creme/60 border border-areia p-5 flex flex-col justify-between gap-4 hover:border-caramelo/60 transition-colors">
+            <div class="space-y-3.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-areia text-[11px] font-semibold text-torra">${cafe.badge}</span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-folha/10 text-folha text-[11px] font-semibold">${cafe.pontuacao}</span>
+              </div>
+
+              <div>
+                <h3 class="font-display text-xl font-semibold text-espresso">${cafe.nome}</h3>
+                <p class="text-xs text-cinzaQuente mt-0.5">${cafe.torra} · ${cafe.processo}</p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${cafe.notas.map((n) => `<span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-medium text-torra border border-areia/70">${n}</span>`).join('')}
+              </div>
+
+              <p class="text-xs sm:text-sm text-cinzaQuente leading-relaxed">${cafe.descricao}</p>
+
+              <!-- Barras sensoriais -->
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-areia/70 text-[11px] text-cinzaQuente">
+                <div>
+                  <span class="block mb-1">Doçura</span>
+                  <div class="flex gap-1">${renderDots(cafe.perfil.docura)}</div>
+                </div>
+                <div>
+                  <span class="block mb-1">Acidez</span>
+                  <div class="flex gap-1">${renderDots(cafe.perfil.acidez)}</div>
+                </div>
+                <div>
+                  <span class="block mb-1">Corpo</span>
+                  <div class="flex gap-1">${renderDots(cafe.perfil.corpo)}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controles de escolha e compra -->
+            <div class="space-y-3 pt-3 border-t border-areia">
+              <div class="flex flex-wrap gap-1.5">
+                ${cafe.opcoesPeso.map((op, idx) => `
+                  <button type="button" data-cafe="${cafe.id}" data-peso="${idx}" class="peso-btn px-3 py-1.5 rounded-xl text-xs font-medium transition-colors min-h-[34px] ${
+                    sel.pesoIdx === idx
+                      ? 'bg-espresso text-creme'
+                      : 'bg-white text-torra border border-areia hover:border-caramelo'
+                  }">${op.label}</button>
+                `).join('')}
+              </div>
+
+              ${cafe.permiteMoagem ? `
+                <div>
+                  <label for="moagem-${cafe.id}" class="sr-only">Moagem</label>
+                  <select id="moagem-${cafe.id}" data-cafe="${cafe.id}" class="moagem-select w-full px-3 py-2 rounded-xl bg-white border border-areia text-xs text-espresso focus:outline-none focus:border-caramelo min-h-[38px]">
+                    ${MOAGENS.map((m) => `<option value="${m}" ${sel.moagem === m ? 'selected' : ''}>${m}</option>`).join('')}
+                  </select>
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <div>
+                  <span class="text-[11px] text-cinzaQuente block">Valor</span>
+                  <span class="font-display text-xl font-semibold text-espresso">${formatBRL(pesoAtual.preco)}</span>
+                </div>
+                <button type="button" data-add="${cafe.id}" class="add-cart-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-caramelo hover:bg-carameloEscuro text-white text-xs sm:text-sm font-semibold transition-colors min-h-[44px] shadow-xs">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.peso-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.cardSelections[btn.dataset.cafe].pesoIdx = Number(btn.dataset.peso);
+          renderCatalogGrid();
+        });
+      });
+
+      grid.querySelectorAll('.moagem-select').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          state.cardSelections[sel.dataset.cafe].moagem = sel.value;
+        });
+      });
+
+      grid.querySelectorAll('.add-cart-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addToCart(btn.dataset.add);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function addToCart(cafeId) {
+      const cafe = CAFES.find((c) => c.id === cafeId);
+      if (!cafe) return;
+      const sel = state.cardSelections[cafeId];
+      const pesoObj = cafe.opcoesPeso[sel.pesoIdx] || cafe.opcoesPeso[0];
+      const key = `${cafe.id}|${pesoObj.label}|${sel.moagem}`;
+
+      const existing = state.cart.find((item) => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          key,
+          cafeId: cafe.id,
+          nome: cafe.nome,
+          peso: pesoObj.label,
+          moagem: sel.moagem,
+          preco: pesoObj.preco,
+          qty: 1,
+        });
+      }
+      saveCart();
+      renderCart();
+      showToast(`${cafe.nome} (${pesoObj.label}) adicionado`);
+    }
+
+    function renderCart() {
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalValue = state.cart.reduce((sum, i) => sum + i.preco * i.qty, 0);
+
+      const badge = document.getElementById('cartCountBadge');
+      if (badge) badge.textContent = String(totalItems);
+
+      const totalEl = document.getElementById('cartTotalPrice');
+      if (totalEl) totalEl.textContent = formatBRL(totalValue);
+
+      const container = document.getElementById('cartItemsContainer');
+      if (!container) return;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 space-y-3">
+            <div class="w-12 h-12 rounded-full bg-cremeEscuro text-cinzaQuente flex items-center justify-center mx-auto">
+              <i data-lucide="coffee" class="w-5 h-5"></i>
+            </div>
+            <p class="font-medium text-sm text-espresso">Sua sacola está vazia</p>
+            <p class="text-xs text-cinzaQuente">Escolha um ou mais cafés do catálogo para montar seu pedido pelo WhatsApp.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="rounded-2xl bg-white border border-areia p-3.5 flex items-start justify-between gap-3">
+            <div class="space-y-0.5 min-w-0">
+              <p class="font-semibold text-sm text-espresso truncate">${item.nome}</p>
+              <p class="text-xs text-cinzaQuente">${item.peso} · ${item.moagem}</p>
+              <p class="text-xs font-semibold text-caramelo pt-1">${formatBRL(item.preco * item.qty)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-dec="${idx}" class="cart-dec w-8 h-8 rounded-full border border-areia bg-creme hover:bg-cremeEscuro flex items-center justify-center text-espresso font-semibold">−</button>
+              <span class="w-6 text-center text-xs font-semibold text-espresso">${item.qty}</span>
+              <button type="button" data-inc="${idx}" class="cart-inc w-8 h-8 rounded-full border border-areia bg-creme hover:bg-cremeEscuro flex items-center justify-center text-espresso font-semibold">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.cart-dec').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.dec);
+            if (state.cart[idx].qty > 1) {
+              state.cart[idx].qty -= 1;
+            } else {
+              state.cart.splice(idx, 1);
+            }
+            saveCart();
+            renderCart();
+          });
+        });
+
+        container.querySelectorAll('.cart-inc').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.inc);
+            state.cart[idx].qty += 1;
+            saveCart();
+            renderCart();
+          });
+        });
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function buildOrderMessage() {
+      if (state.cart.length === 0) return '';
+      const nome = (document.getElementById('customerName')?.value || '').trim();
+      const total = state.cart.reduce((s, i) => s + i.preco * i.qty, 0);
+      const linhas = [
+        `Olá! Vim pelo site do *${CONFIG.marca}* e gostaria de fazer um pedido:`,
+        '',
+        ...state.cart.map((i) => `• ${i.qty}x ${i.nome} (${i.peso} | ${i.moagem}) — ${formatBRL(i.preco * i.qty)}`),
+        '',
+        `*Total estimado:* ${formatBRL(total)}`,
+      ];
+      if (nome) linhas.push(`*Nome:* ${nome}`);
+      linhas.push('', 'Pode confirmar a disponibilidade?');
+      return linhas.join('\n');
+    }
+
+    // ==================== MÉTODOS & CRONÔMETRO ====================
+    function getCurrentMethod() {
+      return METODOS.find((m) => m.id === state.methodId) || METODOS[0];
+    }
+
+    function renderMethodTabs() {
+      const container = document.getElementById('methodTabs');
+      container.innerHTML = METODOS.map((m) => {
+        const active = m.id === state.methodId;
+        return `
+          <button type="button" data-method="${m.id}" class="method-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all min-h-[44px] ${
+            active
+              ? 'bg-espresso text-creme shadow-sm'
+              : 'bg-white text-torra border border-areia hover:border-caramelo'
+          }">${m.nome}</button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.method-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.methodId = btn.dataset.method;
+          resetTimer();
+          renderMethodTabs();
+          renderMethodDetails();
+        });
+      });
+    }
+
+    function renderMethodDetails() {
+      const m = getCurrentMethod();
+      const ratio = m.ratios[state.strength] || m.ratios.equilibrado;
+      const coffeeGrams = Math.max(5, Math.round((state.waterMl / ratio) * 10) / 10);
+
+      document.getElementById('methodTag').textContent = m.tag;
+      document.getElementById('methodTitle').textContent = m.nome;
+      document.getElementById('methodSubtitle').textContent = m.subtitulo;
+      document.getElementById('methodTemp').textContent = m.temp;
+      document.getElementById('methodGrind').textContent = m.moagem;
+      document.getElementById('methodRatioLabel').textContent = `1 : ${ratio}`;
+      document.getElementById('methodTimeLabel').textContent = m.id === 'coldbrew' ? '12h – 16h' : `${formatClock(m.tempoTotal)} min`;
+
+      document.getElementById('waterValueText').textContent = `${state.waterMl} ml`;
+      document.getElementById('waterRange').value = String(state.waterMl);
+      document.getElementById('calcCoffeeGrams').textContent = `${coffeeGrams} g`;
+      document.getElementById('calcWaterMl').textContent = `${state.waterMl} ml`;
+
+      // Highlight intensity buttons
+      document.querySelectorAll('.strength-btn').forEach((b) => {
+        const active = b.dataset.strength === state.strength;
+        b.className = `strength-btn px-3 py-1.5 rounded-full text-xs font-medium border min-h-[34px] transition-colors ${
+          active
+            ? 'bg-espresso text-creme border-espresso'
+            : 'bg-creme text-torra border-areia hover:border-caramelo'
+        }`;
+      });
+
+      // Highlight water presets
+      document.querySelectorAll('.preset-ml').forEach((b) => {
+        const active = Number(b.dataset.ml) === state.waterMl;
+        b.className = `preset-ml px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+          active
+            ? 'bg-caramelo text-white border-caramelo'
+            : 'bg-creme text-torra border-areia hover:border-caramelo'
+        }`;
+      });
+
+      renderMethodSteps();
+    }
+
+    function renderMethodSteps() {
+      const m = getCurrentMethod();
+      const listEl = document.getElementById('methodStepsList');
+      const curSec = state.timerSeconds;
+
+      let activeIdx = -1;
+      if (state.timerRunning || curSec > 0) {
+        activeIdx = m.passos.findIndex((p) => curSec >= p.inicio && curSec < p.fim);
+        if (activeIdx === -1 && curSec >= m.tempoTotal) activeIdx = m.passos.length - 1;
+      }
+
+      listEl.innerHTML = m.passos.map((p, idx) => {
+        const alvoMl = Math.round(state.waterMl * p.pctAgua);
+        const isDone = curSec >= p.fim;
+        const isCurrent = idx === activeIdx && curSec < m.tempoTotal;
+        return `
+          <li class="p-3 rounded-2xl border transition-colors ${
+            isCurrent
+              ? 'bg-caramelo/20 border-caramelo text-creme'
+              : isDone
+                ? 'bg-white/5 border-white/10 text-creme/55'
+                : 'bg-white/5 border-white/10 text-creme/90'
+          }">
+            <div class="flex items-center justify-between gap-2 font-medium text-xs sm:text-sm">
+              <span>${idx + 1}. ${p.titulo}</span>
+              <span class="font-mono text-xs text-carameloClaro shrink-0">${formatClock(p.inicio)} · até ${alvoMl}ml</span>
+            </div>
+            <p class="text-xs text-creme/70 mt-1 leading-relaxed">${p.dica}</p>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // Sino suave (Web Audio API) para transições do cronômetro
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playChime(freq = 660) {
+      if (!state.timerSound) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.85);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.9);
+    }
+
+    function updateTimerUI() {
+      const m = getCurrentMethod();
+      document.getElementById('timerDisplay').textContent = formatClock(state.timerSeconds);
+      const pct = Math.min(100, Math.round((state.timerSeconds / Math.max(1, m.tempoTotal)) * 100));
+      document.getElementById('timerProgressBar').style.width = `${pct}%`;
+
+      const phaseEl = document.getElementById('timerPhaseName');
+      if (state.timerSeconds === 0 && !state.timerRunning) {
+        phaseEl.textContent = 'Pronto para começar';
+      } else if (state.timerSeconds >= m.tempoTotal) {
+        phaseEl.textContent = 'Extração concluída — bom café!';
+      } else {
+        const idx = m.passos.findIndex((p) => state.timerSeconds >= p.inicio && state.timerSeconds < p.fim);
+        if (idx !== -1) {
+          phaseEl.textContent = `Etapa ${idx + 1}: ${m.passos[idx].titulo}`;
+          if (idx !== state.lastPhaseIdx && state.timerRunning) {
+            state.lastPhaseIdx = idx;
+            playChime(idx === 0 ? 523.25 : 659.25);
+          }
+        }
+      }
+
+      document.getElementById('timerStartLabel').textContent = state.timerRunning ? 'Pausar' : (state.timerSeconds > 0 ? 'Continuar' : 'Iniciar');
+      renderMethodSteps();
+    }
+
+    function toggleTimer() {
+      const m = getCurrentMethod();
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+        state.timerRunning = false;
+      } else {
+        if (state.timerSeconds >= m.tempoTotal) {
+          state.timerSeconds = 0;
+          state.lastPhaseIdx = -1;
+        }
+        state.timerRunning = true;
+        if (state.timerSeconds === 0) {
+          state.lastPhaseIdx = 0;
+          playChime(523.25);
+        }
+        clearInterval(state.timerInterval);
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds += 1;
+          if (state.timerSeconds >= m.tempoTotal) {
+            playChime(880);
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+            state.timerRunning = false;
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+      state.timerRunning = false;
+      state.timerSeconds = 0;
+      state.lastPhaseIdx = -1;
+      updateTimerUI();
+    }
+
+    // ==================== RECEITAS ====================
+    function renderRecipeFilters() {
+      const cats = ['Todas', 'Gelados', 'Quentes', 'Com Leite'];
+      const el = document.getElementById('recipeFilters');
+      el.innerHTML = cats.map((cat) => {
+        const active = state.recipeFilter === cat;
+        return `<button type="button" data-rcat="${cat}" class="recipe-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors min-h-[38px] ${
+          active
+            ? 'bg-espresso text-creme shadow-sm'
+            : 'bg-creme text-torra border border-areia hover:border-caramelo'
+        }">${cat}</button>`;
+      }).join('');
+
+      el.querySelectorAll('.recipe-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.recipeFilter = btn.dataset.rcat;
+          const filtered = state.recipeFilter === 'Todas'
+            ? RECEITAS
+            : RECEITAS.filter((r) => r.categoria === state.recipeFilter);
+          if (filtered.length > 0 && !filtered.some((r) => r.id === state.selectedRecipeId)) {
+            state.selectedRecipeId = filtered[0].id;
+            state.recipeServings = 1;
+          }
+          renderRecipeFilters();
+          renderRecipesGrid();
+          renderRecipeDetail();
+        });
+      });
+    }
+
+    function renderRecipesGrid() {
+      const grid = document.getElementById('recipesGrid');
+      const list = state.recipeFilter === 'Todas'
+        ? RECEITAS
+        : RECEITAS.filter((r) => r.categoria === state.recipeFilter);
+
+      grid.innerHTML = list.map((r) => {
+        const active = r.id === state.selectedRecipeId;
+        return `
+          <button type="button" data-rid="${r.id}" class="recipe-card text-left rounded-2xl p-4 border transition-all space-y-2 ${
+            active
+              ? 'bg-espresso text-creme border-espresso shadow-md'
+              : 'bg-creme/70 text-espresso border-areia hover:border-caramelo'
+          }">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded-full ${active ? 'bg-white/15 text-creme' : 'bg-white text-torra border border-areia'}">${r.categoria}</span>
+              <span class="${active ? 'text-creme/70' : 'text-cinzaQuente'}">${r.tempo}</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold leading-snug">${r.nome}</h3>
+            <p class="text-xs leading-relaxed ${active ? 'text-creme/75' : 'text-cinzaQuente'}">${r.resumo}</p>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.recipe-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.selectedRecipeId = card.dataset.rid;
+          state.recipeServings = 1;
+          renderRecipesGrid();
+          renderRecipeDetail();
+        });
+      });
+    }
+
+    function renderRecipeDetail() {
+      const r = RECEITAS.find((item) => item.id === state.selectedRecipeId) || RECEITAS[0];
+      const panel = document.getElementById('recipeDetailPanel');
+      const mult = state.recipeServings;
+
+      panel.innerHTML = `
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-white border border-areia text-xs font-semibold text-caramelo">${r.categoria} · ${r.tempo}</span>
+            <div class="flex items-center gap-1 text-xs">
+              <span class="text-cinzaQuente mr-1">Porções:</span>
+              ${[1, 2, 4].map((n) => `
+                <button type="button" data-serv="${n}" class="serv-btn w-8 h-8 rounded-full font-semibold transition-colors ${
+                  mult === n ? 'bg-espresso text-creme' : 'bg-white border border-areia text-torra hover:border-caramelo'
+                }">${n}x</button>
+              `).join('')}
+            </div>
+          </div>
+          <h3 class="font-display text-2xl font-semibold text-espresso">${r.nome}</h3>
+          <p class="text-sm text-cinzaQuente">${r.resumo}</p>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-areia">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-torra">Ingredientes (toque para marcar)</h4>
+          <ul class="space-y-2">
+            ${r.ingredientes.map((ing, idx) => {
+              const key = `${r.id}-${idx}`;
+              const checked = Boolean(state.checkedIngredients[key]);
+              const qtdCalc = ing.qtd * mult;
+              return `
+                <li>
+                  <label class="flex items-start gap-2.5 text-sm cursor-pointer select-none">
+                    <input type="checkbox" data-ing="${key}" ${checked ? 'checked' : ''} class="ing-check mt-1 w-4 h-4 accent-caramelo rounded" />
+                    <span class="${checked ? 'line-through text-cinzaQuente/60' : 'text-espresso'}">
+                      <strong class="font-semibold">${qtdCalc} ${ing.unidade}</strong> de ${ing.item}
+                    </span>
+                  </label>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-areia">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-torra">Modo de preparo</h4>
+          <ol class="space-y-2 text-sm text-torra">
+            ${r.preparo.map((step, i) => `
+              <li class="flex gap-2.5 leading-relaxed">
+                <span class="w-5 h-5 rounded-full bg-caramelo/15 text-caramelo font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                <span>${step}</span>
+              </li>
+            `).join('')}
+          </ol>
+        </div>
+
+        <div class="pt-3 border-t border-areia flex items-center justify-between gap-3">
+          <div class="text-xs">
+            <span class="text-cinzaQuente block">Combina com:</span>
+            <strong class="text-espresso font-semibold">${r.cafeRecomendadoNome}</strong>
+          </div>
+          <a href="#catalogo" data-jump-cafe="${r.cafeRecomendadoId}" class="jump-cafe-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-espresso text-creme hover:bg-torra text-xs font-medium transition-colors min-h-[38px]">
+            <span>Ver café</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      `;
+
+      panel.querySelectorAll('.serv-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.recipeServings = Number(b.dataset.serv);
+          renderRecipeDetail();
+        });
+      });
+
+      panel.querySelectorAll('.ing-check').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          state.checkedIngredients[chk.dataset.ing] = chk.checked;
+          renderRecipeDetail();
+        });
+      });
+
+      panel.querySelectorAll('.jump-cafe-btn').forEach((a) => {
+        a.addEventListener('click', () => {
+          state.catalogFilter = 'Todos';
+          renderCatalogFilters();
+          renderCatalogGrid();
+          const targetId = a.dataset.jumpCafe;
+          setTimeout(() => {
+            const card = document.getElementById(`cafe-${targetId}`);
+            if (card) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              card.classList.add('ring-2', 'ring-caramelo');
+              setTimeout(() => card.classList.remove('ring-2', 'ring-caramelo'), 1800);
+            }
+          }, 120);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== PLAYLIST CALM & PLAYER AMBIENTE (WEB AUDIO API) ====================
+    let ambientMasterGain = null;
+    let rainGainNode = null;
+    let rainSourceNode = null;
+    let chordInterval = null;
+    let chordIdx = 0;
+
+    function createRainNoise(ctx) {
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        output[i] = (b0 + b1 + b2) * 0.25;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 950;
+
+      const gain = ctx.createGain();
+      gain.gain.value = state.rainEnabled ? 0.22 : 0.0;
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ambientMasterGain);
+      src.start();
+      return { src, gain };
+    }
+
+    function playWarmChord(ctx, freqs, durationSec) {
+      if (!ambientMasterGain) return;
+      const now = ctx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+
+        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(750, now);
+
+        const peak = idx === 0 ? 0.12 : 0.055;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(peak, now + 0.65);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(ambientMasterGain);
+
+        osc.start(now + idx * 0.06);
+        osc.stop(now + durationSec + 0.1);
+      });
+    }
+
+    function startAmbient() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      stopAmbient();
+
+      ambientMasterGain = ctx.createGain();
+      ambientMasterGain.gain.value = state.ambientVolume * 0.65;
+      ambientMasterGain.connect(ctx.destination);
+
+      const rain = createRainNoise(ctx);
+      rainSourceNode = rain.src;
+      rainGainNode = rain.gain;
+
+      const sc = SOUNDSCAPES.find((s) => s.id === state.soundscapeId) || SOUNDSCAPES[0];
+      chordIdx = 0;
+
+      const trigger = () => {
+        const chord = sc.chords[chordIdx % sc.chords.length];
+        playWarmChord(ctx, chord, sc.tempoMs / 1000 + 0.6);
+        chordIdx += 1;
+      };
+
+      trigger();
+      chordInterval = setInterval(trigger, sc.tempoMs);
+      state.ambientPlaying = true;
+      updateAmbientUI();
+    }
+
+    function stopAmbient() {
+      clearInterval(chordInterval);
+      chordInterval = null;
+      if (rainSourceNode) {
+        try { rainSourceNode.stop(); } catch (e) {}
+        rainSourceNode = null;
+      }
+      if (ambientMasterGain) {
+        try { ambientMasterGain.disconnect(); } catch (e) {}
+        ambientMasterGain = null;
+      }
+      rainGainNode = null;
+      state.ambientPlaying = false;
+      updateAmbientUI();
+    }
+
+    function toggleAmbient() {
+      if (state.ambientPlaying) {
+        stopAmbient();
+      } else {
+        startAmbient();
+      }
+    }
+
+    function renderSoundscapes() {
+      const container = document.getElementById('soundscapeButtons');
+      container.innerHTML = SOUNDSCAPES.map((s) => {
+        const active = s.id === state.soundscapeId;
+        return `
+          <button type="button" data-sc="${s.id}" class="sc-btn text-left p-3 rounded-2xl border transition-colors ${
+            active
+              ? 'bg-caramelo/20 border-caramelo text-creme'
+              : 'bg-white/5 border-white/10 text-creme/80 hover:bg-white/10'
+          }">
+            <p class="text-xs font-semibold">${s.nome}</p>
+            <p class="text-[11px] text-creme/60 mt-0.5 leading-snug">${s.desc}</p>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.sc-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.soundscapeId = b.dataset.sc;
+          renderSoundscapes();
+          const sc = SOUNDSCAPES.find((s) => s.id === state.soundscapeId);
+          if (sc) document.getElementById('ambientTitle').textContent = sc.nome;
+          if (state.ambientPlaying) startAmbient();
+        });
+      });
+    }
+
+    function updateAmbientUI() {
+      const playLabel = document.getElementById('ambientPlayLabel');
+      const headerLabel = document.getElementById('headerAudioLabel');
+      const eq = document.getElementById('eqVisualizer');
+      const sc = SOUNDSCAPES.find((s) => s.id === state.soundscapeId) || SOUNDSCAPES[0];
+
+      if (playLabel) playLabel.textContent = state.ambientPlaying ? 'Pausar som' : 'Tocar agora';
+      if (headerLabel) headerLabel.textContent = state.ambientPlaying ? 'Som Calm · tocando' : 'Som Calm';
+      const headerBtn = document.getElementById('headerAudioBtn');
+      if (headerBtn) headerBtn.setAttribute('aria-pressed', String(!!state.ambientPlaying));
+      if (document.getElementById('ambientTitle')) document.getElementById('ambientTitle').textContent = sc.nome;
+      if (eq) eq.classList.toggle('eq-paused', !state.ambientPlaying);
+    }
+
+    function renderPlaylistTracks() {
+      const ul = document.getElementById('playlistTracks');
+      ul.innerHTML = PLAYLIST_TRACKS.map((t, i) => `
+        <li class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-6 text-xs font-mono text-cinzaQuente shrink-0">${String(i + 1).padStart(2, '0')}</span>
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-espresso truncate">${t.titulo}</p>
+              <p class="text-xs text-cinzaQuente truncate">${t.artista}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-creme text-[11px] text-torra border border-areia/70">${t.estilo}</span>
+            <span class="text-xs font-mono text-cinzaQuente">${t.duracao}</span>
+          </div>
+        </li>
+      `).join('');
+
+      document.getElementById('spotifyPlaylistLink').href = CONFIG.spotifyPlaylistUrl;
+      document.getElementById('youtubePlaylistLink').href = CONFIG.youtubePlaylistUrl;
+    }
+
+    // ==================== NOTÍCIAS DO CAFÉ ====================
+    function escapaHtml(texto = '') {
+      return String(texto).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[c]));
+    }
+
+    function dataCurta(iso) {
+      const d = new Date(iso);
+      return Number.isNaN(+d) ? '' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
+    }
+
+    async function renderNews() {
+      const grid = document.getElementById('newsGrid');
+      const fallback = document.getElementById('newsFallback');
+      const atualizado = document.getElementById('newsUpdated');
+      if (!grid) return;
+
+      try {
+        const resposta = await fetch('noticias.json', { cache: 'no-store' });
+        if (!resposta.ok) throw new Error(String(resposta.status));
+        const dados = await resposta.json();
+        const itens = (dados.itens || []).slice(0, 6);
+        if (!itens.length) throw new Error('sem notícias');
+
+        grid.innerHTML = itens.map((n) => `
+          <a href="${escapaHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between gap-4 rounded-3xl bg-creme/60 border border-areia p-5 hover:border-caramelo/60 transition-colors">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-caramelo">
+                <span class="inline-flex items-center gap-1.5 min-w-0">
+                  <i data-lucide="newspaper" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="truncate">${escapaHtml(n.fonte)}</span>
+                </span>
+                <span class="shrink-0 text-cinzaQuente font-medium normal-case tracking-normal">${escapaHtml(dataCurta(n.data))}</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-espresso leading-snug group-hover:text-caramelo transition-colors">${escapaHtml(n.titulo)}</h3>
+              ${n.resumo ? `<p class="text-xs sm:text-sm text-cinzaQuente leading-relaxed line-clamp-3">${escapaHtml(n.resumo)}</p>` : ''}
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-torra">
+              Ler na fonte
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </a>
+        `).join('');
+
+        if (atualizado && dados.atualizado) {
+          atualizado.textContent = `Atualizado em ${dataCurta(dados.atualizado)}`;
+        }
+        if (window.lucide) lucide.createIcons();
+      } catch {
+        grid.classList.add('hidden');
+        if (fallback) fallback.classList.remove('hidden');
+      }
+    }
+
+    // ==================== EVENTOS GLOBAIS ====================
+    function bindEvents() {
+      // Menu mobile
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Drawer da sacola
+      const cartOverlay = document.getElementById('cartOverlay');
+      document.getElementById('openCartBtn').addEventListener('click', () => {
+        cartOverlay.classList.remove('hidden');
+      });
+      document.getElementById('closeCartBtn').addEventListener('click', () => {
+        cartOverlay.classList.add('hidden');
+      });
+      document.getElementById('cartBackdrop').addEventListener('click', () => {
+        cartOverlay.classList.add('hidden');
+      });
+
+      // Enviar pedido WhatsApp
+      document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+        const msg = buildOrderMessage();
+        if (!msg) {
+          showToast('Adicione pelo menos um café primeiro');
+          return;
+        }
+        const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      // Copiar pedido
+      document.getElementById('copyOrderBtn').addEventListener('click', () => {
+        const msg = buildOrderMessage();
+        if (!msg) {
+          showToast('Adicione pelo menos um café primeiro');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => {
+            showToast('Resumo do pedido copiado!');
+          }).catch(() => fallbackCopy(msg));
+        } else {
+          fallbackCopy(msg);
+        }
+      });
+
+      // Calculadora de água e intensidade
+      document.getElementById('waterRange').addEventListener('input', (e) => {
+        state.waterMl = Number(e.target.value);
+        renderMethodDetails();
+      });
+
+      document.querySelectorAll('.preset-ml').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.waterMl = Number(btn.dataset.ml);
+          renderMethodDetails();
+        });
+      });
+
+      document.querySelectorAll('.strength-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.strength = btn.dataset.strength;
+          renderMethodDetails();
+        });
+      });
+
+      // Controles do cronômetro
+      document.getElementById('timerStartBtn').addEventListener('click', toggleTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+      document.getElementById('timerSoundToggle').addEventListener('click', () => {
+        state.timerSound = !state.timerSound;
+        document.getElementById('timerSoundLabel').textContent = state.timerSound ? 'Sino ativo' : 'Silencioso';
+      });
+
+      // Controles do player ambiente
+      document.getElementById('ambientPlayBtn').addEventListener('click', toggleAmbient);
+      document.getElementById('headerAudioBtn').addEventListener('click', toggleAmbient);
+      document.getElementById('heroQuickPlayBtn').addEventListener('click', () => {
+        if (!state.ambientPlaying) startAmbient();
+        showToast('Som calm iniciado · ajuste na seção Playlist');
+      });
+
+      document.getElementById('ambientVolume').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        state.ambientVolume = val / 100;
+        document.getElementById('ambientVolumeText').textContent = `${val}%`;
+        if (ambientMasterGain) {
+          ambientMasterGain.gain.value = state.ambientVolume * 0.65;
+        }
+      });
+
+      document.getElementById('rainToggle').addEventListener('change', (e) => {
+        state.rainEnabled = e.target.checked;
+        if (rainGainNode) {
+          rainGainNode.gain.value = state.rainEnabled ? 0.22 : 0.0;
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Resumo do pedido copiado!');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCatalogFilters();
+      renderCatalogGrid();
+      renderCart();
+      renderMethodTabs();
+      renderMethodDetails();
+      updateTimerUI();
+      renderRecipeFilters();
+      renderRecipesGrid();
+      renderRecipeDetail();
+      renderSoundscapes();
+      renderPlaylistTracks();
+      renderNews();
+      updateAmbientUI();
+      bindEvents();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

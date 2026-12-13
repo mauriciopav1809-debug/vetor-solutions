@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-  # Todo dia às 5h (Brasília): publica de novo com as notícias do Insônia atualizadas.
+  # Todo dia às 5h (Brasília): publica de novo com as notícias do Insônia e do café atualizadas.
   schedule:
     - cron: '0 8 * * *'
 
@@ -31,6 +31,8 @@ jobs:
       - run: npm ci
       - name: Notícias do Insônia
         run: node scripts/insonia-noticias.mjs || echo "::warning::Notícias do Insônia não atualizaram; ficam as anteriores"
+      - name: Notícias do café (Di Ferreira)
+        run: node scripts/diferreira-noticias.mjs || echo "::warning::Notícias do café não atualizaram; ficam as anteriores"
       - run: npm run build
       - name: Conferir CNAME no build
         run: test "$(cat dist/CNAME)" = "vetorsolutions.dev.br"
