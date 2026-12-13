@@ -26,14 +26,18 @@ O domínio vem de `public/CNAME` — não apague.
 
 ## Página do Di Ferreira (`/diferreira/`)
 
-Página avulsa de café especial, publicada em **https://vetorsolutions.dev.br/diferreira/**.
+Prévia de reformulação da loja **Di.Ferreira · Especial Coffee Uai** (Três Corações, MG), publicada em
+**https://vetorsolutions.dev.br/diferreira/** para mostrar ao dono. A loja oficial continua em
+`vinhalab.com/sites/di-ferreira-cafe`; a prévia está com `noindex` e fora do sitemap.
+
 Não passa pelo Astro: é um HTML estático em `public/diferreira/`, copiado como está para `dist/`.
 
-- **Textos, preços e WhatsApp:** `public/diferreira/index.html`, no objeto `CONFIG` e na lista `CAFES` do JavaScript.
-- **Estilo:** editar `public/diferreira/index.html` e depois rodar `npm run css:diferreira` (gera `public/diferreira/tailwind.css`). O tema de cores e fontes está em `tailwind.diferreira.config.cjs`.
-- **Imagens e fontes:** `public/diferreira/img/` (WebP), `public/diferreira/fonts/` (woff2) e `public/diferreira/vendor/lucide.min.js`. Nada vem de CDN.
+- **Dados da loja (WhatsApp, endereço, Instagram):** `public/diferreira/index.html`, objeto `CONFIG`.
+- **Produtos:** lista `PRODUTOS` no mesmo arquivo (nome, categoria, preço, foto, nota SCA, descrição).
+- **Estilo:** editar `public/diferreira/index.html` e depois rodar `npm run css:diferreira` (gera `public/diferreira/tailwind.css`). O tema está em `tailwind.diferreira.config.cjs`.
+- **Imagens e fontes:** `public/diferreira/img/` (fotos dos pacotes em `img/cafe/`), `public/diferreira/fonts/` (woff2) e `public/diferreira/vendor/lucide.min.js`. Nada vem de CDN.
 - **Notícias:** `npm run noticias:cafe` lê os feeds e grava `public/diferreira/noticias.json`. A publicação roda isso sozinha todo dia antes do build (`.github/workflows/deploy.yml`).
-- **Origem:** o projeto original foi feito no Grok e está em `G:\Meu Drive\Projetos\Di Ferreira Cafe\` (HTML único com imagens embutidas). Esta versão é a fonte da verdade a partir de agora.
+- **Origem:** o primeiro rascunho veio de um projeto feito no Grok (`G:\Meu Drive\Projetos\Di Ferreira Cafe\`); o catálogo real foi importado da loja no Vinha Lab.
 
 ## Marca
 
