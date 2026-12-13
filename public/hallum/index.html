@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hallúm Empório Bar — Cardápio Digital | Três Corações, MG</title>
+  <meta name="description" content="Hallúm Empório Bar em Três Corações, MG. Do Líbano para o Brasil · Queijo que une. Confira mezze, pratos libaneses, pizzas artesanais, drinks da casa e sobremesas.">
+  <meta name="theme-color" content="#1E4634">
+  <!-- Prévia demonstrativa hospedada na Vetor: fora de buscadores e do sitemap (mesmo padrão de /diferreira/) -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://vetorsolutions.dev.br/hallum/">
+
+  <!-- Compartilhamento (WhatsApp / Instagram / redes sociais) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hallúm Empório Bar">
+  <meta property="og:url" content="https://vetorsolutions.dev.br/hallum/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Hallúm Empório Bar — Cardápio Digital">
+  <meta property="og:description" content="Do Líbano para o Brasil · Queijo que une. Mezze, pratos, pizzas artesanais, drinks e sobremesas em Três Corações, MG.">
+  <!-- og:image: adicionar aqui a URL pública da foto/logo real quando houver (ex.: https://seusite.com/og.jpg) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hallúm Empório Bar — Cardápio Digital">
+  <meta name="twitter:description" content="Do Líbano para o Brasil · Queijo que une. Confira nosso cardápio digital.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       IDENTIDADE — ajuste rápido da casa aqui
+       ============================================================ */
+    :root{
+      --verde:#1E4634;
+      --verde-escuro:#143327;
+      --verde-suave:#2A5A44;
+      --creme:#F5EEDD;
+      --creme-claro:#FBF6E9;
+      --dourado:#C9A227;
+      --dourado-escuro:#77600F;
+      --texto:#22301F;
+      --texto-suave:#4C5B4A;
+      --linha:rgba(201,162,39,.38);
+      --linha-suave:rgba(34,48,31,.12);
+      --branco:#FFFFFF;
+
+      --header-h:62px;
+      --nav-h:56px;
+
+      --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+      --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+
+      --raio:14px;
+      --sombra:0 10px 30px rgba(20,51,39,.14);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:var(--sans);
+      font-size:16px;
+      line-height:1.55;
+      color:var(--texto);
+      background:var(--creme);
+      -webkit-font-smoothing:antialiased;
+    }
+    img,svg{display:block}
+    a{color:inherit}
+    button,input{font:inherit}
+    :focus-visible{outline:3px solid var(--dourado);outline-offset:2px;border-radius:4px}
+
+    .skip-link{
+      position:absolute;left:-9999px;top:0;z-index:200;
+      background:var(--verde);color:var(--creme);
+      padding:12px 18px;font-weight:600;text-decoration:none;
+    }
+    .skip-link:focus{left:12px;top:12px}
+
+    .wrap{width:min(920px,100%);margin:0 auto;padding-left:20px;padding-right:20px}
+
+    /* ---------- Topo fixo compacto ---------- */
+    .topo{
+      position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:100;
+      background:var(--verde);
+      color:var(--creme);
+      border-bottom:2px solid var(--dourado);
+    }
+    .topo .wrap{
+      height:100%;display:flex;align-items:center;gap:14px;justify-content:space-between;
+    }
+    .marca{min-width:0;text-decoration:none;line-height:1.15}
+    .marca-nome{
+      font-family:var(--serif);font-weight:800;font-size:22px;letter-spacing:.08em;
+      color:var(--creme);white-space:nowrap;
+    }
+    .marca-nome span{color:var(--dourado);font-size:13px;font-weight:700;letter-spacing:.22em;margin-left:8px;vertical-align:2px}
+    .marca-slogan{
+      display:block;font-size:11px;letter-spacing:.03em;color:rgba(245,238,221,.82);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;
+    }
+    .btn-whats-topo{
+      flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;
+      background:var(--dourado);color:var(--verde-escuro);
+      font-weight:700;font-size:15px;text-decoration:none;
+      padding:10px 16px;border-radius:999px;
+    }
+    .btn-whats-topo svg{width:19px;height:19px;flex:0 0 auto}
+    .btn-whats-topo:active{transform:translateY(1px)}
+
+    /* ---------- Hero ---------- */
+    .hero{
+      position:relative;overflow:hidden;text-align:center;
+      padding:calc(var(--header-h) + 38px) 20px 34px;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,162,39,.16), transparent 70%),
+        var(--creme);
+    }
+    .hero-arco{
+      position:absolute;top:calc(var(--header-h) + 6px);left:50%;transform:translateX(-50%);
+      width:min(340px,86vw);height:auto;opacity:.55;pointer-events:none;
+    }
+    .hero-conteudo{position:relative;max-width:640px;margin:0 auto}
+    .hero-eyebrow{
+      font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+      color:var(--dourado-escuro);margin-bottom:10px;
+    }
+    .hero h1{
+      font-family:var(--serif);font-weight:800;
+      font-size:clamp(46px,13vw,76px);line-height:1.02;letter-spacing:.05em;
+      color:var(--verde);
+    }
+    .hero-sub{
+      font-family:var(--serif);font-style:italic;font-weight:600;
+      font-size:clamp(19px,5vw,25px);color:var(--texto);margin-top:12px;
+    }
+    .hero-filete{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto 4px;max-width:320px}
+    .hero-filete::before,.hero-filete::after{content:"";height:1px;flex:1;background:var(--linha)}
+    .hero-filete i{width:9px;height:9px;background:var(--dourado);transform:rotate(45deg);display:block}
+    .hero-local{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave);margin-top:10px}
+    .selo-demo{
+      display:inline-block;margin-top:20px;
+      font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--verde);
+      border:1px solid var(--dourado);border-radius:999px;
+      background:rgba(201,162,39,.14);padding:8px 16px;
+    }
+
+    /* ---------- Busca ---------- */
+    .busca{padding-top:22px}
+    .busca-rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .busca-campo{position:relative}
+    .busca-campo svg{
+      position:absolute;left:16px;top:50%;transform:translateY(-50%);
+      width:21px;height:21px;color:var(--verde-suave);pointer-events:none;
+    }
+    .busca input{
+      width:100%;min-height:54px;font-size:16px;color:var(--texto);
+      background:var(--creme-claro);border:1.5px solid var(--linha);border-radius:999px;
+      padding:14px 48px 14px 48px;
+    }
+    .busca input::placeholder{color:#57685A}
+    .busca-limpar{
+      position:absolute;right:8px;top:50%;transform:translateY(-50%);
+      width:40px;height:40px;border:0;border-radius:50%;background:transparent;
+      color:var(--verde);font-size:22px;line-height:1;cursor:pointer;display:none;
+    }
+    .busca-limpar.visivel{display:block}
+    .busca-resultado{margin-top:10px;font-size:14px;color:var(--texto-suave);min-height:21px}
+
+    /* ---------- Navegação por categorias (fixa ao rolar) ---------- */
+    .categorias{
+      position:sticky;top:var(--header-h);z-index:90;
+      background:rgba(245,238,221,.97);
+      border-bottom:1px solid var(--linha-suave);
+    }
+    .categorias-trilha{
+      display:flex;gap:10px;overflow-x:auto;
+      padding:10px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    }
+    .categorias-trilha::-webkit-scrollbar{display:none}
+    .cat-link{
+      flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;
+      padding:10px 18px;border-radius:999px;text-decoration:none;
+      font-size:15px;font-weight:600;color:var(--verde);
+      background:var(--creme-claro);border:1.5px solid var(--linha);
+      white-space:nowrap;transition:background .2s,color .2s;
+    }
+    .cat-link.ativa{background:var(--verde);color:var(--creme);border-color:var(--verde)}
+
+    /* ---------- Seções e itens ---------- */
+    .menu{padding-bottom:56px}
+    .secao{padding-top:38px;scroll-margin-top:calc(var(--header-h) + var(--nav-h) + 14px)}
+    .secao-cabecalho{text-align:center;margin-bottom:8px}
+    .secao-cabecalho h2{
+      font-family:var(--serif);font-weight:700;font-size:29px;line-height:1.15;color:var(--verde);
+    }
+    .secao-filete{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0;max-width:260px}
+    .secao-filete::before,.secao-filete::after{content:"";height:1px;flex:1;background:var(--linha)}
+    .secao-filete i{width:7px;height:7px;background:var(--dourado);transform:rotate(45deg);display:block}
+
+    .item{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;
+      padding:17px 2px;border-bottom:1px solid var(--linha-suave);
+      align-items:start;
+    }
+    .item-info{min-width:0}
+    .item-nome{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25;color:var(--texto)}
+    .item-desc{font-size:16px;line-height:1.45;color:var(--texto-suave);margin-top:3px}
+    .item-preco{
+      font-weight:700;font-size:18px;color:var(--verde);white-space:nowrap;padding-top:2px;
+    }
+    .selo-assinatura{
+      display:inline-flex;align-items:center;gap:6px;vertical-align:3px;margin-left:8px;
+      font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+      color:var(--creme);background:var(--verde);
+      border:1px solid var(--dourado);border-radius:999px;padding:4px 10px 4px 8px;
+    }
+    .selo-assinatura i{width:6px;height:6px;background:var(--dourado);transform:rotate(45deg);display:block;flex:0 0 auto}
+
+    .vazio{text-align:center;padding:52px 20px 8px;color:var(--texto-suave)}
+    .vazio strong{display:block;font-family:var(--serif);font-size:23px;color:var(--verde);margin-bottom:8px}
+    .vazio button{
+      margin-top:16px;min-height:48px;padding:12px 22px;border-radius:999px;cursor:pointer;
+      background:var(--verde);color:var(--creme);border:0;font-weight:700;
+    }
+
+    /* ---------- Rodapé ---------- */
+    footer{
+      background:var(--verde-escuro);color:var(--creme);
+      border-top:2px solid var(--dourado);
+      padding:38px 20px 108px;text-align:center;
+    }
+    .rodape-nome{font-family:var(--serif);font-weight:800;font-size:30px;letter-spacing:.07em}
+    .rodape-slogan{font-family:var(--serif);font-style:italic;font-size:18px;color:rgba(245,238,221,.88);margin-top:6px}
+    .rodape-contatos{margin-top:22px;display:flex;flex-direction:column;gap:12px;align-items:center}
+    .rodape-contatos a{
+      display:inline-flex;align-items:center;gap:10px;min-height:44px;
+      font-weight:600;font-size:16px;text-decoration:none;color:var(--creme);
+    }
+    .rodape-contatos a svg{width:21px;height:21px;color:var(--dourado);flex:0 0 auto}
+    .rodape-endereco{margin-top:18px;font-size:15px;color:rgba(245,238,221,.78)}
+    .rodape-credito{margin-top:24px;padding-top:18px;border-top:1px solid rgba(245,238,221,.18);font-size:13px;color:rgba(245,238,221,.8)}
+
+    /* ---------- WhatsApp flutuante ---------- */
+    .whats-flutuante{
+      position:fixed;right:18px;bottom:18px;z-index:110;
+      width:60px;height:60px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      background:#128C4A;color:#fff;text-decoration:none;
+      box-shadow:0 10px 26px rgba(18,140,74,.42);
+    }
+    .whats-flutuante svg{width:31px;height:31px}
+    .whats-flutuante:active{transform:scale(.96)}
+
+    /* ---------- Desktop ---------- */
+    @media (min-width:760px){
+      .itens{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+      .secao-cabecalho h2{font-size:34px}
+      footer{padding-bottom:44px}
+    }
+    @media (max-width:480px){
+      .marca-slogan .extra{display:none}
+      .marca-nome{font-size:20px}
+      .marca-nome span{display:block;margin:1px 0 0;font-size:10px}
+      .btn-whats-topo{padding:10px 13px;font-size:14px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *{transition:none !important}
+    }
+  </style>
+</head>
+
+<body id="topo">
+  <a class="skip-link" href="#cardapio">Ir para o cardápio</a>
+
+  <!-- Topo fixo compacto -->
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="#topo" aria-label="Hallúm Empório Bar — voltar ao topo">
+        <span class="marca-nome">HALLÚM<span>EMPÓRIO BAR</span></span>
+        <span class="marca-slogan">Do Líbano para o Brasil<span class="extra"> · Queijo que une</span></span>
+      </a>
+      <a class="btn-whats-topo" href="https://wa.me/5535988043756?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido%2Freserva." target="_blank" rel="noopener" aria-label="Pedir ou reservar pelo WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero curto -->
+  <section class="hero" aria-label="Apresentação do Hallúm Empório Bar">
+    <svg class="hero-arco" viewBox="0 0 320 230" fill="none" aria-hidden="true">
+      <path d="M28 230 V118 C28 62 72 28 160 8 C248 28 292 62 292 118 V230" stroke="#C9A227" stroke-width="1.6"/>
+      <path d="M46 230 V120 C46 72 84 42 160 24 C236 42 274 72 274 120 V230" stroke="#C9A227" stroke-width="1"/>
+      <path d="M160 2 l6 10 -6 10 -6 -10 Z" fill="#C9A227"/>
+    </svg>
+    <div class="hero-conteudo">
+      <p class="hero-eyebrow">Empório Bar</p>
+      <h1>HALLÚM</h1>
+      <p class="hero-sub">Do Líbano para o Brasil · Queijo que une</p>
+      <div class="hero-filete" aria-hidden="true"><i></i></div>
+      <p class="hero-local">Três Corações · MG</p>
+      <p class="selo-demo">Cardápio demonstrativo — itens e preços de exemplo</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- Busca -->
+    <div class="wrap busca" role="search">
+      <label class="busca-rotulo" for="busca">Buscar no cardápio</label>
+      <div class="busca-campo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="busca" type="search" placeholder="Buscar no cardápio…" autocomplete="off" aria-describedby="busca-resultado">
+        <button class="busca-limpar" id="busca-limpar" type="button" aria-label="Limpar busca">×</button>
+      </div>
+      <p class="busca-resultado" id="busca-resultado" aria-live="polite"></p>
+    </div>
+
+    <!-- Navegação por categorias (preenchida via JS a partir de MENU) -->
+    <nav class="categorias" aria-label="Categorias do cardápio">
+      <div class="categorias-trilha" id="categorias-trilha"></div>
+    </nav>
+
+    <!-- Cardápio (renderizado via JS a partir de MENU) -->
+    <div class="wrap menu" id="cardapio">
+      <div id="menu-container"></div>
+      <noscript>
+        <p style="padding:28px 0;text-align:center">Ative o JavaScript para ver o cardápio completo.</p>
+      </noscript>
+      <div class="vazio" id="menu-vazio" hidden>
+        <strong>Nada encontrado por aqui</strong>
+        Tente outro termo — por exemplo, “hallum”, “esfiha” ou “drink”.
+        <br>
+        <button type="button" id="vazio-limpar">Limpar busca</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p class="rodape-nome">HALLÚM</p>
+    <p class="rodape-slogan">Do Líbano para o Brasil · Queijo que une</p>
+
+    <div class="rodape-contatos">
+      <a href="https://www.instagram.com/hallumemporiobar" target="_blank" rel="noopener" aria-label="Instagram do Hallúm Empório Bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+        @hallumemporiobar
+      </a>
+      <a href="https://wa.me/5535988043756?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido%2Freserva." target="_blank" rel="noopener" aria-label="WhatsApp do Hallúm Empório Bar">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        (35) 98804-3756
+      </a>
+    </div>
+
+    <p class="rodape-endereco">Jardim América · Três Corações, MG</p>
+    <p class="rodape-credito">Cardápio digital por Vetor Solutions</p>
+  </footer>
+
+  <!-- WhatsApp flutuante -->
+  <a class="whats-flutuante" href="https://wa.me/5535988043756?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido%2Freserva." target="_blank" rel="noopener" aria-label="Falar com o Hallúm pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+  <script>
+    /* ======================================================================
+       MENU — FONTE ÚNICA DO CARDÁPIO
+       ----------------------------------------------------------------------
+       Para trocar pelo cardápio REAL, edite SÓ este array:
+       - "categoria": nome da seção (a barra de navegação é gerada dele)
+       - "itens": lista dentro da categoria
+           · nome       → nome exibido do item
+           · descricao  → uma linha curta e apetitosa
+           · preco      → número em reais (ex.: 32 ou 32.5)
+           · assinatura → true para mostrar o selo "Assinatura da casa"
+
+       Adicionar/remover itens ou categorias aqui reflete na página inteira,
+       sem mexer no HTML/CSS.
+       ----------------------------------------------------------------------
+       FUTURO (não nesta versão de vitrine): carrinho, pedido online e
+       pagamento podem ser construídos sobre este mesmo MENU — basta ler
+       nome/preco de cada item. Nada de carrinho/login por enquanto.
+       ====================================================================== */
+    const MENU = [
+      {
+        categoria: "Para começar",
+        itens: [
+          { nome: "Homus da casa com pão sírio", descricao: "Grão-de-bico cremoso com tahine e limão, servido com pão sírio quentinho.", preco: 32, assinatura: false },
+          { nome: "Coalhada seca com azeite e hortelã", descricao: "Coalhada densa com azeite, hortelã fresca e pão sírio tostado.", preco: 30, assinatura: false },
+          { nome: "Babaganoush defumado", descricao: "Berinjela defumada com tahine e romã, de sabor intenso e acolhedor.", preco: 34, assinatura: false },
+          { nome: "Tabule fresco", descricao: "Salsinha, tomate e trigo fino com hortelã, limão e azeite.", preco: 28, assinatura: false },
+          { nome: "Quibe cru com cebola e hortelã", descricao: "Carne moída temperada com trigo fino, cebola e hortelã fresca.", preco: 42, assinatura: false },
+          { nome: "Esfiha de carne (un.)", descricao: "Massa macia com carne temperada, tomate, cebola e especiarias libanesas.", preco: 11, assinatura: false },
+          { nome: "Esfiha de queijo hallum (un.)", descricao: "Queijo hallum derretido em massa fofinha e dourada.", preco: 13, assinatura: true },
+          { nome: "Esfiha de zaatar (un.)", descricao: "Zaatar aromático com azeite sobre massa leve e dourada.", preco: 10, assinatura: false }
+        ]
+      },
+      {
+        categoria: "Assinatura Hallúm",
+        itens: [
+          { nome: "Hallum grelhado com mel e nozes", descricao: "Queijo hallum selado com mel, nozes crocantes e ervas frescas.", preco: 44, assinatura: true },
+          { nome: "Hallum empanado com geleia de pimenta", descricao: "Hallum crocante por fora e macio por dentro, com geleia de pimenta.", preco: 42, assinatura: false },
+          { nome: "Tábua do empório (queijos, frios, homus, pães)", descricao: "Seleção de queijos e frios com homus da casa e pães — para compartilhar.", preco: 89, assinatura: true }
+        ]
+      },
+      {
+        categoria: "Pratos",
+        itens: [
+          { nome: "Shawarma de frango no pão sírio", descricao: "Frango marinado com alho, picles e salada, enrolado no pão sírio.", preco: 38, assinatura: false },
+          { nome: "Shawarma de carne no pão sírio", descricao: "Carne marinada com tahine, cebola, tomate e hortelã no pão sírio.", preco: 42, assinatura: false },
+          { nome: "Kafta grelhada com arroz de lentilha", descricao: "Kafta grelhada, arroz de lentilha, cebola caramelizada e coalhada.", preco: 52, assinatura: false },
+          { nome: "Falafel com homus e salada", descricao: "Bolinhos crocantes de grão-de-bico com homus, salada e tahine.", preco: 44, assinatura: false },
+          { nome: "Mjadra com cebola caramelizada", descricao: "Arroz com lentilha e cebola caramelizada — conforto libanês em cada garfada.", preco: 40, assinatura: false }
+        ]
+      },
+      {
+        categoria: "Pizzas artesanais",
+        itens: [
+          { nome: "Marguerita", descricao: "Molho de tomate, muçarela, manjericão fresco e azeite.", preco: 54, assinatura: false },
+          { nome: "Hallum com tomate confit e manjericão", descricao: "Queijo hallum, tomate confit, manjericão e um fio de azeite.", preco: 68, assinatura: false },
+          { nome: "Kafta com coalhada", descricao: "Kafta bem temperada, coalhada cremosa e hortelã fresca.", preco: 66, assinatura: false },
+          { nome: "Quatro queijos", descricao: "Muçarela, gorgonzola, parmesão e queijo da casa, bem gratinada.", preco: 64, assinatura: false }
+        ]
+      },
+      {
+        categoria: "Porções de bar",
+        itens: [
+          { nome: "Quibe frito (6 un.)", descricao: "Seis unidades crocantes de quibe com carne e especiarias.", preco: 36, assinatura: false },
+          { nome: "Bolinho de falafel (8 un.)", descricao: "Oito bolinhos de grão-de-bico servidos com tahine e hortelã.", preco: 32, assinatura: false },
+          { nome: "Batata rústica com zaatar", descricao: "Batatas douradas com zaatar, alho e azeite.", preco: 30, assinatura: false }
+        ]
+      },
+      {
+        categoria: "Drinks da casa",
+        itens: [
+          { nome: "Cedro", descricao: "Gin, limão siciliano e hortelã — fresco, cítrico e elegante.", preco: 32, assinatura: true },
+          { nome: "Beirute", descricao: "Vodka, romã e água com gás — leve, rosado e refrescante.", preco: 30, assinatura: false },
+          { nome: "Caipirinha de limão", descricao: "Limão, açúcar e cachaça, batida na hora.", preco: 22, assinatura: false },
+          { nome: "Caipirosca de frutas vermelhas", descricao: "Vodka, frutas vermelhas e limão, bem gelada.", preco: 26, assinatura: false },
+          { nome: "Gin tônica clássico", descricao: "Gin, água tônica, limão e gelo cristalino.", preco: 28, assinatura: false },
+          { nome: "Arak com água e gelo (dose)", descricao: "Dose tradicional libanesa, servida com água e gelo.", preco: 24, assinatura: false }
+        ]
+      },
+      {
+        categoria: "Cervejas",
+        itens: [
+          { nome: "Long neck (consultar rótulos)", descricao: "Consulte os rótulos disponíveis com nosso garçom.", preco: 12, assinatura: false },
+          { nome: "Garrafa 600 ml", descricao: "600 ml, bem gelada — para compartilhar com a mesa.", preco: 16, assinatura: false },
+          { nome: "Chopp pilsen 300 ml", descricao: "Pilsen cremoso de 300 ml, tirado na hora.", preco: 13, assinatura: false }
+        ]
+      },
+      {
+        categoria: "Sem álcool",
+        itens: [
+          { nome: "Suco natural do dia", descricao: "Feito na hora — consulte o sabor do dia.", preco: 14, assinatura: false },
+          { nome: "Refrigerante lata", descricao: "Lata bem gelada, do jeito que o bar pede.", preco: 7, assinatura: false },
+          { nome: "Água mineral", descricao: "Garrafa de água mineral bem gelada.", preco: 6, assinatura: false },
+          { nome: "Café árabe", descricao: "Café intenso e perfumado, à moda árabe.", preco: 10, assinatura: false }
+        ]
+      },
+      {
+        categoria: "Sobremesas",
+        itens: [
+          { nome: "Baklava de nozes e mel", descricao: "Massa folhada crocante, nozes e mel em calda delicada.", preco: 22, assinatura: false },
+          { nome: "Knefeh de queijo com calda de flor de laranjeira", descricao: "Queijo derretido com crosta dourada e calda de flor de laranjeira.", preco: 26, assinatura: true },
+          { nome: "Pudim da casa", descricao: "Pudim cremoso com calda de caramelo.", preco: 18, assinatura: false }
+        ]
+      }
+    ];
+
+    /* ---------- Helpers ---------- */
+    const $ = (seletor) => document.querySelector(seletor);
+
+    function slug(texto){
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    }
+
+    function normalizar(texto){
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function formatarPreco(valor){
+      const inteiro = Number.isInteger(valor);
+      return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        minimumFractionDigits: inteiro ? 0 : 2,
+        maximumFractionDigits: inteiro ? 0 : 2
+      });
+    }
+
+    /* ---------- Renderização ---------- */
+    const container = $("#menu-container");
+    const trilha = $("#categorias-trilha");
+    const vazio = $("#menu-vazio");
+    const resultado = $("#busca-resultado");
+    let categoriaAtiva = null;
+
+    function renderizarCategorias(){
+      trilha.innerHTML = "";
+      MENU.forEach((grupo) => {
+        const link = document.createElement("a");
+        link.className = "cat-link";
+        link.href = "#" + slug(grupo.categoria);
+        link.textContent = grupo.categoria;
+        link.dataset.categoria = slug(grupo.categoria);
+        link.addEventListener("click", () => definirAtiva(slug(grupo.categoria), false));
+        trilha.appendChild(link);
+      });
+    }
+
+    function definirAtiva(id, rolarTrilha = true){
+      categoriaAtiva = id;
+      let pillAtiva = null;
+      trilha.querySelectorAll(".cat-link").forEach((pill) => {
+        const ativa = pill.dataset.categoria === id;
+        pill.classList.toggle("ativa", ativa);
+        if (ativa) pillAtiva = pill;
+      });
+      if (pillAtiva && rolarTrilha){
+        trilha.scrollTo({
+          left: pillAtiva.offsetLeft - (trilha.clientWidth - pillAtiva.clientWidth) / 2,
+          behavior: "smooth"
+        });
+      }
+    }
+
+    function renderizarMenu(busca = ""){
+      const termo = normalizar(busca.trim());
+      container.innerHTML = "";
+      let totalVisivel = 0;
+
+      MENU.forEach((grupo) => {
+        const itens = grupo.itens.filter((item) => {
+          if (!termo) return true;
+          const alvo = normalizar(item.nome + " " + item.descricao + " " + grupo.categoria);
+          return alvo.includes(termo);
+        });
+        if (itens.length === 0) return;
+        totalVisivel += itens.length;
+
+        const secao = document.createElement("section");
+        secao.className = "secao";
+        secao.id = slug(grupo.categoria);
+        secao.dataset.categoria = slug(grupo.categoria);
+        secao.setAttribute("aria-label", grupo.categoria);
+
+        const cabecalho = document.createElement("div");
+        cabecalho.className = "secao-cabecalho";
+        const titulo = document.createElement("h2");
+        titulo.textContent = grupo.categoria;
+        const filete = document.createElement("div");
+        filete.className = "secao-filete";
+        filete.setAttribute("aria-hidden", "true");
+        filete.innerHTML = "<i></i>";
+        cabecalho.append(titulo, filete);
+
+        const lista = document.createElement("div");
+        lista.className = "itens";
+
+        itens.forEach((item) => {
+          const linha = document.createElement("article");
+          linha.className = "item";
+
+          const info = document.createElement("div");
+          info.className = "item-info";
+
+          const nome = document.createElement("h3");
+          nome.className = "item-nome";
+          nome.textContent = item.nome;
+
+          if (item.assinatura){
+            const selo = document.createElement("span");
+            selo.className = "selo-assinatura";
+            selo.innerHTML = "<i></i>Assinatura da casa";
+            nome.appendChild(selo);
+          }
+
+          const descricao = document.createElement("p");
+          descricao.className = "item-desc";
+          descricao.textContent = item.descricao;
+
+          info.append(nome, descricao);
+
+          const preco = document.createElement("p");
+          preco.className = "item-preco";
+          preco.textContent = formatarPreco(item.preco);
+
+          linha.append(info, preco);
+          lista.appendChild(linha);
+        });
+
+        secao.append(cabecalho, lista);
+        container.appendChild(secao);
+      });
+
+      vazio.hidden = totalVisivel !== 0;
+      resultado.textContent = termo
+        ? (totalVisivel === 1 ? "1 item encontrado" : totalVisivel + " itens encontrados")
+        : "";
+
+      if (categoriaAtiva) definirAtiva(categoriaAtiva, false);
+      observarSecoes();
+    }
+
+    /* ---------- Categoria ativa ao rolar ---------- */
+    let observer = null;
+    function observarSecoes(){
+      if (observer) observer.disconnect();
+      observer = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) definirAtiva(entrada.target.dataset.categoria);
+        });
+      }, { rootMargin: "-140px 0px -58% 0px", threshold: 0 });
+
+      container.querySelectorAll(".secao").forEach((secao) => observer.observe(secao));
+    }
+
+    /* ---------- Busca ---------- */
+    const inputBusca = $("#busca");
+    const btnLimpar = $("#busca-limpar");
+
+    function aplicarBusca(){
+      btnLimpar.classList.toggle("visivel", inputBusca.value.trim() !== "");
+      renderizarMenu(inputBusca.value);
+    }
+
+    function limparBusca(){
+      inputBusca.value = "";
+      aplicarBusca();
+      inputBusca.focus();
+    }
+
+    inputBusca.addEventListener("input", aplicarBusca);
+    inputBusca.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape") limparBusca();
+    });
+    btnLimpar.addEventListener("click", limparBusca);
+    $("#vazio-limpar").addEventListener("click", limparBusca);
+
+    /* ---------- Início ---------- */
+    renderizarCategorias();
+    renderizarMenu();
+    if (MENU.length) definirAtiva(slug(MENU[0].categoria), false);
+  </script>
+</body>
+</html>
