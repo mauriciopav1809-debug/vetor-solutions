@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Afinador">
+<meta name="theme-color" id="themeColorMeta" content="#ffffff">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+<title>Afinador · Vetor Solutions</title>
+</head>
+<body>
+<!-- Tela de boas-vindas curta -->
+<section id="start" aria-label="Boas-vindas">
+  <div class="start-card">
+    <div class="vetor-brand">
+      <img class="logo-img logo-light" src="./assets/vetor-logo.png" alt="Vetor Solutions">
+      <img class="logo-img logo-dark" src="./assets/vetor-logo-negativo.png" alt="Vetor Solutions">
+    </div>
+    <h1>AFINADOR</h1>
+    <p class="start-sub" id="startSub">Violão · Padrão · E A D G B E</p>
+    <button id="go" type="button">Começar</button>
+    <p class="start-hint">Ao tocar em começar, permita o uso do microfone.</p>
+    <p class="privacy">Privacidade: o áudio é processado só no seu aparelho e nunca é enviado a lugar nenhum.</p>
+    <p id="err" role="alert"></p>
+  </div>
+</section>
+
+<!-- Aplicativo principal (inicia inert enquanto #start está visível — P2-8) -->
+<main class="app" id="app" inert>
+  <header class="top">
+    <div class="brand">
+      <b>AFINADOR</b>
+      <span id="tuningSub">VIOLÃO · PADRÃO · A4 440 Hz</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="helpBtn" type="button" aria-label="Abrir ajuda rápida" aria-haspopup="dialog" aria-controls="helpView" title="Ajuda rápida">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.6-2.5 2-2.5 3.6"/>
+          <circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Abrir ajustes" aria-haspopup="dialog" aria-controls="settingsView" title="Ajustes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Seletor de modo (Cordas / Cromático) e seletor de instrumento/afinação -->
+  <div class="controls-row">
+    <div class="mode-switch" id="modeGroup" role="radiogroup" aria-label="Modo de afinação">
+      <button type="button" class="mode-btn on" data-mode="strings" role="radio" aria-checked="true">Cordas</button>
+      <button type="button" class="mode-btn" data-mode="chromatic" role="radio" aria-checked="false">Cromático</button>
+    </div>
+    <button class="inst-btn" id="instrumentBtn" type="button" aria-label="Escolher instrumento e afinação" aria-haspopup="dialog" aria-controls="instrumentView">
+      <span class="inst-btn-txt" id="instrumentBtnTxt">Violão · Padrão</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Medidor de nível do microfone sempre visível -->
+  <div class="mic-bar" id="micBar">
+    <span class="mic-dot" aria-hidden="true"></span>
+    <span class="mic-label" id="micLabel">Aguardando</span>
+    <div class="meter-track" aria-hidden="true">
+      <div class="meter-fill" id="meterFill"></div>
+      <div class="meter-gate" id="meterGate" title="Nível mínimo de captação"></div>
+    </div>
+    <span class="mic-battery" id="batteryBadge" title="Modo economia ativado (bateria baixa)" hidden>ECO</span>
+    <span class="mic-clip" title="Sinal muito alto">ALTO</span>
+  </div>
+
+  <!-- Painel técnico de Modo Diagnóstico (oculto por padrão, ativável nos Ajustes) -->
+  <div class="diag-panel" id="diagPanel" aria-label="Modo diagnóstico" hidden>
+    <div class="diag-cell">
+      <span class="diag-k">Nível / Piso</span>
+      <strong class="diag-v" id="diagLevel">–</strong>
+    </div>
+    <div class="diag-cell">
+      <span class="diag-k">Freq. bruta</span>
+      <strong class="diag-v" id="diagRawFreq">–</strong>
+    </div>
+    <div class="diag-cell">
+      <span class="diag-k">Clareza / Conf.</span>
+      <strong class="diag-v" id="diagClarity">–</strong>
+    </div>
+    <div class="diag-cell">
+      <span class="diag-k">Janela / Método</span>
+      <strong class="diag-v" id="diagWindow">–</strong>
+    </div>
+  </div>
+
+  <!-- Banner discreto de atualização do Service Worker -->
+  <div class="sw-update" id="swUpdate" role="status" hidden>
+    <span>Nova versão disponível.</span>
+    <button class="sw-update-btn" id="swReloadBtn" type="button">Atualizar</button>
+  </div>
+
+  <!-- Grade adaptável: 1 coluna em retrato, 2 colunas em paisagem (v3.5) -->
+  <div class="app-grid">
+    <div class="stage-col">
+      <!-- Mostrador moderno em arco -->
+      <section class="tuner-stage" id="tunerStage" aria-label="Mostrador de afinação">
+        <!-- Banner de diagnóstico ancorado ao topo do mostrador (nunca sobrepõe #diagPanel — P2-9) -->
+        <div class="diag" id="diag" role="alert">
+          <span class="diag-msg" id="diagMsg"></span>
+          <button class="diag-btn" id="retryBtn" type="button">Tentar de novo</button>
+        </div>
+
+        <div class="dial">
+          <svg viewBox="0 0 320 198" aria-hidden="true">
+            <defs>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3.5"/>
+              </filter>
+            </defs>
+            <g id="arcs"></g>
+            <g id="ticks"></g>
+            <g id="needle">
+              <line x1="160" y1="68" x2="160" y2="26" stroke="var(--state)" stroke-width="8" stroke-linecap="round" filter="url(#glow)" opacity=".38"/>
+              <path d="M157 68 L160 22 L163 68 Z" fill="var(--state)"/>
+              <circle cx="160" cy="26" r="4.5" fill="var(--state)"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="note-wrap">
+          <div class="note" id="note">–</div>
+        </div>
+
+        <!-- Estroboscópio opcional (v3.5) -->
+        <div class="strobe-bar" id="strobeBar" aria-hidden="true" hidden>
+          <div class="strobe-track" id="strobeTrack"></div>
+          <span class="strobe-center"></span>
+        </div>
+
+        <div class="cents" id="cents">Toque uma corda</div>
+        <div class="target-meta" id="targetMeta"></div>
+        <div class="status hide" id="status"></div>
+      </section>
+
+      <!-- Histórico visual da última afinação: gráfico de cents em tempo real (v3.5) -->
+      <section class="history-box" id="historyBox" aria-label="Histórico de afinação em tempo real">
+        <div class="history-head">
+          <span class="history-title">Histórico (cents)</span>
+          <span class="history-scale" aria-hidden="true">−50 · 0 · +50</span>
+        </div>
+        <canvas class="history-canvas" id="historyCanvas" width="380" height="54" aria-hidden="true"></canvas>
+      </section>
+    </div>
+
+    <div class="control-col">
+      <!-- Seção Modo Cordas: cabeçalho com Automático + Guiada + mão do instrumento -->
+      <section class="strings-section" id="stringsSection" aria-label="Seleção de cordas">
+        <div class="strings-bar">
+          <span class="strings-notes" id="tuningNotesLabel">E A D G B E</span>
+          <div class="strings-actions">
+            <button class="chip" id="guidedBtn" type="button" aria-pressed="false">Guiada</button>
+            <button class="chip on" id="auto" type="button" aria-pressed="true"><i></i>Automático</button>
+          </div>
+        </div>
+
+        <!-- Cartão de Afinação Guiada corda a corda (v3.5) -->
+        <div class="guided-card" id="guidedCard" aria-label="Afinação guiada" hidden>
+          <div class="guided-top">
+            <strong class="guided-prompt" id="guidedPrompt">Toque a 6ª corda (E2)</strong>
+            <span class="guided-badge" id="guidedStepBadge">1 de 6</span>
+          </div>
+          <div class="guided-progress" id="guidedProgress" role="progressbar" aria-label="Progresso da afinação guiada" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+            <div class="guided-progress-fill" id="guidedProgressFill"></div>
+          </div>
+          <div class="guided-hold-track" aria-hidden="true">
+            <div class="guided-hold-fill" id="guidedHoldFill"></div>
+          </div>
+          <div class="guided-controls">
+            <button type="button" class="guided-btn" id="guidedPrev" aria-label="Corda anterior">Anterior</button>
+            <button type="button" class="guided-btn" id="guidedSkip" aria-label="Pular para a próxima corda">Pular</button>
+            <button type="button" class="guided-btn primary" id="guidedRestart" hidden>Afinar de novo</button>
+            <button type="button" class="guided-btn" id="guidedExit" aria-label="Sair da afinação guiada">Sair</button>
+          </div>
+        </div>
+
+        <!-- Seletor Bordão / Corda fina para pares oitavados travados (Viola Caipira — P1-7) -->
+        <div class="pair-sub-row" id="pairSubRow" hidden>
+          <span class="pair-sub-lbl">Par oitavado</span>
+          <div class="segmented" id="pairSubGroup" role="radiogroup" aria-label="Selecionar bordão ou corda fina do par">
+            <button type="button" class="seg-btn on" data-sub="auto" role="radio" aria-checked="true">Auto</button>
+            <button type="button" class="seg-btn" data-sub="base" role="radio" aria-checked="false">Bordão</button>
+            <button type="button" class="seg-btn" data-sub="octave" role="radio" aria-checked="false">Corda fina</button>
+          </div>
+        </div>
+
+        <div class="head" id="headWrap">
+          <div class="pegs l" id="pegsL"></div>
+          <svg viewBox="0 0 132 296" aria-hidden="true">
+            <defs>
+              <linearGradient id="wood" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="var(--wood-1)"/>
+                <stop offset="1" stop-color="var(--wood-2)"/>
+              </linearGradient>
+            </defs>
+            <path d="M14 18 Q66 -2 118 18 L110 258 Q66 266 22 258 Z" fill="url(#wood)" stroke="var(--wood-edge)"/>
+            <rect x="20" y="258" width="92" height="10" rx="2" fill="var(--nut)"/>
+            <rect x="26" y="268" width="80" height="28" fill="var(--fretboard)"/>
+            <g id="posts"></g>
+            <g id="lines"></g>
+          </svg>
+          <div class="pegs r" id="pegsR"></div>
+        </div>
+        <div class="tip" id="tipText">Toque numa tarraxa para travar o afinador nessa corda.</div>
+      </section>
+
+      <!-- Seção Modo Cromático: faixa de notas vizinhas -->
+      <section class="chromatic-section" id="chromaticSection" aria-label="Modo cromático" hidden>
+        <div class="chroma-card">
+          <div class="chroma-strip" id="chromaStrip" aria-hidden="true">
+            <span class="chroma-note">–</span>
+            <span class="chroma-note">–</span>
+            <span class="chroma-note cur">–</span>
+            <span class="chroma-note">–</span>
+            <span class="chroma-note">–</span>
+          </div>
+          <div class="chroma-acc-row">
+            <span class="chroma-acc-lbl">Notação</span>
+            <div class="segmented seg-2" id="chromaAccGroup" role="radiogroup" aria-label="Acidentes no modo cromático">
+              <button type="button" class="seg-btn on" data-flats="false" role="radio" aria-checked="true">Sustenidos (♯)</button>
+              <button type="button" class="seg-btn" data-flats="true" role="radio" aria-checked="false">Bemóis (♭)</button>
+            </div>
+          </div>
+          <p class="chroma-hint" id="chromaHint">Modo cromático: detecta qualquer nota musical (C1 a C6).</p>
+        </div>
+      </section>
+
+      <button class="ref" id="ref" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        <span id="refTxt">Ouvir a nota</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- Painel de Instrumento e Afinação -->
+<section class="settings-view" id="instrumentView" role="dialog" aria-modal="true" aria-labelledby="instrumentTitle" hidden>
+  <div class="settings-sheet">
+    <header class="settings-header">
+      <h2 id="instrumentTitle">INSTRUMENTO</h2>
+      <button class="icon-btn" id="instrumentClose" type="button" aria-label="Fechar seleção de instrumento">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </header>
+    <div class="settings-body">
+      <div class="setting-card">
+        <span class="setting-label">Escolha o instrumento</span>
+        <div class="inst-grid" id="instrumentList" role="radiogroup" aria-label="Instrumentos"></div>
+      </div>
+      <div class="setting-card">
+        <span class="setting-label" id="tuningListTitle">Afinação</span>
+        <div class="tuning-list" id="tuningList" role="radiogroup" aria-label="Afinações disponíveis"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Página / Painel de Ajustes -->
+<section class="settings-view" id="settingsView" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+  <div class="settings-sheet">
+    <header class="settings-header">
+      <h2 id="settingsTitle">AJUSTES</h2>
+      <button class="icon-btn" id="settingsClose" type="button" aria-label="Fechar ajustes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="settings-body">
+      <!-- Referência A4 -->
+      <div class="setting-card">
+        <div class="setting-row">
+          <div>
+            <label class="setting-label" for="a4Range">Referência A4</label>
+            <p class="setting-desc" id="a4Desc">Padrão de concerto: 440 Hz</p>
+          </div>
+          <div class="setting-val" id="a4Value">440 Hz</div>
+        </div>
+        <div class="stepper-row">
+          <button class="step-btn" id="a4Dec" type="button" aria-label="Diminuir referência A4 em 1 Hz">−</button>
+          <input class="range" id="a4Range" type="range" min="430" max="450" step="1" value="440">
+          <button class="step-btn" id="a4Inc" type="button" aria-label="Aumentar referência A4 em 1 Hz">+</button>
+        </div>
+        <div class="range-marks">
+          <span>430 Hz</span>
+          <button class="link-btn" id="a4Reset440" type="button">Voltar para 440 Hz</button>
+          <span>450 Hz</span>
+        </div>
+      </div>
+
+      <!-- Sensibilidade -->
+      <div class="setting-card">
+        <div class="setting-row">
+          <div>
+            <span class="setting-label">Sensibilidade do microfone</span>
+            <p class="setting-desc" id="sensDesc">Equilibrada para uso diário com violão de nylon</p>
+          </div>
+        </div>
+        <div class="segmented" id="sensGroup" role="radiogroup" aria-label="Sensibilidade do microfone">
+          <button type="button" class="seg-btn" data-sens="low" role="radio" aria-checked="false">Baixa</button>
+          <button type="button" class="seg-btn on" data-sens="normal" role="radio" aria-checked="true">Normal</button>
+          <button type="button" class="seg-btn" data-sens="high" role="radio" aria-checked="false">Alta</button>
+        </div>
+      </div>
+
+      <!-- Tolerância em cents -->
+      <div class="setting-card">
+        <div class="setting-row">
+          <div>
+            <label class="setting-label" for="tolRange">Precisão</label>
+            <p class="setting-desc">Afinada até essa margem. A leitura fica parada enquanto a corda soa e só anda de novo no próximo toque ou ao girar a tarraxa.</p>
+          </div>
+          <div class="setting-val" id="tolValue">±4 cents</div>
+        </div>
+        <div class="stepper-row">
+          <button class="step-btn" id="tolDec" type="button" aria-label="Diminuir tolerância em 1 cent">−</button>
+          <input class="range" id="tolRange" type="range" min="2" max="10" step="1" value="4">
+          <button class="step-btn" id="tolInc" type="button" aria-label="Aumentar tolerância em 1 cent">+</button>
+        </div>
+        <div class="range-marks">
+          <span>±2 c · Exigente</span>
+          <span>±4 c · Normal</span>
+          <span>±7 c · Fácil</span>
+        </div>
+      </div>
+
+      <!-- Tema -->
+      <div class="setting-card">
+        <div class="setting-row">
+          <div>
+            <span class="setting-label">Aparência</span>
+            <p class="setting-desc">Segue o aparelho ou fixa tema claro / escuro</p>
+          </div>
+        </div>
+        <div class="segmented" id="themeGroup" role="radiogroup" aria-label="Tema do aplicativo">
+          <button type="button" class="seg-btn on" data-theme="auto" role="radio" aria-checked="true">Sistema</button>
+          <button type="button" class="seg-btn" data-theme="light" role="radio" aria-checked="false">Claro</button>
+          <button type="button" class="seg-btn" data-theme="dark" role="radio" aria-checked="false">Escuro</button>
+        </div>
+      </div>
+
+      <!-- Microfone, calibração de ambiente e autoteste (v4.0) -->
+      <div class="setting-card">
+        <div class="setting-row">
+          <div>
+            <label class="setting-label" for="micSelect">Microfone</label>
+            <p class="setting-desc" id="micDeviceDesc">Escolha o microfone ativo neste aparelho</p>
+          </div>
+          <button class="link-btn" id="micRefreshBtn" type="button" aria-label="Atualizar lista de microfones">Atualizar</button>
+        </div>
+        <select class="select-input" id="micSelect" aria-label="Selecionar microfone">
+          <option value="default">Microfone padrão (automático)</option>
+        </select>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-row">
+          <div>
+            <span class="setting-label">Calibração do ambiente</span>
+            <p class="setting-desc" id="calibrateStatus">Meça 2 s de silêncio para adaptar ao ruído e zumbido da sala</p>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="action-btn" id="calibrateBtn" type="button">Calibrar ambiente (2 s)</button>
+          <button class="link-btn" id="calibrateClearBtn" type="button" hidden>Limpar</button>
+        </div>
+        <div class="cal-progress" id="calibrateBar" aria-hidden="true" hidden>
+          <div class="cal-progress-fill" id="calibrateFill"></div>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-row">
+          <div>
+            <span class="setting-label">Autoteste de captação</span>
+            <p class="setting-desc" id="selfTestStatus">Emite um tom curto (440 Hz) e confere se o microfone está ouvindo</p>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="action-btn" id="selfTestBtn" type="button">Testar microfone e som</button>
+        </div>
+      </div>
+
+      <!-- Experiência visual e tátil (v3.5 — P1-7: aria-labelledby nos 5 switches) -->
+      <div class="setting-card">
+        <div class="setting-row setting-row-center">
+          <div>
+            <span class="setting-label" id="strobeLbl">Estroboscópio</span>
+            <p class="setting-desc">Faixa visual que gira conforme o desvio e trava parada ao afinar</p>
+          </div>
+          <button type="button" class="switch-btn" id="strobeToggleBtn" role="switch" aria-labelledby="strobeLbl" aria-checked="false">Desligado</button>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row setting-row-center">
+          <div>
+            <span class="setting-label" id="historyLbl">Histórico de cents</span>
+            <p class="setting-desc">Gráfico em tempo real dos últimos segundos de afinação</p>
+          </div>
+          <button type="button" class="switch-btn on" id="historyToggleBtn" role="switch" aria-labelledby="historyLbl" aria-checked="true">Ligado</button>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row setting-row-center">
+          <div>
+            <span class="setting-label" id="hapticsLbl">Vibração ao afinar</span>
+            <p class="setting-desc" id="hapticsDesc">Pulso curto quando a corda trava afinada (quando disponível)</p>
+          </div>
+          <button type="button" class="switch-btn on" id="hapticsToggleBtn" role="switch" aria-labelledby="hapticsLbl" aria-checked="true">Ligado</button>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row setting-row-center">
+          <div>
+            <span class="setting-label" id="wakeLockLbl">Manter tela acesa</span>
+            <p class="setting-desc" id="wakeLockDesc">Impede o aparelho de apagar a tela enquanto você afina</p>
+          </div>
+          <button type="button" class="switch-btn on" id="wakeLockToggleBtn" role="switch" aria-labelledby="wakeLockLbl" aria-checked="true">Ligado</button>
+        </div>
+      </div>
+
+      <!-- Timbre do violão em "Ouvir a nota" -->
+      <div class="setting-card">
+        <div class="setting-row">
+          <div>
+            <span class="setting-label">Timbre do violão ("Ouvir a nota")</span>
+            <p class="setting-desc">Nylon (clássico) ou aço (folk) ao reproduzir a nota de referência</p>
+          </div>
+        </div>
+        <div class="segmented seg-2" id="guitarTimbreGroup" role="radiogroup" aria-label="Timbre do violão">
+          <button type="button" class="seg-btn on" data-timbre="nylon" role="radio" aria-checked="true">Nylon</button>
+          <button type="button" class="seg-btn" data-timbre="steel" role="radio" aria-checked="false">Aço</button>
+        </div>
+      </div>
+
+      <!-- Modo diagnóstico -->
+      <div class="setting-card">
+        <div class="setting-row setting-row-center">
+          <div>
+            <span class="setting-label" id="diagLbl">Modo diagnóstico</span>
+            <p class="setting-desc">Mostra nível (dB), frequência bruta, clareza, confiança, janela e motor de captura</p>
+          </div>
+          <button type="button" class="switch-btn" id="diagToggleBtn" role="switch" aria-labelledby="diagLbl" aria-checked="false">Desligado</button>
+        </div>
+      </div>
+
+      <button class="reset-btn" id="resetSettings" type="button">Restaurar padrões</button>
+    </div>
+
+    <footer class="settings-footer">
+      <img class="logo-img-sm logo-light" src="./assets/vetor-logo.png" alt="Vetor Solutions">
+      <img class="logo-img-sm logo-dark" src="./assets/vetor-logo-negativo.png" alt="Vetor Solutions">
+      <span id="settingsVersion"></span>
+    </footer>
+  </div>
+</section>
+
+<!-- Modal de Ajuda rápida (v3.5 — textos curtos em pt-BR) -->
+<section class="settings-view" id="helpView" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="settings-sheet">
+    <header class="settings-header">
+      <h2 id="helpTitle">AJUDA</h2>
+      <button class="icon-btn" id="helpClose" type="button" aria-label="Fechar ajuda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </header>
+    <div class="settings-body">
+      <div class="setting-card">
+        <span class="setting-label">1. Como afinar mais rápido</span>
+        <p class="setting-desc">Apoie o celular perto do instrumento, toque uma corda de cada vez e abafe as outras cordas para evitar interferência. A barra de microfone no topo mostra se o som está chegando bem.</p>
+      </div>
+      <div class="setting-card">
+        <span class="setting-label">2. Cores, agulha e estroboscópio</span>
+        <p class="setting-desc">Esquerda pede para apertar a tarraxa; direita, para afrouxar. No verde, até ±4 cents (ajustável em Precisão), a corda já está afinada. A leitura fica estável no toque e só acompanha um novo toque ou giro de tarraxa.</p>
+      </div>
+      <div class="setting-card">
+        <span class="setting-label">3. Afinação guiada e histórico</span>
+        <p class="setting-desc">Toque em <strong>Guiada</strong> para seguir corda por corda com avanço automático. O gráfico de histórico ajuda a ver cordas de nylon novas assentando.</p>
+      </div>
+      <div class="setting-card">
+        <span class="setting-label">4. Travar corda e ouvir referência</span>
+        <p class="setting-desc">Toque em qualquer tarraxa para travar o afinador naquela corda (na Viola, escolha Bordão ou Corda fina). Use <strong>Ouvir a nota</strong> para escutar o tom exato.</p>
+      </div>
+      <div class="setting-card">
+        <span class="setting-label">5. Ambiente ruidoso, microfone e autoteste</span>
+        <p class="setting-desc">Nos Ajustes, escolha o microfone, faça a <strong>Calibração do ambiente (2 s)</strong> em silêncio para filtrar o zumbido da sala ou rode o autoteste de som e captação.</p>
+      </div>
+      <div class="setting-card">
+        <span class="setting-label">6. Instalar no celular e privacidade</span>
+        <p class="setting-desc">No menu do navegador, escolha <strong>Adicionar à Tela de Início</strong> para usar como app. Todo o áudio é analisado só no seu aparelho, 100% offline e sem envio de dados.</p>
+      </div>
+    </div>
+    <footer class="settings-footer">
+      <img class="logo-img-sm logo-light" src="./assets/vetor-logo.png" alt="Vetor Solutions">
+      <img class="logo-img-sm logo-dark" src="./assets/vetor-logo-negativo.png" alt="Vetor Solutions">
+      <span id="helpVersion"></span>
+    </footer>
+  </div>
+</section>
+
+<!-- Região acessível para leitores de tela (com throttle de ~1 s) -->
+<div class="sr-only" id="srStatus" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Versão discreta no canto -->
+<div class="ver-badge" id="verBadge"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
