@@ -515,9 +515,15 @@ export class WakeLockManager {
 }
 
 // ---------- 6. Leitura estável do toque (como o afinador do Cifra Club) ----------
-// A corda de nylon muda de frequência enquanto soa. O mostrador segura a leitura
-// do começo do toque e não a persegue. Só acompanha um giro de tarraxa (rampa)
-// ou um desvio que continua forte por 1 s. Precisão de referência: ±4 cents.
+// Nylon e aço afinam nas mesmas notas. O nylon muda de tom enquanto a corda soa;
+// o aço segura a nota, então um desvio verdadeiro pode aparecer mais cedo.
+// A sol de nylon (3ª corda) costuma mentir no ataque e assentar em seguida:
+// nesse começo, uma leitura mais perto do tom certo substitui a primeira.
+export const GUITAR_READ = {
+  nylon: { inTuneMs: 1000, moveMs: 280 },
+  steel: { inTuneMs: 450, moveMs: 150 },
+};
+
 export class StableReading {
   constructor() {
     this._out = { cents: 0, inTune: false };
@@ -530,12 +536,24 @@ export class StableReading {
     this.prevRms = 0;
     this.strayAt = null;
     this.noteKey = '';
+    this.lockedAt = 0;
   }
 
-  update({ cents, rms, isRamp = false, now = 0, tol = 4, noteKey = '', holding = false } = {}) {
+  update({
+    cents,
+    rms,
+    isRamp = false,
+    now = 0,
+    tol = 4,
+    noteKey = '',
+    holding = false,
+    profile = 'nylon',
+    settleMs = 0,
+  } = {}) {
     const t = Number.isFinite(tol) ? tol : 4;
     const raw = Number.isFinite(cents) ? cents : 0;
     const level = Number.isFinite(rms) && rms > 0 ? rms : 0;
+    const timing = GUITAR_READ[profile] ?? GUITAR_READ.nylon;
     const out = this._out;
 
     if (noteKey !== this.noteKey || this.cents === null) {
@@ -544,6 +562,7 @@ export class StableReading {
       this.peakRms = level;
       this.prevRms = level;
       this.strayAt = null;
+      this.lockedAt = now;
       out.cents = Math.round(this.cents);
       out.inTune = Math.abs(this.cents) <= t;
       return out;
@@ -560,6 +579,7 @@ export class StableReading {
       this.cents = raw;
       this.peakRms = level;
       this.strayAt = null;
+      this.lockedAt = now;
       out.cents = Math.round(this.cents);
       out.inTune = Math.abs(this.cents) <= t;
       return out;
@@ -568,18 +588,25 @@ export class StableReading {
     const decaying = this.peakRms > 0 && level < this.peakRms * 0.5;
     const delta = Math.abs(raw - this.cents);
     const pegTurn = Boolean(isRamp) && !holding && delta >= 6;
+    const settling = settleMs > 0
+      && now - this.lockedAt < settleMs
+      && !holding
+      && !decaying
+      && level > this.peakRms * 0.62
+      && Math.abs(raw) + 3 < Math.abs(this.cents);
 
-    if (pegTurn) {
+    if (pegTurn || settling) {
       this.cents = raw;
       this.strayAt = null;
+      if (settling) this.lockedAt = now;
     } else if (holding || decaying) {
       this.strayAt = null;
     } else if (Math.abs(this.cents) <= t) {
-      // Já mostrou afinada: não sai do verde por causa da deriva natural do nylon.
-      // Só aceita outro número se o desvio ficar claro, alto e parado por 1 s.
+      // Já mostrou afinada: não sai do verde por causa da deriva da corda.
+      // Nylon espera mais, porque o tom escorrega. Aço solta antes.
       if (Math.abs(raw) > t + 2.5) {
         if (this.strayAt === null) this.strayAt = now;
-        if (now - this.strayAt >= 1000) {
+        if (now - this.strayAt >= timing.inTuneMs) {
           this.cents = raw;
           this.strayAt = null;
         }
@@ -589,7 +616,7 @@ export class StableReading {
     } else if (delta >= 4) {
       // Ainda desafinada: acompanha o giro, mas não cada centavo solto.
       if (this.strayAt === null) this.strayAt = now;
-      if (now - this.strayAt >= 280) {
+      if (now - this.strayAt >= timing.moveMs) {
         this.cents = raw;
         this.strayAt = null;
       }

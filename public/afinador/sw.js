@@ -1,4 +1,5 @@
 // app/sw.js — Service Worker offline clássico (v4.5 — política de cache segura, recarga de rede na instalação e atualização sem quebrar).
+// Tipo do violão (nylon/aço) e a sol de nylon entram no cache da versão atual.
 // Recebe a versão da constante única de versao.js via query string (?v=VERSAO) no registro
 // e valida coerência com SW_VERSION em app/tests/meta.test.mjs.
 const SW_URL = new URL(self.location.href);

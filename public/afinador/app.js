@@ -1923,6 +1923,13 @@ export function initTunerApp(env = {}) {
 
     // Leitura do toque, no mesmo espírito do Cifra Club: o número não persegue
     // a corda enquanto ela soa. Giro de tarraxa e toque novo continuam valendo.
+    const readProfile = currentInstrument.timbre === 'steel' || (currentInstrument.id === 'guitar' && settings.guitarTimbre === 'steel')
+      ? 'steel'
+      : 'nylon';
+    const nylonThird = readProfile === 'nylon'
+      && currentInstrument.id === 'guitar'
+      && !isChromatic
+      && target === 3;
     const stable = stableReading.update({
       cents: res.cents,
       rms: res.rms,
@@ -1931,6 +1938,8 @@ export function initTunerApp(env = {}) {
       tol,
       noteKey: nextNoteKey,
       holding: Boolean(res.holding),
+      profile: readProfile,
+      settleMs: nylonThird ? 420 : 0,
     });
     const c = stable.cents;
     const targetF0 = res.targetFreq ?? (res.string ? res.string.f : res.note ? res.note.freq : res.freq);

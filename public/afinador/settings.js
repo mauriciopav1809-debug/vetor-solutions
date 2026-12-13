@@ -39,7 +39,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   mode: 'strings',       // 'strings' | 'chromatic'
   instrument: 'guitar',  // 'guitar' | 'electric' | 'bass' | 'ukulele' | 'cavaquinho' | 'viola' | 'mandolin'
   tuning: 'standard',    // id da afinação dentro do instrumento
-  guitarTimbre: 'nylon', // 'nylon' | 'steel' (P2-4: permite alternar violão nylon/aço em "Ouvir a nota")
+  guitarTimbre: 'nylon', // 'nylon' | 'steel' — tipo do violão: leitura do toque e "Ouvir a nota"
   chromaticFlats: false, // P2-1: preferência explícita ♯ / ♭ no modo cromático
   diagnostic: false,     // v3.0: modo diagnóstico (nível, freq bruta, clareza, confiança, janela)
   strobe: false,         // v3.5: estroboscópio visual opcional
