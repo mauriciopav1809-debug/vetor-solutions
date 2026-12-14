@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hallúm Empório Bar — Cardápio Digital | Três Corações, MG</title>
-  <meta name="description" content="Hallúm Empório Bar em Três Corações, MG. Do Líbano para o Brasil · Queijo que une. Confira mezze, pratos libaneses, pizzas artesanais, drinks da casa e sobremesas.">
+  <meta name="description" content="Hallúm Empório Bar em Três Corações, MG. Do Líbano para o Brasil · Queijo que une. Confira mezze, sanduíches e pratos libaneses, hambúrgueres, esfihas, pizzas artesanais e sobremesas.">
   <meta name="theme-color" content="#1E4634">
   <!-- Prévia demonstrativa hospedada na Vetor: fora de buscadores e do sitemap (mesmo padrão de /diferreira/) -->
   <meta name="robots" content="noindex, nofollow">
@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://vetorsolutions.dev.br/hallum/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Hallúm Empório Bar — Cardápio Digital">
-  <meta property="og:description" content="Do Líbano para o Brasil · Queijo que une. Mezze, pratos, pizzas artesanais, drinks e sobremesas em Três Corações, MG.">
+  <meta property="og:description" content="Do Líbano para o Brasil · Queijo que une. Mezze, sanduíches libaneses, hambúrgueres, esfihas, pizzas artesanais e sobremesas em Três Corações, MG.">
   <meta property="og:image" content="https://vetorsolutions.dev.br/hallum/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -227,6 +227,12 @@
       background:var(--verde);color:var(--creme);border:0;font-weight:700;
     }
 
+    /* ---------- Quem somos ---------- */
+    .sobre{background:var(--creme-claro);border-top:1px solid var(--linha-suave);padding:42px 0 46px;text-align:center}
+    .sobre h2{font-family:var(--serif);font-weight:700;font-size:28px;color:var(--verde)}
+    .sobre p{max-width:640px;margin:16px auto 0;color:var(--texto-suave);font-size:16px;line-height:1.65}
+    .sobre .sobre-frase{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--verde);margin-top:20px}
+
     /* ---------- Rodapé ---------- */
     footer{
       background:var(--verde-escuro);color:var(--creme);
@@ -304,7 +310,6 @@
       <p class="hero-sub">Do Líbano para o Brasil · Queijo que une</p>
       <div class="hero-filete" aria-hidden="true"><i></i></div>
       <p class="hero-local">Três Corações · MG</p>
-      <p class="selo-demo">Cardápio demonstrativo — itens e preços de exemplo</p>
     </div>
   </section>
 
@@ -339,6 +344,19 @@
       </div>
     </div>
   </main>
+
+  <!-- Quem somos (texto da contracapa do menu impresso) -->
+  <section class="sobre" aria-label="Quem somos">
+    <div class="wrap">
+      <div class="secao-cabecalho">
+        <h2>Curioso de saber quem somos?</h2>
+        <div class="secao-filete" aria-hidden="true"><i></i></div>
+      </div>
+      <p>O Hallúm nasceu de uma história que começou muito antes de suas portas se abrirem. Na Cedro, nossa paixão pela gastronomia libanesa nos levou a preservar sabores, técnicas e tradições que atravessam gerações.</p>
+      <p>Entre esses tesouros está o nosso queijo Hallúm, produzido no Brasil com a essência da tradição libanesa. Foi desse queijo que nasceu o Hallúm Empório &amp; Bar — by Cedro: um espaço pensado para transformar um produto em experiência, onde a cultura libanesa encontra a mesa brasileira.</p>
+      <p class="sobre-frase">Hallúm, um queijo que une... uma História que continua!</p>
+    </div>
+  </section>
 
   <!-- Rodapé -->
   <footer>
@@ -375,6 +393,8 @@
            · nome       → nome exibido do item
            · descricao  → uma linha curta e apetitosa
            · preco      → número em reais (ex.: 32 ou 32.5)
+           · preco2     → opcional: segundo valor quando o impresso traz
+                          dois preços (ex.: pizzas grande/média = 72/58)
            · assinatura → true para mostrar o selo "Assinatura da casa"
 
        Adicionar/remover itens ou categorias aqui reflete na página inteira,
@@ -388,85 +408,130 @@
       {
         categoria: "Para começar",
         itens: [
-          { nome: "Homus da casa com pão sírio", descricao: "Grão-de-bico cremoso com tahine e limão, servido com pão sírio quentinho.", preco: 32, assinatura: false },
-          { nome: "Coalhada seca com azeite e hortelã", descricao: "Coalhada densa com azeite, hortelã fresca e pão sírio tostado.", preco: 30, assinatura: false },
-          { nome: "Babaganoush defumado", descricao: "Berinjela defumada com tahine e romã, de sabor intenso e acolhedor.", preco: 34, assinatura: false },
-          { nome: "Tabule fresco", descricao: "Salsinha, tomate e trigo fino com hortelã, limão e azeite.", preco: 28, assinatura: false },
-          { nome: "Quibe cru com cebola e hortelã", descricao: "Carne moída temperada com trigo fino, cebola e hortelã fresca.", preco: 42, assinatura: false },
-          { nome: "Esfiha de carne (un.)", descricao: "Massa macia com carne temperada, tomate, cebola e especiarias libanesas.", preco: 11, assinatura: false },
-          { nome: "Esfiha de queijo hallum (un.)", descricao: "Queijo hallum derretido em massa fofinha e dourada.", preco: 13, assinatura: true },
-          { nome: "Esfiha de zaatar (un.)", descricao: "Zaatar aromático com azeite sobre massa leve e dourada.", preco: 10, assinatura: false }
+          { nome: "Palitos de Hallúm", descricao: "Palitos de queijo hallúm da Cedro empanados e crocantes, servidos com nosso molho caseiro de Thousand Island.", preco: 32, assinatura: false },
+          { nome: "Couvert", descricao: "Uma generosa seleção de salaminho, azeitona e queijo Nabulsi. Servido com crouton coberto de orégano.", preco: 42, assinatura: false },
+          { nome: "Três Pastas", descricao: "Uma seleção diferenciada de coalhada seca, húmmus tahine e babaganush. Servido com pão libanês.", preco: 38, assinatura: false },
+          { nome: "Pão de Alho e Hallúm", descricao: "Pão francês com pasta de alho caseira, coberto com queijo hallúm derretido, temperado com ervas e orégano.", preco: 18, assinatura: false },
+          { nome: "Isca de Tilápia", descricao: "Isca de tilápia frita e empanada, servida com nosso sensacional molho rosê.", preco: 67, assinatura: false },
+          { nome: "Bolinho de Bacalhau", descricao: "10 un. de bolinhos de mandioca artesanais recheados com bacalhau perfeitamente temperado. Acompanhados de geleia de abacaxi picante.", preco: 69, assinatura: false },
+          { nome: "Bolinho de Mandioca", descricao: "10 un. de bolinhos de mandioca recheados de costela bovina temperada e pimenta-biquinho. Acompanhados de geleia de abacaxi picante.", preco: 64, assinatura: false },
+          { nome: "Batata Frita-Cheddar-Bacon", descricao: "Uma porção consistente de batatas fritas com cheddar e bacon.", preco: 48, assinatura: false },
+          { nome: "Nachos", descricao: "Tortilhas Doritos crocantes cobertas com queijo prato e mussarela. Servido com coalhada seca de cedro.", preco: 26, assinatura: false },
+          { nome: "Pastel", descricao: "Massa fresca de pastel recheada com queijo ou queijo e presunto. Servido com nosso molho rosê da casa. Feito na hora.", preco: 39, assinatura: false },
+          { nome: "Pastel Especial", descricao: "Massa fresca de pastel recheada com bacalhau, camarão ou costela. Servido com nosso molho rosê da casa. Feito na hora.", preco: 49, assinatura: false }
         ]
       },
       {
-        categoria: "Assinatura Hallúm",
+        categoria: "Comida libanesa",
         itens: [
-          { nome: "Hallum grelhado com mel e nozes", descricao: "Queijo hallum selado com mel, nozes crocantes e ervas frescas.", preco: 44, assinatura: true },
-          { nome: "Hallum empanado com geleia de pimenta", descricao: "Hallum crocante por fora e macio por dentro, com geleia de pimenta.", preco: 42, assinatura: false },
-          { nome: "Tábua do empório (queijos, frios, homus, pães)", descricao: "Seleção de queijos e frios com homus da casa e pães — para compartilhar.", preco: 89, assinatura: true }
+          { nome: "Labneh (cedro)", descricao: "Coalhada seca cremosa com azeite, acompanhada de pão libanês coberto de zaatar.", preco: 24, assinatura: false },
+          { nome: "Húmmos (cedro)", descricao: "Pasta cremosa de grão-de-bico e tahine, acompanhada de pão libanês.", preco: 24, assinatura: false },
+          { nome: "Babaghanúch (cedro)", descricao: "Berinjela defumada com tahine, acompanhada de pão libanês.", preco: 24, assinatura: false },
+          { nome: "Akkaúi com Manjericão (cedro)", descricao: "Queijo Akkaúi servido com molho de manjericão fresco e tomate cereja.", preco: 32, assinatura: false },
+          { nome: "Chanklish Zaatar (cedro)", descricao: "Queijo Chanklish misturado com tomate, cebola, salsinha e azeite. Acompanha pão libanês.", preco: 24, assinatura: false },
+          { nome: "Charuto", descricao: "Mistura de carne, arroz, tomate, cebola e temperos libaneses, tudo envolto em folha de repolho.", preco: 36, assinatura: false },
+          { nome: "Tabule", descricao: "Receita típica libanesa: salsinha fresca, tomate, hortelã, trigo fino, cebola, suco de limão, temperos do Líbano e azeite de oliva.", preco: 38, assinatura: false },
+          { nome: "Kibbe Cru", descricao: "Mistura de carne crua com trigo fino e temperos especiais do Líbano. Acompanha azeite, hortelã, cebola e húmmos.", preco: 48, assinatura: false },
+          { nome: "Kibbe Frito/Mussarela", descricao: "Kibbe frito recheado com carne moída, cebola e nozes. Acompanha pastas de labneh e húmmos / ayran da Cedro.", preco: 54, assinatura: false }
         ]
       },
       {
-        categoria: "Pratos",
+        categoria: "Sanduíches e pratos libaneses",
         itens: [
-          { nome: "Shawarma de frango no pão sírio", descricao: "Frango marinado com alho, picles e salada, enrolado no pão sírio.", preco: 38, assinatura: false },
-          { nome: "Shawarma de carne no pão sírio", descricao: "Carne marinada com tahine, cebola, tomate e hortelã no pão sírio.", preco: 42, assinatura: false },
-          { nome: "Kafta grelhada com arroz de lentilha", descricao: "Kafta grelhada, arroz de lentilha, cebola caramelizada e coalhada.", preco: 52, assinatura: false },
-          { nome: "Falafel com homus e salada", descricao: "Bolinhos crocantes de grão-de-bico com homus, salada e tahine.", preco: 44, assinatura: false },
-          { nome: "Mjadra com cebola caramelizada", descricao: "Arroz com lentilha e cebola caramelizada — conforto libanês em cada garfada.", preco: 40, assinatura: false }
+          { nome: "Sanduíche Hallúm e Bacon", descricao: "Uma deliciosa mistura de queijo Hallúm, bacon, maionese especial e tomate, envolto em um pão caseiro.", preco: 42, assinatura: true },
+          { nome: "Sanduíche Taouk", descricao: "1 espetinho de cubos de peito de frango marinados, servido com salada de repolho, alho, picles, tomate e uma pitada de zaatar, tudo envolto em pão libanês. Acompanha batatas fritas.", preco: 30, assinatura: false },
+          { nome: "Sanduíche Kafta", descricao: "1 espetinho de kafta grelhado na chapa, com cebola, salsinha, picles e húmmus, tudo envolto em pão libanês. Acompanha batatas fritas.", preco: 38, assinatura: false },
+          { nome: "Prato de Taouk", descricao: "2 espetinhos de cubos de peito de frango marinados e grelhados, servidos com salada de repolho, alho, picles e tomate. Acompanha batatas fritas.", preco: 40, assinatura: false },
+          { nome: "Prato de Kafta", descricao: "2 espetinhos de kafta grelhados na chapa, acompanha pão coberto com cebola, salsinha, picles e húmmus. Acompanha batatas fritas.", preco: 48, assinatura: false },
+          { nome: "Arayés", descricao: "Pão libanês coberto com carne moída temperada e misturada com cebola, tomate e melaço de romã.", preco: 28, assinatura: false },
+          { nome: "Hallúm Grelhado (cedro)", descricao: "Queijo hallúm grelhado, servido com tomate, pepino, azeitonas pretas e hortelã. Acompanha pão libanês.", preco: 36, assinatura: true }
         ]
       },
       {
-        categoria: "Pizzas artesanais",
+        categoria: "Hambúrgueres",
         itens: [
-          { nome: "Marguerita", descricao: "Molho de tomate, muçarela, manjericão fresco e azeite.", preco: 54, assinatura: false },
-          { nome: "Hallum com tomate confit e manjericão", descricao: "Queijo hallum, tomate confit, manjericão e um fio de azeite.", preco: 68, assinatura: false },
-          { nome: "Kafta com coalhada", descricao: "Kafta bem temperada, coalhada cremosa e hortelã fresca.", preco: 66, assinatura: false },
-          { nome: "Quatro queijos", descricao: "Muçarela, gorgonzola, parmesão e queijo da casa, bem gratinada.", preco: 64, assinatura: false }
+          { nome: "Libanês", descricao: "Hambúrguer de carne bovina de 150g, salada de repolho e cenoura, tomate e cebola roxa grelhados, mussarela e nosso molho rosé caseiro. Acompanha batatas fritas.", preco: 42, assinatura: false },
+          { nome: "Frango", descricao: "150g de peito de frango grelhado, alface, tomate, picles e molho de alho caseiro. Acompanha batatas fritas.", preco: 40, assinatura: false },
+          { nome: "Hallúm", descricao: "Hambúrguer caseiro de carne bovina de 150g, hallúm empanado da Cedro, alface, tomate e rúcula, com nosso molho Thousand Island. Acompanha batatas fritas e páprica doce.", preco: 50, assinatura: true },
+          { nome: "Salada Egg", descricao: "Hambúrguer caseiro de carne bovina de 150g, alface, tomate, ovo, cebola roxa, mussarela e nosso molho maionese. Acompanha batatas fritas.", preco: 45, assinatura: false },
+          { nome: "Cheese", descricao: "Hambúrguer caseiro de carne bovina de 150g, queijo cheddar, bacon e molho barbecue. Acompanha batatas fritas.", preco: 42, assinatura: false },
+          { nome: "Swiss Mushroom", descricao: "Hambúrguer caseiro de carne bovina de 150g, folhas de rúcula, cebola caramelizada com nosso molho especial de cogumelos e queijo parmesão. Acompanha batatas fritas.", preco: 48, assinatura: false }
         ]
       },
       {
-        categoria: "Porções de bar",
+        categoria: "Saladas",
         itens: [
-          { nome: "Quibe frito (6 un.)", descricao: "Seis unidades crocantes de quibe com carne e especiarias.", preco: 36, assinatura: false },
-          { nome: "Bolinho de falafel (8 un.)", descricao: "Oito bolinhos de grão-de-bico servidos com tahine e hortelã.", preco: 32, assinatura: false },
-          { nome: "Batata rústica com zaatar", descricao: "Batatas douradas com zaatar, alho e azeite.", preco: 30, assinatura: false }
+          { nome: "Salada de Hallúm", descricao: "Verduras frescas variadas, queijo hallúm grelhado, tomate cereja, azeitonas e nozes. Com molho balsâmico.", preco: 34, assinatura: false },
+          { nome: "Salada Dúble Crème", descricao: "Verduras frescas variadas, queijo Dúble Crème, tomate cereja e azeitona. Com molho limão e maionese.", preco: 28, assinatura: false },
+          { nome: "Salada de Frango", descricao: "Verduras frescas variadas, peito de frango grelhado, tomate cereja e croutons. Com molho mostarda e mel.", preco: 32, assinatura: false },
+          { nome: "Salada de Atum", descricao: "Massa tricolor al dente, atum, tomate, pepino, pimentão tricolor, milho e azeitonas pretas. Com molho de limão e maionese.", preco: 42, assinatura: false }
         ]
       },
       {
-        categoria: "Drinks da casa",
+        categoria: "Esfihas",
         itens: [
-          { nome: "Cedro", descricao: "Gin, limão siciliano e hortelã — fresco, cítrico e elegante.", preco: 32, assinatura: true },
-          { nome: "Beirute", descricao: "Vodka, romã e água com gás — leve, rosado e refrescante.", preco: 30, assinatura: false },
-          { nome: "Caipirinha de limão", descricao: "Limão, açúcar e cachaça, batida na hora.", preco: 22, assinatura: false },
-          { nome: "Caipirosca de frutas vermelhas", descricao: "Vodka, frutas vermelhas e limão, bem gelada.", preco: 26, assinatura: false },
-          { nome: "Gin tônica clássico", descricao: "Gin, água tônica, limão e gelo cristalino.", preco: 28, assinatura: false },
-          { nome: "Arak com água e gelo (dose)", descricao: "Dose tradicional libanesa, servida com água e gelo.", preco: 24, assinatura: false }
+          { nome: "Queijo", descricao: "Uma mistura de 4 tipos de queijo selecionados perfeitamente para atender seu gosto.", preco: 20, assinatura: false },
+          { nome: "Coalhada", descricao: "Uma mistura de coalhada seca (cedro) e bacon.", preco: 24, assinatura: false },
+          { nome: "Zaatar", descricao: "Zaatar tradicional libanês.", preco: 16, assinatura: false },
+          { nome: "Carne e Queijo", descricao: "Carne moída temperada com tempero especial, coberta com queijo prato, mussarela, maionese e tomate.", preco: 38, assinatura: false },
+          { nome: "Queijo Nabulsi", descricao: "O queijo Nabulsi é misturado com cominho preto, tomate cereja e orégano.", preco: 26, assinatura: false },
+          { nome: "Chanklish", descricao: "Queijo chanklish da Cedro misturado com cebola e tomate.", preco: 24, assinatura: false },
+          { nome: "Chocotella", descricao: "Chocolate Nutella com abacaxi e nozes.", preco: 28, assinatura: false },
+          { nome: "Halawa (doce)", descricao: "Uma mistura de Halawa com molho de caramelo.", preco: 30, assinatura: false }
         ]
       },
       {
-        categoria: "Cervejas",
+        categoria: "Pizzas",
         itens: [
-          { nome: "Long neck (consultar rótulos)", descricao: "Consulte os rótulos disponíveis com nosso garçom.", preco: 12, assinatura: false },
-          { nome: "Garrafa 600 ml", descricao: "600 ml, bem gelada — para compartilhar com a mesa.", preco: 16, assinatura: false },
-          { nome: "Chopp pilsen 300 ml", descricao: "Pilsen cremoso de 300 ml, tirado na hora.", preco: 13, assinatura: false }
+          { nome: "William", descricao: "Nosso molho especial de tomate, lombinho, champignon, azeitona preta, catupiry e gorgonzola.", preco: 72, preco2: 58, assinatura: false },
+          { nome: "Calabresa", descricao: "Nosso molho especial de tomate com calabresa, cebola roxa, azeitona preta, tomate, orégano e mussarela.", preco: 69, preco2: 55, assinatura: false },
+          { nome: "Portuguesa", descricao: "Nosso molho especial de tomate com presunto, ervilha, cebola branca, azeitona preta, tomate, ovo, orégano e mussarela.", preco: 68, preco2: 54, assinatura: false },
+          { nome: "Pepperoni", descricao: "Nosso molho especial de tomate, mussarela e pepperoni.", preco: 68, preco2: 54, assinatura: false },
+          { nome: "Marguerita", descricao: "Nosso molho especial de tomate, manjericão, tomate, mussarela e orégano.", preco: 60, preco2: 48, assinatura: false },
+          { nome: "Libanesa", descricao: "Molho de tomate no estilo libanês, presunto, tomate, cebola, pimentão verde, milho, azeitonas pretas e cogumelos frescos, cobertos com mussarela e temperos libaneses.", preco: 72, preco2: 58, assinatura: false },
+          { nome: "Frango Catupiry", descricao: "Nosso molho especial de tomate com frango desfiado, milho, palmito, mussarela e catupiry com orégano.", preco: 68, preco2: 54, assinatura: false },
+          { nome: "Frango BBQ", descricao: "Nosso molho especial BBQ, mussarela, cheddar, cubos de frango, cebola roxa, coentro e picles.", preco: 72, preco2: 58, assinatura: false }
         ]
       },
       {
-        categoria: "Sem álcool",
+        categoria: "Porções e pratos da casa",
         itens: [
-          { nome: "Suco natural do dia", descricao: "Feito na hora — consulte o sabor do dia.", preco: 14, assinatura: false },
-          { nome: "Refrigerante lata", descricao: "Lata bem gelada, do jeito que o bar pede.", preco: 7, assinatura: false },
-          { nome: "Água mineral", descricao: "Garrafa de água mineral bem gelada.", preco: 6, assinatura: false },
-          { nome: "Café árabe", descricao: "Café intenso e perfumado, à moda árabe.", preco: 10, assinatura: false }
+          { nome: "Prato Chef", descricao: "Costela bovina desfiada, batatas noisette, crème de parmesão e croutons. Sugestão do chef.", preco: 77, assinatura: true },
+          { nome: "Mignon Supremo", descricao: "Uma combinação sofisticada de filé mignon com molho de gorgonzola e batatas fritas.", preco: 94, assinatura: false },
+          { nome: "Mignon à Moda da Casa", descricao: "Uma combinação sofisticada de filé mignon com tomates, cebolas, batatas fritas e queijo mussarela gratinado.", preco: 118, assinatura: false },
+          { nome: "Parmegiana", descricao: "Bife de filé mignon à milanesa, coberto com molho de tomate, ervilhas, batatas fritas e queijo mussarela.", preco: 54, assinatura: false },
+          { nome: "Moela", descricao: "Moela ao molho de tomate especial, marinada por 24h. Acompanha pão francês.", preco: 38, assinatura: false }
+        ]
+      },
+      {
+        categoria: "Vegetariano",
+        itens: [
+          { nome: "Hambúrguer Vegetariano", descricao: "Shimeji artesanal de 150g, rúcula, tomate, cebola roxa e queijo mussarela.", preco: 42, assinatura: false },
+          { nome: "Pizza Vegetariana", descricao: "Nosso molho especial de tomate com cebola roxa, azeitona preta, tomate, palmito, brócolis, champignon, orégano e mussarela.", preco: 64, preco2: 52, assinatura: false }
         ]
       },
       {
         categoria: "Sobremesas",
         itens: [
-          { nome: "Baklava de nozes e mel", descricao: "Massa folhada crocante, nozes e mel em calda delicada.", preco: 22, assinatura: false },
-          { nome: "Knefeh de queijo com calda de flor de laranjeira", descricao: "Queijo derretido com crosta dourada e calda de flor de laranjeira.", preco: 26, assinatura: true },
-          { nome: "Pudim da casa", descricao: "Pudim cremoso com calda de caramelo.", preco: 18, assinatura: false }
+          { nome: "Knefe", descricao: "Sobremesa árabe tradicional feita com trigo fino, camada de queijo e regada com calda doce à base de açúcar, chamada atar.", preco: 28, assinatura: true },
+          { nome: "Ariche", descricao: "Queijo doce da Cedro feito com leite de vaca, servido com abacaxi ou açúcar e mel.", preco: 20, assinatura: false },
+          { nome: "Malban", descricao: "O doce mais famoso e tradicional do Oriente Médio, de textura macia e mastigável.", preco: 5, assinatura: false },
+          { nome: "Doces Árabes", descricao: "Uma seleção diferenciada de doces árabes. Peça ao garçom para escolher.", preco: 35, assinatura: false },
+          { nome: "Doces Locais", descricao: "Uma seleção diferenciada de doces locais. Peça ao garçom para escolher.", preco: 12, preco2: 18, assinatura: false },
+          { nome: "Pain Perdue", descricao: "Pão de forma embebido em um creme rico feito com ovos, leite e creme de leite. Acompanha sorvete e calda de caramelo.", preco: 30, assinatura: false }
+        ]
+      },
+      {
+        categoria: "Adicionais",
+        itens: [
+          { nome: "Bacon", descricao: "Adicional de bacon.", preco: 4, assinatura: false },
+          { nome: "Presunto", descricao: "Adicional de presunto.", preco: 4, assinatura: false },
+          { nome: "Queijo", descricao: "Adicional de queijo.", preco: 4, assinatura: false },
+          { nome: "Ovo", descricao: "Adicional de ovo.", preco: 3, assinatura: false },
+          { nome: "Batata Rústica", descricao: "Adicional de batata rústica.", preco: 6, assinatura: false },
+          { nome: "Molho", descricao: "Adicional de molho.", preco: 5, assinatura: false },
+          { nome: "Atum", descricao: "Adicional de atum.", preco: 5, assinatura: false },
+          { nome: "Trigo", descricao: "Adicional de trigo.", preco: 3, assinatura: false }
         ]
       }
     ];
@@ -588,7 +653,9 @@
 
           const preco = document.createElement("p");
           preco.className = "item-preco";
-          preco.textContent = formatarPreco(item.preco);
+          preco.textContent = item.preco2
+            ? formatarPreco(item.preco) + " · " + formatarPreco(item.preco2)
+            : formatarPreco(item.preco);
 
           linha.append(info, preco);
           lista.appendChild(linha);
