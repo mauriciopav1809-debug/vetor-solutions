@@ -6,7 +6,7 @@
   <title>Hallúm Empório Bar — Cardápio Digital | Três Corações, MG</title>
   <meta name="description" content="Hallúm Empório Bar em Três Corações, MG. Do Líbano para o Brasil · Queijo que une. Confira mezze, sanduíches e pratos libaneses, hambúrgueres, esfihas, pizzas artesanais e sobremesas.">
   <meta name="theme-color" content="#1E4634">
-  <!-- Prévia demonstrativa hospedada na Vetor: fora de buscadores e do sitemap (mesmo padrão de /diferreira/) -->
+  <!-- Prévia hospedada na Vetor: fora de buscadores e do sitemap (mesmo padrão de /diferreira/) -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://vetorsolutions.dev.br/hallum/">
 
@@ -31,9 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ============================================================
-       IDENTIDADE — ajuste rápido da casa aqui
-       ============================================================ */
+    /* Identidade do Hallúm (a que já existe) — ajuste rápido aqui */
     :root{
       --verde:#1E4634;
       --verde-escuro:#143327;
@@ -46,225 +44,180 @@
       --texto-suave:#4C5B4A;
       --linha:rgba(201,162,39,.38);
       --linha-suave:rgba(34,48,31,.12);
-      --branco:#FFFFFF;
-
-      --header-h:62px;
-      --nav-h:56px;
-
       --serif:"Playfair Display", Georgia, "Times New Roman", serif;
       --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-
-      --raio:14px;
-      --sombra:0 10px 30px rgba(20,51,39,.14);
+      --header-h:62px;
     }
-
     *{margin:0;padding:0;box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{
-      font-family:var(--sans);
-      font-size:16px;
-      line-height:1.55;
-      color:var(--texto);
-      background:var(--creme);
+      font-family:var(--sans);font-size:16px;line-height:1.55;
+      color:var(--texto);background:var(--creme);
       -webkit-font-smoothing:antialiased;
     }
     img,svg{display:block}
     a{color:inherit}
     button,input{font:inherit}
     :focus-visible{outline:3px solid var(--dourado);outline-offset:2px;border-radius:4px}
-
-    .skip-link{
-      position:absolute;left:-9999px;top:0;z-index:200;
-      background:var(--verde);color:var(--creme);
-      padding:12px 18px;font-weight:600;text-decoration:none;
-    }
+    .skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:var(--verde);color:var(--creme);padding:12px 18px;font-weight:600;text-decoration:none}
     .skip-link:focus{left:12px;top:12px}
-
     .wrap{width:min(920px,100%);margin:0 auto;padding-left:20px;padding-right:20px}
+    [hidden]{display:none!important}
+    .view{animation:entrar .22s ease}
+    @keyframes entrar{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-    /* ---------- Topo fixo compacto ---------- */
+    /* ---------- Topo fixo ---------- */
     .topo{
       position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:100;
-      background:var(--verde);
-      color:var(--creme);
-      border-bottom:2px solid var(--dourado);
+      background:var(--verde);color:var(--creme);border-bottom:2px solid var(--dourado);
     }
-    .topo .wrap{
-      height:100%;display:flex;align-items:center;gap:14px;justify-content:space-between;
-    }
+    .topo .wrap{height:100%;display:flex;align-items:center;gap:14px;justify-content:space-between}
     .marca{min-width:0;text-decoration:none;line-height:1.15}
-    .marca-nome{
-      font-family:var(--serif);font-weight:800;font-size:22px;letter-spacing:.08em;
-      color:var(--creme);white-space:nowrap;
-    }
+    .marca-nome{font-family:var(--serif);font-weight:800;font-size:22px;letter-spacing:.08em;color:var(--creme);white-space:nowrap}
     .marca-nome span{color:var(--dourado);font-size:13px;font-weight:700;letter-spacing:.22em;margin-left:8px;vertical-align:2px}
-    .marca-slogan{
-      display:block;font-size:11px;letter-spacing:.03em;color:rgba(245,238,221,.82);
-      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;
-    }
+    .marca-slogan{display:block;font-size:11px;letter-spacing:.03em;color:rgba(245,238,221,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
     .btn-whats-topo{
       flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;
       background:var(--dourado);color:var(--verde-escuro);
-      font-weight:700;font-size:15px;text-decoration:none;
-      padding:10px 16px;border-radius:999px;
+      font-weight:700;font-size:15px;text-decoration:none;padding:10px 16px;border-radius:999px;
     }
     .btn-whats-topo svg{width:19px;height:19px;flex:0 0 auto}
-    .btn-whats-topo:active{transform:translateY(1px)}
 
-    /* ---------- Hero ---------- */
-    .hero{
-      position:relative;overflow:hidden;text-align:center;
-      padding:calc(var(--header-h) + 38px) 20px 34px;
-      background:
-        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,162,39,.16), transparent 70%),
-        var(--creme);
-    }
-    .hero-arco{
-      position:absolute;top:calc(var(--header-h) + 6px);left:50%;transform:translateX(-50%);
-      width:min(340px,86vw);height:auto;opacity:.55;pointer-events:none;
-    }
+    main{padding-top:var(--header-h)}
+
+    /* ---------- Hero (página inicial) ---------- */
+    .hero{position:relative;overflow:hidden;text-align:center;padding:30px 20px 24px;
+      background:radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,162,39,.16), transparent 70%), var(--creme)}
+    .hero-arco{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:min(320px,86vw);height:auto;opacity:.5;pointer-events:none}
     .hero-conteudo{position:relative;max-width:640px;margin:0 auto}
-    .hero-eyebrow{
-      font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
-      color:var(--dourado-escuro);margin-bottom:10px;
-    }
-    .hero h1{
-      font-family:var(--serif);font-weight:800;
-      font-size:clamp(46px,13vw,76px);line-height:1.02;letter-spacing:.05em;
-      color:var(--verde);
-    }
-    .hero-sub{
-      font-family:var(--serif);font-style:italic;font-weight:600;
-      font-size:clamp(19px,5vw,25px);color:var(--texto);margin-top:12px;
-    }
-    .hero-filete{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto 4px;max-width:320px}
+    .hero-eyebrow{font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--dourado-escuro);margin-bottom:8px}
+    .hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(42px,12vw,68px);line-height:1.02;letter-spacing:.05em;color:var(--verde)}
+    .hero-sub{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(18px,5vw,24px);margin-top:10px}
+    .hero-filete{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 2px;max-width:320px}
     .hero-filete::before,.hero-filete::after{content:"";height:1px;flex:1;background:var(--linha)}
     .hero-filete i{width:9px;height:9px;background:var(--dourado);transform:rotate(45deg);display:block}
-    .hero-local{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave);margin-top:10px}
-    .selo-demo{
-      display:inline-block;margin-top:20px;
-      font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--verde);
-      border:1px solid var(--dourado);border-radius:999px;
-      background:rgba(201,162,39,.14);padding:8px 16px;
-    }
+    .hero-local{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave);margin-top:8px}
 
-    /* ---------- Busca ---------- */
-    .busca{padding-top:22px}
-    .busca-rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-    .busca-campo{position:relative}
-    .busca-campo svg{
-      position:absolute;left:16px;top:50%;transform:translateY(-50%);
-      width:21px;height:21px;color:var(--verde-suave);pointer-events:none;
+    /* ---------- Busca (início e resultados) ---------- */
+    .busca-barra{
+      position:sticky;top:var(--header-h);z-index:80;
+      background:rgba(245,238,221,.97);border-bottom:1px solid var(--linha-suave);
+      padding:10px 0;
     }
+    .busca-campo{position:relative}
+    .busca-campo svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:21px;height:21px;color:var(--verde-suave);pointer-events:none}
     .busca input{
-      width:100%;min-height:54px;font-size:16px;color:var(--texto);
+      width:100%;min-height:50px;font-size:16px;color:var(--texto);
       background:var(--creme-claro);border:1.5px solid var(--linha);border-radius:999px;
-      padding:14px 48px 14px 48px;
+      padding:13px 48px 13px 48px;
     }
     .busca input::placeholder{color:#57685A}
     .busca-limpar{
-      position:absolute;right:8px;top:50%;transform:translateY(-50%);
-      width:40px;height:40px;border:0;border-radius:50%;background:transparent;
-      color:var(--verde);font-size:22px;line-height:1;cursor:pointer;display:none;
+      position:absolute;right:6px;top:50%;transform:translateY(-50%);
+      width:44px;height:44px;border:0;border-radius:50%;background:transparent;
+      color:var(--verde);font-size:22px;line-height:1;cursor:pointer;
     }
-    .busca-limpar.visivel{display:block}
-    .busca-resultado{margin-top:10px;font-size:14px;color:var(--texto-suave);min-height:21px}
+    .busca-status{min-height:21px;margin-top:10px;font-size:14px;color:var(--texto-suave)}
 
-    /* ---------- Navegação por categorias (fixa ao rolar) ---------- */
-    .categorias{
-      position:sticky;top:var(--header-h);z-index:90;
-      background:rgba(245,238,221,.97);
+    /* ---------- Página inicial: lista de categorias ---------- */
+    .cats-titulo{
+      font-family:var(--serif);font-weight:700;font-size:24px;color:var(--verde);
+      padding:22px 0 4px;
+    }
+    .cat-lista{list-style:none}
+    .cat-tile{
+      display:flex;align-items:center;gap:14px;min-height:68px;
+      padding:16px 4px;text-decoration:none;
       border-bottom:1px solid var(--linha-suave);
     }
-    .categorias-trilha{
-      display:flex;gap:10px;overflow-x:auto;
-      padding:10px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    }
-    .categorias-trilha::-webkit-scrollbar{display:none}
-    .cat-link{
-      flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;
-      padding:10px 18px;border-radius:999px;text-decoration:none;
-      font-size:15px;font-weight:600;color:var(--verde);
-      background:var(--creme-claro);border:1.5px solid var(--linha);
-      white-space:nowrap;transition:background .2s,color .2s;
-    }
-    .cat-link.ativa{background:var(--verde);color:var(--creme);border-color:var(--verde)}
+    .cat-tile:active{background:rgba(201,162,39,.10)}
+    .cat-tile-foto{flex:0 0 auto;width:62px;height:62px;border-radius:12px;object-fit:cover;border:1px solid var(--linha)}
+    .cat-tile-info{flex:1;min-width:0}
+    .cat-tile-nome{display:block;font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.2;color:var(--verde)}
+    .cat-tile-conta{display:block;margin-top:2px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dourado-escuro)}
+    .cat-tile-seta{flex:0 0 auto;font-size:26px;color:var(--dourado);line-height:1}
 
-    /* ---------- Seções e itens ---------- */
-    .menu{padding-bottom:56px}
-    .secao{padding-top:38px;scroll-margin-top:calc(var(--header-h) + var(--nav-h) + 14px)}
-    .secao-cabecalho{text-align:center;margin-bottom:8px}
-    .secao-cabecalho h2{
-      font-family:var(--serif);font-weight:700;font-size:29px;line-height:1.15;color:var(--verde);
+    /* ---------- Páginas de categoria e de prato ---------- */
+    .voltar{
+      display:inline-flex;align-items:center;gap:8px;min-height:48px;
+      font-weight:700;font-size:16px;color:var(--verde);text-decoration:none;
+      padding:6px 2px;margin-top:18px;
     }
-    .secao-filete{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0;max-width:260px}
+    .voltar .seta{color:var(--dourado-escuro);font-size:20px;line-height:1}
+    .pagina-titulo{font-family:var(--serif);font-weight:700;font-size:clamp(27px,7vw,36px);line-height:1.15;color:var(--verde);outline:none}
+    .secao-filete{display:flex;align-items:center;gap:10px;margin:12px 0 6px;max-width:340px}
     .secao-filete::before,.secao-filete::after{content:"";height:1px;flex:1;background:var(--linha)}
-    .secao-filete i{width:7px;height:7px;background:var(--dourado);transform:rotate(45deg);display:block}
+    .secao-filete i{width:7px;height:7px;background:var(--dourado);transform:rotate(45deg);display:block;flex:0 0 auto}
 
-    .item{
-      display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;
-      padding:17px 2px;border-bottom:1px solid var(--linha-suave);
-      align-items:start;
+    .item-linha{
+      display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;
+      background:transparent;border:0;border-bottom:1px solid var(--linha-suave);
+      padding:17px 2px;cursor:pointer;color:inherit;text-decoration:none;
     }
-    .item-info{min-width:0}
-    .item-nome{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25;color:var(--texto)}
-    .item-desc{font-size:16px;line-height:1.45;color:var(--texto-suave);margin-top:3px}
-    .item-preco{
-      font-weight:700;font-size:18px;color:var(--verde);white-space:nowrap;padding-top:2px;
-    }
-    .selo-assinatura{
-      display:inline-flex;align-items:center;gap:6px;vertical-align:3px;margin-left:8px;
-      font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-      color:var(--creme);background:var(--verde);
-      border:1px solid var(--dourado);border-radius:999px;padding:4px 10px 4px 8px;
-    }
-    .selo-assinatura i{width:6px;height:6px;background:var(--dourado);transform:rotate(45deg);display:block;flex:0 0 auto}
+    .item-linha:active{background:rgba(201,162,39,.10)}
+    .item-foto{flex:0 0 auto;width:68px;height:68px;border-radius:12px;object-fit:cover;border:1px solid var(--linha)}
+    .item-info{flex:1;min-width:0}
+    .item-cat-label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dourado-escuro);margin-bottom:2px}
+    .item-nome{display:block;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25}
+    .item-desc{display:block;font-size:15.5px;line-height:1.45;color:var(--texto-suave);margin-top:3px}
+    .item-preco{font-weight:700;font-size:18px;color:var(--verde);white-space:nowrap;padding-top:2px}
 
-    .vazio{text-align:center;padding:52px 20px 8px;color:var(--texto-suave)}
-    .vazio strong{display:block;font-family:var(--serif);font-size:23px;color:var(--verde);margin-bottom:8px}
-    .vazio button{
-      margin-top:16px;min-height:48px;padding:12px 22px;border-radius:999px;cursor:pointer;
-      background:var(--verde);color:var(--creme);border:0;font-weight:700;
+    /* Página do prato */
+    .prato-foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:1px solid var(--linha);margin-top:14px}
+    .prato-sem-foto{
+      margin-top:14px;border-radius:18px;overflow:hidden;position:relative;
+      background:var(--verde);color:var(--creme);
+      aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
     }
+    .prato-sem-foto .inicial{font-family:var(--serif);font-weight:800;font-size:76px;line-height:1;color:var(--dourado)}
+    .prato-sem-foto .mini{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,238,221,.8)}
+    .prato-nome{font-family:var(--serif);font-weight:700;font-size:clamp(28px,7.5vw,38px);line-height:1.12;color:var(--verde);margin-top:20px;outline:none}
+    .prato-preco{font-size:25px;font-weight:700;color:var(--verde);margin-top:8px}
+    .prato-preco small{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dourado-escuro)}
+    .prato-desc{margin-top:14px;font-size:17px;line-height:1.65;color:var(--texto)}
+    .btn-pedir{
+      display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
+      margin-top:26px;min-height:54px;padding:14px 22px;border-radius:999px;
+      background:var(--verde);color:var(--creme);border:2px solid var(--dourado);
+      font-weight:700;font-size:17px;text-decoration:none;
+    }
+    .btn-pedir svg{width:22px;height:22px;flex:0 0 auto}
+    .btn-pedir:active{transform:translateY(1px)}
 
-    /* ---------- Quem somos ---------- */
-    .sobre{background:var(--creme-claro);border-top:1px solid var(--linha-suave);padding:42px 0 46px;text-align:center}
-    .sobre h2{font-family:var(--serif);font-weight:700;font-size:28px;color:var(--verde)}
-    .sobre p{max-width:640px;margin:16px auto 0;color:var(--texto-suave);font-size:16px;line-height:1.65}
+    /* ---------- Quem somos (contracapa) ---------- */
+    .sobre{background:var(--creme-claro);border-top:1px solid var(--linha-suave);padding:40px 0 44px;text-align:center;margin-top:44px}
+    .sobre h2{font-family:var(--serif);font-weight:700;font-size:27px;color:var(--verde)}
+    .sobre .secao-filete{margin-left:auto;margin-right:auto;justify-content:center}
+    .sobre p{max-width:640px;margin:15px auto 0;color:var(--texto-suave);font-size:16px;line-height:1.65}
     .sobre .sobre-frase{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--verde);margin-top:20px}
 
     /* ---------- Rodapé ---------- */
-    footer{
-      background:var(--verde-escuro);color:var(--creme);
-      border-top:2px solid var(--dourado);
-      padding:38px 20px 108px;text-align:center;
-    }
-    .rodape-nome{font-family:var(--serif);font-weight:800;font-size:30px;letter-spacing:.07em}
+    footer{background:var(--verde-escuro);color:var(--creme);border-top:2px solid var(--dourado);padding:36px 20px 108px;text-align:center}
+    .rodape-nome{font-family:var(--serif);font-weight:800;font-size:29px;letter-spacing:.07em}
     .rodape-slogan{font-family:var(--serif);font-style:italic;font-size:18px;color:rgba(245,238,221,.88);margin-top:6px}
-    .rodape-contatos{margin-top:22px;display:flex;flex-direction:column;gap:12px;align-items:center}
-    .rodape-contatos a{
-      display:inline-flex;align-items:center;gap:10px;min-height:44px;
-      font-weight:600;font-size:16px;text-decoration:none;color:var(--creme);
-    }
+    .rodape-contatos{margin-top:20px;display:flex;flex-direction:column;gap:10px;align-items:center}
+    .rodape-contatos a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:16px;text-decoration:none;color:var(--creme)}
     .rodape-contatos a svg{width:21px;height:21px;color:var(--dourado);flex:0 0 auto}
-    .rodape-endereco{margin-top:18px;font-size:15px;color:rgba(245,238,221,.78)}
-    .rodape-credito{margin-top:24px;padding-top:18px;border-top:1px solid rgba(245,238,221,.18);font-size:13px;color:rgba(245,238,221,.8)}
+    .rodape-endereco{margin-top:16px;font-size:15px;color:rgba(245,238,221,.78)}
+    .rodape-credito{margin-top:22px;padding-top:16px;border-top:1px solid rgba(245,238,221,.18);font-size:13px;color:rgba(245,238,221,.8)}
 
     /* ---------- WhatsApp flutuante ---------- */
-    .whats-flutuante{
+    .whats-float{
       position:fixed;right:18px;bottom:18px;z-index:110;
       width:60px;height:60px;border-radius:50%;
       display:flex;align-items:center;justify-content:center;
       background:#128C4A;color:#fff;text-decoration:none;
       box-shadow:0 10px 26px rgba(18,140,74,.42);
     }
-    .whats-flutuante svg{width:31px;height:31px}
-    .whats-flutuante:active{transform:scale(.96)}
+    .whats-float svg{width:31px;height:31px}
+    .whats-float:active{transform:scale(.96)}
 
-    /* ---------- Desktop ---------- */
+    .vazio{text-align:center;padding:44px 12px 12px;color:var(--texto-suave)}
+    .vazio strong{display:block;font-family:var(--serif);font-size:23px;color:var(--verde);margin-bottom:8px}
+    .vazio button{margin-top:16px;min-height:48px;padding:12px 22px;border-radius:999px;cursor:pointer;background:var(--verde);color:var(--creme);border:0;font-weight:700}
+
     @media (min-width:760px){
-      .itens{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
-      .secao-cabecalho h2{font-size:34px}
+      .cat-lista{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
       footer{padding-bottom:44px}
     }
     @media (max-width:480px){
@@ -275,18 +228,19 @@
     }
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
-      *{transition:none !important}
+      .view{animation:none}
+      *{transition:none!important}
     }
   </style>
 </head>
 
-<body id="topo">
-  <a class="skip-link" href="#cardapio">Ir para o cardápio</a>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
   <!-- Topo fixo compacto -->
   <header class="topo">
     <div class="wrap">
-      <a class="marca" href="#topo" aria-label="Hallúm Empório Bar — voltar ao topo">
+      <a class="marca" href="#/" aria-label="Hallúm Empório Bar — página inicial do cardápio">
         <span class="marca-nome">HALLÚM<span>EMPÓRIO BAR</span></span>
         <span class="marca-slogan">Do Líbano para o Brasil<span class="extra"> · Queijo que une</span></span>
       </a>
@@ -297,72 +251,104 @@
     </div>
   </header>
 
-  <!-- Hero curto -->
-  <section class="hero" aria-label="Apresentação do Hallúm Empório Bar">
-    <svg class="hero-arco" viewBox="0 0 320 230" fill="none" aria-hidden="true">
-      <path d="M28 230 V118 C28 62 72 28 160 8 C248 28 292 62 292 118 V230" stroke="#C9A227" stroke-width="1.6"/>
-      <path d="M46 230 V120 C46 72 84 42 160 24 C236 42 274 72 274 120 V230" stroke="#C9A227" stroke-width="1"/>
-      <path d="M160 2 l6 10 -6 10 -6 -10 Z" fill="#C9A227"/>
-    </svg>
-    <div class="hero-conteudo">
-      <p class="hero-eyebrow">Empório Bar</p>
-      <h1>HALLÚM</h1>
-      <p class="hero-sub">Do Líbano para o Brasil · Queijo que une</p>
-      <div class="hero-filete" aria-hidden="true"><i></i></div>
-      <p class="hero-local">Três Corações · MG</p>
-    </div>
-  </section>
-
-  <main>
-    <!-- Busca -->
-    <div class="wrap busca" role="search">
-      <label class="busca-rotulo" for="busca">Buscar no cardápio</label>
-      <div class="busca-campo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
-        <input id="busca" type="search" placeholder="Buscar no cardápio…" autocomplete="off" aria-describedby="busca-resultado">
-        <button class="busca-limpar" id="busca-limpar" type="button" aria-label="Limpar busca">×</button>
-      </div>
-      <p class="busca-resultado" id="busca-resultado" aria-live="polite"></p>
-    </div>
-
-    <!-- Navegação por categorias (preenchida via JS a partir de MENU) -->
-    <nav class="categorias" aria-label="Categorias do cardápio">
-      <div class="categorias-trilha" id="categorias-trilha"></div>
-    </nav>
-
-    <!-- Cardápio (renderizado via JS a partir de MENU) -->
-    <div class="wrap menu" id="cardapio">
-      <div id="menu-container"></div>
-      <noscript>
-        <p style="padding:28px 0;text-align:center">Ative o JavaScript para ver o cardápio completo.</p>
-      </noscript>
-      <div class="vazio" id="menu-vazio" hidden>
-        <strong>Nada encontrado por aqui</strong>
-        Tente outro termo — por exemplo, “hallum”, “esfiha” ou “drink”.
-        <br>
-        <button type="button" id="vazio-limpar">Limpar busca</button>
+  <main id="conteudo">
+    <!-- Barra de busca (início e resultados) -->
+    <div class="busca-barra" id="busca-barra">
+      <div class="wrap busca" role="search">
+        <label class="sr-only" for="busca" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar no cardápio</label>
+        <div class="busca-campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="busca" type="search" placeholder="Buscar no cardápio…" autocomplete="off" aria-describedby="busca-status">
+          <button class="busca-limpar" id="busca-limpar" type="button" aria-label="Limpar busca" hidden>×</button>
+        </div>
       </div>
     </div>
-  </main>
 
-  <!-- Quem somos (texto da contracapa do menu impresso) -->
-  <section class="sobre" aria-label="Quem somos">
-    <div class="wrap">
-      <div class="secao-cabecalho">
-        <h2>Curioso de saber quem somos?</h2>
+    <!-- ===== PÁGINA INICIAL: categorias ===== -->
+    <section class="view" id="view-home" aria-label="Categorias do cardápio">
+      <div class="hero">
+        <svg class="hero-arco" viewBox="0 0 320 230" fill="none" aria-hidden="true">
+          <path d="M28 230 V118 C28 62 72 28 160 8 C248 28 292 62 292 118 V230" stroke="#C9A227" stroke-width="1.6"/>
+          <path d="M46 230 V120 C46 72 84 42 160 24 C236 42 274 72 274 120 V230" stroke="#C9A227" stroke-width="1"/>
+          <path d="M160 2 l6 10 -6 10 -6 -10 Z" fill="#C9A227"/>
+        </svg>
+        <div class="hero-conteudo">
+          <p class="hero-eyebrow">Empório Bar</p>
+          <h1>HALLÚM</h1>
+          <p class="hero-sub">Do Líbano para o Brasil · Queijo que une</p>
+          <div class="hero-filete" aria-hidden="true"><i></i></div>
+          <p class="hero-local">Três Corações · MG</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <h2 class="cats-titulo">Nosso cardápio</h2>
+        <ul class="cat-lista" id="cat-lista"></ul>
+        <p class="busca-status" id="busca-status" aria-live="polite"></p>
+      </div>
+
+      <!-- Quem somos (contracapa do impresso) -->
+      <section class="sobre" aria-label="Quem somos">
+        <div class="wrap">
+          <h2>Curioso de saber quem somos?</h2>
+          <div class="secao-filete" aria-hidden="true"><i></i></div>
+          <p>O Hallúm nasceu de uma história que começou muito antes de suas portas se abrirem. Na Cedro, nossa paixão pela gastronomia libanesa nos levou a preservar sabores, técnicas e tradições que atravessam gerações.</p>
+          <p>Entre esses tesouros está o nosso queijo Hallúm, produzido no Brasil com a essência da tradição libanesa. Foi desse queijo que nasceu o Hallúm Empório &amp; Bar — by Cedro: um espaço pensado para transformar um produto em experiência, onde a cultura libanesa encontra a mesa brasileira.</p>
+          <p class="sobre-frase">Hallúm, um queijo que une... uma História que continua!</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== PÁGINA DA CATEGORIA ===== -->
+    <section class="view" id="view-categoria" hidden aria-label="Categoria do cardápio">
+      <div class="wrap">
+        <a class="voltar" href="#/"><span class="seta" aria-hidden="true">←</span> Cardápio</a>
+        <h2 class="pagina-titulo" id="cat-titulo" tabindex="-1"></h2>
         <div class="secao-filete" aria-hidden="true"><i></i></div>
+        <div id="cat-itens"></div>
       </div>
-      <p>O Hallúm nasceu de uma história que começou muito antes de suas portas se abrirem. Na Cedro, nossa paixão pela gastronomia libanesa nos levou a preservar sabores, técnicas e tradições que atravessam gerações.</p>
-      <p>Entre esses tesouros está o nosso queijo Hallúm, produzido no Brasil com a essência da tradição libanesa. Foi desse queijo que nasceu o Hallúm Empório &amp; Bar — by Cedro: um espaço pensado para transformar um produto em experiência, onde a cultura libanesa encontra a mesa brasileira.</p>
-      <p class="sobre-frase">Hallúm, um queijo que une... uma História que continua!</p>
-    </div>
-  </section>
+    </section>
+
+    <!-- ===== PÁGINA DO PRATO ===== -->
+    <section class="view" id="view-prato" hidden aria-label="Detalhe do prato">
+      <div class="wrap">
+        <a class="voltar" id="prato-voltar" href="#/"><span class="seta" aria-hidden="true">←</span> <span id="prato-voltar-nome">Cardápio</span></a>
+        <div id="prato-foto-area"></div>
+        <h2 class="prato-nome" id="prato-nome" tabindex="-1"></h2>
+        <p class="prato-preco" id="prato-preco"></p>
+        <p class="prato-desc" id="prato-desc"></p>
+        <a class="btn-pedir" id="prato-pedir" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <span id="prato-pedir-texto">Pedir pelo WhatsApp</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== PÁGINA DE RESULTADOS DA BUSCA ===== -->
+    <section class="view" id="view-busca" hidden aria-label="Resultados da busca">
+      <div class="wrap">
+        <a class="voltar" href="#/"><span class="seta" aria-hidden="true">←</span> Cardápio</a>
+        <h2 class="pagina-titulo" id="busca-titulo" tabindex="-1">Busca</h2>
+        <div class="secao-filete" aria-hidden="true"><i></i></div>
+        <div id="busca-itens"></div>
+        <div class="vazio" id="busca-vazio" hidden>
+          <strong>Nada encontrado por aqui</strong>
+          Tente outro termo — por exemplo, “esfiha” ou “kafta”.
+          <br>
+          <button type="button" id="busca-vazio-limpar">Limpar busca</button>
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="wrap" style="padding:28px 20px;text-align:center">Ative o JavaScript para navegar pelo cardápio.</div>
+    </noscript>
+  </main>
 
   <!-- Rodapé -->
   <footer>
     <p class="rodape-nome">HALLÚM</p>
     <p class="rodape-slogan">Do Líbano para o Brasil · Queijo que une</p>
-
     <div class="rodape-contatos">
       <a href="https://www.instagram.com/hallumemporiobar" target="_blank" rel="noopener" aria-label="Instagram do Hallúm Empório Bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
@@ -373,37 +359,16 @@
         (35) 99777-0888
       </a>
     </div>
-
     <p class="rodape-endereco">Av. Brasil, 398 · Jardim América · Três Corações, MG</p>
     <p class="rodape-credito">Cardápio digital por Vetor Solutions</p>
   </footer>
 
   <!-- WhatsApp flutuante -->
-  <a class="whats-flutuante" href="https://wa.me/5535997770888?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido%2Freserva." target="_blank" rel="noopener" aria-label="Falar com o Hallúm pelo WhatsApp">
+  <a class="whats-float" href="https://wa.me/5535997770888?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido%2Freserva." target="_blank" rel="noopener" aria-label="Falar com o Hallúm pelo WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
   </a>
 
   <script>
-    /* ======================================================================
-       MENU — FONTE ÚNICA DO CARDÁPIO
-       ----------------------------------------------------------------------
-       Para trocar pelo cardápio REAL, edite SÓ este array:
-       - "categoria": nome da seção (a barra de navegação é gerada dele)
-       - "itens": lista dentro da categoria
-           · nome       → nome exibido do item
-           · descricao  → uma linha curta e apetitosa
-           · preco      → número em reais (ex.: 32 ou 32.5)
-           · preco2     → opcional: segundo valor quando o impresso traz
-                          dois preços (ex.: pizzas grande/média = 72/58)
-           · assinatura → true para mostrar o selo "Assinatura da casa"
-
-       Adicionar/remover itens ou categorias aqui reflete na página inteira,
-       sem mexer no HTML/CSS.
-       ----------------------------------------------------------------------
-       FUTURO (não nesta versão de vitrine): carrinho, pedido online e
-       pagamento podem ser construídos sobre este mesmo MENU — basta ler
-       nome/preco de cada item. Nada de carrinho/login por enquanto.
-       ====================================================================== */
     const MENU = [
       {
         categoria: "Vamos começar",
@@ -537,183 +502,292 @@
       }
     ];
 
-    /* ---------- Helpers ---------- */
-    const $ = (seletor) => document.querySelector(seletor);
+    /* ======================================================================
+       NAVEGAÇÃO PAGINADA (início → categoria → prato), no estilo dos
+       cardápios digitais de grandes restaurantes: nada de página infinita.
+       Rotas:  #/  ·  #/categoria/<slug>  ·  #/prato/<categoria>/<item>  ·  #/busca
+       Fotos: item.foto é OPCIONAL. Sem foto, o prato aparece só com texto
+       (nunca usamos foto de banco de imagem). Quando houver o recorte real
+       do prato, basta adicionar foto: "fotos/<arquivo>.jpg" ao item.
+       ====================================================================== */
+    const $ = (s) => document.querySelector(s);
 
-    function slug(texto){
+    function slug(texto) {
       return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
     }
-
-    function normalizar(texto){
+    function dobrar(texto) {
       return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
-
-    function formatarPreco(valor){
-      const inteiro = Number.isInteger(valor);
-      return valor.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL",
+    function formatarPreco(valor) {
+      const inteiro = Number.isInteger(Number(valor));
+      return Number(valor).toLocaleString("pt-BR", {
+        style: "currency", currency: "BRL",
         minimumFractionDigits: inteiro ? 0 : 2,
         maximumFractionDigits: inteiro ? 0 : 2
       });
     }
+    function precoDoItem(item) {
+      return item.preco2
+        ? formatarPreco(item.preco) + " · " + formatarPreco(item.preco2)
+        : formatarPreco(item.preco);
+    }
+    const NUMERO_WHATS = "5535997770888";
+    function linkWhatsApp(msg) {
+      return "https://wa.me/" + NUMERO_WHATS + "?text=" + encodeURIComponent(msg);
+    }
 
-    /* ---------- Renderização ---------- */
-    const container = $("#menu-container");
-    const trilha = $("#categorias-trilha");
-    const vazio = $("#menu-vazio");
-    const resultado = $("#busca-resultado");
-    let categoriaAtiva = null;
+    const porCategoria = new Map(MENU.map((g) => [slug(g.categoria), g]));
+    const TITULO_BASE = "Hallúm Empório Bar — Cardápio Digital";
 
-    function renderizarCategorias(){
-      trilha.innerHTML = "";
+    function acharItem(catSlug, itemSlug) {
+      const grupo = porCategoria.get(catSlug);
+      if (!grupo) return null;
+      const item = grupo.itens.find((i) => slug(i.nome) === itemSlug);
+      return item ? { grupo, item } : null;
+    }
+
+    /* ---------- Página inicial: lista de categorias ---------- */
+    function renderizarInicio() {
+      const lista = $("#cat-lista");
+      lista.innerHTML = "";
       MENU.forEach((grupo) => {
-        const link = document.createElement("a");
-        link.className = "cat-link";
-        link.href = "#" + slug(grupo.categoria);
-        link.textContent = grupo.categoria;
-        link.dataset.categoria = slug(grupo.categoria);
-        link.addEventListener("click", () => definirAtiva(slug(grupo.categoria), false));
-        trilha.appendChild(link);
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.className = "cat-tile";
+        a.href = "#/categoria/" + slug(grupo.categoria);
+
+        if (grupo.foto) {
+          const img = document.createElement("img");
+          img.className = "cat-tile-foto";
+          img.src = grupo.foto;
+          img.alt = "";
+          img.loading = "lazy";
+          a.appendChild(img);
+        }
+
+        const info = document.createElement("span");
+        info.className = "cat-tile-info";
+        const nome = document.createElement("span");
+        nome.className = "cat-tile-nome";
+        nome.textContent = grupo.categoria;
+        const conta = document.createElement("span");
+        conta.className = "cat-tile-conta";
+        conta.textContent = grupo.itens.length + (grupo.itens.length === 1 ? " item" : " itens");
+        info.append(nome, conta);
+
+        const seta = document.createElement("span");
+        seta.className = "cat-tile-seta";
+        seta.setAttribute("aria-hidden", "true");
+        seta.textContent = "›";
+
+        a.append(info, seta);
+        li.appendChild(a);
+        lista.appendChild(li);
       });
     }
 
-    function definirAtiva(id, rolarTrilha = true){
-      categoriaAtiva = id;
-      let pillAtiva = null;
-      trilha.querySelectorAll(".cat-link").forEach((pill) => {
-        const ativa = pill.dataset.categoria === id;
-        pill.classList.toggle("ativa", ativa);
-        if (ativa) pillAtiva = pill;
-      });
-      if (pillAtiva && rolarTrilha){
-        trilha.scrollTo({
-          left: pillAtiva.offsetLeft - (trilha.clientWidth - pillAtiva.clientWidth) / 2,
-          behavior: "smooth"
-        });
+    /* ---------- Linha de prato (categorias e busca) ---------- */
+    function linhaDoItem(grupo, item, mostrarCategoria) {
+      const a = document.createElement("a");
+      a.className = "item-linha";
+      a.href = "#/prato/" + slug(grupo.categoria) + "/" + slug(item.nome);
+
+      if (item.foto) {
+        const img = document.createElement("img");
+        img.className = "item-foto";
+        img.src = item.foto;
+        img.alt = "";
+        img.loading = "lazy";
+        a.appendChild(img);
       }
+
+      const info = document.createElement("span");
+      info.className = "item-info";
+
+      if (mostrarCategoria) {
+        const rotulo = document.createElement("span");
+        rotulo.className = "item-cat-label";
+        rotulo.textContent = grupo.categoria;
+        info.appendChild(rotulo);
+      }
+
+      const nome = document.createElement("span");
+      nome.className = "item-nome";
+      nome.textContent = item.nome;
+
+      const desc = document.createElement("span");
+      desc.className = "item-desc";
+      desc.textContent = item.descricao;
+
+      info.append(nome, desc);
+      a.appendChild(info);
+
+      const preco = document.createElement("span");
+      preco.className = "item-preco";
+      preco.textContent = precoDoItem(item);
+      a.appendChild(preco);
+
+      return a;
     }
 
-    function renderizarMenu(busca = ""){
-      const termo = normalizar(busca.trim());
-      container.innerHTML = "";
-      let totalVisivel = 0;
-
-      MENU.forEach((grupo) => {
-        const itens = grupo.itens.filter((item) => {
-          if (!termo) return true;
-          const alvo = normalizar(item.nome + " " + item.descricao + " " + grupo.categoria);
-          return alvo.includes(termo);
-        });
-        if (itens.length === 0) return;
-        totalVisivel += itens.length;
-
-        const secao = document.createElement("section");
-        secao.className = "secao";
-        secao.id = slug(grupo.categoria);
-        secao.dataset.categoria = slug(grupo.categoria);
-        secao.setAttribute("aria-label", grupo.categoria);
-
-        const cabecalho = document.createElement("div");
-        cabecalho.className = "secao-cabecalho";
-        const titulo = document.createElement("h2");
-        titulo.textContent = grupo.categoria;
-        const filete = document.createElement("div");
-        filete.className = "secao-filete";
-        filete.setAttribute("aria-hidden", "true");
-        filete.innerHTML = "<i></i>";
-        cabecalho.append(titulo, filete);
-
-        const lista = document.createElement("div");
-        lista.className = "itens";
-
-        itens.forEach((item) => {
-          const linha = document.createElement("article");
-          linha.className = "item";
-
-          const info = document.createElement("div");
-          info.className = "item-info";
-
-          const nome = document.createElement("h3");
-          nome.className = "item-nome";
-          nome.textContent = item.nome;
-
-          if (item.assinatura){
-            const selo = document.createElement("span");
-            selo.className = "selo-assinatura";
-            selo.innerHTML = "<i></i>Assinatura da casa";
-            nome.appendChild(selo);
-          }
-
-          const descricao = document.createElement("p");
-          descricao.className = "item-desc";
-          descricao.textContent = item.descricao;
-
-          info.append(nome, descricao);
-
-          const preco = document.createElement("p");
-          preco.className = "item-preco";
-          preco.textContent = item.preco2
-            ? formatarPreco(item.preco) + " · " + formatarPreco(item.preco2)
-            : formatarPreco(item.preco);
-
-          linha.append(info, preco);
-          lista.appendChild(linha);
-        });
-
-        secao.append(cabecalho, lista);
-        container.appendChild(secao);
-      });
-
-      vazio.hidden = totalVisivel !== 0;
-      resultado.textContent = termo
-        ? (totalVisivel === 1 ? "1 item encontrado" : totalVisivel + " itens encontrados")
-        : "";
-
-      if (categoriaAtiva) definirAtiva(categoriaAtiva, false);
-      observarSecoes();
+    /* ---------- Página da categoria ---------- */
+    function renderizarCategoria(grupo) {
+      $("#cat-titulo").textContent = grupo.categoria;
+      const box = $("#cat-itens");
+      box.innerHTML = "";
+      grupo.itens.forEach((item) => box.appendChild(linhaDoItem(grupo, item, false)));
+      document.title = grupo.categoria + " · " + TITULO_BASE;
     }
 
-    /* ---------- Categoria ativa ao rolar ---------- */
-    let observer = null;
-    function observarSecoes(){
-      if (observer) observer.disconnect();
-      observer = new IntersectionObserver((entradas) => {
-        entradas.forEach((entrada) => {
-          if (entrada.isIntersecting) definirAtiva(entrada.target.dataset.categoria);
-        });
-      }, { rootMargin: "-140px 0px -58% 0px", threshold: 0 });
+    /* ---------- Página do prato ---------- */
+    function renderizarPrato(grupo, item) {
+      document.title = item.nome + " · " + TITULO_BASE;
 
-      container.querySelectorAll(".secao").forEach((secao) => observer.observe(secao));
+      const voltar = $("#prato-voltar");
+      voltar.href = "#/categoria/" + slug(grupo.categoria);
+      $("#prato-voltar-nome").textContent = grupo.categoria;
+
+      const area = $("#prato-foto-area");
+      area.innerHTML = "";
+      if (item.foto) {
+        const img = document.createElement("img");
+        img.className = "prato-foto";
+        img.src = item.foto;
+        img.alt = item.nome;
+        area.appendChild(img);
+      } else {
+        const painel = document.createElement("div");
+        painel.className = "prato-sem-foto";
+        painel.setAttribute("aria-hidden", "true");
+        const inicial = document.createElement("span");
+        inicial.className = "inicial";
+        inicial.textContent = item.nome.trim().charAt(0).toUpperCase();
+        const mini = document.createElement("span");
+        mini.className = "mini";
+        mini.textContent = "Hallúm";
+        painel.append(inicial, mini);
+        area.appendChild(painel);
+      }
+
+      $("#prato-nome").textContent = item.nome;
+
+      const precoEl = $("#prato-preco");
+      precoEl.innerHTML = "";
+      if (item.preco2) {
+        const rotulo = document.createElement("small");
+        rotulo.textContent = "Dois tamanhos no impresso";
+        precoEl.appendChild(rotulo);
+      }
+      precoEl.appendChild(document.createTextNode(precoDoItem(item)));
+
+      $("#prato-desc").textContent = item.descricao;
+
+      const pedir = $("#prato-pedir");
+      pedir.href = linkWhatsApp("Olá! Vim pelo cardápio digital e quero pedir: " + item.nome + " (" + precoDoItem(item) + ").");
+      $("#prato-pedir-texto").textContent = "Pedir " + item.nome + " pelo WhatsApp";
     }
 
     /* ---------- Busca ---------- */
     const inputBusca = $("#busca");
     const btnLimpar = $("#busca-limpar");
 
-    function aplicarBusca(){
-      btnLimpar.classList.toggle("visivel", inputBusca.value.trim() !== "");
-      renderizarMenu(inputBusca.value);
+    function renderizarBusca() {
+      const termo = dobrar(inputBusca.value.trim());
+      const box = $("#busca-itens");
+      box.innerHTML = "";
+      let total = 0;
+
+      if (termo) {
+        MENU.forEach((grupo) => {
+          grupo.itens.forEach((item) => {
+            if (dobrar(item.nome + " " + item.descricao).includes(termo)) {
+              box.appendChild(linhaDoItem(grupo, item, true));
+              total++;
+            }
+          });
+        });
+      }
+
+      $("#busca-vazio").hidden = total !== 0;
+      $("#busca-status").textContent = termo
+        ? (total === 1 ? "1 prato encontrado" : total + " pratos encontrados")
+        : "";
+      $("#busca-titulo").textContent = termo ? "“" + inputBusca.value.trim() + "”" : "Busca";
+      document.title = "Busca · " + TITULO_BASE;
     }
 
-    function limparBusca(){
+    function limparBusca(voltarAoInicio) {
       inputBusca.value = "";
-      aplicarBusca();
+      btnLimpar.hidden = true;
+      if (voltarAoInicio) {
+        location.hash = "#/";
+      } else {
+        renderizarBusca();
+      }
       inputBusca.focus();
     }
 
-    inputBusca.addEventListener("input", aplicarBusca);
-    inputBusca.addEventListener("keydown", (evento) => {
-      if (evento.key === "Escape") limparBusca();
+    inputBusca.addEventListener("input", () => {
+      btnLimpar.hidden = inputBusca.value.trim() === "";
+      if (!location.hash.startsWith("#/busca")) {
+        history.replaceState(null, "", "#/busca");
+        mostrar("busca", false);
+      }
+      renderizarBusca();
     });
-    btnLimpar.addEventListener("click", limparBusca);
-    $("#vazio-limpar").addEventListener("click", limparBusca);
+    inputBusca.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") limparBusca(true);
+    });
+    btnLimpar.addEventListener("click", () => limparBusca(true));
+    $("#busca-vazio-limpar").addEventListener("click", () => limparBusca(true));
 
-    /* ---------- Início ---------- */
-    renderizarCategorias();
-    renderizarMenu();
-    if (MENU.length) definirAtiva(slug(MENU[0].categoria), false);
+    /* ---------- Roteador de páginas ---------- */
+    const views = {
+      home: $("#view-home"),
+      categoria: $("#view-categoria"),
+      prato: $("#view-prato"),
+      busca: $("#view-busca")
+    };
+    const barraBusca = $("#busca-barra");
+
+    function mostrar(nome, rolarTopo = true, focarTitulo = true) {
+      Object.entries(views).forEach(([chave, el]) => { el.hidden = chave !== nome; });
+      barraBusca.hidden = !(nome === "home" || nome === "busca");
+      if (rolarTopo) window.scrollTo(0, 0);
+      if (focarTitulo) {
+        const titulo = views[nome].querySelector("h1, h2[tabindex], .pagina-titulo, .prato-nome");
+        if (titulo && titulo.focus) titulo.focus({ preventScroll: true });
+      }
+    }
+
+    function rotear() {
+      const partes = (location.hash || "#/").replace(/^#\/?/, "").split("/").filter(Boolean);
+
+      if (partes[0] === "categoria" && porCategoria.has(partes[1])) {
+        const grupo = porCategoria.get(partes[1]);
+        renderizarCategoria(grupo);
+        mostrar("categoria");
+      } else if (partes[0] === "prato" && partes.length >= 3) {
+        const achado = acharItem(partes[1], partes[2]);
+        if (achado) {
+          renderizarPrato(achado.grupo, achado.item);
+          mostrar("prato");
+        } else {
+          mostrar("home");
+        }
+      } else if (partes[0] === "busca") {
+        if (!inputBusca.value.trim()) renderizarBusca();
+        mostrar("busca", false, false);
+      } else {
+        document.title = TITULO_BASE;
+        mostrar("home");
+      }
+    }
+
+    renderizarInicio();
+    window.addEventListener("hashchange", rotear);
+    rotear();
   </script>
 </body>
 </html>
