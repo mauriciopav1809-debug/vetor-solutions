@@ -248,6 +248,55 @@
     .cat-tile:active,.item-linha:active{transform:scale(.99)}
     .item-nome{letter-spacing:.005em}
     @supports (view-transition-name:none){.view{animation:none}}
+
+    /* ---------- v1.4: mais das referências ----------
+       Blanchette Soho: títulos em serifa com subtítulo em itálico, lista de
+       seções numerada e muito respiro. Café Troebel: atalhos de categoria
+       que deslizam, nome e preço ligados por pontilhado, ingredientes em
+       tom suave e nota curta em versalete no fim. Fotos só onde há foto
+       real: destaques e página do prato (a lista é toda tipográfica). */
+    .destaques{padding:26px 0 6px}
+    .destaques-cabeca{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+    .destaques-titulo{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--verde)}
+    .destaques-dica{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--texto-suave)}
+    .destaques-trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+      padding:14px 20px 18px;margin:0 -20px;scrollbar-width:none;scroll-padding-left:20px}
+    .destaques-trilho::-webkit-scrollbar{display:none}
+    .destaque{flex:0 0 74%;max-width:300px;scroll-snap-align:start;text-decoration:none;color:inherit}
+    .destaque img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--verde-escuro);box-shadow:0 8px 22px rgba(20,51,39,.20)}
+    .destaque-num{display:block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--dourado-escuro)}
+    .destaque-nome{display:block;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.2;color:var(--verde);margin-top:2px}
+    .destaque-preco{display:block;font-size:15px;font-weight:600;color:var(--texto-suave);margin-top:2px}
+    .destaque:active img{transform:scale(.985)}
+    .destaque img{transition:transform .14s ease,opacity .45s ease}
+
+    .cat-tile{gap:16px;padding:20px 2px}
+    .cat-num{flex:0 0 auto;width:30px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--dourado-escuro);padding-top:5px;align-self:flex-start}
+    .cat-tile-conta{font-family:var(--serif);font-style:italic;font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;color:var(--texto-suave)}
+
+    .cat-chips{position:sticky;top:var(--header-h);z-index:70;background:rgba(245,238,221,.97);border-bottom:1px solid var(--linha-suave)}
+    .cat-chips-trilho{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none;max-width:920px;margin:0 auto}
+    .cat-chips-trilho::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border-radius:999px;
+      border:1.5px solid var(--linha);background:var(--creme-claro);color:var(--verde);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;
+      transition:background-color .18s ease,color .18s ease}
+    .chip.ativo{background:var(--verde);border-color:var(--verde);color:var(--creme)}
+    .pagina-sub{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--texto-suave);margin-top:4px}
+
+    .item-linha{display:block;padding:18px 2px}
+    .item-topo{display:flex;align-items:baseline;gap:8px}
+    .item-topo .item-nome{flex:0 1 auto}
+    .item-pontos{flex:1 1 16px;min-width:16px;border-bottom:1.5px dotted rgba(119,96,15,.45);transform:translateY(-5px)}
+    .item-topo .item-preco{flex:0 0 auto;padding-top:0}
+    .item-selo{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dourado-escuro)}
+    .item-selo::before{content:"";display:inline-block;width:6px;height:6px;background:var(--dourado);transform:rotate(45deg);margin-right:7px;vertical-align:1px}
+    .cat-nota{margin:22px 0 0;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado-escuro)}
+
+    .prato-selo{display:block;margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado-escuro)}
+    .prato-selo + .prato-nome{margin-top:4px}
+    .prato-ornamento{display:flex;align-items:center;gap:12px;margin:26px 0 0;max-width:220px}
+    .prato-ornamento::before,.prato-ornamento::after{content:"";height:1px;flex:1;background:var(--linha)}
+    .prato-ornamento i{width:9px;height:9px;background:var(--dourado);transform:rotate(45deg);display:block}
     ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
     .topo{view-transition-name:topo}
     ::view-transition-group(topo),::view-transition-old(topo),::view-transition-new(topo){animation:none}
@@ -310,6 +359,13 @@
       </div>
 
       <div class="wrap">
+        <section class="destaques" aria-labelledby="destaques-titulo">
+          <div class="destaques-cabeca">
+            <h2 class="destaques-titulo" id="destaques-titulo">Em destaque</h2>
+            <span class="destaques-dica" aria-hidden="true">deslize →</span>
+          </div>
+          <div class="destaques-trilho" id="destaques-trilho"></div>
+        </section>
         <h2 class="cats-titulo">Nosso cardápio</h2>
         <ul class="cat-lista" id="cat-lista"></ul>
         <p class="busca-status" id="busca-status" aria-live="polite"></p>
@@ -329,11 +385,14 @@
 
     <!-- ===== PÁGINA DA CATEGORIA ===== -->
     <section class="view" id="view-categoria" hidden aria-label="Categoria do cardápio">
+      <nav class="cat-chips" aria-label="Categorias"><div class="cat-chips-trilho" id="cat-chips"></div></nav>
       <div class="wrap">
         <a class="voltar" href="#/"><span class="seta" aria-hidden="true">←</span> Cardápio</a>
         <h2 class="pagina-titulo" id="cat-titulo" tabindex="-1"></h2>
+        <p class="pagina-sub" id="cat-sub"></p>
         <div class="secao-filete" aria-hidden="true"><i></i></div>
         <div id="cat-itens"></div>
+        <p class="cat-nota">Pedidos e reservas pelo WhatsApp</p>
         <nav class="cat-nav" id="cat-nav" aria-label="Outras categorias"></nav>
       </div>
     </section>
@@ -391,7 +450,7 @@
     <p class="rodape-endereco">Av. Brasil, 398 · Jardim América · Três Corações, MG</p>
     <p class="rodape-credito">Cardápio digital por Vetor Solutions</p>
   </footer>
-  <span class="versao" aria-hidden="true">v1.3</span>
+  <span class="versao" aria-hidden="true">v1.4</span>
 
   <!-- WhatsApp flutuante -->
   <a class="whats-float" href="https://wa.me/5535997770888?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido%2Freserva." target="_blank" rel="noopener" aria-label="Falar com o Hallúm pelo WhatsApp">
@@ -589,20 +648,17 @@
     function renderizarInicio() {
       const lista = $("#cat-lista");
       lista.innerHTML = "";
-      MENU.forEach((grupo) => {
+      MENU.forEach((grupo, n) => {
         const li = document.createElement("li");
         const a = document.createElement("a");
         a.className = "cat-tile";
         a.href = "#/categoria/" + slug(grupo.categoria);
 
-        if (grupo.foto) {
-          const img = document.createElement("img");
-          img.className = "cat-tile-foto";
-          img.src = grupo.foto;
-          img.alt = "";
-          img.loading = "lazy";
-          a.appendChild(suavizar(img));
-        }
+        const num = document.createElement("span");
+        num.className = "cat-num";
+        num.setAttribute("aria-hidden", "true");
+        num.textContent = String(n + 1).padStart(2, "0");
+        a.appendChild(num);
 
         const info = document.createElement("span");
         info.className = "cat-tile-info";
@@ -611,7 +667,7 @@
         nome.textContent = grupo.categoria;
         const conta = document.createElement("span");
         conta.className = "cat-tile-conta";
-        conta.textContent = grupo.itens.length + (grupo.itens.length === 1 ? " item" : " itens");
+        conta.textContent = grupo.itens.length + (grupo.itens.length === 1 ? " opção" : " opções");
         info.append(nome, conta);
 
         const seta = document.createElement("span");
@@ -625,20 +681,40 @@
       });
     }
 
+    /* ---------- Destaques: só os pratos com foto real ---------- */
+    function renderizarDestaques() {
+      const trilho = $("#destaques-trilho");
+      trilho.innerHTML = "";
+      let n = 0;
+      MENU.forEach((grupo) => grupo.itens.forEach((item) => {
+        if (!item.foto) return;
+        n++;
+        const a = document.createElement("a");
+        a.className = "destaque";
+        a.href = "#/prato/" + slug(grupo.categoria) + "/" + slug(item.nome);
+        const img = document.createElement("img");
+        img.src = item.foto;
+        img.alt = item.nome;
+        img.loading = n > 2 ? "lazy" : "eager";
+        const num = document.createElement("span");
+        num.className = "destaque-num";
+        num.textContent = String(n).padStart(2, "0");
+        const nome = document.createElement("span");
+        nome.className = "destaque-nome";
+        nome.textContent = item.nome;
+        const preco = document.createElement("span");
+        preco.className = "destaque-preco";
+        preco.textContent = precoDoItem(item);
+        a.append(suavizar(img), num, nome, preco);
+        trilho.appendChild(a);
+      }));
+    }
+
     /* ---------- Linha de prato (categorias e busca) ---------- */
     function linhaDoItem(grupo, item, mostrarCategoria) {
       const a = document.createElement("a");
       a.className = "item-linha";
       a.href = "#/prato/" + slug(grupo.categoria) + "/" + slug(item.nome);
-
-      if (item.foto) {
-        const img = document.createElement("img");
-        img.className = "item-foto";
-        img.src = item.foto;
-        img.alt = "";
-        img.loading = "lazy";
-        a.appendChild(suavizar(img));
-      }
 
       const info = document.createElement("span");
       info.className = "item-info";
@@ -658,13 +734,24 @@
       desc.className = "item-desc";
       desc.textContent = item.descricao;
 
-      info.append(nome, desc);
-      a.appendChild(info);
-
       const preco = document.createElement("span");
       preco.className = "item-preco";
       preco.textContent = precoDoItem(item);
-      a.appendChild(preco);
+      const pontos = document.createElement("span");
+      pontos.className = "item-pontos";
+      pontos.setAttribute("aria-hidden", "true");
+      const topo = document.createElement("span");
+      topo.className = "item-topo";
+      topo.append(nome, pontos, preco);
+
+      info.append(topo, desc);
+      if (item.foto) {
+        const selo = document.createElement("span");
+        selo.className = "item-selo";
+        selo.textContent = "Em destaque · com foto";
+        info.appendChild(selo);
+      }
+      a.appendChild(info);
 
       return a;
     }
@@ -674,15 +761,23 @@
       $("#cat-titulo").textContent = grupo.categoria;
       const box = $("#cat-itens");
       box.innerHTML = "";
-      if (grupo.foto) {
-        const capa = document.createElement("img");
-        capa.className = "cat-capa";
-        capa.src = grupo.foto;
-        capa.alt = "";
-        box.appendChild(suavizar(capa));
-      }
       grupo.itens.forEach((item) => box.appendChild(linhaDoItem(grupo, item, false)));
       document.title = grupo.categoria + " · " + TITULO_BASE;
+      $("#cat-sub").textContent = grupo.itens.length + (grupo.itens.length === 1 ? " opção" : " opções");
+
+      // Atalhos de categoria (deslizam na horizontal); a atual fica marcada e visível.
+      const chips = $("#cat-chips");
+      chips.innerHTML = "";
+      let ativo = null;
+      MENU.forEach((g) => {
+        const c = document.createElement("a");
+        c.className = "chip" + (g === grupo ? " ativo" : "");
+        c.href = "#/categoria/" + slug(g.categoria);
+        c.textContent = g.categoria;
+        if (g === grupo) { c.setAttribute("aria-current", "page"); ativo = c; }
+        chips.appendChild(c);
+      });
+      if (ativo) chips.scrollLeft = Math.max(0, ativo.offsetLeft - 20);
 
       // Anterior / próxima, na ordem do menu impresso
       const nav = $("#cat-nav");
@@ -717,19 +812,17 @@
         img.className = "prato-foto";
         img.src = item.foto;
         img.alt = item.nome;
-        area.appendChild(suavizar(img));
+        const selo = document.createElement("span");
+        selo.className = "prato-selo";
+        selo.textContent = "Em destaque no cardápio";
+        area.append(suavizar(img), selo);
       } else {
-        const painel = document.createElement("div");
-        painel.className = "prato-sem-foto";
-        painel.setAttribute("aria-hidden", "true");
-        const inicial = document.createElement("span");
-        inicial.className = "inicial";
-        inicial.textContent = item.nome.trim().charAt(0).toUpperCase();
-        const mini = document.createElement("span");
-        mini.className = "mini";
-        mini.textContent = "Hallúm";
-        painel.append(inicial, mini);
-        area.appendChild(painel);
+        // Sem foto real, a página fica tipográfica (sem moldura vazia no lugar da foto).
+        const orn = document.createElement("div");
+        orn.className = "prato-ornamento";
+        orn.setAttribute("aria-hidden", "true");
+        orn.appendChild(document.createElement("i"));
+        area.appendChild(orn);
       }
 
       $("#prato-nome").textContent = item.nome;
@@ -873,6 +966,7 @@
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
     renderizarInicio();
+    renderizarDestaques();
     window.addEventListener("hashchange", (e) => {
       const de = chaveDaRota(e.oldURL);
       const para = chaveDaRota(e.newURL);
@@ -886,7 +980,9 @@
       // Troca de página com transição suave onde o navegador permite (a busca troca sem animar).
       const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (document.startViewTransition && !calmo && !para.startsWith("/busca") && !de.startsWith("/busca")) {
-        document.startViewTransition(trocar);
+        const vt = document.startViewTransition(trocar);
+        // Transição interrompida (outra troca, aba oculta) não é erro: a página já trocou.
+        vt.ready.catch(() => {}); vt.finished.catch(() => {}); vt.updateCallbackDone.catch(() => {});
       } else {
         trocar();
       }
