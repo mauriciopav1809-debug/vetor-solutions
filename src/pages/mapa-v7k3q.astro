@@ -22,7 +22,7 @@ const fixas: Item[] = arquivos
   .filter((f) => !f.includes('['))
   .map((f) => f.replace(/^\./, '').replace(/\.astro$/, '').replace(/\/index$/, '/'))
   .map((r) => (r.endsWith('/') ? r : `${r}/`))
-  .filter((url) => url !== ESTA)
+  .filter((url) => url !== ESTA && !url.startsWith('/workstation-'))
   .map((url) => ({ url: url === '/404/' ? '/404.html' : url, nome: nomes[url] ?? url }))
   .sort((a, b) => a.url.localeCompare(b.url));
 

@@ -1,0 +1,2269 @@
+---
+import GataAlaska from '../components/GataAlaska.astro';
+import { VERSAO } from '../lib/workstation/core.mjs';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Workstation</title>
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/vetor.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Crect x='7' y='7' width='8' height='18' rx='2' fill='%23db3833'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23ededed' opacity='0.55'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <style is:global>
+    @font-face {
+      font-family: 'Inter';
+      src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Vetor';
+      src: url('/fonts/vetor.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --display: 'Vetor', 'Inter', system-ui, sans-serif;
+
+      /* Paleta Vetor (claro) */
+      --red: #db3833;
+      --red-hover: #c12d28;
+      --red-soft: rgba(219, 56, 51, 0.10);
+      --red-ring: rgba(219, 56, 51, 0.28);
+
+      --bg: #ededed;
+      --card: #ffffff;
+      --soft: #f5f5f5;
+      --soft-hover: #eaeaea;
+      --ink: #141414;
+      --graphite: #5c5c5c;
+      --muted: #767676;
+      --line: rgba(20, 20, 20, 0.09);
+      --line-strong: rgba(20, 20, 20, 0.16);
+      --sel-bg: rgba(219, 56, 51, 0.06);
+      --ok-bg: rgba(22, 163, 74, 0.12);
+      --ok-ink: #15803d;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --warn-ink: #92400e;
+      --shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 10px 24px -14px rgba(20, 20, 20, 0.12);
+      --shadow-sm: 0 1px 2px rgba(20, 20, 20, 0.05);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme='light']) {
+        --red: #e54d48;
+        --red-hover: #ef605b;
+        --red-soft: rgba(229, 77, 72, 0.16);
+        --red-ring: rgba(229, 77, 72, 0.36);
+
+        --bg: #101012;
+        --card: #18181b;
+        --soft: #222226;
+        --soft-hover: #2a2a30;
+        --ink: #f4f4f5;
+        --graphite: #a1a1aa;
+        --muted: #7c7c85;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.16);
+        --sel-bg: rgba(229, 77, 72, 0.12);
+        --ok-bg: rgba(34, 197, 94, 0.15);
+        --ok-ink: #86efac;
+        --warn-bg: rgba(245, 158, 11, 0.16);
+        --warn-ink: #fcd34d;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 28px -14px rgba(0, 0, 0, 0.65);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme='light'] {
+      color-scheme: light;
+    }
+
+    :root[data-theme='dark'] {
+      color-scheme: dark;
+      --red: #e54d48;
+      --red-hover: #ef605b;
+      --red-soft: rgba(229, 77, 72, 0.16);
+      --red-ring: rgba(229, 77, 72, 0.36);
+
+      --bg: #101012;
+      --card: #18181b;
+      --soft: #222226;
+      --soft-hover: #2a2a30;
+      --ink: #f4f4f5;
+      --graphite: #a1a1aa;
+      --muted: #7c7c85;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --sel-bg: rgba(229, 77, 72, 0.12);
+      --ok-bg: rgba(34, 197, 94, 0.15);
+      --ok-ink: #86efac;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-ink: #fcd34d;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 28px -14px rgba(0, 0, 0, 0.65);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Desktop: tudo cabe em 100dvh sem rolar a página */
+    @media (min-width: 900px) {
+      html, body {
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    ::selection {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    button, input, textarea {
+      font-family: var(--sans);
+      color: inherit;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 0 10px;
+      height: 32px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--soft);
+      border-color: var(--line-strong);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0.5px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    .ico {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .ico-sm {
+      width: 13px;
+      height: 13px;
+    }
+
+    .ico-lg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .btn-icone {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 10px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--graphite);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--soft);
+      border-color: transparent;
+      color: var(--ink);
+    }
+
+    .btn-primario {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-primario:hover:not(:disabled) {
+      background: var(--red-hover);
+      border-color: var(--red-hover);
+      color: #ffffff;
+    }
+
+    /* Scrollbars discretas apenas dentro dos painéis roláveis */
+    .scroll-suave {
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+
+    .scroll-suave::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    .scroll-suave::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .scroll-suave::-webkit-scrollbar-thumb {
+      background: var(--line-strong);
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+     * Tela de login
+     * ===================================================================== */
+    .login-wrap {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 26px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .login-topo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .marca-sinal {
+      width: 10px;
+      height: 26px;
+      border-radius: 4px;
+      background: var(--red);
+      flex: none;
+    }
+
+    .login-marca {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .login-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .campo-rotulo {
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--graphite);
+    }
+
+    .campo-texto {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--soft);
+      color: var(--ink);
+      font-size: 15px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .campo-texto:focus {
+      background: var(--card);
+      border-color: var(--red);
+    }
+
+    .check-linha {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      font-size: 13px;
+      color: var(--graphite);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-linha input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--red);
+      cursor: pointer;
+      flex: none;
+    }
+
+    .login-form .btn-primario {
+      height: 46px;
+      font-size: 14px;
+      border-radius: 11px;
+    }
+
+    .login-erro {
+      margin: 0;
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--red);
+    }
+
+    /* =====================================================================
+     * Shell principal (100dvh no desktop, sem rolagem da página)
+     * ===================================================================== */
+    .app-shell {
+      height: 100dvh;
+      max-width: 1960px;
+      margin: 0 auto;
+      padding: 10px 16px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* Topbar */
+    .topbar {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 46px;
+    }
+
+    .brand-grupo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(28px, 2vw, 32px);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .pill-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .pill-demo::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .status-sync {
+      margin: 0;
+      font-size: 12px;
+      color: var(--graphite);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-sync.status-alerta {
+      color: var(--warn-ink);
+      background: var(--warn-bg);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .topbar-dir {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: none;
+    }
+
+    .clock {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-align: right;
+    }
+
+    .clock-time {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(28px, 2.3vw, 36px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-date {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--graphite);
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+
+    .acoes-topo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-alaska {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      gap: 5px;
+      color: var(--ink);
+    }
+
+    .btn-alaska .ico {
+      color: #4a90d9;
+      transition: color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-alaska[aria-pressed='false'] {
+      background: transparent;
+      color: var(--graphite);
+      opacity: 0.62;
+    }
+
+    .btn-alaska[aria-pressed='false'] .ico {
+      color: var(--muted);
+    }
+
+    /* Grade Bento principal */
+    .bento {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(304px, 25.5vw, 396px);
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .col-principal {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .zona-agenda {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .zona-ferramentas {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .col-lateral {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: minmax(0, 1.05fr) auto minmax(0, 1.15fr);
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    /* Cartões base */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .card-head {
+      flex: none;
+      margin: 0;
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 40px;
+    }
+
+    .card-tit {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-tit .ico {
+      color: var(--red);
+    }
+
+    .card-meta {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--graphite);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+    }
+
+    .nav button {
+      height: 28px;
+      padding: 0 8px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .nav .nav-ico {
+      width: 28px;
+      padding: 0;
+    }
+
+    /* =====================================================================
+     * Painel do Mês
+     * ===================================================================== */
+    .mgrid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: auto repeat(6, minmax(0, 1fr));
+      overflow: hidden;
+    }
+
+    .wd {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--graphite);
+      padding: 5px 7px;
+      border-bottom: 1px solid var(--line);
+      background: var(--soft);
+      text-align: left;
+    }
+
+    .cel {
+      height: auto;
+      min-height: 0;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      padding: 4px 5px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 2px;
+      text-align: left;
+      overflow: hidden;
+      position: relative;
+      transition: background-color 0.14s ease;
+    }
+
+    .cel:nth-child(7n) {
+      border-right: 0;
+    }
+
+    .cel:nth-last-child(-n+7) {
+      border-bottom: 0;
+    }
+
+    .cel:hover {
+      background: var(--soft);
+      border-color: var(--line);
+    }
+
+    .cel:active {
+      transform: none;
+    }
+
+    .cel-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex: none;
+    }
+
+    .cel .n {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--graphite);
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+
+    .cel.fora .n {
+      opacity: 0.36;
+    }
+
+    .cel.hj .n {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .cel.sel {
+      background: var(--sel-bg);
+      box-shadow: inset 0 0 0 1.5px var(--red);
+    }
+
+    .cel.sel:hover {
+      background: var(--sel-bg);
+    }
+
+    .ev {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.25;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      border-left: 2.5px solid var(--ca, var(--red));
+      background: var(--c, var(--soft));
+      background: color-mix(in srgb, var(--ca, var(--red)) 13%, var(--card));
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      flex: none;
+    }
+
+    .mais {
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+      padding: 0 3px;
+      flex: none;
+    }
+
+    /* Legenda das 6 agendas */
+    .leg {
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-top: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .leg-btn {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      gap: 5px;
+    }
+
+    .leg-btn i {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ca, var(--c));
+      flex: none;
+    }
+
+    .leg-btn[aria-pressed='false'] {
+      opacity: 0.42;
+      background: transparent;
+      text-decoration: line-through;
+    }
+
+    /* =====================================================================
+     * Painel do Dia (linha do tempo adaptativa)
+     * ===================================================================== */
+    .allday {
+      flex: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .allday-rotulo {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--graphite);
+      margin-right: 2px;
+    }
+
+    .pill-dia {
+      height: 24px;
+      padding: 0 9px;
+      border: 0;
+      border-left: 3px solid var(--ca, var(--red));
+      border-radius: 6px;
+      background: var(--c, var(--soft));
+      background: color-mix(in srgb, var(--ca, var(--red)) 15%, var(--card));
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pill-dia:hover {
+      background: color-mix(in srgb, var(--ca, var(--red)) 23%, var(--card));
+    }
+
+    .dia-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .grade-dia {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      position: relative;
+    }
+
+    .col-horas {
+      border-right: 1px solid var(--line);
+      user-select: none;
+    }
+
+    .hr {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-align: right;
+      padding: 2px 7px 0 0;
+      border-bottom: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .col-eventos {
+      position: relative;
+    }
+
+    .slot {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .blk {
+      position: absolute;
+      height: auto;
+      min-height: 20px;
+      min-width: 0;
+      border: 0;
+      border-left: 3px solid var(--ca, var(--red));
+      border-radius: 7px;
+      padding: 3px 7px;
+      background: var(--c, var(--soft));
+      background: color-mix(in srgb, var(--ca, var(--red)) 15%, var(--card));
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 1px;
+      text-align: left;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .blk:hover {
+      background: color-mix(in srgb, var(--ca, var(--red)) 23%, var(--card));
+      z-index: 3;
+    }
+
+    .blk b {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .blk-tit {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    .blk-loc {
+      font-size: 10.5px;
+      color: var(--graphite);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .linha-agora {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--red);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .linha-agora::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .vazio-dia {
+      position: absolute;
+      top: 16px;
+      left: 14px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+     * Painel: Resumo do dia (coluna lateral topo)
+     * ===================================================================== */
+    .resumo-corpo {
+      flex: 1;
+      min-height: 0;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow: hidden;
+    }
+
+    .resumo-topo {
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .resumo-saudacao {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .resumo-saudacao strong {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .resumo-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .resumo-status {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .resumo-status::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok-ink);
+      flex: none;
+    }
+
+    .resumo-status[data-tipo='ocupado'] {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .resumo-status[data-tipo='ocupado']::before {
+      background: var(--red);
+    }
+
+    .resumo-status[data-tipo='proximo']::before {
+      background: #d97706;
+    }
+
+    .prox-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .prox-item {
+      width: 100%;
+      height: auto;
+      min-height: 36px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      justify-content: flex-start;
+      text-align: left;
+      gap: 8px;
+      flex: none;
+    }
+
+    .prox-item:hover {
+      background: var(--soft-hover);
+    }
+
+    .prox-cor {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ca, var(--c));
+      flex: none;
+    }
+
+    .prox-txt {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .prox-txt b {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prox-txt small {
+      font-size: 11px;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+     * Painel: Clima (Open-Meteo, opcional, cidade do usuário)
+     * ===================================================================== */
+    .clima-card {
+      flex: none;
+    }
+
+    .clima-corpo {
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .clima-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .clima-esq {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .clima-ico-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--soft);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .clima-temp {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .clima-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .clima-cidade {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clima-desc {
+      font-size: 11.5px;
+      color: var(--graphite);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clima-dir {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex: none;
+    }
+
+    .clima-extremos {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .clima-btn-mini {
+      height: 24px;
+      padding: 0 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .clima-busca-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .clima-busca-form input {
+      flex: 1;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 12.5px;
+    }
+
+    .clima-resultados {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .clima-opcao {
+      width: 100%;
+      height: 30px;
+      justify-content: space-between;
+      padding: 0 9px;
+      font-size: 12px;
+      background: var(--soft);
+    }
+
+    .clima-msg {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--graphite);
+    }
+
+    /* =====================================================================
+     * Painel: Tarefas locais (localStorage)
+     * ===================================================================== */
+    .tarefas-corpo {
+      flex: 1;
+      min-height: 0;
+      padding: 9px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .tarefa-form {
+      flex: none;
+      display: flex;
+      gap: 6px;
+    }
+
+    .tarefa-form input {
+      flex: 1;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 12.5px;
+    }
+
+    .tarefa-form input:focus {
+      background: var(--card);
+      border-color: var(--red);
+    }
+
+    .tarefa-form button {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      flex: none;
+    }
+
+    .tarefas-lista {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tarefa-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      transition: background-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .tarefa-item.feita {
+      opacity: 0.58;
+    }
+
+    .tarefa-check {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--red);
+      cursor: pointer;
+      flex: none;
+      margin: 0;
+    }
+
+    .tarefa-txt {
+      flex: 1;
+      font-size: 12.5px;
+      line-height: 1.3;
+      color: var(--ink);
+      word-break: break-word;
+      cursor: pointer;
+    }
+
+    .tarefa-item.feita .tarefa-txt {
+      text-decoration: line-through;
+      color: var(--graphite);
+    }
+
+    .btn-rem-mini {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      flex: none;
+    }
+
+    .btn-rem-mini:hover {
+      color: var(--red);
+      background: var(--red-soft);
+      border-color: transparent;
+    }
+
+    /* =====================================================================
+     * Painel: Foco (Pomodoro 25/5)
+     * ===================================================================== */
+    .foco-corpo {
+      flex: 1;
+      min-height: 0;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .foco-modos {
+      display: inline-flex;
+      background: var(--soft);
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+
+    .foco-modo-btn {
+      height: 24px;
+      padding: 0 8px;
+      border: 0;
+      background: transparent;
+      color: var(--graphite);
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    .foco-modo-btn[aria-pressed='true'] {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .foco-centro {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .foco-tempo {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(28px, 2.5vw, 38px);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .foco-aviso {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--graphite);
+      text-align: right;
+    }
+
+    .foco-aviso.concluido {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .foco-barra {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--soft);
+      overflow: hidden;
+    }
+
+    .foco-progresso {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .foco-acoes {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .foco-acoes .btn-primario {
+      flex: 1;
+      height: 32px;
+    }
+
+    /* =====================================================================
+     * Painel: Prazos (Contagem regressiva)
+     * ===================================================================== */
+    .cont-corpo {
+      flex: 1;
+      min-height: 0;
+      padding: 9px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow: hidden;
+    }
+
+    .cont-form {
+      flex: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 5px;
+    }
+
+    .cont-form .cont-nome {
+      grid-column: 1 / -1;
+    }
+
+    .cont-form input {
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 12px;
+    }
+
+    .cont-form input:focus {
+      background: var(--card);
+      border-color: var(--red);
+    }
+
+    .cont-form button {
+      height: 30px;
+      padding: 0 12px;
+    }
+
+    .cont-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .cont-lista {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cont-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .cont-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      overflow: hidden;
+    }
+
+    .cont-info b {
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cont-info small {
+      font-size: 10.5px;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cont-dias {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cont-dias.hoje {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+     * Painel: Notas rápidas
+     * ===================================================================== */
+    .notas-corpo {
+      flex: 1;
+      min-height: 0;
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notas-area {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      resize: none;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--soft);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .notas-area:focus {
+      background: var(--card);
+      border-color: var(--red);
+    }
+
+    .notas-head-acoes {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .notas-head-acoes button {
+      height: 24px;
+      padding: 0 7px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .mod-vazio {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 2px;
+    }
+
+    /* =====================================================================
+     * Faixa inferior: Atalhos compactos + dica de teclado + versão
+     * ===================================================================== */
+    .dock {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 34px;
+    }
+
+    .atalhos-faixa {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .atalhos-rotulo {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .atalho-pill {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .atalho-pill:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .dock-dir {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: none;
+    }
+
+    .dica-teclado {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .ver {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      opacity: 0.7;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+     * Modal somente leitura de detalhe do evento
+     * ===================================================================== */
+    dialog.detalhe {
+      width: min(420px, calc(100vw - 28px));
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    dialog.detalhe::backdrop {
+      background: rgba(16, 16, 18, 0.5);
+      backdrop-filter: blur(2px);
+    }
+
+    .det-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ca, var(--red)) 15%, var(--card));
+      color: var(--ink);
+      border: 1px solid color-mix(in srgb, var(--ca, var(--red)) 35%, transparent);
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .det-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ca, var(--red));
+    }
+
+    .det-titulo {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .det-meta {
+      margin: 4px 0;
+      font-size: 13px;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .det-rodape {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* =====================================================================
+     * Telas desktop compactas em altura (ex.: 1280x720)
+     * ===================================================================== */
+    @media (min-width: 900px) and (max-height: 780px) {
+      .app-shell {
+        padding: 8px 14px 6px;
+        gap: 8px;
+      }
+
+      .topbar {
+        min-height: 40px;
+      }
+
+      .bento,
+      .col-principal,
+      .zona-agenda,
+      .zona-ferramentas,
+      .col-lateral {
+        gap: 9px;
+      }
+
+      .card-head {
+        padding: 7px 11px;
+        min-height: 36px;
+      }
+
+      .leg {
+        padding: 5px 8px;
+      }
+
+      .leg-btn {
+        height: 22px;
+        padding: 0 7px;
+        font-size: 10.5px;
+      }
+
+      .cel {
+        padding: 3px 4px;
+      }
+
+      .cel .n {
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+      }
+
+      .ev {
+        font-size: 10.5px;
+        padding: 1px 4px;
+      }
+
+      .clima-corpo {
+        padding: 8px 11px;
+      }
+
+      .clima-ico-box {
+        width: 34px;
+        height: 34px;
+      }
+
+      .clima-temp {
+        font-size: 21px;
+      }
+
+      .foco-corpo,
+      .resumo-corpo,
+      .tarefas-corpo,
+      .cont-corpo {
+        padding: 8px 11px;
+        gap: 6px;
+      }
+
+      .dock {
+        min-height: 30px;
+      }
+
+      .atalho-pill {
+        height: 26px;
+        font-size: 11.5px;
+      }
+    }
+
+    /* =====================================================================
+     * Responsivo: telas estreitas (< 900px) — empilha e rola normalmente
+     * ===================================================================== */
+    @media (max-width: 899px) {
+      html, body {
+        height: auto;
+        overflow-y: auto;
+        overflow-x: clip;
+      }
+
+      .app-shell {
+        height: auto;
+        overflow: visible;
+        padding: 12px 12px 24px;
+        gap: 12px;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .topbar-dir {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .clock {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        text-align: left;
+      }
+
+      .bento,
+      .col-principal,
+      .zona-agenda,
+      .zona-ferramentas,
+      .col-lateral {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+        gap: 12px;
+      }
+
+      .card {
+        overflow: visible;
+      }
+
+      .mgrid {
+        grid-template-rows: auto repeat(6, minmax(66px, auto));
+      }
+
+      .cel {
+        min-height: 66px;
+        padding: 4px 3px;
+      }
+
+      .dia-scroll {
+        max-height: 480px;
+      }
+
+      .prox-scroll,
+      .tarefas-lista,
+      .cont-scroll {
+        max-height: 240px;
+      }
+
+      .notas-area {
+        min-height: 120px;
+      }
+
+      button,
+      .btn-icone,
+      .nav button,
+      .atalho-pill {
+        min-height: 42px;
+      }
+
+      .btn-icone {
+        width: 42px;
+      }
+
+      .leg-btn {
+        min-height: 34px;
+      }
+
+      .dica-teclado {
+        display: none;
+      }
+
+      .dock {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .dock-dir {
+        justify-content: flex-end;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela de login (única coisa visível antes da autenticação) -->
+  <section id="telaLogin" class="login-wrap" aria-label="Acesso">
+    <div class="login-card">
+      <div class="login-topo">
+        <span class="marca-sinal" aria-hidden="true"></span>
+        <h1 class="login-marca">WORKSTATION</h1>
+      </div>
+      <form id="formLogin" class="login-form" novalidate>
+        <label class="campo-rotulo" for="inputSenha">
+          Senha de acesso
+          <input
+            id="inputSenha"
+            class="campo-texto"
+            type="password"
+            name="senha"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <label class="check-linha">
+          <input id="checkManter" type="checkbox" />
+          <span>Manter conectado neste aparelho (30 dias)</span>
+        </label>
+        <button id="btnEntrar" class="btn-primario" type="submit">Entrar</button>
+        <p id="erroLogin" class="login-erro" role="alert" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Aplicação principal (100dvh sem scroll no desktop) -->
+  <div id="appPrincipal" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="brand-grupo">
+        <span class="marca-sinal" aria-hidden="true"></span>
+        <h1 class="brand-title">WORKSTATION</h1>
+        <span id="faixaDemo" class="pill-demo" hidden>Demonstração</span>
+        <p id="statusSync" class="status-sync" aria-live="polite">carregando…</p>
+      </div>
+
+      <div class="topbar-dir">
+        <div class="clock" aria-live="off">
+          <span id="data" class="clock-date"></span>
+          <b id="hora" class="clock-time">--:--</b>
+        </div>
+        <div class="acoes-topo">
+          <button
+            id="btnAlaska"
+            class="btn-alaska"
+            type="button"
+            aria-pressed="true"
+            title="Esconder a Alaska"
+            aria-label="Alternar gata Alaska"
+          >
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="6.5" cy="9" r="1.6" />
+              <circle cx="10.2" cy="6.2" r="1.6" />
+              <circle cx="14.3" cy="6.2" r="1.6" />
+              <circle cx="18" cy="9" r="1.6" />
+              <path d="M12.2 11.4c-2.8 0-4.8 2.2-4.8 4.4 0 1.5 1.1 2.7 2.7 2.7.9 0 1.5-.4 2.1-.4s1.2.4 2.1.4c1.6 0 2.7-1.2 2.7-2.7 0-2.2-2-4.4-4.8-4.4z" />
+            </svg>
+            <span>Alaska</span>
+          </button>
+          <button id="btnAtualizar" class="btn-icone" type="button" title="Atualizar agenda" aria-label="Atualizar agenda">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+          <button id="btnTema" class="btn-icone" type="button" title="Alternar tema" aria-label="Alternar tema">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button id="btnSenha" class="btn-icone" type="button" title="Trocar senha" aria-label="Trocar senha" hidden>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="8" cy="15" r="4" />
+              <path d="M10.8 12.2 20 3" />
+              <path d="m16 7 3 3" />
+            </svg>
+          </button>
+          <button id="btnSair" class="btn-icone" type="button" title="Sair" aria-label="Sair">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bento">
+      <!-- Coluna Principal (Esquerda + Centro): Agenda em 2 painéis + 3 ferramentas -->
+      <div class="col-principal">
+        <div class="zona-agenda">
+          <!-- Painel 1: Mês -->
+          <section class="card" aria-labelledby="tMes">
+            <div class="card-head">
+              <h2 class="card-tit" id="tMes">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span id="tMesTexto">Mês</span>
+              </h2>
+              <span class="nav">
+                <button id="mAnt" class="nav-ico" type="button" aria-label="Mês anterior">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+                </button>
+                <button id="mHj" type="button">Hoje</button>
+                <button id="mPro" class="nav-ico" type="button" aria-label="Próximo mês">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+                </button>
+              </span>
+            </div>
+            <div class="mgrid" id="mgrid" aria-label="Calendário do mês"></div>
+            <div id="legenda" class="leg" role="group" aria-label="Filtrar agendas"></div>
+          </section>
+
+          <!-- Painel 2: Dia -->
+          <section class="card" aria-labelledby="tDia">
+            <div class="card-head">
+              <h2 class="card-tit" id="tDia">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15.5 14" />
+                </svg>
+                <span id="tDiaTexto">Hoje</span>
+              </h2>
+              <span class="nav">
+                <button id="dAnt" class="nav-ico" type="button" aria-label="Dia anterior">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+                </button>
+                <button id="dHj" type="button">Hoje</button>
+                <button id="dPro" class="nav-ico" type="button" aria-label="Próximo dia">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+                </button>
+              </span>
+            </div>
+            <div id="diaInteiro" class="allday" hidden></div>
+            <div id="diaScroll" class="dia-scroll scroll-suave">
+              <div id="gradeDia" class="grade-dia"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Linha inferior: 3 módulos compactos -->
+        <div class="zona-ferramentas">
+          <!-- Módulo: Foco (Pomodoro 25/5) -->
+          <section class="card" aria-labelledby="mFocoTit">
+            <div class="card-head">
+              <h2 class="card-tit" id="mFocoTit">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="13" r="8" />
+                  <path d="M12 9v4l2.5 1.5" />
+                  <path d="M9 2h6" />
+                </svg>
+                <span>Foco</span>
+              </h2>
+              <span id="focoCiclos" class="card-meta">0 ciclos</span>
+            </div>
+            <div class="foco-corpo">
+              <div class="foco-modos" role="group" aria-label="Modo do temporizador">
+                <button id="btnFoco25" class="foco-modo-btn" type="button" aria-pressed="true">Foco 25m</button>
+                <button id="btnPausa5" class="foco-modo-btn" type="button" aria-pressed="false">Pausa 5m</button>
+              </div>
+              <div class="foco-centro">
+                <b id="focoTempo" class="foco-tempo">25:00</b>
+                <span id="focoAviso" class="foco-aviso">Pronto</span>
+              </div>
+              <div class="foco-barra" aria-hidden="true">
+                <div id="focoProgresso" class="foco-progresso"></div>
+              </div>
+              <div class="foco-acoes">
+                <button id="btnFocoIniciar" class="btn-primario" type="button">Iniciar</button>
+                <button id="btnFocoReset" type="button" title="Reiniciar" aria-label="Reiniciar temporizador">Reiniciar</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Módulo: Prazos (Contagem regressiva) -->
+          <section class="card" aria-labelledby="mContTit">
+            <div class="card-head">
+              <h2 class="card-tit" id="mContTit">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                  <line x1="4" y1="22" x2="4" y2="15" />
+                </svg>
+                <span>Prazos</span>
+              </h2>
+              <button id="btnToggleContForm" class="btn-ghost clima-btn-mini" type="button" aria-expanded="false">+ Novo</button>
+            </div>
+            <div class="cont-corpo">
+              <form id="formContagem" class="cont-form" hidden>
+                <input id="inputContNome" class="cont-nome" type="text" maxlength="60" placeholder="Nome do prazo…" aria-label="Nome do prazo" required />
+                <input id="inputContData" type="date" aria-label="Data alvo" required />
+                <button class="btn-primario" type="submit" aria-label="Salvar prazo">Salvar</button>
+              </form>
+              <div id="listaContagens" class="cont-scroll scroll-suave"></div>
+            </div>
+          </section>
+
+          <!-- Módulo: Notas rápidas -->
+          <section class="card" aria-labelledby="mNotasTit">
+            <div class="card-head">
+              <h2 class="card-tit" id="mNotasTit">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                  <line x1="8" y1="17" x2="13" y2="17" />
+                </svg>
+                <span>Notas</span>
+              </h2>
+              <div class="notas-head-acoes">
+                <span id="notasStatus" class="card-meta">local</span>
+                <button id="btnNotasCopiar" class="btn-ghost" type="button" title="Copiar notas">Copiar</button>
+                <button id="btnNotasLimpar" class="btn-ghost" type="button" title="Limpar notas">Limpar</button>
+              </div>
+            </div>
+            <div class="notas-corpo">
+              <textarea
+                id="inputNotas"
+                class="notas-area scroll-suave"
+                placeholder="Rascunho rápido salvo neste navegador…"
+                aria-label="Notas rápidas"
+              ></textarea>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Coluna Lateral (Direita): Resumo do dia + Clima + Tarefas -->
+      <aside class="col-lateral" aria-label="Painel do dia">
+        <!-- Módulo: Resumo do dia -->
+        <section class="card" aria-labelledby="mResumoTit">
+          <div class="card-head">
+            <h2 class="card-tit" id="mResumoTit">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2v4" />
+                <path d="m4.93 4.93 2.83 2.83" />
+                <path d="M2 12h4" />
+                <path d="m19.07 4.93-2.83 2.83" />
+                <path d="M18 12h4" />
+                <path d="M8 16a4 4 0 0 1 8 0" />
+                <line x1="3" y1="20" x2="21" y2="20" />
+              </svg>
+              <span>Resumo do dia</span>
+            </h2>
+            <span id="resumoContagem" class="card-meta">0 hoje</span>
+          </div>
+          <div class="resumo-corpo">
+            <div class="resumo-topo">
+              <div class="resumo-saudacao">
+                <strong id="resumoSaudacao">Bom dia</strong>
+                <span id="resumoRestantes" class="resumo-badge"></span>
+              </div>
+              <p id="resumoStatus" class="resumo-status" data-tipo="livre">Dia livre</p>
+            </div>
+            <div id="modProximos" class="prox-scroll scroll-suave"></div>
+          </div>
+        </section>
+
+        <!-- Módulo: Clima (Open-Meteo, cidade do usuário) -->
+        <section class="card clima-card" aria-label="Clima">
+          <div id="climaConteudo" class="clima-corpo"></div>
+        </section>
+
+        <!-- Módulo: Tarefas locais -->
+        <section class="card" aria-labelledby="mTarefasTit">
+          <div class="card-head">
+            <h2 class="card-tit" id="mTarefasTit">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 11 12 14 22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              <span>Tarefas</span>
+            </h2>
+            <div class="notas-head-acoes">
+              <span id="tarefasContagem" class="card-meta">0 pendentes</span>
+              <button id="btnLimparFeitas" class="btn-ghost" type="button" hidden>Limpar feitas</button>
+            </div>
+          </div>
+          <div class="tarefas-corpo">
+            <form id="formTarefa" class="tarefa-form">
+              <input id="inputTarefa" type="text" maxlength="100" placeholder="Nova tarefa…" aria-label="Nova tarefa" required />
+              <button class="btn-primario" type="submit" aria-label="Adicionar tarefa">+</button>
+            </form>
+            <ul id="listaTarefas" class="tarefas-lista scroll-suave"></ul>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Faixa compacta de atalhos + dica de teclado + versão -->
+    <footer class="dock">
+      <nav id="modAtalhos" class="atalhos-faixa" aria-label="Atalhos"></nav>
+      <div class="dock-dir">
+        <span class="dica-teclado">← → dia · Shift+← → mês · T hoje</span>
+        <span class="ver" aria-label="Versão">{VERSAO}</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Gata Alaska (branca tigrada de cinza, olhos azuis) -->
+  <GataAlaska />
+
+  <!-- Detalhe de evento (somente leitura) -->
+  <dialog id="dlgSenha" style="border:1px solid var(--borda, #ccc);border-radius:14px;padding:20px;max-width:340px;width:calc(100% - 32px);background:var(--superficie, #fff);color:inherit">
+    <form id="formSenha" method="dialog" style="display:grid;gap:10px">
+      <strong>Trocar senha</strong>
+      <input id="senhaAtual" type="password" autocomplete="current-password" placeholder="Senha atual" required style="padding:10px;border-radius:8px;border:1px solid #bbb">
+      <input id="senhaNova" type="password" autocomplete="new-password" placeholder="Nova senha (8 ou mais)" minlength="8" required style="padding:10px;border-radius:8px;border:1px solid #bbb">
+      <input id="senhaNova2" type="password" autocomplete="new-password" placeholder="Repita a nova senha" minlength="8" required style="padding:10px;border-radius:8px;border:1px solid #bbb">
+      <p id="msgSenha" role="status" style="margin:0;min-height:1.2em;font-size:.9em"></p>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="btnSenhaCancelar" class="btn-ghost" type="button">Cancelar</button>
+        <button class="btn-primario" type="submit">Trocar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="modalDetalhe" class="detalhe" aria-labelledby="detTitulo">
+    <span id="detAgenda" class="det-badge"></span>
+    <h3 id="detTitulo" class="det-titulo"></h3>
+    <p id="detHorario" class="det-meta"></p>
+    <p id="detLocal" class="det-meta" hidden></p>
+    <div class="det-rodape">
+      <button id="btnFecharDet" type="button">Fechar</button>
+    </div>
+  </dialog>
+
+  <script>
+    // URL do Web App do Google Apps Script. Vazia: neste computador mostra exemplos;
+    // no site publicado a página exige senha e não abre a agenda.
+    const API = 'https://script.google.com/macros/s/AKfycbzd-hBNZGvS3GrWGWfAtkPxixDtXA3cmhWIVPZDH0J2Md6tozkhxmaZDVxsirzBLlUV/exec';
+
+    import { iniciarWorkstation } from '../lib/workstation/client.mjs';
+    iniciarWorkstation({ api: API });
+  </script>
+</body>
+</html>
