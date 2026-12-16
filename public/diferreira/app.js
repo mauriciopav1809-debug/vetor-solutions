@@ -365,6 +365,12 @@ function renderCatalogFilters() {
       }
       saveCart();
       renderCart();
+      const badgeEl = document.getElementById('cartCountBadge');
+      if (badgeEl) {
+        badgeEl.classList.remove('pulou');
+        void badgeEl.offsetWidth; // reinicia a animação a cada clique
+        badgeEl.classList.add('pulou');
+      }
       showToast(`${cafe.nome} adicionado ao pedido`);
     }
 
@@ -617,9 +623,32 @@ function bindGlobais() {
   });
 
   const cartOverlay = document.getElementById('cartOverlay');
-  document.getElementById('openCartBtn')?.addEventListener('click', () => cartOverlay?.classList.remove('hidden'));
-  document.getElementById('closeCartBtn')?.addEventListener('click', () => cartOverlay?.classList.add('hidden'));
-  document.getElementById('cartBackdrop')?.addEventListener('click', () => cartOverlay?.classList.add('hidden'));
+  const openCartBtn = document.getElementById('openCartBtn');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  const abrirSacola = () => {
+    if (!cartOverlay) return;
+    cartOverlay.classList.remove('hidden');
+    document.documentElement.style.overflow = 'hidden';
+    closeCartBtn?.focus({ preventScroll: true });
+  };
+  const fecharSacola = () => {
+    if (!cartOverlay || cartOverlay.classList.contains('hidden')) return;
+    cartOverlay.classList.add('hidden');
+    document.documentElement.style.overflow = '';
+    openCartBtn?.focus({ preventScroll: true });
+  };
+  openCartBtn?.addEventListener('click', abrirSacola);
+  closeCartBtn?.addEventListener('click', fecharSacola);
+  document.getElementById('cartBackdrop')?.addEventListener('click', fecharSacola);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    fecharSacola();
+    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.add('hidden');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn?.focus();
+    }
+  });
 
   document.getElementById('sendWhatsappBtn')?.addEventListener('click', () => {
     const msg = buildOrderMessage();
@@ -652,9 +681,46 @@ function bindGlobais() {
   });
 }
 
+// ---------- Polimento v1.1: versão no canto, cabeçalho ao rolar e seções que entram suave ----------
+const VERSAO = 'v1.1';
+
+function polimento() {
+  if (!document.querySelector('.versaov')) {
+    const v = document.createElement('span');
+    v.className = 'versaov';
+    v.setAttribute('aria-hidden', 'true');
+    v.textContent = VERSAO;
+    document.body.appendChild(v);
+  }
+
+  const header = document.querySelector('header.sticky');
+  if (header) {
+    const marcar = () => header.classList.toggle('rolou', window.scrollY > 8);
+    marcar();
+    window.addEventListener('scroll', marcar, { passive: true });
+  }
+
+  const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduzido || !('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('visivel');
+      obs.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  // Só o que está abaixo da dobra: o que já aparece ao abrir não pisca.
+  document.querySelectorAll('main section, body > section, footer').forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('revelar');
+    obs.observe(el);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderCart();
   bindGlobais();
   updateAmbientUI();
   if (window.lucide) lucide.createIcons();
+  polimento();
 });

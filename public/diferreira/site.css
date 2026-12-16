@@ -173,3 +173,60 @@ article[id^='cafe-'] {
     transform: none;
   }
 }
+
+/* ===== Polimento v1.1 (15/12/2026): fluidez e microinterações =====
+   Tudo aditivo e progressivo: sem JS ou com movimento reduzido, a página fica como antes. */
+
+/* Troca de página suave (navegadores com View Transitions; os demais ignoram) */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.22s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+html { scroll-behavior: smooth; }
+
+/* Seções e cards entram com um leve deslize ao aparecer na tela (classe posta pelo app.js) */
+.revelar { opacity: 0; transform: translateY(16px); }
+.revelar.visivel {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Cabeçalho: ganha um degrau de sombra dura quando a página rola */
+header.sticky { transition: box-shadow 0.2s, background-color 0.2s; }
+header.sticky.rolou { box-shadow: 0 3px 0 rgba(30, 21, 18, 0.08); background: rgba(248, 244, 238, 0.96); }
+
+/* Sacola: fundo escurece e a gaveta desliza da direita */
+@keyframes gavetaEntra { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes veuEntra { from { opacity: 0; } to { opacity: 1; } }
+#cartOverlay:not(.hidden) > aside { animation: gavetaEntra 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+#cartOverlay:not(.hidden) > #cartBackdrop { animation: veuEntra 0.25s ease-out; }
+
+/* Contador da sacola dá um pulo a 45° quando entra um café */
+@keyframes puloBadge {
+  0% { transform: none; box-shadow: 0 0 0 #1e1512; }
+  40% { transform: translate(-3px, -3px); box-shadow: 3px 3px 0 #1e1512; }
+  100% { transform: none; box-shadow: 0 0 0 #1e1512; }
+}
+#cartCountBadge.pulou { animation: puloBadge 0.38s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Links de texto com sublinhado que cresce */
+footer a:not(.btnv) { text-underline-offset: 3px; transition: color 0.18s, text-decoration-color 0.18s; }
+
+/* Número da versão, camuflado no canto */
+.versaov {
+  position: fixed; left: 6px; bottom: 4px; z-index: 30;
+  font: 500 9px/1 'Inter', system-ui, sans-serif; letter-spacing: 0.04em;
+  color: rgba(30, 21, 18, 0.22); pointer-events: none; user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .revelar { opacity: 1; transform: none; }
+  #cartOverlay:not(.hidden) > aside,
+  #cartOverlay:not(.hidden) > #cartBackdrop,
+  #cartCountBadge.pulou { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
