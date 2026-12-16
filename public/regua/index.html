@@ -25,9 +25,8 @@
 <meta name="twitter:title" content="Régua · Vetor Solutions">
 <meta name="twitter:description" content="Régua no celular, calibrada para o seu modelo. Em cm, mm e polegadas.">
 <meta name="twitter:image" content="https://vetorsolutions.dev.br/regua/og-v1.jpg">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="./icone-regua.svg">
+<link rel="apple-touch-icon" href="./icone-regua-180.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preload" href="/fonts/vetor.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/vetor-numeros.woff2" as="font" type="font/woff2" crossorigin>
@@ -163,7 +162,7 @@ body.paisagem .unidades button { min-height: 48px; }
 <main id="main">
   <header class="topo">
     <img class="logo-d" src="./vetor-logo.svg" alt="Vetor Solutions" width="124" height="34"><img class="logo-n" src="./vetor-logo-negativo.svg" alt="" width="124" height="34">
-    <div class="canto"><button type="button" id="bTema" aria-label="Alternar modo noturno">Noite</button><span id="ver" aria-label="Versão">v1.1</span></div>
+    <div class="canto"><button type="button" id="bTema" aria-label="Alternar modo noturno">Noite</button><span id="ver" aria-label="Versão">v1.2</span></div>
   </header>
   <h1>RÉGUA<i>_</i></h1>
 
@@ -190,7 +189,7 @@ body.paisagem .unidades button { min-height: 48px; }
 <script>
 (function () {
   'use strict';
-  var VERSAO = '1.1';
+  var VERSAO = '1.2';
 
   /* Modelos calibrados. A tela é a identidade: o navegador não informa o modelo do iPhone,
      mas pontos (largura × altura), densidade (dpr) e ppi saem juntos por modelo. */
