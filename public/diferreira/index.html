@@ -24,6 +24,7 @@
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="tailwind.css" />
   <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="v2.css" />
   <script src="vendor/lucide.min.js" defer></script>
   
   <style>
@@ -109,167 +110,74 @@
   </div>
 
   <main>
-<section id="inicio" class="relative overflow-hidden">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-14 sm:pt-12 sm:pb-20">
-        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div class="lg:col-span-6 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-none bg-cremeEscuro border border-areia text-xs font-medium text-torra">
-              <span class="w-2 h-2 rounded-none bg-folha"></span>
-              Sul de Minas · Três Corações, MG
-            </div>
-            <div class="flex flex-wrap gap-2"><span class="chipv2">Torra fresca</span><span class="chipv2">Pequenos lotes</span><span class="chipv2">Pedido pelo WhatsApp</span></div>
-
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold leading-[1.08] tracking-tight text-espresso">
-              Café especial de Minas, do grão à sua xícara.
-            </h1>
-
-            <p class="text-base sm:text-lg text-cinzaQuente leading-relaxed max-w-xl">
-              Escolhemos o café, definimos a torra e embalamos com cuidado. São oito rótulos de Três Corações, com nota SCA, ficha de cada lote, receitas, cronômetro de preparo e o pedido fechado direto no WhatsApp.
-            </p>
-
-            <div class="flex flex-wrap gap-3 pt-1">
-              <a href="catalogo/" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-none bg-espresso text-creme hover:bg-torra btnv transition-colors font-medium text-sm min-h-[48px] shadow-sm">
-                <span>Ver os cafés</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </a>
-              <a href="https://wa.me/5535991598535?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Di.Ferreira%20e%20quero%20saber%20mais%20sobre%20os%20caf%C3%A9s." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-none bg-white border border-areia hover:border-caramelo btnv text-espresso transition-colors font-medium text-sm min-h-[48px]">
-                <i data-lucide="message-circle" class="w-4 h-4 text-caramelo"></i>
-                <span>Falar no WhatsApp</span>
-              </a>
-            </div>
-
-            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-areia/80 max-w-md">
-              <div>
-                <p class="font-display text-xl sm:text-2xl font-semibold text-espresso">8</p>
-                <p class="text-[11px] leading-tight text-cinzaQuente">rótulos na loja</p>
-              </div>
-              <div>
-                <p class="font-display text-xl sm:text-2xl font-semibold text-espresso">86–88</p>
-                <p class="text-[11px] leading-tight text-cinzaQuente">pontos SCA</p>
-              </div>
-              <div>
-                <p class="font-display text-xl sm:text-2xl font-semibold text-espresso">MAPA</p>
-                <p class="text-[11px] leading-tight text-cinzaQuente">registro 50318</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6">
-            <div class="relative rounded-none overflow-hidden shadow-xl border border-areia bg-torra">
-              <img src="img/hero.webp" alt="Café especial sendo passado no método Hario V60 com luz da manhã no Sul de Minas" class="w-full h-auto object-cover aspect-video" width="1280" height="720" fetchpriority="high">
-              <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent"></div>
-              <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-end justify-between gap-3">
-                <div class="text-creme">
-                  <p class="text-[11px] uppercase tracking-[0.16em] text-creme/80">Ritual do Dia</p>
-                  <p class="font-display text-lg sm:text-xl font-medium">V60 · 15g de café · 240ml · 2:45 min</p>
-                </div>
-                <button id="heroQuickPlayBtn" type="button" class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-none bg-creme/95 hover:bg-white text-espresso text-xs font-semibold shadow-md transition-colors min-h-[40px]">
-                  <i data-lucide="play" class="w-3.5 h-3.5 text-caramelo fill-caramelo"></i>
-                  <span>Tocar som calm</span>
-                </button>
-              </div>
+    <section id="inicio" class="hero2">
+      <img class="hero2__bg" src="img/hero.webp" alt="Café especial sendo passado no método Hario V60 com luz da manhã no Sul de Minas" width="1280" height="720" fetchpriority="high">
+      <div class="hero2__shade"></div>
+      <div class="hero2__in">
+        <div class="hero2__top">
+          <span class="pill2">Sul de Minas · Três Corações, MG</span>
+          <button id="heroQuickPlayBtn" type="button" class="pill2 pill2--btn"><i data-lucide="play" class="w-3.5 h-3.5"></i><span>Tocar som calm</span></button>
+        </div>
+        <div class="hero2__main">
+          <div class="hero2__chips"><span class="pill2">Torra fresca</span><span class="pill2">Pequenos lotes</span><span class="pill2">Pedido pelo WhatsApp</span></div>
+          <h1 class="hero2__h1 rv">Café especial de Minas, do grão à sua xícara.</h1>
+          <div class="hero2__row">
+            <p class="hero2__p">Escolhemos o café, definimos a torra e embalamos com cuidado. São oito rótulos de Três Corações, com nota SCA, ficha de cada lote, receitas, cronômetro de preparo e o pedido fechado direto no WhatsApp.</p>
+            <div class="hero2__cta">
+              <a href="catalogo/" class="bt2 bt2--sol">Ver os cafés <svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg></a>
+              <a href="https://wa.me/5535991598535?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Di.Ferreira%20e%20quero%20saber%20mais%20sobre%20os%20caf%C3%A9s." target="_blank" rel="noopener noreferrer" class="bt2 bt2--out">Falar no WhatsApp</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="marqv" aria-hidden="true"><div class="marqv__trk"><span>Café de Minas</span><i></i><span>Torra fresca</span><i></i><span>Pequenos lotes</span><i></i><span>Do Sul de Minas</span><i></i><span>Café de Minas</span><i></i><span>Torra fresca</span><i></i><span>Pequenos lotes</span><i></i><span>Do Sul de Minas</span><i></i></div></div>
+    <div class="mq2" aria-hidden="true"><div class="mq2__trk"><span>Café de Minas</span><i></i><span>Torra fresca</span><i></i><span>Pequenos lotes</span><i></i><span>Do Sul de Minas</span><i></i><span>Café de Minas</span><i></i><span>Torra fresca</span><i></i><span>Pequenos lotes</span><i></i><span>Do Sul de Minas</span><i></i><span>Café de Minas</span><i></i><span>Torra fresca</span><i></i><span>Pequenos lotes</span><i></i><span>Do Sul de Minas</span><i></i><span>Café de Minas</span><i></i><span>Torra fresca</span><i></i><span>Pequenos lotes</span><i></i><span>Do Sul de Minas</span><i></i><span>Café de Minas</span><i></i><span>Torra fresca</span><i></i><span>Pequenos lotes</span><i></i><span>Do Sul de Minas</span><i></i><span>Café de Minas</span><i></i><span>Torra fresca</span><i></i><span>Pequenos lotes</span><i></i><span>Do Sul de Minas</span><i></i></div></div>
 
-    <!-- ==================== CATÁLOGO DE CAFÉS ==================== -->
-    
-
-    <section class="py-14 sm:py-16 bg-white border-y border-areia/70">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <div class="space-y-2">
-            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-caramelo eyebrowv">Da loja</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-espresso">Os mais pedidos</h2>
-            <p class="text-sm sm:text-base text-cinzaQuente max-w-xl">Três favoritos da casa, com a ficha completa e o pedido no WhatsApp.</p>
-          </div>
-          <a href="catalogo/" class="btnv inline-flex items-center gap-2 px-5 py-3 bg-white text-espresso min-h-[48px]">Ver os 8 cafés <svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg></a>
+    <section class="shw" aria-labelledby="shwTit">
+      <div class="wrap2">
+        <div class="shw__head rv">
+          <span class="eye2">Da loja</span>
+          <h2 id="shwTit" class="h2x">Os cafés da casa</h2>
         </div>
-        <div id="featuredGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Destaques via JS -->
+        <div class="shw__grid">
+          <div id="shwTabs" class="shw__tabs" role="tablist" aria-label="Escolha o café"></div>
+          <div id="shwStage" class="shw__stage" aria-live="polite"></div>
+        </div>
+        <div class="shw__more rv"><a href="catalogo/" class="bt2 bt2--sol">Ver os 8 cafés <svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="num2" aria-label="Em números">
+      <div class="wrap2 num2__grid">
+        <div class="rv"><p class="num2__n">8</p><p class="num2__l">rótulos na loja</p></div>
+        <div class="rv"><p class="num2__n">86–88</p><p class="num2__l">pontos SCA</p></div>
+        <div class="rv"><p class="num2__n">MAPA</p><p class="num2__l">registro 50318</p></div>
+      </div>
+    </section>
+
+    <section class="rit2" aria-labelledby="ritTit">
+      <div class="wrap2">
+        <div class="shw__head rv">
+          <span class="eye2">Além da loja</span>
+          <h2 id="ritTit" class="h2x">O ritual completo</h2>
+        </div>
+        <div class="rit2__list">
+          <a href="metodos/" class="rit2__r rv"><span class="rit2__n">01</span><span class="rit2__t">Métodos &amp; cronômetro</span><span class="rit2__d">Calculadora de água, despejos guiados e timer para V60, prensa, Aeropress, moka e cold brew.</span><span class="rit2__a"><svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg></span></a>
+          <a href="receitas/" class="rit2__r rv"><span class="rit2__n">02</span><span class="rit2__t">Receitas com café</span><span class="rit2__d">Espresso tônica, iced latte, cappuccino, cold brew e coado aromático, com o café ideal de cada uma.</span><span class="rit2__a"><svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg></span></a>
+          <a href="playlist/" class="rit2__r rv"><span class="rit2__n">03</span><span class="rit2__t">Playlist calm</span><span class="rit2__d">Som ambiente para a hora do coado e uma seleção calma para acompanhar a extração.</span><span class="rit2__a"><svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg></span></a>
+          <a href="noticias/" class="rit2__r rv"><span class="rit2__n">04</span><span class="rit2__t">Notícias do café</span><span class="rit2__d">Safra, preço e pesquisa: o que saiu na imprensa do café, atualizado todo dia.</span><span class="rit2__a"><svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg></span></a>
         </div>
       </div>
     </section>
 
-    <section class="py-14 sm:py-16 bg-creme" aria-labelledby="rotulosTit">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="space-y-2 mb-6">
-          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-caramelo eyebrowv">Os rótulos</span>
-          <h2 id="rotulosTit" class="font-display text-3xl sm:text-4xl font-semibold text-espresso">Oito cafés, um por vez</h2>
-        </div>
-        <div id="rotulosStrip" class="rotv" tabindex="0" aria-label="Carrossel dos oito cafés"></div>
-      </div>
-    </section>
+    <div class="mq2 mq2--rev" aria-hidden="true"><div class="mq2__trk"><span>Peça pelo WhatsApp</span><i></i><span>Entrega em Três Corações e região</span><i></i><span>Peça pelo WhatsApp</span><i></i><span>Entrega em Três Corações e região</span><i></i><span>Peça pelo WhatsApp</span><i></i><span>Entrega em Três Corações e região</span><i></i><span>Peça pelo WhatsApp</span><i></i><span>Entrega em Três Corações e região</span><i></i><span>Peça pelo WhatsApp</span><i></i><span>Entrega em Três Corações e região</span><i></i><span>Peça pelo WhatsApp</span><i></i><span>Entrega em Três Corações e região</span><i></i></div></div>
 
-    <section class="py-14 sm:py-16 bg-creme">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="space-y-2 mb-8">
-          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-caramelo eyebrowv">Além da loja</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-espresso">O ritual completo</h2>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <a href="metodos/" class="group block border-t-4 border-espresso pt-5 pb-2">
-            <span class="flex items-start justify-between">
-              <span class="font-display text-4xl font-semibold text-caramelo group-hover:text-espresso transition-colors">01</span>
-              <i data-lucide="timer" class="w-6 h-6 text-caramelo"></i>
-            </span>
-            <h3 class="font-display text-xl font-semibold text-espresso mt-3 leading-snug">Métodos & cronômetro</h3>
-            <p class="text-sm text-cinzaQuente leading-relaxed mt-1.5">Calculadora de água, despejos guiados e timer para V60, prensa, Aeropress, moka e cold brew.</p>
-            <span class="inline-flex items-center gap-2 mt-4 text-xs font-semibold uppercase tracking-[0.08em] text-espresso group-hover:text-caramelo transition-colors">
-              Passar um café <svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg>
-            </span>
-          </a>
-          <a href="receitas/" class="group block border-t-4 border-espresso pt-5 pb-2">
-            <span class="flex items-start justify-between">
-              <span class="font-display text-4xl font-semibold text-caramelo group-hover:text-espresso transition-colors">02</span>
-              <i data-lucide="chef-hat" class="w-6 h-6 text-caramelo"></i>
-            </span>
-            <h3 class="font-display text-xl font-semibold text-espresso mt-3 leading-snug">Receitas com café</h3>
-            <p class="text-sm text-cinzaQuente leading-relaxed mt-1.5">Espresso tônica, iced latte, cappuccino, cold brew e coado aromático — com o café ideal de cada uma.</p>
-            <span class="inline-flex items-center gap-2 mt-4 text-xs font-semibold uppercase tracking-[0.08em] text-espresso group-hover:text-caramelo transition-colors">
-              Ver receitas <svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg>
-            </span>
-          </a>
-          <a href="playlist/" class="group block border-t-4 border-espresso pt-5 pb-2">
-            <span class="flex items-start justify-between">
-              <span class="font-display text-4xl font-semibold text-caramelo group-hover:text-espresso transition-colors">03</span>
-              <i data-lucide="music" class="w-6 h-6 text-caramelo"></i>
-            </span>
-            <h3 class="font-display text-xl font-semibold text-espresso mt-3 leading-snug">Playlist calm</h3>
-            <p class="text-sm text-cinzaQuente leading-relaxed mt-1.5">Som ambiente para a hora do coado e uma seleção calma para acompanhar a extração.</p>
-            <span class="inline-flex items-center gap-2 mt-4 text-xs font-semibold uppercase tracking-[0.08em] text-espresso group-hover:text-caramelo transition-colors">
-              Ouvir a playlist <svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg>
-            </span>
-          </a>
-          <a href="noticias/" class="group block border-t-4 border-espresso pt-5 pb-2">
-            <span class="flex items-start justify-between">
-              <span class="font-display text-4xl font-semibold text-caramelo group-hover:text-espresso transition-colors">04</span>
-              <i data-lucide="newspaper" class="w-6 h-6 text-caramelo"></i>
-            </span>
-            <h3 class="font-display text-xl font-semibold text-espresso mt-3 leading-snug">Notícias do café</h3>
-            <p class="text-sm text-cinzaQuente leading-relaxed mt-1.5">Safra, preço e pesquisa: o que saiu na imprensa do café, atualizado todo dia.</p>
-            <span class="inline-flex items-center gap-2 mt-4 text-xs font-semibold uppercase tracking-[0.08em] text-espresso group-hover:text-caramelo transition-colors">
-              Ler notícias <svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-espresso text-creme">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-        <div class="space-y-2 max-w-2xl">
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold">Peça o seu pelo WhatsApp</h2>
-          <p class="text-sm sm:text-base text-creme/70 leading-relaxed">Escolha o café e a moagem no catálogo — o pedido chega montado para o (35) 99159-8535. Entrega em Três Corações e região, seg a sáb, 8h às 18h.</p>
-        </div>
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="catalogo/" class="btnv inline-flex items-center gap-2 px-6 py-3.5 bg-caramelo text-white min-h-[52px]">Ver os cafés <svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg></a>
-          <a href="https://wa.me/5535991598535?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Di.Ferreira%20e%20quero%20saber%20mais%20sobre%20os%20caf%C3%A9s." target="_blank" rel="noopener noreferrer" class="btnv inline-flex items-center gap-2 px-6 py-3.5 bg-white text-espresso min-h-[52px]"><i data-lucide="message-circle" class="w-4 h-4 text-caramelo"></i> Falar no WhatsApp</a>
-        </div>
+    <section class="cta2">
+      <div class="wrap2">
+        <p class="eye2 eye2--l rv">Peça o seu</p>
+        <a href="https://wa.me/5535991598535?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Di.Ferreira%20e%20quero%20saber%20mais%20sobre%20os%20caf%C3%A9s." target="_blank" rel="noopener noreferrer" class="cta2__big rv">Peça pelo WhatsApp <svg class="arr45" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h7v7H8V3.4L1.4 10 0 8.6 6.6 2H3z" fill="currentColor"/></svg></a>
+        <p class="cta2__p rv">Escolha o café e a moagem no catálogo: o pedido chega montado para o (35) 99159-8535. Entrega em Três Corações e região.</p>
       </div>
     </section>
   </main>
@@ -356,5 +264,6 @@
 
   <script src="app.js" defer></script>
   <script src="home.js" defer></script>
+<script src="v2.js" defer></script>
 </body>
 </html>

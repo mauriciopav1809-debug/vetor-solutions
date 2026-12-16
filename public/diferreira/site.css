@@ -289,4 +289,4 @@ body:has(#mobileMenu:not(.hidden)) { overflow: hidden; }
 .rotv__c img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:2px solid #3a1f12}
 .rotv__n{font-family:'Alfa Slab One',serif;font-size:1.05rem;margin-top:.4rem}
 .rotv__d{font-size:.8rem;opacity:.8}.rotv__p{font-size:.8rem;font-weight:700;color:#964222}
-@media (min-width:1024px){#inicio h1{font-size:4.1rem;line-height:1.02}.rotv__c{flex-basis:23%}}
+
