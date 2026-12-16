@@ -41,5 +41,22 @@
     show(0);
   }
 
-  document.addEventListener('DOMContentLoaded', function () { reveal(); vitrine(); });
+
+  // Som calm: interruptor dentro do Menu (liga e desliga), em todas as páginas.
+  function somNoMenu() {
+    var foot = document.querySelector('.menuov__foot'), hb = document.getElementById('headerAudioBtn');
+    if (!foot || !hb || document.getElementById('menuAudioBtn')) return;
+    var b = document.createElement('button');
+    b.id = 'menuAudioBtn'; b.type = 'button'; b.className = 'menuaud';
+    foot.insertBefore(b, foot.firstChild);
+    function sync() {
+      var on = hb.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.innerHTML = '<span class="menuaud__i">' + (on ? '❚❚' : '▶') + '</span><span>' + (on ? 'Pausar som calm' : 'Tocar som calm') + '</span>';
+    }
+    b.addEventListener('click', function () { hb.click(); setTimeout(sync, 60); });
+    new MutationObserver(sync).observe(hb, { attributes: true, attributeFilter: ['aria-pressed'] });
+    sync();
+  }
+  document.addEventListener('DOMContentLoaded', function () { reveal(); vitrine(); somNoMenu(); });
 })();
