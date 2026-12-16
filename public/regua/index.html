@@ -42,8 +42,13 @@
   --red: #db3833; --ink: #141414; --paper: #fff; --pixel: #ededed; --graphite: #5c5c5c;
   --faixa: 76px;            /* espessura da faixa da régua */
   --step: 4px;
+  --borda: #141414; --sec: #5c5c5c; --faixaBg: #ededed;
 }
+body.noite { --paper: #141414; --ink: #fff; --borda: #3a3a3a; --sec: #b8b8b8; --graphite: #b8b8b8; --faixaBg: #141414; color-scheme: dark; }
+body.noite, html.noite { background: #141414; }
+.logo-n { display: none; } body.noite .logo-n { display: block; } body.noite .logo-d { display: none; }
 *, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
 html, body {
   margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink);
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 400;
@@ -70,6 +75,10 @@ body.paisagem main { top: var(--faixa); padding-top: 14px; }
 
 .topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .topo img { width: 124px; height: auto; }
+
+.canto { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+#bTema { min-height: 44px; min-width: 84px; padding: 0 14px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 0; font-family: 'Silkscreen','Inter',sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+#bTema:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 #ver { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .06em; color: var(--graphite); opacity: .8; padding-top: 2px; }
 
 h1 {
@@ -87,7 +96,7 @@ h1 i { font-style: normal; color: var(--red); }
 .modelo small { display: block; margin-top: 2px; font-size: 13px; color: var(--graphite); }
 
 #aviso {
-  margin-top: 14px; background: var(--red); color: var(--paper); padding: 12px 14px; border: 2px solid var(--red);
+  margin-top: 14px; background: var(--red); color: #fff; padding: 12px 14px; border: 2px solid var(--red);
 }
 #aviso strong { display: block; font-family: 'Vetor', 'Inter', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.1; letter-spacing: .02em; }
 #aviso span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; font-weight: 450; }
@@ -117,6 +126,8 @@ body.paisagem main {
 }
 body.paisagem .topo { grid-column: 1 / 3; grid-row: 1; }
 body.paisagem .topo img { width: 104px; }
+body.paisagem .canto { flex-direction: row; align-items: center; }
+body.paisagem #bTema { min-height: 36px; }
 body.paisagem h1 { display: none; }
 body.paisagem .modelo { grid-column: 1; grid-row: 2; margin-top: 8px; }
 body.paisagem .modelo b { margin-top: 5px; font-size: 15px; }
@@ -151,8 +162,8 @@ body.paisagem .unidades button { min-height: 48px; }
 
 <main id="main">
   <header class="topo">
-    <img src="./vetor-logo.svg" alt="Vetor Solutions" width="124" height="34">
-    <span id="ver" aria-label="Versão">v1.0</span>
+    <img class="logo-d" src="./vetor-logo.svg" alt="Vetor Solutions" width="124" height="34"><img class="logo-n" src="./vetor-logo-negativo.svg" alt="" width="124" height="34">
+    <div class="canto"><button type="button" id="bTema" aria-label="Alternar modo noturno">Noite</button><span id="ver" aria-label="Versão">v1.1</span></div>
   </header>
   <h1>RÉGUA<i>_</i></h1>
 
@@ -179,7 +190,7 @@ body.paisagem .unidades button { min-height: 48px; }
 <script>
 (function () {
   'use strict';
-  var VERSAO = '1.0';
+  var VERSAO = '1.1';
 
   /* Modelos calibrados. A tela é a identidade: o navegador não informa o modelo do iPhone,
      mas pontos (largura × altura), densidade (dpr) e ppi saem juntos por modelo. */
@@ -238,6 +249,19 @@ body.paisagem .unidades button { min-height: 48px; }
   /* ---------- estado ---------- */
   var unidade = 'cm';
   try { unidade = localStorage.getItem('regua_unidade') === 'pol' ? 'pol' : 'cm'; } catch (e) {}
+  var tema = null;
+  try { tema = localStorage.getItem('regua_tema'); } catch (e) {}
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function noite() { return tema ? tema === 'noite' : !!(mq && mq.matches); }
+  function aplicarTema() {
+    var n = noite();
+    document.documentElement.classList.toggle('noite', n);
+    document.body.classList.toggle('noite', n);
+    $('bTema').textContent = n ? 'Dia' : 'Noite';
+    $('bTema').setAttribute('aria-label', n ? 'Voltar ao modo claro' : 'Ativar modo noturno');
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = n ? '#141414' : '#ffffff';
+    var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]'); if (sb) sb.content = n ? 'black' : 'default';
+  }
   var marca = null;          // posição da marca, em px CSS ao longo do eixo da régua
   var paisagem = false;
 
@@ -254,15 +278,16 @@ body.paisagem .unidades button { min-height: 48px; }
     cvs.width = Math.round(cw * dpr); cvs.height = Math.round(ch * dpr);
     cvs.style.width = cw + 'px'; cvs.style.height = ch + 'px';
     var ctx = cvs.getContext('2d');
-    var ink = modelo ? '#141414' : '#5c5c5c';
+    var nt = noite();
+    var ink = modelo ? (nt ? '#ffffff' : '#141414') : (nt ? '#b8b8b8' : '#5c5c5c');
 
     function ret(a, c, la, lc, cor) {            // retângulo em coordenadas (ao longo, através), em px de tela
       ctx.fillStyle = cor;
       if (paisagem) ctx.fillRect(a, c, la, lc); else ctx.fillRect(c, a, lc, la);
     }
     ctx.clearRect(0, 0, cvs.width, cvs.height);
-    ctx.fillStyle = '#ededed'; ctx.fillRect(0, 0, cvs.width, cvs.height);
-    ret(0, Math.round((T - 2) * dpr), (paisagem ? cvs.width : cvs.height), Math.round(2 * dpr), '#141414');  // filete na borda interna
+    ctx.fillStyle = nt ? '#141414' : '#ededed'; ctx.fillRect(0, 0, cvs.width, cvs.height);
+    ret(0, Math.round((T - 2) * dpr), (paisagem ? cvs.width : cvs.height), Math.round(2 * dpr), nt ? '#3a3a3a' : '#141414');  // filete na borda interna
 
     var compr = eixo();                           // comprimento da régua, px CSS
     var passoDev = dpr;                            // 1 px CSS em px de tela
@@ -331,7 +356,7 @@ body.paisagem .unidades button { min-height: 48px; }
   function pos(e) { return paisagem ? e.clientX : e.clientY; }
   function limitar(v) { return Math.max(0, Math.min(eixo(), v)); }
   document.addEventListener('pointerdown', function (e) {
-    if (e.target.closest && e.target.closest('.unidades')) return;
+    if (e.target.closest && e.target.closest('.unidades, .canto')) return;
     var p = pos(e);
     var desloc = (marca != null && Math.abs(p - marca) < 44) ? marca - p : 0;
     arrasto = { id: e.pointerId, desloc: desloc };
@@ -362,8 +387,11 @@ body.paisagem .unidades button { min-height: 48px; }
     mostrarUnidade();
   });
 
+  $('bTema').addEventListener('click', function () { tema = noite() ? 'dia' : 'noite'; try { localStorage.setItem('regua_tema', tema); } catch (x) {} aplicarTema(); desenhar(); });
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (!tema) { aplicarTema(); desenhar(); } });
+
   /* ---------- ciclo ---------- */
-  function tudo() { avisos(); mostrarUnidade(); }
+  function tudo() { aplicarTema(); avisos(); mostrarUnidade(); }
   window.addEventListener('resize', function () { var antes = paisagem; avisos(); desenhar(); if (antes !== paisagem) marca = null; atualizarLeitura(); });
   window.addEventListener('orientationchange', function () { setTimeout(function () { marca = null; tudo(); }, 120); });
   if (window.visualViewport) window.visualViewport.addEventListener('resize', avisos);
