@@ -93,6 +93,8 @@ export function vPixels(): { x: number; y: number }[] {
 export const VIEWBOX = {
   full: '-17 -2 111 30',
   symbol: '-17 -2 35 23',
+  /** Só VETOR com o cursor, sem a palavra SOLUTIONS (vitrine do site). Mesma geometria da logo completa. */
+  wordmark: '-17 -2 111 23',
   /** Avatar: quadrado de 34 u, V descido 0,6 u para centralizar opticamente. */
   avatar: '0 0 34 34',
 } as const;

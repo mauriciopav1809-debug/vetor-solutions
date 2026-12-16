@@ -1,14 +1,14 @@
 ---
 /**
  * Logo Vetor Solutions desenhada a partir da geometria oficial (src/lib/logo.ts).
- * variant: full (logo completa) | symbol (cursor + V) | avatar (V branco no vermelho)
+ * variant: full (logo completa) | wordmark (VETOR sem SOLUTIONS, usada na vitrine) | symbol (cursor + V) | avatar (V branco no vermelho)
  * tone:    light (fundo claro) | dark (fundo escuro) | red (sobre vermelho, tudo branco)
  * intro:   inclui as camadas da animação de abertura (só no hero)
  */
 import { AVATAR_V_OFFSET, COLORS, LETTERS, SOLUTIONS, VIEWBOX, V_POINTS, cursorPath, vPixels } from '../lib/logo';
 
 interface Props {
-  variant?: 'full' | 'symbol' | 'avatar';
+  variant?: 'full' | 'wordmark' | 'symbol' | 'avatar';
   tone?: 'light' | 'dark' | 'red';
   intro?: boolean;
   label?: string;
@@ -43,7 +43,7 @@ const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'tr
       </g>
     )}
     <path class="lg-v" d={LETTERS.V} fill={letter} />
-    {variant === 'full' && rest.map((k, n) => <path class="lg-l" style={`--n:${n}`} d={LETTERS[k]} fill={letter} fill-rule="evenodd" />)}
+    {(variant === 'full' || variant === 'wordmark') && rest.map((k, n) => <path class="lg-l" style={`--n:${n}`} d={LETTERS[k]} fill={letter} fill-rule="evenodd" />)}
     <g class="lg-cursor" shape-rendering="crispEdges">
       <path d={cursorPath('W')} fill={COLORS.paper} />
       <path d={cursorPath('B')} fill={curB} />

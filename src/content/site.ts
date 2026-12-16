@@ -42,7 +42,7 @@ export const mensagens = {
 export const hero = {
   titulo: 'Do pixel ao vetor.',
   texto:
-    'Logomarca, identidade visual, cartão de visitas, convite interativo, site e Starlink para alugar em Três Corações, MG. Você fala direto com quem faz e pede o orçamento pelo WhatsApp.',
+    'Logomarca, identidade visual, cartão de visitas, convite interativo e site, em Três Corações, MG. Você fala direto com quem faz e pede o orçamento pelo WhatsApp.',
   cta: 'Pedir orçamento',
   ctaSecundario: 'Ver serviços',
 };
@@ -833,13 +833,31 @@ export const faq = [
   },
 ];
 
+/** Menu principal: 4 caminhos. O botão de WhatsApp fica ao lado, no cabeçalho. */
 export const menu = [
   { rotulo: 'Serviços', href: '/#servicos' },
-  { rotulo: 'Portfólio', href: '/#portfolio' },
+  { rotulo: 'Trabalhos', href: '/#portfolio' },
   { rotulo: 'A marca', href: '/#marca' },
-  { rotulo: 'Starlink', href: '/starlink/' },
   { rotulo: 'Dúvidas', href: '/#faq' },
 ];
+
+/** Só no rodapé: o que não é o foco da vitrine, mas continua no ar. */
+export const rodapeMais = [
+  { rotulo: 'Aluguel de Starlink Mini', href: '/starlink/' },
+  { rotulo: 'Lab: jogos e experimentos', href: '/lab/' },
+  { rotulo: 'Cartão de contato', href: '/cartao/' },
+];
+
+/** Manifesto logo abaixo do topo da home. */
+export const manifesto = {
+  rotulo: 'Manifesto',
+  titulo: 'Do pixel ao vetor.',
+  linhas: [
+    'Todo trabalho começa em pixel: uma ideia solta, uma logo borrada, uma foto de celular.',
+    'A Vetor transforma isso em vetor: nítido em qualquer tamanho, alinhado, sem excesso.',
+    'Você fala direto com quem faz, em Três Corações, e pede o orçamento pelo WhatsApp.',
+  ],
+};
 
 /**
  * PÁGINA /orcamento/ (para anúncios): o cliente escolhe o serviço e o prazo,

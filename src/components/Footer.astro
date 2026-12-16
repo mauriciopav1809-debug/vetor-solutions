@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { empresa, menu, mensagens, wa } from '../content/site';
+import { empresa, menu, mensagens, rodapeMais, wa } from '../content/site';
 import { version as versao } from '../../package.json';
 ---
 <footer class="footer on-dark">
@@ -21,7 +21,10 @@ import { version as versao } from '../../package.json';
         <p class="footer__label">Site</p>
         <ul class="footer__list">
           {menu.map((m) => <li><a href={m.href}>{m.rotulo}</a></li>)}
-          <li><a href="/lab/">Lab</a></li>
+        </ul>
+        <p class="footer__label footer__mais">Mais</p>
+        <ul class="footer__list">
+          {rodapeMais.map((m) => <li><a href={m.href}>{m.rotulo}</a></li>)}
         </ul>
       </div>
     </div>

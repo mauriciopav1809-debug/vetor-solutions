@@ -8,6 +8,13 @@
   font-weight: 100 900;
   font-display: swap;
 }
+/* Silkscreen: só em micro-rótulos (eyebrow, rótulos do rodapé). Nunca em título nem em texto corrido. */
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('/fonts/silkscreen-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 /* Fonte da Vetor: só maiúsculas, números e sinais; um peso só, então o mesmo
    arquivo atende todos os pesos e o navegador não inventa negrito. */
 @font-face {
@@ -26,6 +33,7 @@
   /* Títulos e números grandes na fonte da Vetor (desenhada a partir da logo);
      todo o resto na Inter, fina. Pixel só na logo, nas figuras da marca e no gato. */
   --display: 'Vetor', 'Inter', system-ui, sans-serif;
+  --micro: 'Silkscreen', 'Inter', system-ui, sans-serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --gutter: 20px;
   --max: 1200px;
@@ -91,7 +99,7 @@ button {
   outline-color: var(--paper);
 }
 ::selection {
-  background: var(--red);
+  background: var(--ink);
   color: var(--paper);
 }
 
@@ -159,9 +167,9 @@ button {
   font-size: clamp(24px, 5vw, 28px);
 }
 .eyebrow {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 13px;
+  font-family: var(--micro);
+  font-weight: 400;
+  font-size: 12px;
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -174,7 +182,7 @@ button {
   content: '';
   width: 10px;
   height: 10px;
-  background: var(--red);
+  background: var(--ink);
   flex: none;
 }
 .lead {
@@ -546,7 +554,7 @@ html.intro .logo--intro .lg-sol {
   font-weight: 400;
   font-size: clamp(56px, 12vw, 88px);
   line-height: 0.9;
-  color: var(--red);
+  color: var(--graphite);
   transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .service:hover .service__n {
@@ -579,7 +587,7 @@ html.intro .logo--intro .lg-sol {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--ink);
 }
 .service__list a:hover {
   color: var(--red);
@@ -682,7 +690,7 @@ html.intro .logo--intro .lg-sol {
   height: 9px;
   margin-left: 6px;
   vertical-align: 0.1em;
-  fill: var(--red);
+  fill: currentColor;
 }
 .work__cap > span {
   font-weight: 400;
@@ -741,7 +749,7 @@ html.intro .logo--intro .lg-sol {
   font-weight: 400;
   font-size: 28px;
   line-height: 1;
-  color: var(--red);
+  color: var(--graphite);
   grid-row: span 2;
 }
 .fig__t {
@@ -791,7 +799,7 @@ html.intro .logo--intro .lg-sol {
 }
 .star__a {
   container-type: inline-size;
-  background: var(--red);
+  background: var(--ink);
   color: var(--paper);
   padding: clamp(28px, 6vw, 56px);
   display: flex;
@@ -1025,7 +1033,7 @@ html.intro .logo--intro .lg-sol {
   line-height: 1;
 }
 .versus__box--win .versus__n {
-  color: var(--red);
+  color: var(--ink);
 }
 @media (min-width: 720px) {
   .versus {
@@ -1045,7 +1053,7 @@ html.intro .logo--intro .lg-sol {
   content: '';
   width: 8px;
   height: 8px;
-  background: var(--red);
+  background: var(--ink);
   flex: none;
   transform: translateY(-1px);
 }
@@ -1080,7 +1088,7 @@ html.intro .logo--intro .lg-sol {
   font-weight: 400;
   font-size: 40px;
   line-height: 1;
-  color: var(--red);
+  color: var(--graphite);
 }
 @media (min-width: 720px) {
   .steps {
@@ -1119,7 +1127,7 @@ html.intro .logo--intro .lg-sol {
   content: '';
   width: 12px;
   height: 12px;
-  background: var(--red);
+  background: var(--ink);
   flex: none;
 }
 @media (min-width: 720px) {
@@ -1181,7 +1189,7 @@ html.intro .logo--intro .lg-sol {
   width: 16px;
   height: 16px;
   flex: none;
-  fill: var(--red);
+  fill: var(--ink);
   transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .faq details[open] .faq__plus {
@@ -1233,10 +1241,10 @@ html.intro .logo--intro .lg-sol {
   border-bottom-color: var(--red);
 }
 .footer__label {
-  font-family: var(--sans);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  font-size: 12px;
+  font-family: var(--micro);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: 11px;
   text-transform: uppercase;
   color: #b8b8b8;
   margin-bottom: 8px;
@@ -1361,7 +1369,7 @@ html.intro .logo--intro .lg-sol {
   gap: 32px;
 }
 .case__art {
-  background: var(--red);
+  background: var(--ink);
   max-width: 440px;
 }
 .case__art .work__in {
@@ -1626,3 +1634,64 @@ html.intro .logo--intro .lg-sol {
 
 /* versão do site, discreta no canto do rodapé */
 .footer__v { margin-left: 10px; font-size: 11px; opacity: .3; }
+
+/* ---------- redesign v2 ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Vermelho só em CTA e estado ativo: o botão principal de WhatsApp é o único bloco vermelho. */
+.btn--cta {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper);
+  box-shadow: 0 0 0 var(--ink);
+}
+.btn--cta:hover,
+.btn--cta:focus-visible {
+  box-shadow: var(--step) var(--step) 0 var(--ink);
+}
+.btn--cta:active {
+  box-shadow: 0 0 0 var(--ink);
+}
+.fab {
+  background: var(--red);
+  border-color: var(--red);
+  box-shadow: 0 0 0 var(--ink);
+}
+.fab:hover,
+.fab:focus-visible {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Manifesto logo abaixo do topo */
+.manifesto {
+  padding-block: 0 var(--section);
+}
+.manifesto__linhas {
+  display: grid;
+  gap: clamp(14px, 2.4vw, 24px);
+  max-width: 22em;
+}
+.manifesto__linhas p {
+  font-family: var(--sans);
+  font-weight: 450;
+  font-size: clamp(22px, 3.6vw, 36px);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.manifesto__linhas p:last-child {
+  color: var(--graphite);
+}
+.footer__mais {
+  margin-top: 28px;
+}
