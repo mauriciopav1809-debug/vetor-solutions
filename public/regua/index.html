@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Régua">
+<meta name="theme-color" content="#ffffff">
+<title>Régua · Vetor Solutions</title>
+<meta name="description" content="Régua no celular, calibrada para o seu modelo. Em cm, mm e polegadas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vetor Solutions">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://vetorsolutions.dev.br/regua/">
+<meta property="og:title" content="Régua · Vetor Solutions">
+<meta property="og:description" content="Régua no celular, calibrada para o seu modelo. Em cm, mm e polegadas.">
+<meta property="og:image" content="https://vetorsolutions.dev.br/regua/og-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Régua da Vetor Solutions: uma régua em centímetros ao lado do celular.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Régua · Vetor Solutions">
+<meta name="twitter:description" content="Régua no celular, calibrada para o seu modelo. Em cm, mm e polegadas.">
+<meta name="twitter:image" content="https://vetorsolutions.dev.br/regua/og-v1.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preload" href="/fonts/vetor.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/vetor-numeros.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Régua · Vetor Solutions. Regra da marca: só horizontal, vertical e 45°; sem curva, degradê nem sombra suave. */
+@font-face { font-family: 'Vetor'; src: url('/fonts/vetor.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'VetorNum'; src: url('/fonts/vetor-numeros.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Silkscreen'; src: url('/fonts/silkscreen-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root {
+  --red: #db3833; --ink: #141414; --paper: #fff; --pixel: #ededed; --graphite: #5c5c5c;
+  --faixa: 76px;            /* espessura da faixa da régua */
+  --step: 4px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 400;
+  -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+body { position: fixed; inset: 0; }
+
+#reg { position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; }
+#linha { position: fixed; z-index: 3; background: var(--red); pointer-events: none; }
+#linha::after { content: ''; position: absolute; width: 14px; height: 14px; background: var(--red); }
+body:not(.paisagem) #linha { left: 0; right: 0; height: 3px; margin-top: -1.5px; }
+body:not(.paisagem) #linha::after { right: 0; top: -5.5px; }
+body.paisagem #linha { top: 0; bottom: 0; width: 3px; margin-left: -1.5px; }
+body.paisagem #linha::after { bottom: 0; left: -5.5px; }
+
+main {
+  position: fixed; z-index: 2; inset: 0; display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-right) + 20px)
+           calc(env(safe-area-inset-bottom) + 16px) 20px;
+}
+body:not(.paisagem) main { left: var(--faixa); padding-left: 22px; }
+body.paisagem main { top: var(--faixa); padding-top: 14px; }
+
+.topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.topo img { width: 124px; height: auto; }
+#ver { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .06em; color: var(--graphite); opacity: .8; padding-top: 2px; }
+
+h1 {
+  margin: 18px 0 0; font-family: 'Vetor', 'Inter', sans-serif; font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: .01em;
+}
+h1 i { font-style: normal; color: var(--red); }
+
+.modelo { margin-top: 14px; }
+.eyebrow {
+  display: flex; align-items: center; gap: 8px; font-family: 'Silkscreen', 'Inter', sans-serif; font-size: 12px; line-height: 1;
+  text-transform: uppercase; letter-spacing: .08em;
+}
+.eyebrow::before { content: ''; width: 10px; height: 10px; background: var(--ink); flex: none; }
+.modelo b { display: block; margin-top: 8px; font-weight: 600; font-size: 17px; line-height: 1.25; }
+.modelo small { display: block; margin-top: 2px; font-size: 13px; color: var(--graphite); }
+
+#aviso {
+  margin-top: 14px; background: var(--red); color: var(--paper); padding: 12px 14px; border: 2px solid var(--red);
+}
+#aviso strong { display: block; font-family: 'Vetor', 'Inter', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.1; letter-spacing: .02em; }
+#aviso span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; font-weight: 450; }
+[hidden] { display: none !important; }
+
+.leitura { margin-top: auto; padding-bottom: 18px; }
+.leitura .dica { color: var(--graphite); }
+.leitura .dica::before { background: var(--red); }
+#valor { display: flex; align-items: baseline; gap: 10px; font-family: 'Vetor', 'Inter', sans-serif; line-height: 1; }
+#num { font-size: 76px; letter-spacing: .01em; }
+#un { font-size: 26px; color: var(--red); }
+#sec { margin-top: 8px; font-size: 15px; font-weight: 500; color: var(--graphite); min-height: 20px; }
+
+.unidades { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.unidades button {
+  min-height: 64px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: .08em; text-transform: uppercase;
+  border-radius: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer;
+}
+.unidades button[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: var(--step) var(--step) 0 var(--red); transform: translate(-2px, -2px); }
+.unidades button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Celular deitado: a régua vai para o alto; o texto vira duas colunas, enxuto. */
+body.paisagem main {
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 24px;
+  padding-top: 10px; padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
+}
+body.paisagem .topo { grid-column: 1 / 3; grid-row: 1; }
+body.paisagem .topo img { width: 104px; }
+body.paisagem h1 { display: none; }
+body.paisagem .modelo { grid-column: 1; grid-row: 2; margin-top: 8px; }
+body.paisagem .modelo b { margin-top: 5px; font-size: 15px; }
+body.paisagem .modelo small { font-size: 12px; }
+body.paisagem #aviso { grid-column: 1; grid-row: 2; align-self: end; margin-top: 0; padding: 8px 10px; }
+body.paisagem #aviso strong { font-size: 17px; }
+body.paisagem #aviso span { font-size: 11.5px; margin-top: 3px; line-height: 1.3; }
+body.paisagem .leitura { grid-column: 2; grid-row: 2; align-self: end; margin-top: 0; padding-bottom: 8px; }
+body.paisagem #num { font-size: 48px; }
+body.paisagem #un { font-size: 18px; }
+body.paisagem #sec { margin-top: 4px; font-size: 13px; min-height: 16px; }
+body.paisagem .unidades { grid-column: 1 / 3; grid-row: 3; }
+body.paisagem .unidades button { min-height: 48px; }
+
+@media (orientation: landscape) and (max-height: 290px) {
+  body.paisagem .modelo .eyebrow, body.paisagem .modelo small { display: none; }
+  body.paisagem .topo img { width: 92px; }
+  body.paisagem .modelo { margin-top: 2px; }
+  body.paisagem #num { font-size: 34px; }
+  body.paisagem #un { font-size: 15px; }
+  body.paisagem #sec { font-size: 12px; margin-top: 3px; min-height: 0; }
+  body.paisagem .leitura { padding-bottom: 4px; }
+  body.paisagem .unidades button { min-height: 44px; }
+  body.paisagem main { padding-top: 6px; padding-bottom: calc(env(safe-area-inset-bottom) + 6px); }
+}
+@media (max-height: 640px) and (not (orientation: landscape)) { h1 { font-size: 44px; margin-top: 12px; } #num { font-size: 62px; } }
+</style>
+</head>
+<body>
+<canvas id="reg" aria-hidden="true"></canvas>
+<div id="linha" hidden></div>
+
+<main id="main">
+  <header class="topo">
+    <img src="./vetor-logo.svg" alt="Vetor Solutions" width="124" height="34">
+    <span id="ver" aria-label="Versão">v1.0</span>
+  </header>
+  <h1>RÉGUA<i>_</i></h1>
+
+  <div class="modelo" id="modelo">
+    <div class="eyebrow" id="modeloEtq">Calibrada para</div>
+    <b id="modeloNome">…</b>
+    <small id="modeloDet"></small>
+  </div>
+
+  <div id="aviso" role="alert" hidden><strong></strong><span></span></div>
+
+  <section class="leitura" aria-live="polite">
+    <div class="eyebrow dica" id="dica">Toque na tela para medir</div>
+    <div id="valor" hidden><span id="num">0</span><span id="un">CM</span></div>
+    <div id="sec"></div>
+  </section>
+
+  <nav class="unidades" aria-label="Unidade de medida">
+    <button type="button" id="bCm" data-u="cm" aria-pressed="true">cm · mm</button>
+    <button type="button" id="bPol" data-u="pol" aria-pressed="false">polegadas</button>
+  </nav>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var VERSAO = '1.0';
+
+  /* Modelos calibrados. A tela é a identidade: o navegador não informa o modelo do iPhone,
+     mas pontos (largura × altura), densidade (dpr) e ppi saem juntos por modelo. */
+  var MODELOS = [
+    { id: 'iphone16', nome: 'iPhone 16', w: 393, h: 852, dpr: 3, ppi: 460 }
+  ];
+  var MM_POR_POL = 25.4;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var cvs = $('reg'), linha = $('linha');
+  $('ver').textContent = 'v' + VERSAO;
+
+  /* ---------- identificação pela tela ---------- */
+  var sw = Math.min(screen.width, screen.height), sh = Math.max(screen.width, screen.height);
+  var dpr = window.devicePixelRatio || 1;
+  var modelo = null;
+  for (var i = 0; i < MODELOS.length; i++) {
+    var m = MODELOS[i];
+    if (m.w === sw && m.h === sh && Math.round(dpr) === m.dpr) { modelo = m; break; }
+  }
+  /* px CSS por mm: ppi do aparelho ÷ dpr dá px CSS por polegada. Sem modelo, estimativa de 96 px/pol. */
+  var pxPorMm = modelo ? (modelo.ppi / modelo.dpr) / MM_POR_POL : 96 / MM_POR_POL;
+
+  function escalaOk() {
+    if (!modelo) return true;
+    var w = window.innerWidth;
+    var okLargura = Math.abs(w - modelo.w) <= 1 || Math.abs(w - modelo.h) <= 1;
+    var zoom = window.visualViewport ? window.visualViewport.scale : 1;
+    return okLargura && Math.abs(zoom - 1) < 0.02;
+  }
+
+  function avisos() {
+    var av = $('aviso'), t = av.querySelector('strong'), s = av.querySelector('span');
+    if (!modelo) {
+      t.textContent = 'Modelo não calibrado';
+      s.textContent = 'Esta tela (' + sw + ' × ' + sh + ', ×' + (Math.round(dpr * 100) / 100) + ') ainda não tem calibração. A régua é só uma estimativa e pode errar.';
+      av.hidden = false;
+    } else if (!escalaOk()) {
+      t.textContent = 'Zoom ou modo desktop';
+      s.textContent = 'A página não está no tamanho normal, então a medida sai errada. Volte o zoom ao normal e recarregue.';
+      av.hidden = false;
+    } else {
+      av.hidden = true;
+    }
+    if (modelo) {
+      $('modeloEtq').textContent = 'Calibrada para';
+      $('modeloNome').textContent = modelo.nome;
+      $('modeloDet').textContent = 'Tela ' + modelo.w + ' × ' + modelo.h + ' · ' + modelo.ppi + ' ppi';
+    } else {
+      $('modeloEtq').textContent = 'Modelo';
+      $('modeloNome').textContent = 'Não identificado';
+      $('modeloDet').textContent = 'Tela ' + sw + ' × ' + sh + ' · estimativa';
+    }
+  }
+
+  /* ---------- estado ---------- */
+  var unidade = 'cm';
+  try { unidade = localStorage.getItem('regua_unidade') === 'pol' ? 'pol' : 'cm'; } catch (e) {}
+  var marca = null;          // posição da marca, em px CSS ao longo do eixo da régua
+  var paisagem = false;
+
+  function eixo() { return paisagem ? window.innerWidth : window.innerHeight; }
+
+  /* ---------- desenho da régua ---------- */
+  function faixaPx() { return 76; }
+  function desenhar() {
+    paisagem = window.innerWidth > window.innerHeight;
+    document.body.classList.toggle('paisagem', paisagem);
+    var T = faixaPx(), W = window.innerWidth, H = window.innerHeight;
+    var cw = paisagem ? W : T, ch = paisagem ? T : H;
+    dpr = window.devicePixelRatio || 1;
+    cvs.width = Math.round(cw * dpr); cvs.height = Math.round(ch * dpr);
+    cvs.style.width = cw + 'px'; cvs.style.height = ch + 'px';
+    var ctx = cvs.getContext('2d');
+    var ink = modelo ? '#141414' : '#5c5c5c';
+
+    function ret(a, c, la, lc, cor) {            // retângulo em coordenadas (ao longo, através), em px de tela
+      ctx.fillStyle = cor;
+      if (paisagem) ctx.fillRect(a, c, la, lc); else ctx.fillRect(c, a, lc, la);
+    }
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    ctx.fillStyle = '#ededed'; ctx.fillRect(0, 0, cvs.width, cvs.height);
+    ret(0, Math.round((T - 2) * dpr), (paisagem ? cvs.width : cvs.height), Math.round(2 * dpr), '#141414');  // filete na borda interna
+
+    var compr = eixo();                           // comprimento da régua, px CSS
+    var passoDev = dpr;                            // 1 px CSS em px de tela
+    ctx.font = Math.round(22 * dpr) + 'px VetorNum, Inter, sans-serif';
+    ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.fillStyle = ink;
+
+    function risco(posCss, compCss, espCss) {
+      var a = Math.round(posCss * dpr), e = Math.max(1, Math.round(espCss * dpr));
+      ret(a - Math.floor(e / 2), 0, e, Math.round(compCss * dpr), ink);
+    }
+    function rotulo(posCss, txt) {
+      var a = posCss * dpr + 6 * dpr, c = 44 * dpr;
+      if (paisagem) ctx.fillText(txt, a, c); else ctx.fillText(txt, c, a);
+    }
+
+    if (unidade === 'cm') {
+      var totalMm = Math.floor(compr / pxPorMm);
+      for (var k = 0; k <= totalMm; k++) {
+        var dezena = k % 10 === 0, meio = k % 5 === 0;
+        risco(k * pxPorMm, dezena ? 38 : meio ? 27 : 16, dezena ? 1.4 : meio ? 1.1 : 0.8);
+        if (dezena) rotulo(k * pxPorMm, String(k / 10));
+      }
+    } else {
+      var pxPorPol = pxPorMm * MM_POR_POL, total16 = Math.floor(compr / pxPorPol * 16);
+      for (var n = 0; n <= total16; n++) {
+        var len, esp;
+        if (n % 16 === 0) { len = 38; esp = 1.4; }
+        else if (n % 8 === 0) { len = 30; esp = 1.2; }
+        else if (n % 4 === 0) { len = 23; esp = 1.0; }
+        else if (n % 2 === 0) { len = 17; esp = 0.9; }
+        else { len = 11; esp = 0.8; }
+        risco(n / 16 * pxPorPol, len, esp);
+        if (n % 16 === 0) rotulo(n / 16 * pxPorPol, String(n / 16));
+      }
+    }
+  }
+
+  /* ---------- leitura ---------- */
+  function fmt(v, casas) { return v.toFixed(casas).replace('.', ','); }
+  function mdc(a, b) { return b ? mdc(b, a % b) : a; }
+  function fracao16(pol) {
+    var n = Math.round(pol * 16), inteiro = Math.floor(n / 16), resto = n % 16;
+    if (!resto) return String(inteiro);
+    var g = mdc(resto, 16), f = (resto / g) + '/' + (16 / g);
+    return inteiro ? inteiro + ' ' + f : f;
+  }
+  function atualizarLeitura() {
+    var valor = $('valor'), dica = $('dica');
+    if (marca == null) { valor.hidden = true; dica.hidden = false; $('sec').textContent = ''; linha.hidden = true; return; }
+    linha.hidden = false; valor.hidden = false; dica.hidden = true;
+    if (paisagem) linha.style.left = marca + 'px'; else linha.style.top = marca + 'px';
+    var mm = marca / pxPorMm, aprox = modelo ? '' : '~ ';
+    if (unidade === 'cm') {
+      var mmInt = Math.round(mm);
+      $('num').textContent = aprox + fmt(mmInt / 10, 1); $('un').textContent = 'CM';
+      $('sec').textContent = mmInt + ' mm';
+    } else {
+      var pol = mm / MM_POR_POL;
+      $('num').textContent = aprox + fmt(pol, 2); $('un').textContent = 'POL';
+      $('sec').textContent = '≈ ' + fracao16(pol) + ' pol';
+    }
+  }
+
+  /* ---------- toque: arrasta a marca (perto dela, ajusta; longe, salta) ---------- */
+  var arrasto = null;
+  function pos(e) { return paisagem ? e.clientX : e.clientY; }
+  function limitar(v) { return Math.max(0, Math.min(eixo(), v)); }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('.unidades')) return;
+    var p = pos(e);
+    var desloc = (marca != null && Math.abs(p - marca) < 44) ? marca - p : 0;
+    arrasto = { id: e.pointerId, desloc: desloc };
+    marca = limitar(p + desloc); atualizarLeitura();
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    marca = limitar(pos(e) + arrasto.desloc); atualizarLeitura();
+  });
+  function soltar(e) { if (arrasto && e.pointerId === arrasto.id) arrasto = null; }
+  document.addEventListener('pointerup', soltar);
+  document.addEventListener('pointercancel', soltar);
+  ['gesturestart', 'gesturechange', 'gestureend', 'dblclick', 'contextmenu'].forEach(function (n) {
+    document.addEventListener(n, function (e) { e.preventDefault(); });
+  });
+  document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+  /* ---------- unidades ---------- */
+  function mostrarUnidade() {
+    $('bCm').setAttribute('aria-pressed', unidade === 'cm');
+    $('bPol').setAttribute('aria-pressed', unidade === 'pol');
+    desenhar(); atualizarLeitura();
+  }
+  document.querySelector('.unidades').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    unidade = b.dataset.u;
+    try { localStorage.setItem('regua_unidade', unidade); } catch (x) {}
+    mostrarUnidade();
+  });
+
+  /* ---------- ciclo ---------- */
+  function tudo() { avisos(); mostrarUnidade(); }
+  window.addEventListener('resize', function () { var antes = paisagem; avisos(); desenhar(); if (antes !== paisagem) marca = null; atualizarLeitura(); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { marca = null; tudo(); }, 120); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', avisos);
+  tudo();
+  if (document.fonts && document.fonts.load) {
+    Promise.all([document.fonts.load('22px VetorNum', '0123456789'), document.fonts.load('56px Vetor', 'RÉGUA')])
+      .then(function () { desenhar(); }, function () {});
+  }
+})();
+</script>
+</body>
+</html>
