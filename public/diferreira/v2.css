@@ -130,3 +130,22 @@ header.sticky nav{gap:2.4rem!important}
 @media(min-width:1024px){.menubtn{width:auto;border-radius:999px!important;padding:0 1.1rem!important}.menubtn__txt{display:inline!important;font-size:.78rem;letter-spacing:.14em;font-weight:700;text-transform:uppercase}}
 /* Cabeçalho sem links soltos: tudo fica no Menu */
 header.sticky nav{display:none!important}
+
+/* ===== v2.1: sem estilo Deadstock (pílulas e faixas). Cabeçalho no estilo Dialed: Menu à esquerda, logo ao centro, Pedido à direita, só texto ===== */
+.mq2{display:none!important}
+header.sticky>div{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+header.sticky>div>div:last-of-type{display:contents!important}
+header.sticky>div>a{grid-column:2;grid-row:1;justify-self:center}
+.menubtn{grid-column:1;grid-row:1;justify-self:start;width:auto!important;height:44px;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;gap:.7rem;color:var(--es)}
+.menubtn__txt{display:inline!important;font-size:.8rem;letter-spacing:.16em;font-weight:700;text-transform:uppercase}
+.menubtn:hover,.menubtn[aria-expanded="true"]{background:transparent!important;color:var(--fe)}
+#openCartBtn{grid-column:3;grid-row:1;justify-self:end;background:transparent!important;color:var(--es)!important;padding:0!important;border-radius:0!important;font-size:.8rem;letter-spacing:.16em}
+#openCartBtn svg,#openCartBtn i{display:none!important}
+#openCartBtn span.hidden{display:inline!important}
+#openCartBtn:hover{background:transparent!important;color:var(--fe)!important}
+#openCartBtn #cartCountBadge{background:transparent!important;color:inherit!important;min-width:0;height:auto;padding:0;font-size:.8rem}
+#openCartBtn #cartCountBadge::before{content:'('}#openCartBtn #cartCountBadge::after{content:')'}
+/* tags e botões em retângulo arredondado (Apocalypse), não em pílula */
+.pill2,.shw__tab,.shw__nt span{border-radius:8px!important}
+.bt2{border-radius:12px}
+.hero2__chips .pill2{backdrop-filter:none}
