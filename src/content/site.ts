@@ -361,6 +361,94 @@ export const portfolio: {
     ogAlt: 'Insônia: o jogo que você ganha quando para de jogar. Cidade à noite com janelas acesas e a lua',
   },
   {
+    slug: 'cardapio-web-hallum',
+    titulo: 'Cardápio web de restaurante',
+    descricao: 'Cardápio no celular com foto dos pratos e pedido pelo WhatsApp',
+    categoria: 'solucoes',
+    arte: 'site',
+    imagem: '/portfolio/cardapio-web-hallum.jpg',
+    alt: 'Cardápio digital do Hallúm Empório Bar no celular, com a foto do hambúrguer, o nome do bar e os botões Ver o cardápio e Pedir pelo WhatsApp',
+    sobre: [
+      'Um cardápio de restaurante feito para o celular: o cliente abre o link ou o QR code da mesa, escolhe a categoria e vê cada prato com foto, descrição e preço. Um toque e o pedido vai pelo WhatsApp do estabelecimento, já com o que foi escolhido.',
+      'O visual segue a identidade do lugar. Este exemplo foi desenhado para o Hallúm Empório Bar, de Três Corações, com mezze, sanduíches, esfihas, pizzas e sobremesas, e mostra como o cardápio pode ser. Cada cardápio sai com a cara do cliente, e trocar um preço ou um prato não exige reimprimir nada.',
+    ],
+    entregas: [
+      'Cardápio no navegador, sem instalar nada',
+      'Foto, descrição e preço de cada prato',
+      'Pedido pelo WhatsApp com os itens escolhidos',
+      'Link e QR code para a mesa, o balcão e o Instagram',
+      'Visual com a identidade do estabelecimento',
+      'Troca de pratos e preços sem reimprimir',
+    ],
+    link: '/hallum/',
+    rotuloLink: 'Abrir a proposta',
+    mensagem: 'Olá! Vi o cardápio web do Hallúm no site da Vetor e quero um cardápio assim para o meu restaurante.',
+    og: '/hallum/og.jpg?v=2',
+    ogAlt: 'Hallúm Empório Bar: cardápio digital',
+  },
+  {
+    slug: 'loja-cafe-diferreira',
+    titulo: 'Site de loja com pedidos',
+    descricao: 'Vitrine de produtos, sacola e pedido pelo WhatsApp, feita para uma cafeteria',
+    categoria: 'solucoes',
+    arte: 'site',
+    imagem: '/portfolio/loja-cafe-diferreira.jpg',
+    alt: 'Site da Di.Ferreira Especial Coffee Uai no celular, com o título Café especial de Minas, do grão à sua xícara, e os botões Ver os cafés e Falar no WhatsApp',
+    sobre: [
+      'Um site completo para uma loja pequena: vitrine de produtos com foto, preço e descrição, sacola de compras e pedido fechado pelo WhatsApp. Além da loja, o site tem páginas de conteúdo que dão motivo para o cliente voltar: métodos de preparo, receitas, playlist e notícias.',
+      'Este exemplo foi desenhado para a Di.Ferreira, cafeteria de Três Corações, com oito cafés especiais, e mostra o que a Vetor entrega para quem quer vender mais pela internet sem depender de plataforma. Cada loja sai com a própria identidade.',
+    ],
+    entregas: [
+      'Vitrine com foto, nota e preço de cada produto',
+      'Sacola de compras e pedido pelo WhatsApp',
+      'Páginas de conteúdo: métodos, receitas, playlist e notícias',
+      'Feito primeiro para o celular',
+      'Visual e textos com a identidade da loja',
+      'Publicado com link próprio, sem mensalidade de plataforma',
+    ],
+    link: '/diferreira/',
+    rotuloLink: 'Abrir a proposta',
+    mensagem: 'Olá! Vi o site de loja da Di.Ferreira no site da Vetor e quero um site assim para o meu negócio.',
+    og: '/diferreira/og-v2.jpg',
+    ogAlt: 'Di.Ferreira Especial Coffee Uai: site de loja com pedidos',
+  },
+  {
+    slug: 'afinador',
+    titulo: 'Afinador de violão',
+    descricao: 'App que afina o violão pelo microfone do celular, sem instalar nada',
+    categoria: 'solucoes',
+    arte: 'site',
+    imagem: '/portfolio/afinador.jpg',
+    alt: 'Afinador da Vetor no celular: o botão Começar e o aviso de que o áudio fica no aparelho',
+    sobre: [
+      'Um afinador de violão que abre no navegador do celular. A pessoa toca a corda, o app escuta pelo microfone e mostra se está afinada, alta ou baixa. O áudio é processado só no aparelho e não é enviado a lugar nenhum.',
+      'É um exemplo de aplicativo feito pela Vetor, do zero: funciona sem instalar nada e pode ser fixado na tela de início como qualquer app.',
+    ],
+    entregas: ['App que abre direto no navegador', 'Afinação pelo microfone, no próprio aparelho', 'Pode ser fixado na tela de início do celular'],
+    link: '/afinador/',
+    rotuloLink: 'Abrir o app',
+    og: '/afinador/og.jpg',
+    ogAlt: 'Afinador de violão da Vetor Solutions',
+  },
+  {
+    slug: 'regua',
+    titulo: 'Régua de celular',
+    descricao: 'Régua na tela, calibrada por modelo, em centímetros e polegadas',
+    categoria: 'solucoes',
+    arte: 'site',
+    imagem: '/portfolio/regua.jpg',
+    alt: 'Régua da Vetor: a palavra Régua em letras de pixel ao lado de uma régua em centímetros',
+    sobre: [
+      'Uma régua que mede de verdade na tela do celular. O navegador não diz qual é o modelo do aparelho, então o app o reconhece pela tela e usa a medida exata dela, em centímetros, milímetros e polegadas. Tem modo noturno e avisa quando a medida não é confiável.',
+      'É um exemplo de ferramenta pequena e útil feita sob medida: uma ideia simples, pronta para usar, sem loja de aplicativos.',
+    ],
+    entregas: ['Régua em cm, mm e polegadas', 'Calibrada por modelo de aparelho', 'Modo noturno e ícone próprio na tela de início'],
+    link: '/regua/',
+    rotuloLink: 'Abrir a régua',
+    og: '/regua/og-v1.jpg',
+    ogAlt: 'Régua da Vetor: calibrada para o seu celular, em cm, mm e polegadas',
+  },
+  {
     slug: 'sites-para-negocios',
     titulo: 'Sites para negócios',
     descricao: 'Páginas para o comércio local',
@@ -436,6 +524,75 @@ export const portfolio: {
     entregas: ['Painel único para a equipe', 'Quadro de demandas', 'Dados em planilha Google'],
   },
 ];
+
+/**
+ * PÁGINA /portfolio/ (a vitrine completa, para mandar o link a quem pergunta "o que vocês fazem?")
+ * Cada grupo reúne trabalhos do array  portfolio  acima, pelo slug. A ordem aqui é a ordem na página.
+ *  - exemplos: o que ainda cabe dentro do grupo e não tem trabalho próprio (vira uma linha de texto)
+ * Os jogos ficam no grupo "Jogos" e na página /lab/. Regra da casa: nada de carimbo sobre a arte;
+ * o que é demonstração leva só o micro-rótulo abaixo do cartão (campo  demo ).
+ */
+export const vitrine = {
+  titulo: 'Se dá para imaginar, a gente faz.',
+  lead: 'Site, cardápio no celular, aplicativo, sistema, jogo, convite, marca. A Vetor não tem uma lista fechada: você conta a ideia e a gente desenha, programa e entrega pronto para usar. Estes são exemplos do que já saiu daqui.',
+  semLimites: {
+    titulo: 'Não achou o que você precisa? Também fazemos.',
+    texto: 'Os trabalhos acima são só uma amostra. Se o seu caso é um aplicativo, um painel, uma planilha que se vira sistema, um site com algo diferente ou qualquer outra coisa que dê para fazer num computador, conte a ideia pelo WhatsApp e a gente responde com o caminho e o orçamento.',
+    cta: 'Contar a minha ideia',
+    mensagem: 'Olá! Vi o portfólio da Vetor e tenho uma ideia diferente. Posso contar o que preciso?',
+  },
+  grupos: [
+    {
+      id: 'sites',
+      titulo: 'Sites e cardápios web',
+      texto: 'Páginas que abrem no celular, com a cara do negócio, link próprio e pedido pelo WhatsApp.',
+      itens: ['cardapio-web-hallum', 'loja-cafe-diferreira', 'sites-para-negocios'],
+      exemplos: ['Site de uma página para o seu negócio', 'Loja e catálogo com pedido pelo WhatsApp', 'Cardápio por QR code'],
+      cta: 'Quero um site ou cardápio',
+      mensagem: 'Olá! Vi o portfólio da Vetor e quero um site ou cardápio web para o meu negócio.',
+    },
+    {
+      id: 'aplicativos',
+      titulo: 'Aplicativos e sistemas',
+      texto: 'Ferramentas feitas sob medida: no celular, no navegador ou no Windows, e muitas funcionam sem internet.',
+      itens: ['mesa-de-vinhetas', 'cronometragem-de-provas', 'chronouti', 'painel-de-demandas', 'afinador', 'regua'],
+      exemplos: ['Aplicativo para celular ou computador', 'Painel de trabalho ligado a planilha', 'Planilha Excel sob medida', 'Sistema de pedidos ou de agendamento'],
+      cta: 'Quero um aplicativo',
+      mensagem: 'Olá! Vi o portfólio da Vetor e quero conversar sobre um aplicativo ou sistema sob medida.',
+    },
+    {
+      id: 'convites',
+      titulo: 'Convites e eventos',
+      texto: 'Do convite que vira livro no celular ao menu de mesa por QR code.',
+      itens: ['convite-interativo', 'cardapio-digital', 'convite'],
+      exemplos: ['Convite de casamento, aniversário e formatura', 'Menu de mesa e identificação dos pratos', 'Lista de presentes e confirmação de presença'],
+      cta: 'Quero um convite',
+      mensagem: 'Olá! Vi o portfólio da Vetor e quero um convite ou material para o meu evento.',
+    },
+    {
+      id: 'marca',
+      titulo: 'Marca e design',
+      texto: 'Logo, identidade visual e o material que faz o seu negócio parecer profissional em qualquer lugar.',
+      itens: ['identidade-visual', 'logomarca', 'cartao-de-visitas', 'cartao-de-contato-digital', 'figurinhas-whatsapp', 'artes-para-redes'],
+      exemplos: ['Vetorização de logo que só existe em foto ou print', 'Folders e adesivos', 'Modelos editáveis no Canva'],
+      cta: 'Quero uma marca',
+      mensagem: 'Olá! Vi o portfólio da Vetor e quero um trabalho de marca e design.',
+    },
+    {
+      id: 'jogos',
+      titulo: 'Jogos',
+      texto: 'Jogos que abrem direto no navegador, com ranking online. Mostram o que dá para fazer quando a ideia é livre.',
+      itens: ['abducao', 'prumo', 'coral', 'zero-grau', 'insonia'],
+      exemplos: ['Jogo para uma campanha, uma loja ou um evento', 'Quiz e passatempo com ranking'],
+      cta: 'Quero um jogo',
+      mensagem: 'Olá! Vi o portfólio da Vetor e quero conversar sobre um jogo ou passatempo.',
+    },
+  ],
+  /** Trabalhos que são proposta ou demonstração (não cliente real): ganham o micro-rótulo abaixo do cartão. */
+  demo: ['cardapio-web-hallum', 'loja-cafe-diferreira', 'convite-interativo', 'cardapio-digital'] as string[],
+  /** Os que aparecem na home, no resumo do portfólio (a home só mostra estes). */
+  destaquesHome: ['cardapio-web-hallum', 'loja-cafe-diferreira', 'convite-interativo', 'cardapio-digital', 'mesa-de-vinhetas', 'identidade-visual', 'afinador', 'abducao'] as string[],
+};
 
 /**
  * PÁGINAS DE SERVIÇO
@@ -836,7 +993,7 @@ export const faq = [
 /** Menu principal: 4 caminhos. O botão de WhatsApp fica ao lado, no cabeçalho. */
 export const menu = [
   { rotulo: 'Serviços', href: '/#servicos' },
-  { rotulo: 'Trabalhos', href: '/#portfolio' },
+  { rotulo: 'Portfólio', href: '/portfolio/' },
   { rotulo: 'A marca', href: '/#marca' },
   { rotulo: 'Dúvidas', href: '/#faq' },
 ];

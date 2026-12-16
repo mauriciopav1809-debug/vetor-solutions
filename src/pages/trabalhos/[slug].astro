@@ -4,7 +4,7 @@ import Arrow from '../../components/Arrow.astro';
 import Trail from '../../components/Trail.astro';
 import PixelArt from '../../components/PixelArt.astro';
 import { existsSync } from 'node:fs';
-import { empresa, mensagens, paginas, portfolio, servicos, wa } from '../../content/site';
+import { empresa, mensagens, paginas, portfolio, servicos, vitrine, wa } from '../../content/site';
 
 export function getStaticPaths() {
   return portfolio.map((p, i) => ({ params: { slug: p.slug }, props: { i } }));
@@ -13,6 +13,7 @@ const { i } = Astro.props;
 const p = portfolio[i];
 const prev = portfolio[(i - 1 + portfolio.length) % portfolio.length];
 const next = portfolio[(i + 1) % portfolio.length];
+const ehDemo = vitrine.demo.includes(p.slug);
 const servico = servicos.find((s) => s.id === p.categoria);
 const pagina = paginas.find((pg) => pg.trabalhos.includes(p.slug));
 const title = `${p.titulo} · Portfólio · ${empresa.nome}`;
@@ -34,7 +35,7 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: `${empresa.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Portfólio', item: `${empresa.url}/#portfolio` },
+      { '@type': 'ListItem', position: 2, name: 'Portfólio', item: `${empresa.url}/portfolio/` },
       { '@type': 'ListItem', position: 3, name: p.titulo, item: `${empresa.url}/trabalhos/${p.slug}/` },
     ],
   },
@@ -45,7 +46,7 @@ const schema = [
     <Trail n={7} />
     <div class="wrap">
       <nav class="crumbs" aria-label="Você está em">
-        <a href="/">Início</a><span aria-hidden="true">/</span>{p.categoria === 'jogos' ? <a href="/lab/">Lab</a> : <a href="/#portfolio">Portfólio</a>}<span aria-hidden="true">/</span><span aria-current="page">{p.titulo}</span>
+        <a href="/">Início</a><span aria-hidden="true">/</span>{p.categoria === 'jogos' ? <a href="/lab/">Lab</a> : <a href="/portfolio/">Portfólio</a>}<span aria-hidden="true">/</span><span aria-current="page">{p.titulo}</span>
       </nav>
       <p class="eyebrow">{servico?.titulo ?? (p.categoria === 'jogos' ? 'Jogos' : '')}</p>
       <h1 class:list={['h1', p.titulo.split(' ').some((w) => w.length > 11) && 'h1--long']}>{p.titulo}</h1>
@@ -62,6 +63,7 @@ const schema = [
               <video class="case__video" src={p.video} poster={p.video.replace('.mp4', '-poster.jpg')} autoplay muted loop playsinline preload="metadata" width="600" height="750" aria-label={`Demonstração: ${p.alt || p.titulo}`} />
             ) : p.imagem ? <img src={p.imagem} alt={p.alt || p.titulo} width="1200" height="1500" /> : <PixelArt nome={p.arte} />}
           </span>
+          {ehDemo && <p class="work__demo">Demonstração · Vetor</p>}
         </div>
         <div class="case__body" data-reveal style="--r:1">
           <div>

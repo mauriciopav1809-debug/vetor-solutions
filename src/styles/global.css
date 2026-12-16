@@ -1695,3 +1695,71 @@ html.intro .logo--intro .lg-sol {
 .footer__mais {
   margin-top: 28px;
 }
+
+/* ---------- página /portfolio/ (v1.3.0) ---------- */
+.indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 36px;
+}
+.indice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+.indice a:hover,
+.indice a:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+.grupo {
+  scroll-margin-top: 72px;
+}
+.grupo__head {
+  max-width: 46em;
+}
+.grupo__texto {
+  margin-top: 12px;
+}
+.grupo__fim {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-top: 20px;
+  border-top: 2px solid var(--pixel);
+}
+.grupo__tambem {
+  margin: 0;
+  flex: 1 1 22em;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--graphite);
+}
+.grupo__tambem b {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* Micro-rótulo de demonstração: fica fora da arte, nunca por cima dela. */
+.work__demo {
+  display: block;
+  margin: 2px 0 0;
+  font-family: var(--micro);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  opacity: 0.8;
+}

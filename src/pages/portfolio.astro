@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Trail from '../components/Trail.astro';
+import PixelArt from '../components/PixelArt.astro';
+import { empresa, portfolio, vitrine, wa } from '../content/site';
+
+const porSlug = Object.fromEntries(portfolio.map((p) => [p.slug, p]));
+const grupos = vitrine.grupos.map((g) => ({
+  ...g,
+  trabalhos: g.itens.map((s) => {
+    if (!porSlug[s]) throw new Error(`vitrine: o slug "${s}" não existe em portfolio (src/content/site.ts)`);
+    return porSlug[s];
+  }),
+}));
+const demo = new Set(vitrine.demo);
+
+const title = `Portfólio · Sites, cardápios web, aplicativos e design · ${empresa.nome}`;
+const description = 'Exemplos do que a Vetor já fez: sites, cardápios web, aplicativos, convites digitais, marcas e jogos. E o que mais você imaginar, a gente faz.';
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${empresa.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Portfólio', item: `${empresa.url}/portfolio/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Portfólio da Vetor Solutions',
+    url: `${empresa.url}/portfolio/`,
+    inLanguage: 'pt-BR',
+    hasPart: grupos.flatMap((g) => g.trabalhos).filter((p, i, a) => a.findIndex((q) => q.slug === p.slug) === i).map((p) => ({ '@type': 'CreativeWork', name: p.titulo, description: p.descricao, url: `${empresa.url}/trabalhos/${p.slug}/` })),
+  },
+];
+---
+<Base title={title} description={description} schema={schema} ogImage="/og-portfolio-v1.jpg" ogAlt="Portfólio da Vetor Solutions: se dá para imaginar, a gente faz. Sites, cardápios web, aplicativos, convites e jogos">
+  <section class="page-head">
+    <Trail n={7} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Portfólio</span>
+      </nav>
+      <p class="eyebrow">Portfólio</p>
+      <h1 class="h1">{vitrine.titulo}</h1>
+      <p class="lead">{vitrine.lead}</p>
+      <div class="hero__cta" style="margin-top:28px">
+        <a class="btn btn--cta" href={wa(vitrine.semLimites.mensagem)} target="_blank" rel="noopener">{vitrine.semLimites.cta} <Arrow /></a>
+      </div>
+      <nav class="indice" aria-label="Ir para um tipo de trabalho">
+        {grupos.map((g) => <a href={`#${g.id}`}>{g.titulo}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {grupos.map((g, n) => (
+    <section class="section section--tight grupo" id={g.id} aria-labelledby={`${g.id}-t`} style="padding-top:0">
+      <div class="wrap">
+        <div class="head grupo__head" data-reveal>
+          <p class="eyebrow">{String(n + 1).padStart(2, '0')}</p>
+          <h2 class="h2" id={`${g.id}-t`}>{g.titulo}</h2>
+          <p class="lead grupo__texto">{g.texto}</p>
+        </div>
+        <ul class="works">
+          {g.trabalhos.map((p, i) => (
+            <li class="work" data-reveal style={`--r:${i % 4}`}>
+              <a class="work__link" href={`/trabalhos/${p.slug}/`}>
+                <span class="work__frame">
+                  <span class="work__in">
+                    {p.imagem ? (
+                      <img src={p.imagem} alt={p.alt || p.titulo} loading="lazy" decoding="async" width="1200" height="1500" />
+                    ) : (
+                      <PixelArt nome={p.arte} />
+                    )}
+                  </span>
+                </span>
+                <span class="work__cap">
+                  <b>{p.titulo}<Arrow /></b>
+                  <span>{p.descricao}</span>
+                  {demo.has(p.slug) && <span class="work__demo">Demonstração · Vetor</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="grupo__fim" data-reveal>
+          <p class="grupo__tambem"><b>Também fazemos:</b> {g.exemplos.join(' · ')}</p>
+          <a class="btn btn--ghost" href={wa(g.mensagem)} target="_blank" rel="noopener">{g.cta} <Arrow /></a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section on-dark" id="sem-limites" aria-labelledby="sem-limites-t">
+    <div class="wrap">
+      <div class="brand__top" data-reveal>
+        <div>
+          <p class="eyebrow">Sem limites</p>
+          <h2 class="h2" id="sem-limites-t">{vitrine.semLimites.titulo}</h2>
+        </div>
+        <div>
+          <p class="lead">{vitrine.semLimites.texto}</p>
+          <div class="after" style="margin-top:28px">
+            <a class="btn btn--cta" href={wa(vitrine.semLimites.mensagem)} target="_blank" rel="noopener">{vitrine.semLimites.cta} <Arrow /></a>
+            <a class="link" href={`https://instagram.com/${empresa.instagram}`} target="_blank" rel="noopener">Ver mais no Instagram <Arrow /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

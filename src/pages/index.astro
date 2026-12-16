@@ -6,15 +6,16 @@ import Trail from '../components/Trail.astro';
 import Figs from '../components/Figs.astro';
 import PixelArt from '../components/PixelArt.astro';
 import Faq from '../components/Faq.astro';
-import { conceito, depoimentos, empresa, faq, hero, manifesto, mensagens, orcamento, paginas, portfolio, servicos, wa } from '../content/site';
+import { conceito, depoimentos, empresa, faq, hero, manifesto, mensagens, orcamento, paginas, portfolio, servicos, vitrine, wa } from '../content/site';
 
 const paginaDe: Record<string, string> = Object.fromEntries(paginas.map((p) => [p.item, `/${p.slug}/`]));
 // Starlink e Lab ficam só no rodapé; a página /starlink/ continua no ar.
 const foraDaVitrine = new Set(['Aluguel de Starlink Mini']);
 
 const nomes: Record<string, string> = Object.fromEntries(servicos.map((s) => [s.id, s.titulo]));
-// Jogos e experimentos ficam no /lab/; a home mostra só os serviços.
-const trabalhos = portfolio.filter((p) => p.categoria !== 'jogos');
+// A home mostra só os destaques; a vitrine completa fica em /portfolio/.
+const destaques = vitrine.destaquesHome.map((slug) => portfolio.find((p) => p.slug === slug)!);
+const demoSet = new Set(vitrine.demo);
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -72,20 +73,17 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- PORTFÓLIO -->
+  <!-- PORTFÓLIO (resumo; a vitrine completa fica em /portfolio/) -->
   <section class="section" id="portfolio" style="padding-top:0">
     <div class="wrap">
       <div class="head" data-reveal>
         <p class="eyebrow">Portfólio</p>
         <h2 class="h2">Trabalhos</h2>
-      </div>
-      <div class="filters" role="group" aria-label="Filtrar portfólio por serviço">
-        <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-        {servicos.map((s) => <button class="filter" type="button" data-filter={s.id} aria-pressed="false">{s.titulo}</button>)}
+        <p class="lead">Site, cardápio web, aplicativo, convite, marca, jogo. Se dá para imaginar, a gente faz.</p>
       </div>
       <ul class="works">
-        {trabalhos.map((p, i) => (
-          <li class="work" data-cat={p.categoria} data-reveal style={`--r:${i % 4}`}>
+        {destaques.map((p, i) => (
+          <li class="work" data-reveal style={`--r:${i % 4}`}>
             <a class="work__link" href={`/trabalhos/${p.slug}/`}>
               <span class="work__frame">
                 <span class="work__in">
@@ -99,13 +97,15 @@ const faqSchema = {
               <span class="work__cap">
                 <b>{p.titulo}<Arrow /></b>
                 <span>{p.descricao}</span>
+                {demoSet.has(p.slug) && <span class="work__demo">Demonstração · Vetor</span>}
               </span>
             </a>
           </li>
         ))}
       </ul>
       <div class="after" data-reveal>
-        <a class="btn" href={wa(mensagens.portfolio)} target="_blank" rel="noopener">Quero um trabalho assim <Arrow /></a>
+        <a class="btn btn--cta" href="/portfolio/">Ver o portfólio completo <Arrow /></a>
+        <a class="btn btn--ghost" href={wa(mensagens.portfolio)} target="_blank" rel="noopener">Quero um trabalho assim <Arrow /></a>
         <a class="link" href={`https://instagram.com/${empresa.instagram}`} target="_blank" rel="noopener">Ver mais no Instagram <Arrow /></a>
       </div>
     </div>
