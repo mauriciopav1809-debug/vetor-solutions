@@ -36,7 +36,7 @@ const schema = [
   },
 ];
 ---
-<Base title={title} description={description} schema={schema} ogImage="/og-portfolio-v1.jpg" ogAlt="Portfólio da Vetor Solutions: se dá para imaginar, a gente faz. Sites, cardápios web, aplicativos, convites e jogos">
+<Base title={title} description={description} schema={schema} ogImage="/og-portfolio-v2.jpg" ogAlt="Portfólio da Vetor Solutions: se dá para imaginar, a gente faz. Sites, cardápios web, aplicativos, convites e jogos">
   <section class="page-head">
     <Trail n={7} />
     <div class="wrap">
@@ -63,7 +63,7 @@ const schema = [
           <h2 class="h2" id={`${g.id}-t`}>{g.titulo}</h2>
           <p class="lead grupo__texto">{g.texto}</p>
         </div>
-        <ul class="works">
+        {g.trabalhos.length > 0 && <ul class="works">
           {g.trabalhos.map((p, i) => (
             <li class="work" data-reveal style={`--r:${i % 4}`}>
               <a class="work__link" href={`/trabalhos/${p.slug}/`}>
@@ -84,7 +84,7 @@ const schema = [
               </a>
             </li>
           ))}
-        </ul>
+        </ul>}
         <div class="grupo__fim" data-reveal>
           <p class="grupo__tambem"><b>Também fazemos:</b> {g.exemplos.join(' · ')}</p>
           <a class="btn btn--ghost" href={wa(g.mensagem)} target="_blank" rel="noopener">{g.cta} <Arrow /></a>

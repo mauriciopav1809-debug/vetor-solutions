@@ -361,58 +361,6 @@ export const portfolio: {
     ogAlt: 'Insônia: o jogo que você ganha quando para de jogar. Cidade à noite com janelas acesas e a lua',
   },
   {
-    slug: 'cardapio-web-hallum',
-    titulo: 'Cardápio web de restaurante',
-    descricao: 'Cardápio no celular com foto dos pratos e pedido pelo WhatsApp',
-    categoria: 'solucoes',
-    arte: 'site',
-    imagem: '/portfolio/cardapio-web-hallum.jpg',
-    alt: 'Cardápio digital do Hallúm Empório Bar no celular, com a foto do hambúrguer, o nome do bar e os botões Ver o cardápio e Pedir pelo WhatsApp',
-    sobre: [
-      'Um cardápio de restaurante feito para o celular: o cliente abre o link ou o QR code da mesa, escolhe a categoria e vê cada prato com foto, descrição e preço. Um toque e o pedido vai pelo WhatsApp do estabelecimento, já com o que foi escolhido.',
-      'O visual segue a identidade do lugar. Este exemplo foi desenhado para o Hallúm Empório Bar, de Três Corações, com mezze, sanduíches, esfihas, pizzas e sobremesas, e mostra como o cardápio pode ser. Cada cardápio sai com a cara do cliente, e trocar um preço ou um prato não exige reimprimir nada.',
-    ],
-    entregas: [
-      'Cardápio no navegador, sem instalar nada',
-      'Foto, descrição e preço de cada prato',
-      'Pedido pelo WhatsApp com os itens escolhidos',
-      'Link e QR code para a mesa, o balcão e o Instagram',
-      'Visual com a identidade do estabelecimento',
-      'Troca de pratos e preços sem reimprimir',
-    ],
-    link: '/hallum/',
-    rotuloLink: 'Abrir a proposta',
-    mensagem: 'Olá! Vi o cardápio web do Hallúm no site da Vetor e quero um cardápio assim para o meu restaurante.',
-    og: '/hallum/og.jpg?v=2',
-    ogAlt: 'Hallúm Empório Bar: cardápio digital',
-  },
-  {
-    slug: 'loja-cafe-diferreira',
-    titulo: 'Site de loja com pedidos',
-    descricao: 'Vitrine de produtos, sacola e pedido pelo WhatsApp, feita para uma cafeteria',
-    categoria: 'solucoes',
-    arte: 'site',
-    imagem: '/portfolio/loja-cafe-diferreira.jpg',
-    alt: 'Site da Di.Ferreira Especial Coffee Uai no celular, com o título Café especial de Minas, do grão à sua xícara, e os botões Ver os cafés e Falar no WhatsApp',
-    sobre: [
-      'Um site completo para uma loja pequena: vitrine de produtos com foto, preço e descrição, sacola de compras e pedido fechado pelo WhatsApp. Além da loja, o site tem páginas de conteúdo que dão motivo para o cliente voltar: métodos de preparo, receitas, playlist e notícias.',
-      'Este exemplo foi desenhado para a Di.Ferreira, cafeteria de Três Corações, com oito cafés especiais, e mostra o que a Vetor entrega para quem quer vender mais pela internet sem depender de plataforma. Cada loja sai com a própria identidade.',
-    ],
-    entregas: [
-      'Vitrine com foto, nota e preço de cada produto',
-      'Sacola de compras e pedido pelo WhatsApp',
-      'Páginas de conteúdo: métodos, receitas, playlist e notícias',
-      'Feito primeiro para o celular',
-      'Visual e textos com a identidade da loja',
-      'Publicado com link próprio, sem mensalidade de plataforma',
-    ],
-    link: '/diferreira/',
-    rotuloLink: 'Abrir a proposta',
-    mensagem: 'Olá! Vi o site de loja da Di.Ferreira no site da Vetor e quero um site assim para o meu negócio.',
-    og: '/diferreira/og-v2.jpg',
-    ogAlt: 'Di.Ferreira Especial Coffee Uai: site de loja com pedidos',
-  },
-  {
     slug: 'afinador',
     titulo: 'Afinador de violão',
     descricao: 'App que afina o violão pelo microfone do celular, sem instalar nada',
@@ -545,8 +493,8 @@ export const vitrine = {
     {
       id: 'sites',
       titulo: 'Sites e cardápios web',
-      texto: 'Páginas que abrem no celular, com a cara do negócio, link próprio e pedido pelo WhatsApp.',
-      itens: ['cardapio-web-hallum', 'loja-cafe-diferreira', 'sites-para-negocios'],
+      texto: 'A Vetor faz site personalizado de acordo com o objetivo de cada estabelecimento, empresa e marca: vitrine, cardápio, catálogo ou apresentação, com a cara do negócio e link próprio.',
+      itens: [],
       exemplos: ['Site de uma página para o seu negócio', 'Loja e catálogo com pedido pelo WhatsApp', 'Cardápio por QR code'],
       cta: 'Quero um site ou cardápio',
       mensagem: 'Olá! Vi o portfólio da Vetor e quero um site ou cardápio web para o meu negócio.',
@@ -589,9 +537,9 @@ export const vitrine = {
     },
   ],
   /** Trabalhos que são proposta ou demonstração (não cliente real): ganham o micro-rótulo abaixo do cartão. */
-  demo: ['cardapio-web-hallum', 'loja-cafe-diferreira', 'convite-interativo', 'cardapio-digital'] as string[],
+  demo: ['convite-interativo', 'cardapio-digital'] as string[],
   /** Os que aparecem na home, no resumo do portfólio (a home só mostra estes). */
-  destaquesHome: ['cardapio-web-hallum', 'loja-cafe-diferreira', 'convite-interativo', 'cardapio-digital', 'mesa-de-vinhetas', 'identidade-visual', 'afinador', 'abducao'] as string[],
+  destaquesHome: ['convite-interativo', 'cardapio-digital', 'mesa-de-vinhetas', 'identidade-visual', 'afinador', 'abducao'] as string[],
 };
 
 /**
