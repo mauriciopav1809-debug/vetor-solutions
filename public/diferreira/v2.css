@@ -128,3 +128,5 @@ header.sticky nav{gap:2.4rem!important}
 .menubtn:hover{background:var(--es)!important;color:var(--cr)}
 .menubtn[aria-expanded="true"]{background:var(--es)!important;color:var(--cr)}
 @media(min-width:1024px){.menubtn{width:auto;border-radius:999px!important;padding:0 1.1rem!important}.menubtn__txt{display:inline!important;font-size:.78rem;letter-spacing:.14em;font-weight:700;text-transform:uppercase}}
+/* Cabeçalho sem links soltos: tudo fica no Menu */
+header.sticky nav{display:none!important}
