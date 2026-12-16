@@ -1,14 +1,11 @@
 // Playlist calm e player ambiente (Web Audio).
-const PLAYLIST_TRACKS = [
-      { titulo: 'Águas de Março (Instrumental)', artista: 'Tom Jobim · Bossa Calm', duracao: '3:32', estilo: 'Bossa Nova' },
-      { titulo: 'Chega de Saudade (Violão Solo)', artista: 'João Gilberto', duracao: '2:01', estilo: 'Bossa Nova' },
-      { titulo: 'Almost Blue', artista: 'Chet Baker', duracao: '4:56', estilo: 'Cool Jazz' },
-      { titulo: 'Peace Piece', artista: 'Bill Evans', duracao: '6:42', estilo: 'Piano Solo' },
-      { titulo: 'White Gloves', artista: 'Khruangbin', duracao: '3:38', estilo: 'Chill Groove' },
-      { titulo: 'Sunrise', artista: 'Norah Jones', duracao: '3:20', estilo: 'Acústico' },
-      { titulo: 'Coffee & Rain', artista: 'Lo-Fi Morning Sessions', duracao: '2:48', estilo: 'Lo-Fi Calm' },
-      { titulo: 'Corcovado (Quiet Nights)', artista: 'Stan Getz & Astrud Gilberto', duracao: '4:15', estilo: 'Bossa Jazz' },
-    ];
+// Playlists públicas do Spotify (IDs conferidos). Para usar a playlist própria da Di.Ferreira, troque o id aqui.
+const PLAYLISTS = [
+  { nome: 'Coffee Table Jazz', id: '37i9dQZF1DWVqfgj8NZEp1' },
+  { nome: 'Cafeteria', id: '37i9dQZF1DX6ziVCJnEm59' },
+  { nome: 'Acústico da tarde', id: '37i9dQZF1DX4E3UdUs7fUx' },
+  { nome: 'Lo-fi', id: '37i9dQZF1DWYoYGBbGKurt' },
+];
 
     
 function renderSoundscapes() {
@@ -40,25 +37,19 @@ function renderSoundscapes() {
 
     
 function renderPlaylistTracks() {
-      const ul = document.getElementById('playlistTracks');
-      ul.innerHTML = PLAYLIST_TRACKS.map((t, i) => `
-        <li class="py-3 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-6 text-xs font-mono text-cinzaQuente shrink-0">${String(i + 1).padStart(2, '0')}</span>
-            <div class="min-w-0">
-              <p class="text-sm font-medium text-espresso truncate">${t.titulo}</p>
-              <p class="text-xs text-cinzaQuente truncate">${t.artista}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="hidden sm:inline-block px-2 py-0.5 rounded-none bg-creme text-[11px] text-torra border border-areia/70">${t.estilo}</span>
-            <span class="text-xs font-mono text-cinzaQuente">${t.duracao}</span>
-          </div>
-        </li>
-      `).join('');
-
-      document.getElementById('spotifyPlaylistLink').href = CONFIG.spotifyPlaylistUrl;
-      document.getElementById('youtubePlaylistLink').href = CONFIG.youtubePlaylistUrl;
+      const tabs = document.getElementById('plTabs');
+      const frame = document.getElementById('plFrame');
+      const link = document.getElementById('spotifyPlaylistLink');
+      if (!tabs || !frame) return;
+      const abrir = (i) => {
+        const pl = PLAYLISTS[i];
+        frame.src = 'https://open.spotify.com/embed/playlist/' + pl.id + '?utm_source=generator&theme=0';
+        link.href = 'https://open.spotify.com/playlist/' + pl.id;
+        tabs.querySelectorAll('button').forEach((b, n) => { b.setAttribute('aria-selected', String(n === i)); b.classList.toggle('on', n === i); });
+      };
+      tabs.innerHTML = PLAYLISTS.map((pl, i) => '<button type="button" role="tab" class="chipv px-3 py-2 bg-white text-espresso" data-i="' + i + '">' + pl.nome + '</button>').join('');
+      tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => abrir(Number(b.dataset.i))));
+      abrir(0);
     }
 
     // ==================== NOTÍCIAS DO CAFÉ ====================

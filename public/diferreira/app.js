@@ -682,9 +682,30 @@ function bindGlobais() {
 }
 
 // ---------- Polimento v1.1: versão no canto, cabeçalho ao rolar e seções que entram suave ----------
-const VERSAO = 'v1.1';
+// Contexto de áudio compartilhado (sino do cronômetro e som ambiente)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    const VERSAO = 'v1.2';
 
 function polimento() {
+  // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
+  const mb = document.getElementById('mobileMenuBtn');
+  mb?.addEventListener('click', () => {
+    const h = document.querySelector('header.sticky');
+    const m = document.getElementById('mobileMenu');
+    if (h && m) m.style.top = Math.max(0, h.getBoundingClientRect().bottom) + 'px';
+  }, true);
+
   if (!document.querySelector('.versaov')) {
     const v = document.createElement('span');
     v.className = 'versaov';

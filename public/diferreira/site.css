@@ -10,7 +10,7 @@
   letter-spacing: 0.08em;
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 0 0 #b86b35;
+  box-shadow: 0 0 0 #B5532B;
   transition:
     transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
     box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -18,11 +18,11 @@
 .btnv:hover,
 .btnv:focus-visible {
   transform: translate(-3px, -3px);
-  box-shadow: 3px 3px 0 #b86b35;
+  box-shadow: 3px 3px 0 #B5532B;
 }
 .btnv:active {
   transform: none;
-  box-shadow: 0 0 0 #b86b35;
+  box-shadow: 0 0 0 #B5532B;
 }
 .btnv--caramelo:hover,
 .btnv--caramelo:focus-visible {
@@ -55,11 +55,11 @@
 .chipv:hover,
 .chipv:focus-visible {
   transform: translate(-2px, -2px);
-  box-shadow: 2px 2px 0 #b86b35;
+  box-shadow: 2px 2px 0 #B5532B;
 }
 .chipv:active {
   transform: none;
-  box-shadow: 0 0 0 #b86b35;
+  box-shadow: 0 0 0 #B5532B;
 }
 
 /* Rótulo de seção com o quadradinho da marca (gesto do .eyebrow da Vetor) */
@@ -72,7 +72,7 @@
   content: '';
   width: 9px;
   height: 9px;
-  background: #b86b35;
+  background: #B5532B;
   flex: none;
 }
 
@@ -96,7 +96,7 @@
   bottom: 4px;
   width: 0;
   height: 3px;
-  background: #b86b35;
+  background: #B5532B;
   transition: width 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .navlink:hover::after,
@@ -132,7 +132,7 @@ input[type='text'] {
 }
 #catalogGrid article .relative,
 #featuredGrid article .relative {
-  background: #b86b35;
+  background: #B5532B;
 }
 #catalogGrid article img,
 #featuredGrid article img {
@@ -196,7 +196,7 @@ html { scroll-behavior: smooth; }
 
 /* Cabeçalho: ganha um degrau de sombra dura quando a página rola */
 header.sticky { transition: box-shadow 0.2s, background-color 0.2s; }
-header.sticky.rolou { box-shadow: 0 3px 0 rgba(30, 21, 18, 0.08); background: rgba(248, 244, 238, 0.96); }
+header.sticky.rolou { box-shadow: 0 3px 0 rgba(30, 21, 18, 0.08); background: rgba(245, 236, 215, 0.96); }
 
 /* Sacola: fundo escurece e a gaveta desliza da direita */
 @keyframes gavetaEntra { from { transform: translateX(100%); } to { transform: none; } }
@@ -219,7 +219,7 @@ footer a:not(.btnv) { text-underline-offset: 3px; transition: color 0.18s, text-
 .versaov {
   position: fixed; left: 6px; bottom: 4px; z-index: 30;
   font: 500 9px/1 'Inter', system-ui, sans-serif; letter-spacing: 0.04em;
-  color: rgba(30, 21, 18, 0.22); pointer-events: none; user-select: none;
+  color: rgba(30, 21, 18, 0.28); pointer-events: none; user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -230,3 +230,49 @@ footer a:not(.btnv) { text-underline-offset: 3px; transition: color 0.18s, text-
   #cartCountBadge.pulou { animation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* ===== v1.2: identidade da logo (placa de bairro: papel creme, ferrugem, slab pesada) ===== */
+@font-face { font-family: 'Alfa Slab One'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/alfa-slab-one-latin.woff2) format('woff2'); }
+:root { --ferrugem: #964222; --grao: #B5532B; --papel: #F5ECD7; --tinta: #1E1512; }
+.font-display { font-family: 'Alfa Slab One', 'Rockwell', Georgia, serif !important; font-weight: 400 !important; letter-spacing: 0.005em; line-height: 1.12; }
+h1.font-display { text-wrap: balance; }
+/* selo em dupla moldura, como a borda da placa da logo */
+.placa { background: var(--papel); border: 2px solid var(--tinta); outline: 1px solid var(--tinta); outline-offset: 3px; }
+/* foto do herói com o topo em arco, a silhueta da placa */
+#inicio .relative.overflow-hidden.shadow-xl { border: 2px solid var(--tinta); border-radius: 999px 999px 0 0 / 38% 38% 0 0; }
+#inicio .relative.overflow-hidden.shadow-xl img { aspect-ratio: 4 / 3; }
+/* trilho pontilhado entre blocos (a régua da placa) */
+.eyebrowv::before { content: ''; display: inline-block; width: 22px; height: 2px; background: currentColor; vertical-align: middle; margin-right: 8px; }
+
+/* ===== Menu: botão fixo "Menu" e painel de tela cheia ===== */
+.menubtn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 2px solid var(--tinta); background: #fff; color: var(--tinta);
+  font: 700 12px/1 'Inter', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; transition: transform .18s, box-shadow .18s, background .18s; }
+.menubtn:hover, .menubtn:focus-visible { transform: translate(-3px,-3px); box-shadow: 3px 3px 0 var(--grao); }
+.menubtn__txt::before { content: 'Menu'; }
+.menubtn[aria-expanded="true"] .menubtn__txt::before { content: 'Fechar'; }
+.menubtn[aria-expanded="true"] { background: var(--tinta); color: var(--papel); }
+.menubtn__bars { position: relative; width: 18px; height: 12px; }
+.menubtn__bars i { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform .2s, top .2s; }
+.menubtn__bars i:nth-child(1) { top: 1px; } .menubtn__bars i:nth-child(2) { top: 9px; }
+.menubtn[aria-expanded="true"] .menubtn__bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+.menubtn[aria-expanded="true"] .menubtn__bars i:nth-child(2) { top: 5px; transform: rotate(-45deg); }
+.menuov { position: fixed; inset: 0; z-index: 39; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  padding: 22px 22px 24px; background: var(--tinta); color: var(--papel); overflow-y: auto; animation: veuEntra .22s ease-out; }
+@media (min-width: 640px) { .menuov { padding-top: 28px; padding-left: max(32px, calc((100vw - 72rem) / 2 + 24px)); padding-right: max(32px, calc((100vw - 72rem) / 2 + 24px)); } }
+.menuov.hidden { display: none; }
+body:has(#mobileMenu:not(.hidden)) { overflow: hidden; }
+.menuov__nav { display: flex; flex-direction: column; }
+.menuov__a { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(245,236,215,.16); transition: transform .18s, color .18s; }
+.menuov__a:hover, .menuov__a:focus-visible { transform: translate(-4px,-4px); color: #E8A064; outline: none; }
+.menuov__n { font: 600 12px/1 'Inter', sans-serif; letter-spacing: .12em; color: #E8A064; min-width: 22px; }
+.menuov__t { font-family: 'Alfa Slab One', Georgia, serif; font-size: clamp(1.7rem, 6.2vw, 2.7rem); line-height: 1.15; }
+.menuov__a[aria-current="page"] .menuov__t { color: #E8A064; }
+.menuov__foot { display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: rgba(245,236,215,.75); }
+.menuov__foot .btnv { border-color: var(--papel); }
+.menuov__foot a:not(.btnv) { text-decoration: underline; text-underline-offset: 3px; }
+#mobileMenuBtn, #openCartBtn { z-index: 41; }
+
+/* ===== Playlist ===== */
+.chipv.on { background: var(--tinta) !important; color: var(--papel) !important; }
+.plframe { background: #121212; min-height: 352px; border: 2px solid var(--tinta); }
+.plframe iframe { display: block; }

@@ -197,18 +197,6 @@ function getCurrentMethod() {
     }
 
     // Sino suave (Web Audio API) para transições do cronômetro
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
     function playChime(freq = 660) {
       if (!state.timerSound) return;
       const ctx = getAudioCtx();
