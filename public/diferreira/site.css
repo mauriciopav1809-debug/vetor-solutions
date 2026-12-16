@@ -276,3 +276,17 @@ body:has(#mobileMenu:not(.hidden)) { overflow: hidden; }
 .chipv.on { background: var(--tinta) !important; color: var(--papel) !important; }
 .plframe { background: #121212; min-height: 352px; border: 2px solid var(--tinta); }
 .plframe iframe { display: block; }
+
+/* v1.4 referencias: Deadstock (faixa em loop), Apocalypse (chips + carrossel de rotulos), Dialed (titulo grande) */
+.marqv{background:#964222;color:#F5ECD7;overflow:hidden;border-block:2px solid #3a1f12;white-space:nowrap}
+.marqv__trk{display:inline-flex;align-items:center;gap:1.25rem;padding:.7rem 0;animation:marqv 28s linear infinite;font-family:'Alfa Slab One',serif;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase}
+.marqv__trk i{width:.5rem;height:.5rem;border-radius:50%;background:#F5ECD7;display:inline-block}
+@keyframes marqv{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marqv__trk{animation:none}}
+.chipv2{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .6rem;border:1.5px solid #3a1f12;background:#F5ECD7;color:#3a1f12}
+.rotv{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem;-webkit-overflow-scrolling:touch}
+.rotv__c{flex:0 0 62%;max-width:240px;scroll-snap-align:start;display:flex;flex-direction:column;gap:.25rem;text-decoration:none;color:#3a1f12}
+.rotv__c img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:2px solid #3a1f12}
+.rotv__n{font-family:'Alfa Slab One',serif;font-size:1.05rem;margin-top:.4rem}
+.rotv__d{font-size:.8rem;opacity:.8}.rotv__p{font-size:.8rem;font-weight:700;color:#964222}
+@media (min-width:1024px){#inicio h1{font-size:4.1rem;line-height:1.02}.rotv__c{flex-basis:23%}}

@@ -45,4 +45,15 @@ function renderFeatured() {
   if (window.lucide) lucide.createIcons();
 }
 
-document.addEventListener('DOMContentLoaded', renderFeatured);
+function renderRotulos() {
+  const el = document.getElementById('rotulosStrip');
+  if (!el) return;
+  el.innerHTML = PRODUTOS.map((c) => `
+    <a class="rotv__c" href="catalogo/#cafe-${c.id}">
+      <img src="${RAIZ_REL}${c.img}" alt="Pacote do café ${c.nome}" width="900" height="1125" loading="lazy" decoding="async">
+      <span class="rotv__n">${c.nome}</span>
+      <span class="rotv__d">${c.notas.slice(0, 2).join(' · ')}</span>
+      <span class="rotv__p">a partir de ${formatBRL(c.preco)}</span>
+    </a>`).join('');
+}
+document.addEventListener('DOMContentLoaded', () => { renderFeatured(); renderRotulos(); });
