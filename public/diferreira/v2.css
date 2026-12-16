@@ -158,3 +158,25 @@ header.sticky>div>a{grid-column:2;grid-row:1;justify-self:center}
 .pill2--btn{padding:.7rem 1.8rem!important}
 .add-cart-btn{padding:.8rem 1.7rem!important}
 .hero2__top{justify-content:flex-end}
+
+/* v2.3: grão menos esticado (cantos orgânicos em px, não elipse) e sulco curto no centro */
+.bt2,.pill2--btn,.add-cart-btn{border-radius:30px 36px 28px 38px / 32px 28px 36px 30px!important;min-height:58px;padding:.9rem 2rem!important}
+.pill2--btn{min-height:46px;padding:.55rem 1.4rem!important;border-radius:22px 26px 20px 28px / 24px 20px 26px 22px!important}
+.add-cart-btn{min-height:50px;padding:.7rem 1.4rem!important;border-radius:24px 28px 22px 30px / 26px 22px 28px 24px!important}
+.bt2::before,.pill2--btn::before,.add-cart-btn::before{inset:22% 30%!important}
+.pill2--btn::before,.add-cart-btn::before{inset:26% 34%!important}
+.bt2::before,.pill2--btn::before,.add-cart-btn::before{opacity:.8}
+
+/* v2.4: ícone de grão de café no botão (forma não estica); sulco vazado por máscara */
+.bt2::before,.pill2--btn::before,.add-cart-btn::before,.bt2--out::before,.bt2--out:hover::before{
+  inset:auto!important;left:1.15rem!important;top:50%!important;right:auto!important;bottom:auto!important;width:22px;height:15px;opacity:1!important;z-index:auto;
+  background:currentColor!important;transform:translateY(-50%) rotate(-32deg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cellipse cx='12' cy='8' rx='11.5' ry='7.5'/%3E%3C/svg%3E") center/100% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M2 9 C 8 11, 9 5, 12 8 S 17 5, 22 7' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cellipse cx='12' cy='8' rx='11.5' ry='7.5'/%3E%3C/svg%3E") center/100% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M2 9 C 8 11, 9 5, 12 8 S 17 5, 22 7' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask-composite:exclude}
+.bt2{padding:.9rem 2rem .9rem 3.4rem!important}
+.pill2--btn{padding:.55rem 1.4rem .55rem 2.9rem!important}.pill2--btn::before{left:.95rem!important;width:18px;height:12px}
+.add-cart-btn{padding:.7rem 1.4rem .7rem 3.1rem!important}.add-cart-btn::before{left:1rem!important;width:19px;height:13px}
+/* cantos: arredondado suave, sem parecer elipse esticada */
+.bt2,.pill2--btn,.add-cart-btn{border-radius:18px!important}
