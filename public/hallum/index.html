@@ -145,6 +145,14 @@
     }
     .voltar .seta{color:var(--dourado-escuro);font-size:20px;line-height:1}
     .pagina-titulo{font-family:var(--serif);font-weight:700;font-size:clamp(27px,7vw,36px);line-height:1.15;color:var(--verde);outline:none}
+    /* Anterior / próxima categoria, no fim da página da categoria */
+    .cat-nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--linha)}
+    .cat-nav a{display:flex;flex-direction:column;gap:2px;min-height:48px;max-width:48%;padding:6px 2px;color:var(--verde);text-decoration:none}
+    .cat-nav a.proxima{margin-left:auto;text-align:right;align-items:flex-end}
+    .cat-nav small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado-escuro)}
+    .cat-nav span{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.25}
+    /* Número da versão, camuflado */
+    .versao{position:fixed;left:6px;bottom:4px;z-index:90;font-size:9px;line-height:1;color:rgba(34,48,31,.25);pointer-events:none;user-select:none}
     .secao-filete{display:flex;align-items:center;gap:10px;margin:12px 0 6px;max-width:340px}
     .secao-filete::before,.secao-filete::after{content:"";height:1px;flex:1;background:var(--linha)}
     .secao-filete i{width:7px;height:7px;background:var(--dourado);transform:rotate(45deg);display:block;flex:0 0 auto}
@@ -306,6 +314,7 @@
         <h2 class="pagina-titulo" id="cat-titulo" tabindex="-1"></h2>
         <div class="secao-filete" aria-hidden="true"><i></i></div>
         <div id="cat-itens"></div>
+        <nav class="cat-nav" id="cat-nav" aria-label="Outras categorias"></nav>
       </div>
     </section>
 
@@ -362,6 +371,7 @@
     <p class="rodape-endereco">Av. Brasil, 398 · Jardim América · Três Corações, MG</p>
     <p class="rodape-credito">Cardápio digital por Vetor Solutions</p>
   </footer>
+  <span class="versao" aria-hidden="true">v1.1</span>
 
   <!-- WhatsApp flutuante -->
   <a class="whats-float" href="https://wa.me/5535997770888?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido%2Freserva." target="_blank" rel="noopener" aria-label="Falar com o Hallúm pelo WhatsApp">
@@ -638,6 +648,23 @@
       box.innerHTML = "";
       grupo.itens.forEach((item) => box.appendChild(linhaDoItem(grupo, item, false)));
       document.title = grupo.categoria + " · " + TITULO_BASE;
+
+      // Anterior / próxima, na ordem do menu impresso
+      const nav = $("#cat-nav");
+      nav.innerHTML = "";
+      const i = MENU.indexOf(grupo);
+      [[MENU[i - 1], "anterior", "← Anterior"], [MENU[i + 1], "proxima", "Próxima →"]].forEach(([g, classe, rotulo]) => {
+        if (!g) return;
+        const a = document.createElement("a");
+        a.className = classe;
+        a.href = "#/categoria/" + slug(g.categoria);
+        const s = document.createElement("small");
+        s.textContent = rotulo;
+        const n = document.createElement("span");
+        n.textContent = g.categoria;
+        a.append(s, n);
+        nav.appendChild(a);
+      });
     }
 
     /* ---------- Página do prato ---------- */
@@ -717,12 +744,19 @@
       document.title = "Busca · " + TITULO_BASE;
     }
 
+    // O termo vai no link (#/busca/kafta): recarregar ou compartilhar mantém a busca.
+    function hashDaBusca() {
+      const termo = inputBusca.value.trim();
+      return "#/busca" + (termo ? "/" + encodeURIComponent(termo) : "");
+    }
+
     function limparBusca(voltarAoInicio) {
       inputBusca.value = "";
       btnLimpar.hidden = true;
       if (voltarAoInicio) {
         location.hash = "#/";
       } else {
+        history.replaceState(null, "", hashDaBusca());
         renderizarBusca();
       }
       inputBusca.focus();
@@ -730,10 +764,9 @@
 
     inputBusca.addEventListener("input", () => {
       btnLimpar.hidden = inputBusca.value.trim() === "";
-      if (!location.hash.startsWith("#/busca")) {
-        history.replaceState(null, "", "#/busca");
-        mostrar("busca", false);
-      }
+      const estavaNaBusca = location.hash.startsWith("#/busca");
+      history.replaceState(null, "", hashDaBusca());
+      if (!estavaNaBusca) mostrar("busca", false);
       renderizarBusca();
     });
     inputBusca.addEventListener("keydown", (e) => {
@@ -777,7 +810,11 @@
           mostrar("home");
         }
       } else if (partes[0] === "busca") {
-        if (!inputBusca.value.trim()) renderizarBusca();
+        if (partes[1] && !inputBusca.value.trim()) {
+          try { inputBusca.value = decodeURIComponent(partes.slice(1).join("/")); } catch (e) { inputBusca.value = ""; }
+          btnLimpar.hidden = inputBusca.value.trim() === "";
+        }
+        renderizarBusca();
         mostrar("busca", false, false);
       } else {
         document.title = TITULO_BASE;
@@ -785,8 +822,31 @@
       }
     }
 
+    /* ---------- Voltar sem perder o lugar ----------
+       Guarda a rolagem de cada página ao sair dela. Ao subir de nível
+       (prato → categoria → início), devolve o leitor ao ponto onde estava. */
+    const posicoes = new Map();
+    function chaveDaRota(url) {
+      const h = (url.split("#")[1] || "/").replace(/^\/?/, "/");
+      return h.startsWith("/busca") ? "/busca" : h;
+    }
+    function nivel(chave) {
+      if (chave.startsWith("/prato/")) return 2;
+      if (chave.startsWith("/categoria/")) return 1;
+      return 0;
+    }
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
     renderizarInicio();
-    window.addEventListener("hashchange", rotear);
+    window.addEventListener("hashchange", (e) => {
+      const de = chaveDaRota(e.oldURL);
+      const para = chaveDaRota(e.newURL);
+      posicoes.set(de, window.scrollY);
+      rotear();
+      if (nivel(para) < nivel(de) && posicoes.has(para)) {
+        window.scrollTo({ top: posicoes.get(para), behavior: "instant" });
+      }
+    });
     rotear();
   </script>
 </body>
