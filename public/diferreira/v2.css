@@ -149,3 +149,12 @@ header.sticky>div>a{grid-column:2;grid-row:1;justify-self:center}
 .pill2,.shw__tab,.shw__nt span{border-radius:8px!important}
 .bt2{border-radius:12px}
 .hero2__chips .pill2{backdrop-filter:none}
+
+/* ===== v2.2: botão-grão de café (formato oval com o sulco no meio) ===== */
+.bt2,.pill2--btn,.add-cart-btn{position:relative;isolation:isolate;border-radius:50%/50%!important;padding:1rem 2.6rem!important;text-align:center}
+.bt2::before,.pill2--btn::before,.add-cart-btn::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M6 20 C 28 6, 40 34, 52 20 S 76 6, 94 20' fill='none' stroke='%231E1512' stroke-opacity='.38' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.bt2--out::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M6 20 C 28 6, 40 34, 52 20 S 76 6, 94 20' fill='none' stroke='%23F5ECD7' stroke-opacity='.45' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.bt2--out:hover::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M6 20 C 28 6, 40 34, 52 20 S 76 6, 94 20' fill='none' stroke='%231E1512' stroke-opacity='.4' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.pill2--btn{padding:.7rem 1.8rem!important}
+.add-cart-btn{padding:.8rem 1.7rem!important}
+.hero2__top{justify-content:flex-end}
