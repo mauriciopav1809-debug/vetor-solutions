@@ -3,3 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCatalogFilters();
   renderCatalogGrid();
 });
+document.addEventListener('produtos:atualizados', () => {
+  if (state.catalogFilter !== 'Todos' && !PRODUTOS.some((c) => c.categoria === state.catalogFilter)) state.catalogFilter = 'Todos';
+  renderCatalogFilters();
+  renderCatalogGrid();
+});

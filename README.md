@@ -26,16 +26,15 @@ O domínio vem de `public/CNAME` — não apague.
 
 ## Página do Di Ferreira (`/diferreira/`)
 
-Prévia de reformulação da loja **Di.Ferreira · Especial Coffee Uai** (Três Corações, MG), publicada em
-**https://vetorsolutions.dev.br/diferreira/** para mostrar ao dono. A loja oficial continua em
-`vinhalab.com/sites/di-ferreira-cafe`; a prévia está com `noindex` e fora do sitemap.
+Site oficial da loja **Di.Ferreira · Especial Coffee Uai** (Três Corações, MG), feito pela Vetor Solutions e publicado em
+**https://vetorsolutions.dev.br/diferreira/** (indexável; páginas listadas em `public/diferreira/sitemap.xml`, referenciado no `robots.txt`).
 
 Não passa pelo Astro: são HTMLs estáticos em `public/diferreira/`, copiados como estão para `dist/`.
 São páginas separadas (não é página única): `index.html` (início) e uma pasta por seção —
 `catalogo/`, `metodos/`, `receitas/`, `playlist/`, `noticias/` e `sobre/`, cada uma com seu `index.html`.
 
 - **Dados da loja (WhatsApp, endereço, Instagram):** objeto `CONFIG` em `public/diferreira/app.js`.
-- **Produtos:** lista `PRODUTOS` no mesmo `app.js` (nome, categoria, preço, foto, nota SCA, descrição). As fotos ficam em `public/diferreira/img/cafe-ok/`, todas padronizadas em 900×1125 (4:5, fundo desfocado).
+- **Produtos (v3.0):** vêm de uma planilha Google editada por um painel escondido (`public/cafe-gestao-*/`, sem link no site, noindex) e lidos de um Apps Script ao abrir a página; a lista `PRODUTOS` do `app.js` é só o plano B. Não precisa mexer no código para mudar foto, título, valor, ativo ou cadastrar produto.
 - **Código por página:** `app.js` (compartilhado: sacola, menu, som ambiente) + `home.js`, `catalogo.js`, `metodos.js`, `receitas.js`, `playlist.js` e `noticias.js`.
 - **Estilo:** `public/diferreira/site.css` (botões retos com sombra dura a 45°, no padrão do site da Vetor) + Tailwind. Depois de editar qualquer HTML/JS, rodar `npm run css:diferreira` (gera `public/diferreira/tailwind.css`). O tema está em `tailwind.diferreira.config.cjs`.
 - **Imagens e fontes:** `public/diferreira/img/`, `public/diferreira/fonts/` (woff2) e `public/diferreira/vendor/lucide.min.js`. Nada vem de CDN.

@@ -7,9 +7,9 @@ function renderFeatured() {
     <article class="group flex flex-col justify-between overflow-hidden hover:shadow-none">
       <div>
         <div class="relative aspect-[4/5] overflow-hidden">
-          <img src="${RAIZ_REL}${cafe.img}" alt="Pacote do café ${cafe.nome} da Di.Ferreira" class="w-full h-full object-cover" width="900" height="1125" loading="lazy" decoding="async">
+          <img src="${srcImg(cafe.img)}" alt="Pacote do café ${cafe.nome} da Di.Ferreira" class="w-full h-full object-cover" width="900" height="1125" loading="lazy" decoding="async">
           <div class="absolute top-3 left-3 flex flex-col items-start gap-1.5">
-            <span class="inline-flex items-center px-2.5 py-1 bg-white/95 text-[11px] font-semibold uppercase tracking-[0.08em] text-torra">${cafe.badge}</span>
+            ${cafe.badge ? `<span class="inline-flex items-center px-2.5 py-1 bg-white/95 text-[11px] font-semibold uppercase tracking-[0.08em] text-torra">${cafe.badge}</span>` : ''}
             ${cafe.pontos ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 bg-espresso/90 text-creme text-[11px] font-semibold"><i data-lucide="award" class="w-3 h-3 text-carameloClaro"></i>${cafe.pontos} pontos SCA</span>` : ''}
           </div>
         </div>
@@ -50,10 +50,11 @@ function renderRotulos() {
   if (!el) return;
   el.innerHTML = PRODUTOS.map((c) => `
     <a class="rotv__c" href="catalogo/#cafe-${c.id}">
-      <img src="${RAIZ_REL}${c.img}" alt="Pacote do café ${c.nome}" width="900" height="1125" loading="lazy" decoding="async">
+      <img src="${srcImg(c.img)}" alt="Pacote do café ${c.nome}" width="900" height="1125" loading="lazy" decoding="async">
       <span class="rotv__n">${c.nome}</span>
       <span class="rotv__d">${c.notas.slice(0, 2).join(' · ')}</span>
       <span class="rotv__p">a partir de ${formatBRL(c.preco)}</span>
     </a>`).join('');
 }
 document.addEventListener('DOMContentLoaded', () => { renderFeatured(); renderRotulos(); });
+document.addEventListener('produtos:atualizados', () => { renderFeatured(); renderRotulos(); });

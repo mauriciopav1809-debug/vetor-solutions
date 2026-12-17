@@ -20,7 +20,7 @@
       var c = PRODUTOS[i];
       tabs.querySelectorAll('.shw__tab').forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
       stage.innerHTML =
-        '<img src="' + RAIZ_REL + c.img + '" alt="Pacote do café ' + c.nome + ' da Di.Ferreira" width="900" height="1125">' +
+        '<img src="' + srcImg(c.img) + '" alt="Pacote do café ' + c.nome + ' da Di.Ferreira" width="900" height="1125">' +
         '<div class="shw__info">' +
         '<p class="shw__cat">' + c.categoria + (c.pontos ? ' · ' + c.pontos + ' pontos SCA' : '') + '</p>' +
         '<h3 class="shw__nm">' + c.nome + '</h3>' +
@@ -35,9 +35,9 @@
     tabs.innerHTML = PRODUTOS.map(function (c, i) {
       return '<button type="button" role="tab" class="shw__tab" aria-selected="false" data-i="' + i + '"><small>' + String(i + 1).padStart(2, '0') + '</small>' + c.nome + '</button>';
     }).join('');
-    tabs.addEventListener('click', function (e) {
+    tabs.onclick = function (e) {
       var b = e.target.closest('.shw__tab'); if (b) show(+b.dataset.i);
-    });
+    };
     show(0);
   }
 
@@ -59,4 +59,5 @@
     sync();
   }
   document.addEventListener('DOMContentLoaded', function () { reveal(); vitrine(); somNoMenu(); });
+  document.addEventListener('produtos:atualizados', vitrine);
 })();

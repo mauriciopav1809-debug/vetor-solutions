@@ -16,7 +16,6 @@ const CONFIG = {
       instagram: 'https://instagram.com/diferreiracoffeeuai',
       facebook: 'https://www.facebook.com/profile.php?id=61595616381347',
       linktree: 'https://linktr.ee/diferreiracoffeeuai',
-      lojaOficial: 'https://vinhalab.com/sites/di-ferreira-cafe/',
       spotifyPlaylistUrl: 'https://open.spotify.com/search/cafe%20especial%20calm%20instrumental',
       youtubePlaylistUrl: 'https://music.youtube.com/search?q=cafe+calm+instrumental',
     };
@@ -128,6 +127,57 @@ const CONFIG = {
       },
     ];
 
+    // v3.0: os produtos vêm da planilha que o dono edita pelo painel (fora do site). A lista acima é só o plano B
+    // (sem internet ou planilha fora do ar). Última lista boa fica guardada no navegador para abrir instantâneo.
+    const API_PRODUTOS = 'https://script.google.com/macros/s/AKfycbwMrRAp_BGKkjj1Iq-dFpicBvu6sAdJSEcFr376pn6GG1pvT5BLZ8__mRuwWm5Pmk_q/exec?acao=produtos';
+    const CACHE_PRODUTOS = 'di_ferreira_produtos_v1';
+    const IMG_OK = /^(https:\/\/drive\.google\.com\/thumbnail\?id=[\w-]+&sz=w\d+|img\/[\w\/.-]+)$/;
+    function srcImg(p) { return /^https:/.test(p) ? p : RAIZ_REL + p; }
+    function txt(v) { return String(v == null ? '' : v).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function normalizaProduto(p) {
+      if (!p || !p.id || !p.nome || !(Number(p.preco) > 0)) return null;
+      return {
+        id: String(p.id).replace(/[^\w-]/g, ''),
+        nome: txt(p.nome),
+        categoria: txt(p.categoria || 'Cafés'),
+        preco: Number(p.preco),
+        pontos: txt(p.pontos),
+        img: IMG_OK.test(String(p.img || '')) ? String(p.img) : 'img/graos.webp',
+        badge: txt(p.badge),
+        notas: (Array.isArray(p.notas) ? p.notas : []).map(txt),
+        perfil: p.perfil || { docura: 3, acidez: 3, corpo: 3 },
+        descricao: txt(p.descricao),
+        permiteMoagem: p.permiteMoagem !== false,
+      };
+    }
+    function aplicaProdutos(lista) {
+      const ok = (Array.isArray(lista) ? lista : []).map(normalizaProduto).filter(Boolean);
+      if (!ok.length) return false;
+      PRODUTOS.splice(0, PRODUTOS.length, ...ok);
+      return true;
+    }
+    aplicaProdutos(PRODUTOS.slice());
+    try {
+      const guardado = JSON.parse(localStorage.getItem(CACHE_PRODUTOS) || 'null');
+      if (guardado) aplicaProdutos(guardado.produtos);
+    } catch (e) {}
+    async function atualizaProdutos() {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 10000);
+        const r = await fetch(API_PRODUTOS, { signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(t);
+        const j = await r.json();
+        if (!j || !j.ok || !Array.isArray(j.produtos)) return;
+        const antes = JSON.stringify(PRODUTOS);
+        if (!aplicaProdutos(j.produtos)) return;
+        try { localStorage.setItem(CACHE_PRODUTOS, JSON.stringify({ produtos: j.produtos })); } catch (e) {}
+        if (JSON.stringify(PRODUTOS) !== antes) {
+          garanteSelecoes();
+          document.dispatchEvent(new Event('produtos:atualizados'));
+        }
+      } catch (e) {}
+    }
 
     const MOAGENS = ['Grãos inteiros', 'Moído · V60 / Melitta', 'Moído · Prensa Francesa', 'Moído · Moka / Italiana', 'Moído · Espresso'];
 
@@ -196,11 +246,14 @@ const state = {
     };
 
     // Inicializar seleções padrão dos cards do catálogo
-    PRODUTOS.forEach((c) => {
-      state.cardSelections[c.id] = {
-        moagem: c.permiteMoagem ? MOAGENS[0] : 'Sachês individuais',
-      };
-    });
+    function garanteSelecoes() {
+      PRODUTOS.forEach((c) => {
+        if (!state.cardSelections[c.id]) {
+          state.cardSelections[c.id] = { moagem: c.permiteMoagem ? MOAGENS[0] : 'Sachês individuais' };
+        }
+      });
+    }
+    garanteSelecoes();
 
     // Recuperar sacola do localStorage com segurança
     try {
@@ -247,7 +300,7 @@ function formatBRL(v) {
     // ==================== CATÁLOGO ====================
     
 function renderCatalogFilters() {
-      const cats = ['Todos', 'Especiais', 'Gourmet', 'Tradicional'];
+      const cats = ['Todos', ...new Set(PRODUTOS.map((c) => c.categoria))];
       const container = document.getElementById('catalogFilters');
       if (!container) return;
       container.innerHTML = cats.map((cat) => {
@@ -281,9 +334,9 @@ function renderCatalogFilters() {
           <article id="cafe-${cafe.id}" class="rounded-none bg-white border border-areia overflow-hidden flex flex-col justify-between hover:border-caramelo/60 hover:shadow-md transition-all">
             <div>
               <div class="relative aspect-[4/5] overflow-hidden bg-creme">
-                <img src="${RAIZ_REL}${cafe.img}" alt="Pacote do café ${cafe.nome} da Di.Ferreira" class="w-full h-full object-cover" width="900" height="1125" loading="lazy" decoding="async">
+                <img src="${srcImg(cafe.img)}" alt="Pacote do café ${cafe.nome} da Di.Ferreira" class="w-full h-full object-cover" width="900" height="1125" loading="lazy" decoding="async">
                 <div class="absolute top-3 left-3 flex flex-col items-start gap-1.5">
-                  <span class="inline-flex items-center px-2.5 py-1 rounded-none bg-white/95 backdrop-blur text-[11px] font-semibold text-torra shadow-sm">${cafe.badge}</span>
+                  ${cafe.badge ? `<span class="inline-flex items-center px-2.5 py-1 rounded-none bg-white/95 backdrop-blur text-[11px] font-semibold text-torra shadow-sm">${cafe.badge}</span>` : ''}
                   ${cafe.pontos ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-none bg-espresso/90 text-creme text-[11px] font-semibold shadow-sm"><i data-lucide="award" class="w-3 h-3 text-carameloClaro"></i>${cafe.pontos} pontos SCA</span>` : ''}
                 </div>
               </div>
@@ -695,7 +748,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v2.6';
+    const VERSAO = 'v3.0';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
@@ -744,4 +797,5 @@ document.addEventListener('DOMContentLoaded', () => {
   updateAmbientUI();
   if (window.lucide) lucide.createIcons();
   polimento();
+  atualizaProdutos();
 });

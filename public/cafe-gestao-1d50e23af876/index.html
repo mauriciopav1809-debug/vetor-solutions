@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="referrer" content="no-referrer" />
+<meta name="theme-color" content="#1E1512" />
+<title>Painel Di.Ferreira</title>
+<link rel="icon" href="data:," />
+<style>
+@font-face { font-family: 'Fraunces'; src: url('/diferreira/fonts/fraunces-latin-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/diferreira/fonts/inter-latin-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --creme:#F5ECD7; --claro:#F8F4EE; --esp:#1E1512; --torra:#3B2820; --cara:#A55B29; --caraE:#7D4413; --areia:#E5DACB; --cinza:#6E5E55; --ok:#4A5D4E; --erro:#9B2C1F; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--creme); color: var(--esp); font: 400 17px/1.45 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; margin: 0; line-height: 1.15; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 80px; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--esp); color: var(--creme); }
+.topo b { font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 600; }
+.topo small { display: block; font-size: 12px; opacity: .7; }
+.link { background: none; border: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 10px 6px; font-size: 15px; }
+.cartao { background: #fff; border: 2px solid var(--esp); padding: 22px 20px; margin-top: 28px; }
+.cartao h1 { font-size: 28px; margin-bottom: 8px; }
+.cartao p { margin: 6px 0 16px; color: var(--torra); }
+label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+input[type=text], input[type=password], input[type=number], textarea, select { width: 100%; padding: 14px 12px; border: 2px solid var(--esp); background: var(--claro); border-radius: 0; font-size: 17px; }
+textarea { min-height: 96px; resize: vertical; }
+input:focus, textarea:focus, select:focus, button:focus-visible { outline: 3px solid var(--cara); outline-offset: 1px; }
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 22px; border: 2px solid var(--esp); background: var(--esp); color: var(--creme); font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; border-radius: 0; transition: transform .12s, box-shadow .12s; }
+.bt:hover { transform: translate(-3px, -3px); box-shadow: 3px 3px 0 var(--cara); }
+.bt--claro { background: #fff; color: var(--esp); }
+.bt--cheio { width: 100%; margin-top: 20px; }
+.bt[disabled] { opacity: .5; pointer-events: none; }
+.msg { margin-top: 14px; font-weight: 600; min-height: 22px; }
+.msg.erro { color: var(--erro); } .msg.ok { color: var(--ok); }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 8px; }
+.acoes .bt { flex: 1 1 200px; }
+.lista { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.item { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; background: #fff; border: 2px solid var(--esp); padding: 10px; }
+.item.off { opacity: .55; background: #f1ebe0; }
+.item img { width: 76px; height: 95px; object-fit: cover; background: var(--areia); display: block; }
+.item h2 { font-size: 19px; }
+.item .pr { font-weight: 700; color: var(--caraE); margin-top: 2px; }
+.item .cat { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); }
+.lado { display: grid; gap: 8px; justify-items: end; }
+.chave { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; cursor: pointer; user-select: none; }
+.chave input { appearance: none; -webkit-appearance: none; width: 46px; height: 26px; border: 2px solid var(--esp); background: var(--areia); position: relative; cursor: pointer; margin: 0; border-radius: 0; }
+.chave input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: var(--esp); transition: transform .15s; }
+.chave input:checked { background: var(--ok); }
+.chave input:checked::after { transform: translateX(20px); background: #fff; }
+.mini { background: none; border: 2px solid var(--esp); padding: 8px 14px; font-weight: 700; font-size: 14px; cursor: pointer; border-radius: 0; min-height: 42px; }
+.ordem { display: flex; gap: 6px; }
+.ordem button { width: 42px; height: 42px; border: 2px solid var(--esp); background: #fff; cursor: pointer; font-size: 16px; border-radius: 0; }
+.ordem button[disabled] { opacity: .3; }
+dialog { border: 2px solid var(--esp); padding: 0; max-width: 560px; width: calc(100% - 24px); background: var(--claro); border-radius: 0; max-height: 92vh; overflow: auto; }
+dialog::backdrop { background: rgba(30, 21, 18, .6); }
+dialog form { padding: 20px 18px 22px; }
+dialog h2 { font-size: 24px; margin-bottom: 4px; }
+.foto { display: flex; gap: 14px; align-items: center; margin-top: 10px; }
+.foto img { width: 96px; height: 120px; object-fit: cover; background: var(--areia); border: 2px solid var(--esp); }
+.foto input[type=file] { display: none; }
+.dica { font-size: 13px; color: var(--cinza); margin: 4px 0 0; }
+.rod { margin-top: 28px; font-size: 14px; color: var(--cinza); }
+.rod a { color: var(--caraE); }
+.versao { position: fixed; left: 6px; bottom: 4px; font-size: 9px; opacity: .3; pointer-events: none; }
+@media (max-width: 460px) { .item { grid-template-columns: 64px 1fr; } .item img { width: 64px; height: 80px; } .lado { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: stretch; align-items: center; } }
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo" hidden>
+  <div><b>Painel Di.Ferreira</b><small id="quemTopo">Produtos do site</small></div>
+  <div><button class="link" id="btTrocar" type="button">Trocar senha</button><button class="link" id="btSair" type="button">Sair</button></div>
+</header>
+
+<main class="wrap">
+
+  <section id="telaCarregando" class="cartao"><h1>Carregando…</h1><p>Um instante.</p></section>
+
+  <section id="telaQuem" class="cartao" hidden>
+    <h1>Quem é você?</h1>
+    <p>Escolha seu nome para entrar. Cada pessoa tem a sua própria senha.</p>
+    <div class="acoes" id="quemOpc"></div>
+  </section>
+
+  <section id="telaPrimeiro" class="cartao" hidden>
+    <h1 id="tPrimeiro">Primeiro acesso</h1>
+    <p>Crie a sua senha do painel. Use pelo menos 8 caracteres e guarde em lugar seguro: só você vai saber.</p>
+    <form id="fPrimeiro" autocomplete="on">
+      <label for="p1">Nova senha</label>
+      <input id="p1" type="password" autocomplete="new-password" minlength="8" required />
+      <label for="p2">Repita a senha</label>
+      <input id="p2" type="password" autocomplete="new-password" minlength="8" required />
+      <button class="bt bt--cheio" type="submit">Criar senha e entrar</button>
+      <button class="link" type="button" data-voltar style="margin-top:10px">Não sou eu / voltar</button>
+      <p class="msg" id="msgPrimeiro" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="telaLogin" class="cartao" hidden>
+    <h1 id="tLogin">Entrar</h1>
+    <p>Digite a sua senha do painel.</p>
+    <form id="fLogin" autocomplete="on">
+      <label for="ls">Senha</label>
+      <input id="ls" type="password" autocomplete="current-password" required />
+      <button class="bt bt--cheio" type="submit">Entrar</button>
+      <button class="link" type="button" data-voltar style="margin-top:10px">Não sou eu / voltar</button>
+      <p class="msg" id="msgLogin" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="telaPainel" hidden>
+    <div class="acoes">
+      <button class="bt" id="btNovo" type="button">+ Novo produto</button>
+    </div>
+    <ul class="lista" id="lista"></ul>
+    <p class="msg" id="msgPainel" role="status"></p>
+    <p class="rod">As mudanças aparecem no site em cerca de um minuto. Produto desligado some do site, mas continua guardado aqui. A ordem daqui é a ordem do site: os três primeiros aparecem na página inicial.<br><a id="lkPlan" href="#" target="_blank" rel="noopener noreferrer">Abrir a planilha</a> · <a id="lkFotos" href="#" target="_blank" rel="noopener noreferrer">Abrir a pasta de fotos</a></p>
+  </section>
+
+</main>
+
+<dialog id="dlgProd">
+  <form id="fProd" method="dialog" autocomplete="off">
+    <h2 id="tProd">Produto</h2>
+    <label>Foto</label>
+    <div class="foto">
+      <img id="prevFoto" alt="Foto do produto" />
+      <div>
+        <label class="bt bt--claro" for="arqFoto" style="margin:0">Escolher foto</label>
+        <input id="arqFoto" type="file" accept="image/*" />
+        <p class="dica">Foto em pé (4:5) fica melhor. O tamanho é ajustado sozinho.</p>
+      </div>
+    </div>
+    <label for="fNome">Título</label>
+    <input id="fNome" type="text" maxlength="80" required />
+    <label for="fPreco">Valor (R$)</label>
+    <input id="fPreco" type="text" inputmode="decimal" placeholder="44,90" required />
+    <label for="fCat">Categoria</label>
+    <input id="fCat" type="text" list="cats" maxlength="40" placeholder="Especiais" />
+    <datalist id="cats"></datalist>
+    <label for="fDesc">Descrição (opcional)</label>
+    <textarea id="fDesc" maxlength="400"></textarea>
+    <label class="chave" style="margin-top:18px"><input id="fAtivo" type="checkbox" checked /> <span>Aparece no site</span></label>
+    <div class="acoes" style="margin-top:22px">
+      <button class="bt bt--claro" type="button" id="btCancela">Cancelar</button>
+      <button class="bt" type="submit" id="btSalva">Salvar</button>
+    </div>
+    <p class="msg" id="msgProd" role="alert"></p>
+  </form>
+</dialog>
+
+<dialog id="dlgSenha">
+  <form id="fSenha" method="dialog" autocomplete="off">
+    <h2>Trocar senha</h2>
+    <label for="sAtual">Senha atual</label>
+    <input id="sAtual" type="password" autocomplete="current-password" required />
+    <label for="sNova">Nova senha (mínimo 8 caracteres)</label>
+    <input id="sNova" type="password" autocomplete="new-password" minlength="8" required />
+    <label for="sConf">Repita a nova senha</label>
+    <input id="sConf" type="password" autocomplete="new-password" minlength="8" required />
+    <div class="acoes" style="margin-top:22px">
+      <button class="bt bt--claro" type="button" id="btSenhaCancela">Cancelar</button>
+      <button class="bt" type="submit">Trocar</button>
+    </div>
+    <p class="msg" id="msgSenha" role="alert"></p>
+  </form>
+</dialog>
+
+<span class="versao" aria-hidden="true">painel 1.0</span>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbwMrRAp_BGKkjj1Iq-dFpicBvu6sAdJSEcFr376pn6GG1pvT5BLZ8__mRuwWm5Pmk_q/exec';
+  var $ = function (id) { return document.getElementById(id); };
+  var token = '', usuario = '', nomes = {}, produtos = [], editando = null, fotoNova = null;
+
+  function chama(corpo) {
+    var ctrl = new AbortController(), t = setTimeout(function () { ctrl.abort(); }, 60000);
+    return fetch(API, { method: 'POST', body: JSON.stringify(corpo), signal: ctrl.signal })
+      .then(function (r) { clearTimeout(t); return r.json(); })
+      .catch(function () { clearTimeout(t); return { ok: false, erro: 'rede' }; });
+  }
+  function autenticada(corpo) {
+    corpo.token = token;
+    return chama(corpo).then(function (j) { if (j && j.erro === 'sessao') { sair(true); } return j; });
+  }
+  function erroTxt(j) {
+    var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Senha incorreta.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
+      usuario: 'Escolha quem é você.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
+      preco: 'Digite um valor válido, como 44,90.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.' };
+    return (j && m[j.erro]) || 'Algo deu errado. Tente de novo.';
+  }
+  function tela(nome) {
+    ['telaCarregando', 'telaQuem', 'telaPrimeiro', 'telaLogin', 'telaPainel'].forEach(function (t) { $(t).hidden = (t !== nome); });
+    $('topo').hidden = (nome !== 'telaPainel');
+  }
+  function brl(n) { return 'R$ ' + Number(n).toFixed(2).replace('.', ','); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function srcFoto(f) { return /^https:/.test(f) ? f : (f ? '/diferreira/' + f : ''); }
+  function msg(id, txt, tipo) { var e = $(id); e.textContent = txt || ''; e.className = 'msg' + (tipo ? ' ' + tipo : ''); }
+
+  /* ---------- entrada ---------- */
+  function inicio() {
+    token = sessionStorage.getItem('df_tk') || ''; usuario = sessionStorage.getItem('df_us') || '';
+    if (token) { $('quemTopo').textContent = 'Produtos do site · ' + (sessionStorage.getItem('df_nm') || ''); carrega(); return; }
+    mostraQuem();
+  }
+  function mostraQuem() {
+    tela('telaCarregando');
+    chama({ acao: 'df.estado' }).then(function (j) {
+      if (!j.ok) { tela('telaLogin'); msg('msgLogin', erroTxt(j), 'erro'); return; }
+      j.usuarios.forEach(function (u) { nomes[u.id] = u.nome; });
+      $('quemOpc').innerHTML = j.usuarios.map(function (u) {
+        return '<button class="bt bt--claro" type="button" data-u="' + esc(u.id) + '" data-c="' + (u.configurada ? '1' : '') + '">' + esc(u.nome) + (u.configurada ? '' : ' (criar senha)') + '</button>';
+      }).join('');
+      tela('telaQuem');
+    });
+  }
+  $('quemOpc').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-u]'); if (!b) return;
+    usuario = b.dataset.u;
+    if (b.dataset.c) { $('tLogin').textContent = 'Entrar, ' + nomes[usuario]; tela('telaLogin'); $('ls').focus(); }
+    else { $('tPrimeiro').textContent = 'Primeiro acesso, ' + nomes[usuario]; tela('telaPrimeiro'); $('p1').focus(); }
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-voltar]')) { msg('msgLogin', ''); msg('msgPrimeiro', ''); mostraQuem(); } });
+  function entrou(j) { token = j.token; sessionStorage.setItem('df_tk', token); sessionStorage.setItem('df_us', usuario); sessionStorage.setItem('df_nm', nomes[usuario] || ''); $('quemTopo').textContent = 'Produtos do site · ' + (nomes[usuario] || ''); carrega(); }
+  function sair(expirou) {
+    if (token && !expirou) chama({ acao: 'df.sair', token: token });
+    token = ''; sessionStorage.clear();
+    $('ls').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
+    mostraQuem();
+  }
+  $('fPrimeiro').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = $('p1').value, b = $('p2').value;
+    if (a.length < 8) return msg('msgPrimeiro', 'A senha precisa ter pelo menos 8 caracteres.', 'erro');
+    if (a !== b) return msg('msgPrimeiro', 'As duas senhas não são iguais.', 'erro');
+    msg('msgPrimeiro', 'Criando…');
+    chama({ acao: 'df.definirSenha', usuario: usuario, senha: a }).then(function (j) {
+      if (!j.ok) return msg('msgPrimeiro', erroTxt(j), 'erro');
+      $('p1').value = $('p2').value = ''; entrou(j);
+    });
+  });
+  $('fLogin').addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg('msgLogin', 'Entrando…');
+    chama({ acao: 'df.login', usuario: usuario, senha: $('ls').value }).then(function (j) {
+      if (!j.ok) return msg('msgLogin', erroTxt(j), 'erro');
+      $('ls').value = ''; msg('msgLogin', ''); entrou(j);
+    });
+  });
+  $('btSair').addEventListener('click', function () { sair(false); });
+
+  /* ---------- lista ---------- */
+  function carrega() {
+    tela('telaCarregando');
+    autenticada({ acao: 'df.listar' }).then(function (j) {
+      if (!token) return;
+      if (!j.ok) { tela('telaLogin'); msg('msgLogin', erroTxt(j), 'erro'); return; }
+      produtos = j.produtos; if (j.links) { $('lkPlan').href = j.links.planilha; $('lkFotos').href = j.links.fotos; }
+      desenha(); tela('telaPainel');
+    });
+  }
+  function desenha() {
+    $('lista').innerHTML = produtos.map(function (p, i) {
+      return '<li class="item' + (p.ativo ? '' : ' off') + '" data-id="' + esc(p.id) + '">' +
+        '<img src="' + esc(srcFoto(p.foto)) + '" alt="" />' +
+        '<div><div class="cat">' + esc(p.categoria) + '</div><h2>' + esc(p.nome) + '</h2><div class="pr">' + brl(p.preco) + '</div></div>' +
+        '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (p.ativo ? ' checked' : '') + ' /> <span>' + (p.ativo ? 'No site' : 'Desligado') + '</span></label>' +
+        '<button class="mini" type="button" data-a="editar">Editar</button>' +
+        '<div class="ordem"><button type="button" data-a="sobe" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>▲</button><button type="button" data-a="desce" aria-label="Descer"' + (i === produtos.length - 1 ? ' disabled' : '') + '>▼</button></div></div></li>';
+    }).join('');
+    $('cats').innerHTML = Array.from(new Set(produtos.map(function (p) { return p.categoria; }))).map(function (c) { return '<option value="' + esc(c) + '">'; }).join('');
+  }
+  $('lista').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+    var li = b.closest('.item'), id = li.dataset.id, i = produtos.findIndex(function (p) { return p.id === id; }), p = produtos[i];
+    var a = b.dataset.a;
+    if (a === 'editar') abre(p);
+    else if (a === 'ativo') {
+      var novo = b.checked; msg('msgPainel', 'Salvando…');
+      autenticada({ acao: 'df.salvar', produto: { id: p.id, nome: p.nome, preco: p.preco, foto: p.foto, categoria: p.categoria, descricao: p.descricao, ativo: novo } }).then(function (j) {
+        if (!j.ok) { b.checked = !novo; return msg('msgPainel', erroTxt(j), 'erro'); }
+        produtos = j.produtos; desenha(); msg('msgPainel', novo ? 'Ligado: aparece no site.' : 'Desligado: some do site.', 'ok');
+      });
+    } else if (a === 'sobe' || a === 'desce') {
+      var k = a === 'sobe' ? i - 1 : i + 1, ids = produtos.map(function (x) { return x.id; });
+      ids.splice(k, 0, ids.splice(i, 1)[0]); msg('msgPainel', 'Salvando a ordem…');
+      autenticada({ acao: 'df.ordem', ids: ids }).then(function (j) {
+        if (!j.ok) return msg('msgPainel', erroTxt(j), 'erro');
+        produtos = j.produtos; desenha(); msg('msgPainel', 'Ordem salva.', 'ok');
+      });
+    }
+  });
+
+  /* ---------- editar / novo ---------- */
+  function abre(p) {
+    editando = p || null; fotoNova = null;
+    $('tProd').textContent = p ? 'Editar produto' : 'Novo produto';
+    $('fNome').value = p ? p.nome : ''; $('fPreco').value = p ? String(p.preco).replace('.', ',') : '';
+    $('fCat').value = p ? p.categoria : 'Especiais'; $('fDesc').value = p ? p.descricao : ''; $('fAtivo').checked = p ? p.ativo : true;
+    $('prevFoto').src = p ? srcFoto(p.foto) : ''; $('arqFoto').value = ''; msg('msgProd', '');
+    $('btSalva').disabled = false; $('dlgProd').showModal();
+  }
+  $('btNovo').addEventListener('click', function () { abre(null); });
+  $('btCancela').addEventListener('click', function () { $('dlgProd').close(); });
+
+  // Ajusta a foto para 900x1125 (4:5), fundo desfocado como nas demais, e gera JPEG leve.
+  function preparaFoto(file) {
+    return new Promise(function (res, rej) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var W = 900, H = 1125, c = document.createElement('canvas'); c.width = W; c.height = H;
+        var x = c.getContext('2d'), s;
+        x.fillStyle = '#1E1512'; x.fillRect(0, 0, W, H);
+        s = Math.max(W / img.width, H / img.height) * 1.15;
+        try { x.filter = 'blur(28px) brightness(.55)'; } catch (e) {}
+        x.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s);
+        x.filter = 'none';
+        s = Math.min(W / img.width, H / img.height);
+        x.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) {
+          if (!b) return rej(new Error('blob'));
+          var fr = new FileReader();
+          fr.onload = function () { res({ base64: String(fr.result).split(',')[1], preview: fr.result }); };
+          fr.readAsDataURL(b);
+        }, 'image/jpeg', 0.86);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('img')); };
+      img.src = url;
+    });
+  }
+  $('arqFoto').addEventListener('change', function () {
+    var f = this.files[0]; if (!f) return;
+    msg('msgProd', 'Preparando a foto…');
+    preparaFoto(f).then(function (r) { fotoNova = r; $('prevFoto').src = r.preview; msg('msgProd', 'Foto pronta. Toque em Salvar.', 'ok'); })
+      .catch(function () { msg('msgProd', 'Não consegui abrir essa foto. Tente outra.', 'erro'); });
+  });
+  $('fProd').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nome = $('fNome').value.trim(), preco = $('fPreco').value.trim().replace(/[^\d,.]/g, '').replace(',', '.');
+    if (!nome) return msg('msgProd', erroTxt({ erro: 'nome' }), 'erro');
+    if (!(parseFloat(preco) > 0)) return msg('msgProd', erroTxt({ erro: 'preco' }), 'erro');
+    $('btSalva').disabled = true; msg('msgProd', 'Salvando…');
+    var enviaFoto = fotoNova
+      ? autenticada({ acao: 'df.foto', nome: nome, tipo: 'image/jpeg', base64: fotoNova.base64 })
+      : Promise.resolve({ ok: true, url: editando ? editando.foto : '' });
+    enviaFoto.then(function (f) {
+      if (!f.ok) { $('btSalva').disabled = false; return msg('msgProd', erroTxt(f), 'erro'); }
+      return autenticada({ acao: 'df.salvar', produto: { id: editando ? editando.id : '', nome: nome, preco: preco, foto: f.url, categoria: $('fCat').value.trim(), descricao: $('fDesc').value.trim(), ativo: $('fAtivo').checked } })
+        .then(function (j) {
+          $('btSalva').disabled = false;
+          if (!j.ok) return msg('msgProd', erroTxt(j), 'erro');
+          produtos = j.produtos; desenha(); $('dlgProd').close(); msg('msgPainel', 'Salvo. Aparece no site em cerca de um minuto.', 'ok');
+        });
+    });
+  });
+
+  /* ---------- trocar senha ---------- */
+  $('btTrocar').addEventListener('click', function () { $('fSenha').reset(); msg('msgSenha', ''); $('dlgSenha').showModal(); });
+  $('btSenhaCancela').addEventListener('click', function () { $('dlgSenha').close(); });
+  $('fSenha').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('sNova').value.length < 8) return msg('msgSenha', 'A nova senha precisa ter pelo menos 8 caracteres.', 'erro');
+    if ($('sNova').value !== $('sConf').value) return msg('msgSenha', 'As duas senhas novas não são iguais.', 'erro');
+    msg('msgSenha', 'Trocando…');
+    autenticada({ acao: 'df.trocarSenha', atual: $('sAtual').value, nova: $('sNova').value }).then(function (j) {
+      if (!j.ok) return msg('msgSenha', erroTxt(j), 'erro');
+      token = j.token; sessionStorage.setItem('df_tk', token); $('dlgSenha').close(); msg('msgPainel', 'Senha trocada.', 'ok');
+    });
+  });
+
+  inicio();
+})();
+</script>
+</body>
+</html>

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://vetorsolutions.dev.br/sitemap-index.xml
+Sitemap: https://vetorsolutions.dev.br/diferreira/sitemap.xml
