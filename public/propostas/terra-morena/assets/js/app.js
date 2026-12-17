@@ -154,14 +154,14 @@
         '<p class="hero-lead">O Shopping Terra Morena vem para coroar e valorizar nossa terra, essa terra morena que é canto e prosa no hino de nossa cidade.</p>' +
         '<div class="hero-base">' +
           '<div><span class="rotulo rotulo--claro" style="display:block;margin-bottom:12px">Faltam para a inauguração</span><div class="contagem" id="contagem"></div></div>' +
-          '<div class="hero-cta"><a class="btn btn--claro" href="#/corretores">Fale com os corretores ' + I.seta + '</a><a class="btn btn--contorno" href="' + D.config.tour + '" target="_blank" rel="noopener">Tour virtual</a></div>' +
+          '<div class="hero-cta"><a class="btn btn--claro" href="#/corretores">Fale com os corretores ' + I.seta + '</a><a class="btn btn--contorno" href="#/tour">Tour pelo projeto</a></div>' +
         '</div>' +
       '</div></div>' +
     '</section>' +
     '<div class="faixa" aria-hidden="true"><div class="faixa-trilho">' + faixaHtml + '</div></div>' +
 
     '<section class="sec" aria-label="Atalhos"><div class="wrap"><div class="atalhos">' +
-      [['lojas', '#/lojas', 'Lojas', '38 lojas previstas'], ['cinema', '#/cinema', 'Cinema', 'E cine-teatro de 270 lugares'], ['predio', '#/office', 'Office', '48 salas comerciais'], ['mapa', '#/mapa', 'Mapa', 'Encontre cada loja'], ['tour', D.config.tour, 'Tour virtual', 'Passeie pelo projeto'], ['rota', '#/visite', 'Como chegar', 'Av. Rei Pelé, 1117']]
+      [['lojas', '#/lojas', 'Lojas', '38 lojas previstas'], ['cinema', '#/cinema', 'Cinema', 'E cine-teatro de 270 lugares'], ['predio', '#/office', 'Office', '48 salas comerciais'], ['mapa', '#/mapa', 'Mapa', 'Encontre cada loja'], ['tour', '#/tour', 'Tour', 'Passeie pelo projeto'], ['rota', '#/visite', 'Como chegar', 'Av. Rei Pelé, 1117']]
         .map(function (a) { var ext = /^http/.test(a[1]) ? ' target="_blank" rel="noopener"' : ''; return '<a class="atalho reveal" href="' + a[1] + '"' + ext + '>' + ico(a[0]) + I.setaDiag + '<div><b>' + a[2] + '</b><small>' + a[3] + '</small></div></a>'; }).join('') +
     '</div></div></section>' +
 
@@ -238,13 +238,41 @@
     '</div></section>';
   }
 
+  /* Tour guiado pelas perspectivas oficiais do projeto (o tour 360 do provedor está bloqueado).
+     Legendas só com o que está no site oficial ou visível na imagem. */
+  var CENAS = [
+    ['fachada', 'Chegada', 'Av. Rei Pelé, 1.117, no coração da parte nova de Três Corações.'],
+    ['frente', 'Toda a frente', 'Shopping moderno, com excelente infraestrutura e mais de 150 vagas de estacionamento.'],
+    ['esquina', 'A esquina', 'Fachada em madeira e pedra, com paisagismo iluminado.'],
+    ['lateral', 'O acesso', 'Segurança para você e seus clientes, com portaria automatizada.'],
+    ['terraco', 'Área externa', 'Cafés e alimentação entre os segmentos previstos para as 38 lojas.'],
+    ['cinema', 'Cinema', 'Cinema de alta definição; a sala maior também é um cine-teatro para 270 pessoas.'],
+    ['office-hall', 'Terra Morena Office', '48 salas comerciais, todas com estacionamento privativo.'],
+    ['office-recepcao', 'Recepção do Office', 'Recepção integrada ao shopping, com restaurantes e cafés complementando a área de espera.'],
+    ['office-lounge', 'Hall do Office', 'Elevadores e total acessibilidade.'],
+    ['office-predio', 'Espera do Office', 'Alto padrão, ambiente especial e agradável.']
+  ];
   function blocoTour() {
     return '<section class="sec sec--escura" aria-labelledby="t-tour"><div class="wrap">' +
-      '<div class="sec-topo"><div><span class="rotulo rotulo--claro"><span class="num-sec">07</span>Tour virtual</span><div style="height:18px"></div>' + linhas(['Faça um tour', 'pelo <span class="it">shopping</span>'], 'h2', 't-l') + '</div>' +
-      '<p class="lead reveal">' + esc(T.tour) + ' Acesse e viva essa experiência como se estivesse aqui!</p></div>' +
-      '<div class="tour reveal" id="tour"><img src="assets/img/oficial/oficial-tour.jpg" alt="Vista do tour virtual: esquina do shopping na Av. Rei Pelé" loading="lazy">' +
-        '<button class="tour-play" type="button" data-tour><span>' + ico('tour') + '</span>Começar o tour aqui</button>' +
-        '<a class="tour-fora" href="' + D.config.tour + '" target="_blank" rel="noopener">Abrir em tela cheia ' + I.seta + '</a></div>' +
+      '<div class="sec-topo"><div><span class="rotulo rotulo--claro"><span class="num-sec">07</span>Tour pelo projeto</span><div style="height:18px"></div>' + linhas(['Faça um tour', 'pelo <span class="it">shopping</span>'], 'h2', 't-l') + '</div>' +
+      '<p class="lead reveal">Da chegada pela Av. Rei Pelé até a recepção do Office: um passeio pelas perspectivas do projeto, cena a cena.</p></div>' +
+      '<div class="tour reveal" id="tour" role="region" aria-roledescription="carrossel" aria-label="Tour pelo projeto">' +
+        CENAS.map(function (c, i) {
+          var src = 'assets/img/oficial/oficial-' + c[0] + '.jpg';
+          return '<figure class="tour-cena' + (i === 0 ? ' is-ativa' : '') + '" aria-hidden="' + (i !== 0) + '">' +
+            '<div class="tour-fundo" style="background-image:url(' + src + ')"></div>' +
+            '<img src="' + src + '" alt="' + esc(c[1]) + ': perspectiva do projeto"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
+            '<figcaption><span class="tour-n">' + String(i + 1).padStart(2, '0') + ' / ' + CENAS.length + '</span><strong>' + esc(c[1]) + '</strong>' + esc(c[2]) + '</figcaption></figure>';
+        }).join('') +
+        '<button class="tour-seta tour-seta--ant" type="button" data-tour-ant aria-label="Cena anterior">' + I.seta + '</button>' +
+        '<button class="tour-seta" type="button" data-tour-prox aria-label="Próxima cena">' + I.seta + '</button>' +
+        '<button class="tour-pausa" type="button" data-tour-pausa aria-pressed="false">Pausar</button>' +
+        '<div class="tour-barra"><span></span></div>' +
+      '</div>' +
+      '<div class="tour-indice" role="tablist" aria-label="Cenas do tour">' + CENAS.map(function (c, i) {
+        return '<button type="button" role="tab" data-tour-ir="' + i + '" aria-selected="' + (i === 0) + '">' + esc(c[1]) + '</button>';
+      }).join('') + '</div>' +
+      '<p class="tour-nota">Perspectivas do projeto, sujeitas a alteração.</p>' +
     '</div></section>';
   }
 
@@ -487,7 +515,7 @@
         '<table class="tabela-horarios reveal"><tbody>' + D.horarios.map(function (h) { return '<tr><th scope="row">' + esc(h.area) + '</th><td>' + esc(h.semana) + '</td><td>' + esc(h.domingo) + '</td></tr>'; }).join('') + '</tbody></table>' +
         '<div style="height:48px"></div><span class="rotulo">Como chegar</span><div style="height:12px"></div><h2 class="t-m reveal">' + esc(D.config.endereco) + '</h2>' +
         '<p class="lead reveal" style="margin-top:14px">Localização estratégica no sul de Minas, às margens da Fernão Dias. Mais de 150 vagas de estacionamento e portaria automatizada.</p>' +
-        '<div class="rotas"><a class="btn" href="' + D.config.mapsRota + '" target="_blank" rel="noopener">Traçar rota ' + I.seta + '</a><a class="btn btn--contorno" href="https://waze.com/ul?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações') + '" target="_blank" rel="noopener">Abrir no Waze</a><a class="btn btn--contorno" href="' + D.config.tour + '" target="_blank" rel="noopener">Tour virtual</a></div></div>' +
+        '<div class="rotas"><a class="btn" href="' + D.config.mapsRota + '" target="_blank" rel="noopener">Traçar rota ' + I.seta + '</a><a class="btn btn--contorno" href="https://waze.com/ul?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações') + '" target="_blank" rel="noopener">Abrir no Waze</a><a class="btn btn--contorno" href="#/tour">Tour pelo projeto</a></div></div>' +
       '<div class="mapa-embed reveal"><iframe title="Mapa com a localização do Shopping Terra Morena" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações, MG') + '&z=15&output=embed"></iframe></div></div>' +
       '<div style="margin-top:clamp(72px,9vw,140px)"><div class="sec-topo"><div><span class="rotulo">Serviços</span><div style="height:16px"></div>' + linhas(['Pensado para', 'o seu <span class="it">conforto</span>'], 'h2', 't-l') + '</div></div>' +
       '<div class="servicos">' + D.servicos.map(function (s) { return '<div class="servico reveal">' + ico(s.icone) + '<b>' + esc(s.nome) + '</b><p>' + esc(s.desc) + '</p></div>'; }).join('') + '</div></div>' +
@@ -509,6 +537,10 @@
       '<div class="corretores corretores--compacto">' + D.contatos.slice(0, 2).map(function (c) {
         return '<article class="corretor reveal"><span class="rotulo">' + esc(c.papel) + '</span><h3>' + esc(c.nome) + '</h3><p>' + esc(c.tel) + '</p><div class="corretor-acoes"><a class="btn" href="' + zapLink(c, 'Olá! Tenho interesse nas salas do Terra Morena Office.') + '" target="_blank" rel="noopener">' + I.zap + 'WhatsApp</a></div></article>';
       }).join('') + '</div></div></section>';
+  };
+
+  P.tour = function () {
+    return '<div style="height:calc(var(--header-h) + 24px)"></div>' + blocoTour() + blocoCtas();
   };
 
   P.corretores = function () {
@@ -634,12 +666,38 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-aberto')) { menuAberto(false); abrir.focus(); } });
 
   /* ---------- roteador ---------- */
-  var TITULOS = { '': 'Três Corações · 2027', lojas: 'Guia de lojas', gastronomia: 'Gastronomia', cinema: 'Cinema', mapa: 'Mapa do shopping', eventos: 'Eventos', visite: 'Horários e como chegar', obra: 'Acompanhe a obra', lojista: 'Seja lojista', office: 'Terra Morena Office', corretores: 'Fale com nossos corretores' };
+  var TITULOS = { '': 'Três Corações · 2027', lojas: 'Guia de lojas', gastronomia: 'Gastronomia', cinema: 'Cinema', mapa: 'Mapa do shopping', eventos: 'Eventos', visite: 'Horários e como chegar', obra: 'Acompanhe a obra', lojista: 'Seja lojista', office: 'Terra Morena Office', corretores: 'Fale com nossos corretores', tour: 'Tour pelo projeto' };
+  var tourTimer = null;
   function tour() {
-    var b = $('[data-tour]'); if (!b) return;
-    b.addEventListener('click', function () {
-      $('#tour').innerHTML = '<iframe title="Tour virtual do Shopping Terra Morena" src="' + D.config.tour + '" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>';
-    });
+    clearInterval(tourTimer); tourTimer = null;
+    var t = $('#tour'); if (!t) return;
+    var cenas = $$('.tour-cena', t), abas = $$('[data-tour-ir]'), barra = $('.tour-barra span', t), bPausa = $('[data-tour-pausa]', t);
+    var atual = 0, pausado = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 6500, inicio = 0;
+    function ir(n) {
+      atual = (n + cenas.length) % cenas.length;
+      cenas.forEach(function (c, i) { c.classList.toggle('is-ativa', i === atual); c.setAttribute('aria-hidden', i !== atual); });
+      abas.forEach(function (a, i) { a.setAttribute('aria-selected', i === atual); });
+      var ab = abas[atual]; if (ab && ab.parentNode.scrollWidth > ab.parentNode.clientWidth) ab.parentNode.scrollTo({ left: ab.offsetLeft - 20, behavior: 'smooth' });
+      inicio = Date.now();
+    }
+    function tick() {
+      if (!document.body.contains(t)) { clearInterval(tourTimer); return; }
+      if (pausado) { barra.style.transform = 'scaleX(0)'; inicio = Date.now(); return; }
+      var r = (Date.now() - inicio) / DUR; if (r >= 1) { ir(atual + 1); r = 0; }
+      barra.style.transform = 'scaleX(' + r + ')';
+    }
+    function pausar(v) { pausado = v; bPausa.setAttribute('aria-pressed', v); bPausa.textContent = v ? 'Continuar' : 'Pausar'; }
+    $('[data-tour-prox]', t).addEventListener('click', function () { ir(atual + 1); });
+    $('[data-tour-ant]', t).addEventListener('click', function () { ir(atual - 1); });
+    bPausa.addEventListener('click', function () { pausar(!pausado); });
+    abas.forEach(function (a) { a.addEventListener('click', function () { ir(+a.getAttribute('data-tour-ir')); }); });
+    t.tabIndex = 0;
+    t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') ir(atual + 1); if (e.key === 'ArrowLeft') ir(atual - 1); });
+    var x0 = null;
+    t.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    t.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) ir(atual + (dx < 0 ? 1 : -1)); x0 = null; });
+    pausar(pausado); ir(0);
+    tourTimer = setInterval(tick, 100);
   }
   function rota() {
     var h = location.hash.replace(/^#\/?/, ''), partes = h.split('?'), cam = partes[0].split('/'), q = {};
