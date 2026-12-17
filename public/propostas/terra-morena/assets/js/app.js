@@ -190,7 +190,7 @@
     '</div></section>' +
 
     '<section class="sec sec--escura" aria-labelledby="t-cine"><div class="wrap cine-teaser">' +
-      '<div><span class="rotulo rotulo--claro"><span class="num-sec">04</span>Cinema e cine-teatro</span><div style="height:22px"></div>' + linhas(['Diversão para', 'toda a <span class="it">família</span>'], 'h2', 't-xl') +
+      '<div><img class="cine-logo reveal" src="assets/img/marca/cinema-claro.svg" alt="Terra Morena Cinema" loading="lazy"><span class="rotulo rotulo--claro"><span class="num-sec">04</span>Cinema e cine-teatro</span><div style="height:22px"></div>' + linhas(['Diversão para', 'toda a <span class="it">família</span>'], 'h2', 't-xl') +
       '<p class="lead reveal" style="margin:28px 0 32px">' + esc(T.cinema) + '</p><a class="btn btn--ocre" href="#/cinema">Ver como fica a programação ' + I.seta + '</a></div>' +
       '<div class="cine-visual reveal"><figure class="cortina">' + img('oficial/oficial-cinema.jpg', 'Identidade do Terra Morena Cinema: balde de pipoca nas poltronas vermelhas') + '</figure>' +
         '<div class="cartazes">' + D.filmes.slice(0, 3).map(cartaz).join('') + '</div></div>' +
@@ -215,16 +215,15 @@
     blocoObra(true) +
     blocoCorretores(true) +
     blocoCtas() +
-    blocoMarca() +
 
-    '<section class="sec final" aria-label="Instagram"><div class="wrap"><img class="final-logo reveal" src="assets/img/oficial/logo-tm-completo.png" alt="Terra Morena Shopping" loading="lazy"><span class="rotulo">@terramorenashopping</span>' +
+    '<section class="sec final" aria-label="Instagram"><div class="wrap"><img class="final-logo reveal" src="assets/img/marca/logo-vertical.svg" alt="Shopping Terra Morena" loading="lazy"><span class="rotulo">@terramorenashopping</span>' +
       linhas(['Siga de perto', 'cada <span class="it">novidade</span>.'], 'h2', 't-xl') +
       '<a class="btn" href="' + D.config.instagram + '" target="_blank" rel="noopener">Seguir no Instagram ' + I.seta + '</a></div></section>';
   };
 
   function blocoOffice(naHome) {
     return '<section class="sec" aria-labelledby="t-office"><div class="wrap">' +
-      '<div class="office-topo"><div><img class="office-logo reveal" src="assets/img/oficial/logo-office.png" alt="Terra Morena Office" loading="lazy">' +
+      '<div class="office-topo"><div><img class="office-logo reveal" src="assets/img/marca/office.svg" alt="Terra Morena Office" loading="lazy">' +
         '<span class="rotulo"><span class="num-sec">' + (naHome ? '05' : '01') + '</span>Sobre o Office</span><div style="height:18px"></div>' +
         linhas(['Bem-estar para você', 'e seus <span class="it">clientes</span>'], naHome ? 'h2' : 'h1', 't-xl') + '</div>' +
         '<div><p class="lead reveal">' + esc(T.office) + '</p><ul class="lista-check reveal">' + T.officeItens.map(function (t, i) { return '<li><b>0' + (i + 1) + '</b><span>' + esc(t) + '</span></li>'; }).join('') + '</ul></div></div>' +
@@ -239,23 +238,11 @@
     '</div></section>';
   }
 
-  function blocoMarca() {
-    return '<section class="sec sec--areia" aria-labelledby="t-marca"><div class="wrap">' +
-      '<div class="sec-topo"><div><span class="rotulo">Proposta à parte · Vetor Solutions</span><div style="height:18px"></div>' + linhas(['Refinamento', 'da <span class="it">marca</span>'], 'h2', 't-l') + '</div>' +
-      '<p class="lead reveal">A logo de hoje só existe em imagem pequena, que serrilha ao ampliar. A proposta mantém a identidade (os quatro arcos, as cores da terra, o letreiro em duas linhas) e entrega tudo em vetor, pronto para fachada, placas e redes.</p></div>' +
-      '<div class="marca-comparar">' +
-        '<figure class="reveal"><div class="marca-arte"><img src="assets/img/oficial/logo-tm-completo.png" alt="Logo atual do Shopping Terra Morena" loading="lazy"></div><figcaption><b>Hoje</b>Arquivo do site oficial, 321 px</figcaption></figure>' +
-        '<figure class="reveal"><div class="marca-arte"><img src="assets/img/marca/logo-refinado-vertical.svg" alt="Proposta de logo refinada do Shopping Terra Morena" loading="lazy"></div><figcaption><b>Proposta</b>Vetor, paleta fechada, letreiro ajustado</figcaption></figure>' +
-        '<figure class="reveal marca-escura"><div class="marca-arte"><img src="assets/img/marca/logo-refinado-horizontal-claro.svg" alt="Versão horizontal para fundo escuro" loading="lazy"></div><figcaption><b>Horizontal</b>Para fundo escuro, cabeçalho e fachada</figcaption></figure>' +
-      '</div><div class="marca-padrao reveal" aria-hidden="true"></div>' +
-    '</div></section>';
-  }
-
   function blocoTour() {
     return '<section class="sec sec--escura" aria-labelledby="t-tour"><div class="wrap">' +
       '<div class="sec-topo"><div><span class="rotulo rotulo--claro"><span class="num-sec">07</span>Tour virtual</span><div style="height:18px"></div>' + linhas(['Faça um tour', 'pelo <span class="it">shopping</span>'], 'h2', 't-l') + '</div>' +
       '<p class="lead reveal">' + esc(T.tour) + ' Acesse e viva essa experiência como se estivesse aqui!</p></div>' +
-      '<div class="tour reveal" id="tour"><img src="assets/img/oficial/oficial-terraco.jpg" alt="Perspectiva do projeto: terraço com mesas e jardim" loading="lazy">' +
+      '<div class="tour reveal" id="tour"><img src="assets/img/oficial/oficial-tour.jpg" alt="Vista do tour virtual: esquina do shopping na Av. Rei Pelé" loading="lazy">' +
         '<button class="tour-play" type="button" data-tour><span>' + ico('tour') + '</span>Começar o tour aqui</button>' +
         '<a class="tour-fora" href="' + D.config.tour + '" target="_blank" rel="noopener">Abrir em tela cheia ' + I.seta + '</a></div>' +
     '</div></section>';
