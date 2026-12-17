@@ -1,4 +1,4 @@
-// Notícias do café (noticias.json gerado todo dia).
+// Notícias do café: histórico em noticias.json (entra uma notícia nova por dia; a mais recente fica em cima).
 function escapaHtml(texto = '') {
       return String(texto).replace(/[&<>"']/g, (c) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -20,10 +20,12 @@ function escapaHtml(texto = '') {
         const resposta = await fetch(RAIZ_REL + 'noticias.json', { cache: 'no-store' });
         if (!resposta.ok) throw new Error(String(resposta.status));
         const dados = await resposta.json();
-        const itens = (dados.itens || []).slice(0, 6);
+        const itens = dados.itens || [];
         if (!itens.length) throw new Error('sem notícias');
 
-        grid.innerHTML = itens.map((n) => `
+        const POR_VEZ = 9;
+        let mostradas = 0;
+        const cartao = (n) => `
           <a href="${escapaHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between gap-4 rounded-none bg-creme/60 border border-areia p-5 hover:border-caramelo/60 transition-colors">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-caramelo">
@@ -41,12 +43,30 @@ function escapaHtml(texto = '') {
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </span>
           </a>
-        `).join('');
+        `;
+        let mais = document.getElementById('newsMore');
+        if (!mais) {
+          mais = document.createElement('button');
+          mais.id = 'newsMore';
+          mais.type = 'button';
+          mais.className = 'mt-6 inline-flex items-center justify-center px-5 py-3 bg-espresso text-creme hover:bg-torra text-sm font-medium transition-colors min-h-[48px]';
+          grid.insertAdjacentElement('afterend', mais);
+        }
+        const mostraMais = () => {
+          const proximas = itens.slice(mostradas, mostradas + POR_VEZ);
+          grid.insertAdjacentHTML('beforeend', proximas.map(cartao).join(''));
+          mostradas += proximas.length;
+          mais.classList.toggle('hidden', mostradas >= itens.length);
+          mais.textContent = `Ver notícias anteriores (${itens.length - mostradas})`;
+          if (window.lucide) lucide.createIcons();
+        };
+        grid.innerHTML = '';
+        mais.onclick = mostraMais;
+        mostraMais();
 
         if (atualizado && dados.atualizado) {
           atualizado.textContent = `Atualizado em ${dataCurta(dados.atualizado)}`;
         }
-        if (window.lucide) lucide.createIcons();
       } catch {
         grid.classList.add('hidden');
         if (fallback) fallback.classList.remove('hidden');

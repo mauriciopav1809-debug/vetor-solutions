@@ -125,7 +125,7 @@ const RECEITAS = [
 
     
 function renderRecipeFilters() {
-      const cats = ['Todas', 'Gelados', 'Quentes', 'Com Leite'];
+      const cats = ['Todas', ...new Set(RECEITAS.map((r) => r.categoria))];
       const el = document.getElementById('recipeFilters');
       el.innerHTML = cats.map((cat) => {
         const active = state.recipeFilter === cat;
@@ -215,13 +215,12 @@ function renderRecipeFilters() {
             ${r.ingredientes.map((ing, idx) => {
               const key = `${r.id}-${idx}`;
               const checked = Boolean(state.checkedIngredients[key]);
-              const qtdCalc = ing.qtd * mult;
               return `
                 <li>
                   <label class="flex items-start gap-2.5 text-sm cursor-pointer select-none">
                     <input type="checkbox" data-ing="${key}" ${checked ? 'checked' : ''} class="ing-check mt-1 w-4 h-4 accent-caramelo rounded" />
                     <span class="${checked ? 'line-through text-cinzaQuente/60' : 'text-espresso'}">
-                      <strong class="font-semibold">${qtdCalc} ${ing.unidade}</strong> de ${ing.item}
+                      ${textoIngrediente(ing, mult)}
                     </span>
                   </label>
                 </li>
@@ -242,7 +241,7 @@ function renderRecipeFilters() {
           </ol>
         </div>
 
-        <div class="pt-3 border-t border-areia flex items-center justify-between gap-3">
+        ${r.cafeRecomendadoId ? `<div class="pt-3 border-t border-areia flex items-center justify-between gap-3">
           <div class="text-xs">
             <span class="text-cinzaQuente block">Combina com:</span>
             <strong class="text-espresso font-semibold">${r.cafeRecomendadoNome}</strong>
@@ -251,7 +250,7 @@ function renderRecipeFilters() {
             <span>Ver café</span>
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </div>` : ''}
       `;
 
       panel.querySelectorAll('.serv-btn').forEach((b) => {
@@ -290,9 +289,72 @@ function renderRecipeFilters() {
 
     // ==================== PLAYLIST CALM & PLAYER AMBIENTE (WEB AUDIO API) ====================
     
-document.addEventListener('DOMContentLoaded', () => {
+// v3.1: as receitas vêm da planilha que o dono edita pelo painel. A lista acima é só o plano B.
+const API_RECEITAS = API_PRODUTOS.replace('acao=produtos', 'acao=receitas');
+const CACHE_RECEITAS = 'di_ferreira_receitas_v1';
+function formataQtd(n) {
+  return String(Math.round(n * 100) / 100).replace('.', ',');
+}
+function textoIngrediente(ing, mult) {
+  const item = ing.item || '';
+  if (!(Number(ing.qtd) > 0)) return item;
+  const q = formataQtd(Number(ing.qtd) * mult);
+  if (!ing.unidade) return `<strong class="font-semibold">${q}</strong> ${item}`;
+  return `<strong class="font-semibold">${q} ${ing.unidade}</strong>${item ? ` de ${item}` : ''}`;
+}
+function normalizaReceita(r) {
+  if (!r || !r.id || !r.nome) return null;
+  const ingredientes = (Array.isArray(r.ingredientes) ? r.ingredientes : [])
+    .map((i) => ({ qtd: Number(i && i.qtd) || 0, unidade: txt(i && i.unidade), item: txt(i && i.item) }))
+    .filter((i) => i.item || i.unidade);
+  const preparo = (Array.isArray(r.preparo) ? r.preparo : []).map(txt).filter(Boolean);
+  if (!ingredientes.length || !preparo.length) return null;
+  return {
+    id: String(r.id).replace(/[^\w-]/g, ''),
+    nome: txt(r.nome),
+    categoria: txt(r.categoria || 'Receitas'),
+    tempo: txt(r.tempo),
+    cafeRecomendadoId: String(r.cafeId || r.cafeRecomendadoId || '').replace(/[^\w-]/g, ''),
+    cafeRecomendadoNome: txt(r.cafeNome || r.cafeRecomendadoNome),
+    resumo: txt(r.resumo),
+    ingredientes,
+    preparo,
+  };
+}
+function aplicaReceitas(lista) {
+  const ok = (Array.isArray(lista) ? lista : []).map(normalizaReceita).filter(Boolean);
+  if (!ok.length) return false;
+  RECEITAS.splice(0, RECEITAS.length, ...ok);
+  if (!RECEITAS.some((r) => r.id === state.selectedRecipeId)) state.selectedRecipeId = RECEITAS[0].id;
+  if (state.recipeFilter !== 'Todas' && !RECEITAS.some((r) => r.categoria === state.recipeFilter)) state.recipeFilter = 'Todas';
+  return true;
+}
+function desenhaReceitas() {
   renderRecipeFilters();
   renderRecipesGrid();
   renderRecipeDetail();
+}
+async function atualizaReceitas() {
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 10000);
+    const r = await fetch(API_RECEITAS, { signal: ctrl.signal, cache: 'no-store' });
+    clearTimeout(t);
+    const j = await r.json();
+    if (!j || !j.ok || !Array.isArray(j.receitas)) return;
+    const antes = JSON.stringify(RECEITAS);
+    if (!aplicaReceitas(j.receitas)) return;
+    try { localStorage.setItem(CACHE_RECEITAS, JSON.stringify({ receitas: j.receitas })); } catch (e) {}
+    if (JSON.stringify(RECEITAS) !== antes) desenhaReceitas();
+  } catch (e) {}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CACHE_RECEITAS) || 'null');
+    if (guardado) aplicaReceitas(guardado.receitas);
+  } catch (e) {}
+  desenhaReceitas();
   if (window.lucide) lucide.createIcons();
+  atualizaReceitas();
 });

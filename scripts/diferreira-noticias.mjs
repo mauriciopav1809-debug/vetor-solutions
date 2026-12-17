@@ -1,10 +1,10 @@
-// Notícias do café: lê as fontes e grava public/diferreira/noticias.json.
-// Roda na publicação (GitHub Actions), sem servidor e sem chave.
-// Só entra o que a própria fonte publicou: título, resumo, data e link.
-// Se uma fonte falhar, ficam as notícias que já estavam no arquivo. Uso: node scripts/diferreira-noticias.mjs
+// Notícias do café: lê as fontes e acrescenta UMA notícia nova por dia em public/diferreira/noticias.json.
+// Roda na publicação (GitHub Actions), sem servidor e sem chave. O arquivo é o histórico: nada que já entrou
+// é trocado ou apagado; a mais recente fica em cima. Só entra o que a própria fonte publicou: título, resumo, data e link.
+// Se as fontes falharem ou não houver notícia nova, o arquivo fica como está. Uso: node scripts/diferreira-noticias.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const ARQ = new URL('../public/diferreira/noticias.json', import.meta.url);
+const ARQ = process.env.NOTICIAS_ARQ || new URL('../public/diferreira/noticias.json', import.meta.url);
 const CAFE = /cafeicult|caf[eé] especial|caf[eé]s especiais|gr[aã]os? de caf[eé]|safra (de )?caf[eé]|pre[cç]o do caf[eé]|mercado do caf[eé]|cooperativa|torrefa|torra|barista|ar[aá]bica|robusta|funcaf[eé]|exporta[cç][aã]o de caf[eé]|produ[cç][aã]o de caf[eé]|lavoura de caf[eé]|conilon|cafeeir/i;
 const FORA = /caf[eé] da manh[aã]|aposentad|confraterniza|futebol|elei[cç][aã]o|pol[ií]cia|caf[eé] com (o|a|os|as) /i;
 const FONTES = [
@@ -30,7 +30,7 @@ const FONTES = [
     max: 10,
   },
 ];
-const TOTAL = 18;
+const HIST_MAX = 800;
 const RESUMO = 240;
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…' };
@@ -97,12 +97,21 @@ const baixa = async (url) => {
   return r.text();
 };
 
-let anteriores = [];
+const hoje = process.env.NOTICIAS_HOJE || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+const chaveDe = (t) => (t || '').toLowerCase().replace(/[^a-z0-9áàâãéêíóôõúç]+/gi, ' ').trim().slice(0, 55);
+
+let historico = [];
 try {
-  anteriores = JSON.parse(readFileSync(ARQ, 'utf8')).itens || [];
+  historico = (JSON.parse(readFileSync(ARQ, 'utf8')).itens || [])
+    .map((n) => ({ ...n, adicionada: n.adicionada || (n.data || '').slice(0, 10) || hoje }));
 } catch { /* primeira execução */ }
 
-const itens = [];
+if (historico.some((n) => n.adicionada === hoje)) {
+  console.log(`já entrou a notícia de hoje (${hoje}); histórico com ${historico.length}`);
+  process.exit(0);
+}
+
+const candidatas = [];
 for (const fonte of FONTES) {
   try {
     const corpo = await baixa(fonte.url);
@@ -111,32 +120,37 @@ for (const fonte of FONTES) {
       .filter((n) => !FORA.test(`${n.titulo} ${n.resumo}`))
       .filter((n) => CAFE.test(`${n.titulo} ${n.resumo} ${n.fonte}`))
       .slice(0, fonte.max);
-    itens.push(...lidos);
+    candidatas.push(...lidos);
     console.log(`${fonte.id}: ${lidos.length}`);
   } catch (e) {
-    console.warn(`${fonte.id}: falhou (${e.message}) — mantendo as anteriores`);
-    itens.push(...anteriores.filter((n) => n.origem === fonte.id));
+    console.warn(`${fonte.id}: falhou (${e.message})`);
   }
 }
 
-// Junta com as antigas (só das fontes que falharam), remove repetidas pelo título e ordena da mais nova para a mais velha.
-const vistos = new Set();
-const todas = itens
-  .filter((n) => {
-    const chave = (n.titulo || '').toLowerCase().replace(/[^a-z0-9áàâãéêíóôõúç]+/gi, ' ').trim().slice(0, 55);
-    if (!chave || vistos.has(chave)) return false;
-    vistos.add(chave);
-    return true;
-  })
-  .map((n) => ({
-    titulo: corta(n.titulo || '').slice(0, 180),
-    resumo: corta(n.resumo || ''),
-    fonte: (n.fonte || 'Café').replace(/^www\./i, ''),
-    data: n.data || '',
-    link: n.link,
-  }))
-  .sort((a, b) => (b.data || '').localeCompare(a.data || ''))
-  .slice(0, TOTAL);
+// A mais nova entre as que ainda não estão no histórico (comparando título e link).
+const jaTem = new Set(historico.flatMap((n) => [chaveDe(n.titulo), n.link]));
+const nova = candidatas
+  .filter((n) => !jaTem.has(chaveDe(n.titulo)) && !jaTem.has(n.link))
+  .sort((a, b) => (b.data || '').localeCompare(a.data || ''))[0];
 
-writeFileSync(ARQ, `${JSON.stringify({ atualizado: new Date().toISOString(), itens: todas }, null, 2)}\n`);
-console.log(`noticias.json: ${todas.length} notícias`);
+if (!nova) {
+  console.log('nenhuma notícia nova hoje; histórico fica como está');
+  process.exit(0);
+}
+
+historico.unshift({
+  titulo: corta(nova.titulo || '').slice(0, 180),
+  resumo: corta(nova.resumo || ''),
+  fonte: (nova.fonte || 'Café').replace(/^www\./i, ''),
+  data: nova.data || '',
+  link: nova.link,
+  adicionada: hoje,
+});
+
+// Mais recente em cima: pela data em que entrou no histórico e, no empate, pela data da notícia.
+const final = historico
+  .sort((a, b) => b.adicionada.localeCompare(a.adicionada) || (b.data || '').localeCompare(a.data || ''))
+  .slice(0, HIST_MAX);
+
+writeFileSync(ARQ, `${JSON.stringify({ atualizado: new Date().toISOString(), itens: final }, null, 2)}\n`);
+console.log(`noticias.json: entrou "${nova.titulo}"; histórico com ${final.length}`);

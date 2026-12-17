@@ -80,14 +80,22 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .dica { font-size: 13px; color: var(--cinza); margin: 4px 0 0; }
 .rod { margin-top: 28px; font-size: 14px; color: var(--cinza); }
 .rod a { color: var(--caraE); }
+.abas { display: flex; gap: 0; margin: 4px 0 0; border: 2px solid var(--esp); background: #fff; }
+.abas button { flex: 1; min-height: 52px; border: 0; background: #fff; font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; border-radius: 0; }
+.abas button + button { border-left: 2px solid var(--esp); }
+.abas button[aria-selected=true] { background: var(--esp); color: var(--creme); }
+.item.rec { grid-template-columns: 1fr auto; }
+.item.rec .cat { margin-bottom: 2px; }
+.item.rec .rs { font-size: 14px; color: var(--cinza); margin-top: 2px; }
+.dica2 { font-size: 13px; color: var(--cinza); margin: 4px 0 0; }
 .versao { position: fixed; left: 6px; bottom: 4px; font-size: 9px; opacity: .3; pointer-events: none; }
-@media (max-width: 460px) { .item { grid-template-columns: 64px 1fr; } .item img { width: 64px; height: 80px; } .lado { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: stretch; align-items: center; } }
+@media (max-width: 460px) { .item.rec { grid-template-columns: 1fr; } .item { grid-template-columns: 64px 1fr; } .item img { width: 64px; height: 80px; } .lado { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: stretch; align-items: center; } }
 </style>
 </head>
 <body>
 
 <header class="topo" id="topo" hidden>
-  <div><b>Painel Di.Ferreira</b><small id="quemTopo">Produtos do site</small></div>
+  <div><b>Painel Di.Ferreira</b><small id="quemTopo">Produtos e receitas do site</small></div>
   <div><button class="link" id="btTrocar" type="button">Trocar senha</button><button class="link" id="btSair" type="button">Sair</button></div>
 </header>
 
@@ -122,12 +130,28 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </section>
 
   <section id="telaPainel" hidden>
-    <div class="acoes">
-      <button class="bt" id="btNovo" type="button">+ Novo produto</button>
+    <div class="abas" role="tablist">
+      <button type="button" role="tab" id="abProd" aria-selected="true">Produtos</button>
+      <button type="button" role="tab" id="abRec" aria-selected="false">Receitas</button>
     </div>
-    <ul class="lista" id="lista"></ul>
-    <p class="msg" id="msgPainel" role="status"></p>
-    <p class="rod">As mudanças aparecem no site em cerca de um minuto. Produto desligado some do site, mas continua guardado aqui. A ordem daqui é a ordem do site: os três primeiros aparecem na página inicial.<br><a id="lkPlan" href="#" target="_blank" rel="noopener noreferrer">Abrir a planilha</a> · <a id="lkFotos" href="#" target="_blank" rel="noopener noreferrer">Abrir a pasta de fotos</a></p>
+
+    <div id="abaProdutos">
+      <div class="acoes">
+        <button class="bt" id="btNovo" type="button">+ Novo produto</button>
+      </div>
+      <ul class="lista" id="lista"></ul>
+      <p class="msg" id="msgPainel" role="status"></p>
+      <p class="rod">As mudanças aparecem no site em cerca de um minuto. Produto desligado some do site, mas continua guardado aqui. A ordem daqui é a ordem do site: os três primeiros aparecem na página inicial.<br><a id="lkPlan" href="#" target="_blank" rel="noopener noreferrer">Abrir a planilha</a> · <a id="lkFotos" href="#" target="_blank" rel="noopener noreferrer">Abrir a pasta de fotos</a></p>
+    </div>
+
+    <div id="abaReceitas" hidden>
+      <div class="acoes">
+        <button class="bt" id="btNovaRec" type="button">+ Nova receita</button>
+      </div>
+      <ul class="lista" id="listaRec"></ul>
+      <p class="msg" id="msgRec" role="status"></p>
+      <p class="rod">A receita aparece na página Receitas do site em cerca de um minuto. Receita desligada some do site, mas continua guardada aqui. A ordem daqui é a ordem do site.</p>
+    </div>
   </section>
 
 </main>
@@ -162,6 +186,35 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
+<dialog id="dlgRec">
+  <form id="fRec" method="dialog" autocomplete="off">
+    <h2 id="tRec">Receita</h2>
+    <label for="rNome">Título</label>
+    <input id="rNome" type="text" maxlength="80" required />
+    <label for="rCat">Categoria</label>
+    <input id="rCat" type="text" list="catsRec" maxlength="30" placeholder="Gelados, Quentes ou Com Leite" />
+    <datalist id="catsRec"></datalist>
+    <label for="rTempo">Tempo de preparo</label>
+    <input id="rTempo" type="text" maxlength="20" placeholder="5 min" />
+    <label for="rResumo">Resumo (uma frase)</label>
+    <textarea id="rResumo" maxlength="200" style="min-height:70px"></textarea>
+    <label for="rCafe">Café que combina</label>
+    <select id="rCafe"></select>
+    <label for="rIng">Ingredientes</label>
+    <textarea id="rIng" maxlength="2000" style="min-height:140px" placeholder="50 ml de café forte&#10;120 ml de água tônica&#10;1 fatia de laranja" required></textarea>
+    <p class="dica2">Um ingrediente por linha, começando pela quantidade (ex.: 50 ml de café forte). Assim o site consegue dobrar as porções sozinho.</p>
+    <label for="rPre">Modo de preparo</label>
+    <textarea id="rPre" maxlength="4000" style="min-height:160px" placeholder="Encha o copo com gelo.&#10;Adicione a água tônica devagar." required></textarea>
+    <p class="dica2">Um passo por linha. O site numera sozinho.</p>
+    <label class="chave" style="margin-top:18px"><input id="rAtivo" type="checkbox" checked /> <span>Aparece no site</span></label>
+    <div class="acoes" style="margin-top:22px">
+      <button class="bt bt--claro" type="button" id="btRecCancela">Cancelar</button>
+      <button class="bt" type="submit" id="btRecSalva">Salvar</button>
+    </div>
+    <p class="msg" id="msgRecForm" role="alert"></p>
+  </form>
+</dialog>
+
 <dialog id="dlgSenha">
   <form id="fSenha" method="dialog" autocomplete="off">
     <h2>Trocar senha</h2>
@@ -179,7 +232,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.0</span>
+<span class="versao" aria-hidden="true">painel 1.1</span>
 
 <script>
 (function () {
@@ -187,6 +240,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   var API = 'https://script.google.com/macros/s/AKfycbwMrRAp_BGKkjj1Iq-dFpicBvu6sAdJSEcFr376pn6GG1pvT5BLZ8__mRuwWm5Pmk_q/exec';
   var $ = function (id) { return document.getElementById(id); };
   var token = '', usuario = '', produtos = [], editando = null, fotoNova = null;
+  var receitas = [], cafesRec = [], editandoRec = null, recCarregada = false;
 
   function chama(corpo) {
     var ctrl = new AbortController(), t = setTimeout(function () { ctrl.abort(); }, 60000);
@@ -201,7 +255,8 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   function erroTxt(j) {
     var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
       usuario: 'Usuário ou senha incorretos.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
-      preco: 'Digite um valor válido, como 44,90.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.' };
+      preco: 'Digite um valor válido, como 44,90.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.',
+      ingredientes: 'Escreva pelo menos um ingrediente.', preparo: 'Escreva pelo menos um passo do preparo.', cafe: 'Café inválido. Escolha outro da lista.' };
     return (j && m[j.erro]) || 'Algo deu errado. Tente de novo.';
   }
   function tela(nome) {
@@ -216,16 +271,16 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   /* ---------- entrada ---------- */
   function inicio() {
     token = sessionStorage.getItem('df_tk') || ''; usuario = sessionStorage.getItem('df_us') || '';
-    if (token) { $('quemTopo').textContent = 'Produtos do site · ' + (sessionStorage.getItem('df_nm') || ''); carrega(); return; }
+    if (token) { $('quemTopo').textContent = 'Site · ' + (sessionStorage.getItem('df_nm') || ''); carrega(); return; }
     tela('telaLogin'); $('lu').focus();
   }
   function entrou(j) {
     token = j.token; sessionStorage.setItem('df_tk', token); sessionStorage.setItem('df_us', usuario); sessionStorage.setItem('df_nm', j.nome || '');
-    $('quemTopo').textContent = 'Produtos do site · ' + (j.nome || ''); carrega();
+    $('quemTopo').textContent = 'Site · ' + (j.nome || ''); carrega();
   }
   function sair(expirou) {
     if (token && !expirou) chama({ acao: 'df.sair', token: token });
-    token = ''; usuario = ''; sessionStorage.clear();
+    token = ''; usuario = ''; sessionStorage.clear(); receitas = []; recCarregada = false; aba('prod');
     $('ls').value = ''; $('lu').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
     tela('telaLogin'); $('lu').focus();
   }
@@ -355,6 +410,84 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
           if (!j.ok) return msg('msgProd', erroTxt(j), 'erro');
           produtos = j.produtos; desenha(); $('dlgProd').close(); msg('msgPainel', 'Salvo. Aparece no site em cerca de um minuto.', 'ok');
         });
+    });
+  });
+
+
+  /* ---------- abas ---------- */
+  function aba(qual) {
+    var rec = qual === 'rec';
+    $('abProd').setAttribute('aria-selected', String(!rec)); $('abRec').setAttribute('aria-selected', String(rec));
+    $('abaProdutos').hidden = rec; $('abaReceitas').hidden = !rec;
+    if (rec && !recCarregada) carregaRec();
+  }
+  $('abProd').addEventListener('click', function () { aba('prod'); });
+  $('abRec').addEventListener('click', function () { aba('rec'); });
+
+  /* ---------- receitas ---------- */
+  function carregaRec() {
+    msg('msgRec', 'Carregando as receitas…');
+    autenticada({ acao: 'df.receitas' }).then(function (j) {
+      if (!token) return;
+      if (!j.ok) return msg('msgRec', erroTxt(j), 'erro');
+      receitas = j.receitas; cafesRec = j.cafes || []; recCarregada = true; msg('msgRec', ''); desenhaRec();
+    });
+  }
+  function desenhaRec() {
+    $('listaRec').innerHTML = receitas.map(function (r, i) {
+      return '<li class="item rec' + (r.ativo ? '' : ' off') + '" data-id="' + esc(r.id) + '">' +
+        '<div><div class="cat">' + esc(r.categoria) + (r.tempo ? ' · ' + esc(r.tempo) : '') + '</div><h2>' + esc(r.nome) + '</h2>' + (r.resumo ? '<div class="rs">' + esc(r.resumo) + '</div>' : '') + '</div>' +
+        '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (r.ativo ? ' checked' : '') + ' /> <span>' + (r.ativo ? 'No site' : 'Desligada') + '</span></label>' +
+        '<button class="mini" type="button" data-a="editar">Editar</button>' +
+        '<div class="ordem"><button type="button" data-a="sobe" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>▲</button><button type="button" data-a="desce" aria-label="Descer"' + (i === receitas.length - 1 ? ' disabled' : '') + '>▼</button></div></div></li>';
+    }).join('') || '<li class="item rec"><div>Nenhuma receita ainda. Toque em "+ Nova receita".</div></li>';
+    $('catsRec').innerHTML = Array.from(new Set(['Gelados', 'Quentes', 'Com Leite'].concat(receitas.map(function (r) { return r.categoria; })))).map(function (c) { return '<option value="' + esc(c) + '">'; }).join('');
+  }
+  function corpoRec(r, ativo) {
+    return { id: r.id, nome: r.nome, categoria: r.categoria, tempo: r.tempo, resumo: r.resumo, cafe: r.cafe, ingredientes: r.ingredientes, preparo: r.preparo, ativo: ativo };
+  }
+  $('listaRec').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+    var li = b.closest('.item'), id = li.dataset.id, i = receitas.findIndex(function (r) { return r.id === id; }), r = receitas[i], a = b.dataset.a;
+    if (a === 'editar') abreRec(r);
+    else if (a === 'ativo') {
+      var novo = b.checked; msg('msgRec', 'Salvando…');
+      autenticada({ acao: 'df.receitaSalvar', receita: corpoRec(r, novo) }).then(function (j) {
+        if (!j.ok) { b.checked = !novo; return msg('msgRec', erroTxt(j), 'erro'); }
+        receitas = j.receitas; desenhaRec(); msg('msgRec', novo ? 'Ligada: aparece no site.' : 'Desligada: some do site.', 'ok');
+      });
+    } else if (a === 'sobe' || a === 'desce') {
+      var k = a === 'sobe' ? i - 1 : i + 1, ids = receitas.map(function (x) { return x.id; });
+      ids.splice(k, 0, ids.splice(i, 1)[0]); msg('msgRec', 'Salvando a ordem…');
+      autenticada({ acao: 'df.receitaOrdem', ids: ids }).then(function (j) {
+        if (!j.ok) return msg('msgRec', erroTxt(j), 'erro');
+        receitas = j.receitas; desenhaRec(); msg('msgRec', 'Ordem salva.', 'ok');
+      });
+    }
+  });
+  function abreRec(r) {
+    editandoRec = r || null;
+    $('tRec').textContent = r ? 'Editar receita' : 'Nova receita';
+    $('rNome').value = r ? r.nome : ''; $('rCat').value = r ? r.categoria : ''; $('rTempo').value = r ? r.tempo : '';
+    $('rResumo').value = r ? r.resumo : ''; $('rIng').value = r ? r.ingredientes : ''; $('rPre').value = r ? r.preparo : '';
+    $('rAtivo').checked = r ? r.ativo : true;
+    $('rCafe').innerHTML = '<option value="">Nenhum</option>' + cafesRec.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.nome) + '</option>'; }).join('');
+    $('rCafe').value = r ? r.cafe : ''; msg('msgRecForm', ''); $('btRecSalva').disabled = false; $('dlgRec').showModal();
+  }
+  $('btNovaRec').addEventListener('click', function () { abreRec(null); });
+  $('btRecCancela').addEventListener('click', function () { $('dlgRec').close(); });
+  $('fRec').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = { id: editandoRec ? editandoRec.id : '', nome: $('rNome').value.trim(), categoria: $('rCat').value.trim(), tempo: $('rTempo').value.trim(), resumo: $('rResumo').value.trim(),
+      cafe: $('rCafe').value, ingredientes: $('rIng').value, preparo: $('rPre').value };
+    if (!r.nome) return msg('msgRecForm', erroTxt({ erro: 'nome' }), 'erro');
+    if (!r.ingredientes.trim()) return msg('msgRecForm', erroTxt({ erro: 'ingredientes' }), 'erro');
+    if (!r.preparo.trim()) return msg('msgRecForm', erroTxt({ erro: 'preparo' }), 'erro');
+    $('btRecSalva').disabled = true; msg('msgRecForm', 'Salvando…');
+    autenticada({ acao: 'df.receitaSalvar', receita: corpoRec(r, $('rAtivo').checked) }).then(function (j) {
+      $('btRecSalva').disabled = false;
+      if (!j.ok) return msg('msgRecForm', erroTxt(j), 'erro');
+      receitas = j.receitas; cafesRec = j.cafes || cafesRec; desenhaRec(); $('dlgRec').close(); msg('msgRec', 'Salva. Aparece no site em cerca de um minuto.', 'ok');
     });
   });
 
