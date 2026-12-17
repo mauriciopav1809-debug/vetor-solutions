@@ -46,7 +46,13 @@
     wifi: '<svg viewBox="0 0 32 32"><path d="M4 12a17 17 0 0 1 24 0M8 16.5a11 11 0 0 1 16 0M12 21a5 5 0 0 1 8 0"/><circle cx="16" cy="25" r="1.3"/></svg>',
     pata: '<svg viewBox="0 0 32 32"><circle cx="9" cy="13" r="2.5"/><circle cx="14" cy="8" r="2.5"/><circle cx="20" cy="8" r="2.5"/><circle cx="25" cy="13" r="2.5"/><path d="M17 15c-4 0-7 5-7 8 0 2 2 3 4 2.5s4-.5 6 0 4-.5 4-2.5c0-3-3-8-7-8z"/></svg>',
     caixa: '<svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M10 9h12v6H10zM10 20h3M15 20h3M20 20h2M10 24h12"/></svg>',
-    achados: '<svg viewBox="0 0 32 32"><path d="M5 11h22v15H5zM11 11V7h10v4"/><circle cx="16" cy="18" r="3"/><path d="M18.2 20.2L21 23"/></svg>'
+    achados: '<svg viewBox="0 0 32 32"><path d="M5 11h22v15H5zM11 11V7h10v4"/><circle cx="16" cy="18" r="3"/><path d="M18.2 20.2L21 23"/></svg>',
+    portaria: '<svg viewBox="0 0 32 32"><path d="M5 27V9M5 12h22l-3 4H5"/><circle cx="5" cy="9" r="2"/><path d="M3 27h6"/></svg>',
+    escudo: '<svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 6.5-4.3 11.2-10 13-5.7-1.8-10-6.5-10-13V8z"/><path d="M11.5 16l3 3 6-6.5"/></svg>',
+    neve: '<svg viewBox="0 0 32 32"><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12M12 6l4 3 4-3M12 26l4-3 4 3"/></svg>',
+    predio: '<svg viewBox="0 0 32 32"><path d="M7 28V5h13v23M20 12h6v16M4 28h24M11 9h2M15 9h2M11 13h2M15 13h2M11 17h2M15 17h2M11 21h2M15 21h2"/></svg>',
+    tour: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4 16h24"/></svg>',
+    zap: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2 0 .9.4 1.8 1 2.6 1.1 1.6 2.6 2.9 4.4 3.6 1.1.5 2 .5 2.7.4.8-.1 1.5-.7 1.8-1.4.2-.4.2-.8.1-1.2l-.3-.2z"/></svg>'
   };
   function ico(n) { return I[n] || ''; }
 
@@ -67,7 +73,7 @@
   function linkAgenda(e) {
     var d = e.data.replace(/-/g, ''); var fim = new Date(e.data + 'T12:00:00'); fim.setDate(fim.getDate() + 1);
     var f = fim.getFullYear() + String(fim.getMonth() + 1).padStart(2, '0') + String(fim.getDate()).padStart(2, '0');
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.titulo + ' · Terra Morena shopping') +
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.titulo + ' · Shopping Terra Morena') +
       '&dates=' + d + '/' + f + '&details=' + encodeURIComponent(e.desc + ' (' + e.hora + ')') + '&location=' + encodeURIComponent(e.local);
   }
   function eventoLinha(e) {
@@ -130,87 +136,154 @@
   /* ---------- páginas ---------- */
   var P = {};
 
+  var T = D.textos;
+  function img(src, alt, extra) { return '<img src="assets/img/' + src + '" alt="' + esc(alt) + '" loading="lazy"' + (extra || '') + '>'; }
+  function zapLink(c, msg) { return 'https://wa.me/' + c.zap + '?text=' + encodeURIComponent(msg || 'Olá! Vi o site do Shopping Terra Morena e quero saber mais.'); }
+
   P.inicio = function () {
-    var dest = ['casa-mantiqueira', 'atelie-ipe', 'fogao-mineiro', 'barro-linho', 'cine-morena', 'cafe-terra', 'esporte-campeao', 'lumi'].map(function (id) { return porId(D.lojas, id); });
+    var dest = ['casa-mantiqueira', 'atelie-ipe', 'fogao-mineiro', 'farmacia-bem-viver', 'academia-movimento', 'cafe-terra', 'laboratorio-vida', 'barro-linho'].map(function (id) { return porId(D.lojas, id); });
     var prox = D.eventos.slice(0, 3);
-    var faixa = ['Moda', '<span class="it">Gastronomia mineira</span>', 'Cinema', '<span class="it">Encontros</span>', 'Lazer', '<span class="it">Serviços</span>', 'Sul de Minas'];
+    var faixa = ['Terra Morena', '<span class="it">canto e prosa</span>', 'Shopping', '<span class="it">Office</span>', 'Cinema', '<span class="it">Cine-teatro</span>', 'Três Corações'];
     var faixaHtml = faixa.concat(faixa).map(function (t) { return '<span>' + t + '</span>'; }).join('');
     return '' +
-    '<section class="hero" aria-label="Apresentação">' +
-      '<div class="hero-midia"><img src="assets/img/fachada.jpg" alt="Perspectiva ilustrativa da fachada do Terra Morena shopping ao entardecer" fetchpriority="high"></div>' +
-      '<span class="credito">Perspectiva ilustrativa</span>' +
-      '<div class="wrap">' +
-        '<p class="hero-sobre"><span class="pino"></span>Três Corações · Sul de Minas · 2027</p>' +
+    '<section class="hero hero--split" aria-label="Apresentação">' +
+      '<div class="hero-midia"><img src="assets/img/oficial/oficial-fachada.jpg" alt="Perspectiva do projeto: fachada do Shopping Terra Morena com palmeiras e o letreiro na entrada" fetchpriority="high"><span class="credito">Perspectiva do projeto</span></div>' +
+      '<div class="hero-texto"><div class="hero-texto-in">' +
+        '<p class="hero-sobre"><span class="pino"></span>Av. Rei Pelé, 1117 · Três Corações</p>' +
         linhas(['Um novo centro', 'para <span class="it">Três Corações</span>.'], 'h1', 't-xxl') +
+        '<p class="hero-lead">O Shopping Terra Morena vem para coroar e valorizar nossa terra, essa terra morena que é canto e prosa no hino de nossa cidade.</p>' +
         '<div class="hero-base">' +
-          '<p>Lojas, gastronomia mineira, cinema e lazer num só lugar, na Av. Rei Pelé. Acompanhe a obra e seja dos primeiros a saber de cada novidade.</p>' +
           '<div><span class="rotulo rotulo--claro" style="display:block;margin-bottom:12px">Faltam para a inauguração</span><div class="contagem" id="contagem"></div></div>' +
-          '<div class="hero-cta"><a class="btn btn--claro" href="#/obra">Acompanhe a obra ' + I.seta + '</a><a class="btn btn--contorno" href="#/lojista">Seja lojista</a></div>' +
+          '<div class="hero-cta"><a class="btn btn--claro" href="#/corretores">Fale com os corretores ' + I.seta + '</a><a class="btn btn--contorno" href="' + D.config.tour + '" target="_blank" rel="noopener">Tour virtual</a></div>' +
         '</div>' +
-      '</div>' +
+      '</div></div>' +
     '</section>' +
     '<div class="faixa" aria-hidden="true"><div class="faixa-trilho">' + faixaHtml + '</div></div>' +
 
     '<section class="sec" aria-label="Atalhos"><div class="wrap"><div class="atalhos">' +
-      [['lojas', '#/lojas', 'Lojas', D.lojas.length + ' operações'], ['garfo', '#/gastronomia', 'Gastronomia', 'Do pão de queijo à parrilla'], ['cinema', '#/cinema', 'Cinema', 'Programação da semana'], ['mapa', '#/mapa', 'Mapa', 'Encontre cada loja'], ['agenda', '#/eventos', 'Eventos', 'Agenda de lançamento'], ['rota', '#/visite', 'Como chegar', 'Horários e serviços']]
-        .map(function (a) { return '<a class="atalho reveal" href="' + a[1] + '">' + ico(a[0]) + I.setaDiag + '<div><b>' + a[2] + '</b><small>' + a[3] + '</small></div></a>'; }).join('') +
+      [['lojas', '#/lojas', 'Lojas', '38 lojas previstas'], ['cinema', '#/cinema', 'Cinema', 'E cine-teatro de 270 lugares'], ['predio', '#/office', 'Office', '48 salas comerciais'], ['mapa', '#/mapa', 'Mapa', 'Encontre cada loja'], ['tour', D.config.tour, 'Tour virtual', 'Passeie pelo projeto'], ['rota', '#/visite', 'Como chegar', 'Av. Rei Pelé, 1117']]
+        .map(function (a) { var ext = /^http/.test(a[1]) ? ' target="_blank" rel="noopener"' : ''; return '<a class="atalho reveal" href="' + a[1] + '"' + ext + '>' + ico(a[0]) + I.setaDiag + '<div><b>' + a[2] + '</b><small>' + a[3] + '</small></div></a>'; }).join('') +
     '</div></div></section>' +
 
-    '<section class="sec" style="padding-top:0" aria-labelledby="t-manifesto"><div class="wrap">' +
-      '<div class="manifesto"><div><span class="rotulo"><span class="num-sec">01</span>O projeto</span><div style="height:22px"></div>' +
-        linhas(['Feito com a cor', 'da nossa <span class="it">terra</span>,', 'pensado para ficar.'], 'h2', 't-xl') + '</div>' +
-        '<div><p class="lead reveal">O Terra Morena nasce na entrada da cidade que é sede da Escola de Sargentos das Armas e berço do Rei do Futebol. Arquitetura de materiais naturais, praça central iluminada por luz do dia e um mix pensado para quem vive no Sul de Minas.</p>' +
-        '<a class="link-seta reveal" href="#/obra">Conheça a obra ' + I.seta + '</a></div></div>' +
-      '<div class="numeros">' + D.numeros.map(function (n) { return '<div class="numero reveal"><b data-contar="' + n.valor + '">0</b><span>' + esc(n.rotulo) + '</span></div>'; }).join('') + '</div>' +
+    '<section class="sec" style="padding-top:0" aria-labelledby="t-historia"><div class="wrap">' +
+      '<div class="manifesto"><div><span class="rotulo"><span class="num-sec">01</span>Sobre o shopping</span><div style="height:22px"></div>' +
+        linhas(['Faça parte', 'dessa <span class="it">história</span>!'], 'h2', 't-xl') + '</div>' +
+        '<div><p class="lead reveal">' + esc(T.historia) + '</p>' +
+        '<a class="link-seta reveal" href="#/corretores">Reserve o seu espaço ' + I.seta + '</a></div></div>' +
+      '<div class="numeros">' + D.numeros.map(function (n) { return '<div class="numero reveal"><b data-contar="' + n.valor + '" data-sufixo="' + n.sufixo + '">0</b><span>' + esc(n.rotulo) + '</span></div>'; }).join('') + '</div>' +
     '</div></section>' +
 
-    '<section class="sec" style="padding-top:0" aria-label="Ambientes"><div class="wrap"><div class="ambientes">' +
-      '<a class="ambiente ambiente--alto cortina" href="#/mapa"><img src="assets/img/atrio.jpg" alt="Perspectiva ilustrativa do átrio central com jardim e claraboia" loading="lazy"><span class="ilustrativa">Imagem ilustrativa</span><div><span class="rotulo rotulo--claro">Praça central</span><h3>Luz natural no <span class="it">coração</span> do shopping</h3><p>Um jardim interno sob a claraboia de madeira, entre os dois pisos.</p></div></a>' +
-      '<a class="ambiente cortina" href="#/gastronomia"><img src="assets/img/praca-alimentacao.jpg" alt="Perspectiva ilustrativa da praça de alimentação" loading="lazy"><span class="ilustrativa">Imagem ilustrativa</span><div><span class="rotulo rotulo--claro">Piso Superior</span><h3>Praça de alimentação</h3><p>Oito restaurantes e um terraço com vista para a serra.</p></div></a>' +
-      '<a class="ambiente cortina" href="#/cinema"><img src="assets/img/cinema.jpg" alt="Perspectiva ilustrativa do saguão do cinema" loading="lazy"><span class="ilustrativa">Imagem ilustrativa</span><div><span class="rotulo rotulo--claro">Cine Morena</span><h3>Cinco salas, uma VIP</h3><p>Projeção a laser e poltronas reclináveis.</p></div></a>' +
-    '</div></div></section>' +
+    '<section class="sec sec--areia" aria-labelledby="t-local"><div class="wrap">' +
+      '<div class="sec-topo"><div><span class="rotulo"><span class="num-sec">02</span>Fácil acesso!</span><div style="height:18px"></div>' + linhas([esc(T.localTitulo).replace('privilegiada', '<span class="it">privilegiada</span>')], 'h2', 't-l') + '</div>' +
+      '<p class="lead reveal">' + esc(T.local) + '</p></div>' +
+      '<figure class="cortina panorama"><img src="assets/img/oficial/oficial-frente.jpg" alt="Perspectiva do projeto: frente do Shopping Terra Morena à noite, vista da avenida" loading="lazy"></figure>' +
+      '<div class="diferenciais">' + T.diferenciais.map(function (d, i) { return '<div class="diferencial reveal"><span class="num-sec">0' + (i + 1) + '</span><b>' + esc(d.titulo) + '</b><p>' + esc(d.texto) + '</p></div>'; }).join('') + '</div>' +
+    '</div></section>' +
 
-    '<section class="sec sec--areia" aria-labelledby="t-guia"><div class="wrap">' +
-      '<div class="sec-topo"><div><span class="rotulo"><span class="num-sec">02</span>Guia de lojas</span><div style="height:18px"></div>' + linhas(['Quem vem', 'com a <span class="it">gente</span>'], 'h2', 't-l') + '</div>' +
-      '<div style="display:grid;gap:18px;justify-items:start"><p class="lead reveal">Marcas de moda, casa, beleza e serviços para resolver a vida sem sair da cidade.</p><a class="link-seta" href="#/lojas">Ver todas as lojas ' + I.seta + '</a></div></div>' +
+    '<section class="sec" aria-labelledby="t-guia"><div class="wrap">' +
+      '<div class="sec-topo"><div><span class="rotulo"><span class="num-sec">03</span>' + esc(T.shoppingTitulo) + '</span><div style="height:18px"></div>' + linhas(['38 lojas,', 'muitos <span class="it">segmentos</span>'], 'h2', 't-l') + '</div>' +
+      '<div style="display:grid;gap:18px;justify-items:start"><p class="lead reveal">' + esc(T.shopping) + '</p>' +
+        '<div class="previstas reveal"><span class="rotulo">Lojas para locação, previsto</span><div class="meta">' + T.lojasPrevistas.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div></div></div></div>' +
+      '<p class="nota-demo reveal">Prévia do guia de lojas: nomes ilustrativos, para mostrar como cada operação vai aparecer no site.</p>' +
       '<div class="trilho">' + dest.map(lojaCard).join('') + '</div>' +
+      '<a class="link-seta" href="#/lojas" style="margin-top:20px">Ver o guia completo ' + I.seta + '</a>' +
     '</div></section>' +
 
     '<section class="sec sec--escura" aria-labelledby="t-cine"><div class="wrap cine-teaser">' +
-      '<div><span class="rotulo rotulo--claro"><span class="num-sec">03</span>Cine Morena</span><div style="height:22px"></div>' + linhas(['A sessão', 'de sexta volta', 'a ser <span class="it">aqui</span>.'], 'h2', 't-xl') +
-      '<p class="lead reveal" style="margin:28px 0 32px">Filmes, horários, salas e classificação na mesma tela, com compra de ingresso em dois toques.</p><a class="btn btn--ocre" href="#/cinema">Ver programação ' + I.seta + '</a></div>' +
-      '<div class="cartazes reveal">' + D.filmes.slice(0, 3).map(cartaz).join('') + '</div>' +
+      '<div><span class="rotulo rotulo--claro"><span class="num-sec">04</span>Cinema e cine-teatro</span><div style="height:22px"></div>' + linhas(['Diversão para', 'toda a <span class="it">família</span>'], 'h2', 't-xl') +
+      '<p class="lead reveal" style="margin:28px 0 32px">' + esc(T.cinema) + '</p><a class="btn btn--ocre" href="#/cinema">Ver como fica a programação ' + I.seta + '</a></div>' +
+      '<div class="cine-visual reveal"><figure class="cortina">' + img('oficial/oficial-cinema.jpg', 'Identidade do Terra Morena Cinema: balde de pipoca nas poltronas vermelhas') + '</figure>' +
+        '<div class="cartazes">' + D.filmes.slice(0, 3).map(cartaz).join('') + '</div></div>' +
     '</div></section>' +
 
-    '<section class="sec" aria-labelledby="t-mapa"><div class="wrap">' +
-      '<div class="sec-topo"><div><span class="rotulo"><span class="num-sec">04</span>Mapa do shopping</span><div style="height:18px"></div>' + linhas(['Encontre tudo', 'sem <span class="it">rodeio</span>'], 'h2', 't-l') + '</div>' +
-      '<div style="display:grid;gap:18px;justify-items:start"><p class="lead reveal">Dois pisos, busca por nome e a loja acesa na planta. Toque em qualquer espaço para ver o que é.</p><a class="btn" href="#/mapa">Abrir o mapa ' + I.seta + '</a></div></div>' +
-      '<a class="mapa-palco reveal" href="#/mapa" style="display:block" aria-label="Abrir o mapa interativo">' + svgMapa('T', true) + '</a>' +
+    blocoOffice(true) +
+
+    '<section class="sec sec--areia" aria-labelledby="t-mapa"><div class="wrap">' +
+      '<div class="sec-topo"><div><span class="rotulo"><span class="num-sec">06</span>Mapa do shopping</span><div style="height:18px"></div>' + linhas(['Encontre tudo', 'sem <span class="it">rodeio</span>'], 'h2', 't-l') + '</div>' +
+      '<div style="display:grid;gap:18px;justify-items:start"><p class="lead reveal">Busca por nome e a loja acesa na planta. Quando as plantas oficiais forem liberadas, este mapa passa a seguir o projeto.</p><a class="btn" href="#/mapa">Abrir o mapa ' + I.seta + '</a></div></div>' +
+      '<a class="mapa-palco reveal" href="#/mapa" style="display:block;background:var(--offwhite)" aria-label="Abrir o mapa interativo">' + svgMapa('T', true) + '</a>' +
     '</div></section>' +
+
+    blocoTour() +
 
     '<section class="sec sec--areia" aria-labelledby="t-eventos"><div class="wrap">' +
-      '<div class="sec-topo"><div><span class="rotulo"><span class="num-sec">05</span>Agenda</span><div style="height:18px"></div>' + linhas(['Antes mesmo', 'de <span class="it">abrir</span>'], 'h2', 't-l') + '</div>' +
+      '<div class="sec-topo"><div><span class="rotulo"><span class="num-sec">08</span>Agenda</span><div style="height:18px"></div>' + linhas(['Antes mesmo', 'de <span class="it">abrir</span>'], 'h2', 't-l') + '</div>' +
       '<a class="link-seta" href="#/eventos">Agenda completa ' + I.seta + '</a></div>' +
       '<div class="eventos">' + prox.map(eventoLinha).join('') + '</div>' +
     '</div></section>' +
 
     blocoObra(true) +
+    blocoCorretores(true) +
     blocoCtas() +
+    blocoMarca() +
 
-    '<section class="sec final" aria-label="Instagram"><div class="wrap"><span class="rotulo">@terramorenashopping</span>' +
-      linhas(['Siga de perto', 'cada <span class="it">tijolo</span>.'], 'h2', 't-xl') +
+    '<section class="sec final" aria-label="Instagram"><div class="wrap"><img class="final-logo reveal" src="assets/img/oficial/logo-tm-completo.png" alt="Terra Morena Shopping" loading="lazy"><span class="rotulo">@terramorenashopping</span>' +
+      linhas(['Siga de perto', 'cada <span class="it">novidade</span>.'], 'h2', 't-xl') +
       '<a class="btn" href="' + D.config.instagram + '" target="_blank" rel="noopener">Seguir no Instagram ' + I.seta + '</a></div></section>';
   };
+
+  function blocoOffice(naHome) {
+    return '<section class="sec" aria-labelledby="t-office"><div class="wrap">' +
+      '<div class="office-topo"><div><img class="office-logo reveal" src="assets/img/oficial/logo-office.png" alt="Terra Morena Office" loading="lazy">' +
+        '<span class="rotulo"><span class="num-sec">' + (naHome ? '05' : '01') + '</span>Sobre o Office</span><div style="height:18px"></div>' +
+        linhas(['Bem-estar para você', 'e seus <span class="it">clientes</span>'], naHome ? 'h2' : 'h1', 't-xl') + '</div>' +
+        '<div><p class="lead reveal">' + esc(T.office) + '</p><ul class="lista-check reveal">' + T.officeItens.map(function (t, i) { return '<li><b>0' + (i + 1) + '</b><span>' + esc(t) + '</span></li>'; }).join('') + '</ul></div></div>' +
+      '<div class="office-galeria">' +
+        '<figure class="cortina office-g1">' + img('oficial/oficial-office-recepcao.jpg', 'Perspectiva do projeto: recepção do Terra Morena Office') + '</figure>' +
+        '<figure class="cortina office-g2">' + img('oficial/oficial-office-predio.jpg', 'Perspectiva do projeto: fachada envidraçada do Office') + '</figure>' +
+        '<figure class="cortina office-g3">' + img('oficial/oficial-office-hall.jpg', 'Perspectiva do projeto: hall de entrada do Office') + '</figure>' +
+        (naHome ? '' : '<figure class="cortina office-g4">' + img('oficial/oficial-office-lounge.jpg', 'Perspectiva do projeto: área de espera do Office') + '</figure>') +
+      '</div>' +
+      '<div class="diferenciais diferenciais--3">' + T.officeDestaques.map(function (d) { return '<div class="diferencial reveal"><b>' + esc(d.titulo) + '</b><p>' + esc(d.texto) + '</p></div>'; }).join('') + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px">' + (naHome ? '<a class="btn" href="#/office">Conheça o Office ' + I.seta + '</a>' : '') + '<a class="btn btn--contorno" href="#/corretores">Fale com os corretores</a></div>' +
+    '</div></section>';
+  }
+
+  function blocoMarca() {
+    return '<section class="sec sec--areia" aria-labelledby="t-marca"><div class="wrap">' +
+      '<div class="sec-topo"><div><span class="rotulo">Proposta à parte · Vetor Solutions</span><div style="height:18px"></div>' + linhas(['Refinamento', 'da <span class="it">marca</span>'], 'h2', 't-l') + '</div>' +
+      '<p class="lead reveal">A logo de hoje só existe em imagem pequena, que serrilha ao ampliar. A proposta mantém a identidade (os quatro arcos, as cores da terra, o letreiro em duas linhas) e entrega tudo em vetor, pronto para fachada, placas e redes.</p></div>' +
+      '<div class="marca-comparar">' +
+        '<figure class="reveal"><div class="marca-arte"><img src="assets/img/oficial/logo-tm-completo.png" alt="Logo atual do Shopping Terra Morena" loading="lazy"></div><figcaption><b>Hoje</b>Arquivo do site oficial, 321 px</figcaption></figure>' +
+        '<figure class="reveal"><div class="marca-arte"><img src="assets/img/marca/logo-refinado-vertical.svg" alt="Proposta de logo refinada do Shopping Terra Morena" loading="lazy"></div><figcaption><b>Proposta</b>Vetor, paleta fechada, letreiro ajustado</figcaption></figure>' +
+        '<figure class="reveal marca-escura"><div class="marca-arte"><img src="assets/img/marca/logo-refinado-horizontal-claro.svg" alt="Versão horizontal para fundo escuro" loading="lazy"></div><figcaption><b>Horizontal</b>Para fundo escuro, cabeçalho e fachada</figcaption></figure>' +
+      '</div><div class="marca-padrao reveal" aria-hidden="true"></div>' +
+    '</div></section>';
+  }
+
+  function blocoTour() {
+    return '<section class="sec sec--escura" aria-labelledby="t-tour"><div class="wrap">' +
+      '<div class="sec-topo"><div><span class="rotulo rotulo--claro"><span class="num-sec">07</span>Tour virtual</span><div style="height:18px"></div>' + linhas(['Faça um tour', 'pelo <span class="it">shopping</span>'], 'h2', 't-l') + '</div>' +
+      '<p class="lead reveal">' + esc(T.tour) + ' Acesse e viva essa experiência como se estivesse aqui!</p></div>' +
+      '<div class="tour reveal" id="tour"><img src="assets/img/oficial/oficial-terraco.jpg" alt="Perspectiva do projeto: terraço com mesas e jardim" loading="lazy">' +
+        '<button class="tour-play" type="button" data-tour><span>' + ico('tour') + '</span>Começar o tour aqui</button>' +
+        '<a class="tour-fora" href="' + D.config.tour + '" target="_blank" rel="noopener">Abrir em tela cheia ' + I.seta + '</a></div>' +
+    '</div></section>';
+  }
+
+  function blocoCorretores(naHome) {
+    return '<section class="sec" aria-labelledby="t-corretores"><div class="wrap">' +
+      '<div class="sec-topo"><div><span class="rotulo"><span class="num-sec">' + (naHome ? '10' : '01') + '</span>Fale com nossos corretores</span><div style="height:18px"></div>' +
+        linhas(['Reserve o seu', '<span class="it">espaço</span>'], naHome ? 'h2' : 'h1', naHome ? 't-l' : 't-xl') + '</div>' +
+      '<p class="lead reveal">Salas comerciais do Office à venda e lojas do shopping para locação. Atendimento direto pelo WhatsApp.</p></div>' +
+      '<div class="corretores">' + D.contatos.map(function (c) {
+        return '<article class="corretor reveal"><span class="rotulo">' + esc(c.papel) + '</span><h3>' + esc(c.nome) + '</h3><p>' + esc(c.tel) + '</p>' +
+          '<div class="corretor-acoes"><a class="btn" href="' + zapLink(c) + '" target="_blank" rel="noopener">' + I.zap + 'WhatsApp</a><a class="btn btn--contorno" href="tel:+' + c.zap + '">Ligar</a></div></article>';
+      }).join('') +
+      '<article class="corretor corretor--info reveal"><span class="rotulo">E-mail e endereço</span><h3><a href="mailto:' + D.config.email + '">' + esc(D.config.email) + '</a></h3><p>Avenida Rei Pelé, 1117, Três Corações · MG</p>' +
+        '<div class="corretor-acoes"><a class="btn btn--contorno" href="' + D.config.mapsRota + '" target="_blank" rel="noopener">Como chegar</a></div></article>' +
+      '</div></div></section>';
+  }
 
   function blocoObra(naHome) {
     var concl = D.obra.filter(function (e) { return e.status === 'concluida'; }).length;
     return '<section class="sec sec--escura" aria-labelledby="t-obra"><div class="wrap obra-grid">' +
-      '<div><span class="rotulo rotulo--claro"><span class="num-sec">' + (naHome ? '06' : '01') + '</span>Acompanhe a obra</span><div style="height:22px"></div>' +
-        linhas(['Cada etapa,', 'à <span class="it">vista</span>.'], naHome ? 'h2' : 'h2', 't-xl') +
-        '<p class="lead reveal" style="margin-top:26px">' + concl + ' de ' + D.obra.length + ' etapas concluídas. Fotos novas todo mês, direto do canteiro na Av. Rei Pelé.</p>' +
-        '<div class="reveal" style="margin-top:34px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="rotulo rotulo--claro">Avanço físico</span><b style="font:300 44px/1 var(--display)" data-contar="' + D.obraPercentual + '" data-sufixo="%">0%</b></div>' +
+      '<div><span class="rotulo rotulo--claro"><span class="num-sec">' + (naHome ? '09' : '01') + '</span>Acompanhe a obra</span><div style="height:22px"></div>' +
+        linhas(['Cada etapa,', 'à <span class="it">vista</span>.'], 'h2', 't-xl') +
+        '<p class="lead reveal" style="margin-top:26px">' + concl + ' de ' + D.obra.length + ' etapas concluídas. Na versão final, fotos novas do canteiro todo mês.</p>' +
+        '<div class="reveal" style="margin-top:34px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="rotulo rotulo--claro">Avanço físico (ilustrativo)</span><b style="font:300 44px/1 var(--display)" data-contar="' + D.obraPercentual + '" data-sufixo="%">0%</b></div>' +
         '<div class="barra-obra"><i data-largura="' + D.obraPercentual + '"></i></div></div>' +
-        '<figure class="cortina" style="margin:34px 0 0"><img src="assets/img/obra.jpg" alt="Imagem ilustrativa do canteiro de obras" loading="lazy"></figure>' +
+        '<figure class="cortina" style="margin:34px 0 0;position:relative"><img src="assets/img/oficial/oficial-lateral.jpg" alt="Perspectiva do projeto: entrada lateral iluminada" loading="lazy"></figure>' +
       '</div>' +
       '<div><ol class="etapas">' + D.obra.map(function (e) {
         var st = { concluida: 'Concluída', andamento: 'Em andamento', prevista: 'Prevista' }[e.status];
@@ -221,7 +294,7 @@
   }
 
   function blocoCtas() {
-    return '<section class="sec" aria-label="Cadastros"><div class="wrap cta-duplo">' +
+    return '<section class="sec" style="padding-top:0" aria-label="Cadastros"><div class="wrap cta-duplo">' +
       '<div class="cta-bloco cta-bloco--terra reveal"><span class="rotulo rotulo--claro">Lista de espera</span>' +
         '<h2 class="t-m">Seja convidado para a <span class="it">pré-inauguração</span>.</h2>' +
         '<p>Convites, lojas confirmadas e vagas de emprego em primeira mão. Sem excesso de mensagens.</p>' +
@@ -229,17 +302,18 @@
           '<div class="linha-form"><div class="campo"><label for="n-nome">Nome</label><input id="n-nome" name="nome" autocomplete="given-name" required></div>' +
           '<div class="campo"><label for="n-zap">WhatsApp</label><input id="n-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(35) 9 0000-0000" required></div></div>' +
           '<fieldset style="border:0;padding:0;margin:4px 0 0"><legend class="campo" style="font-size:12.5px;font-weight:700;margin-bottom:8px">O que mais te interessa</legend><div class="interesses">' +
-            ['Cinema', 'Gastronomia', 'Moda', 'Vagas de emprego', 'Eventos'].map(function (t) { return '<label><input type="checkbox" name="interesses" value="' + t + '"><span>' + t + '</span></label>'; }).join('') +
+            ['Cinema', 'Cine-teatro', 'Alimentação', 'Vestuário', 'Vagas de emprego'].map(function (t) { return '<label><input type="checkbox" name="interesses" value="' + t + '"><span>' + t + '</span></label>'; }).join('') +
           '</div></fieldset>' +
-          '<label class="check"><input type="checkbox" name="consentimento" required> <span>Aceito receber novidades do Terra Morena shopping e conheço a política de privacidade.</span></label>' +
+          '<label class="check"><input type="checkbox" name="consentimento" required> <span>Aceito receber novidades do Shopping Terra Morena.</span></label>' +
           '<button class="btn btn--claro" type="submit">Entrar na lista ' + I.seta + '</button>' +
         '</form></div>' +
       '<div class="cta-bloco cta-bloco--areia reveal"><span class="rotulo">Comercialização</span>' +
-        '<h2 class="t-m">Sua marca na <span class="it">primeira</span> leva de lojas.</h2>' +
-        '<p>Plantas disponíveis, perfil do público e condições de lançamento para quem abre junto com o shopping.</p>' +
-        '<div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#/lojista">Quero ser lojista ' + I.seta + '</a><a class="btn btn--contorno" href="#/mapa">Ver plantas</a></div></div>' +
+        '<h2 class="t-m">Sua marca ou seu escritório no <span class="it">Terra Morena</span>.</h2>' +
+        '<p>Lojas para locação no shopping e 48 salas comerciais à venda no Office, todas com estacionamento privativo.</p>' +
+        '<div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#/lojista">Quero ser lojista ' + I.seta + '</a><a class="btn btn--contorno" href="#/office">Salas do Office</a></div></div>' +
     '</div></section>';
   }
+
 
   /* Guia de lojas (e gastronomia, com filtro fixo) */
   function paginaLojas(modoGastro) {
@@ -248,8 +322,9 @@
     var html = '<div class="pagina"><div class="wrap">' +
       (modoGastro
         ? topoPagina('02', 'Gastronomia', ['Sabor de Minas,', 'mesa do <span class="it">mundo</span>.'], 'Do café coado com pão de queijo ao grelhado na parrilla: ' + base.length + ' operações entre a praça de alimentação e o café do térreo.')
-        : topoPagina('01', 'Guia de lojas', ['Tudo o que', 'você <span class="it">procura</span>.'], base.length + ' operações em dois pisos. Busque pelo nome ou filtre por segmento.')) +
-      (modoGastro ? '<figure class="cortina" style="margin:0 0 48px;aspect-ratio:21/9"><img src="assets/img/praca-alimentacao.jpg" alt="Perspectiva ilustrativa da praça de alimentação" style="width:100%;height:100%;object-fit:cover"></figure>' : '') +
+        : topoPagina('01', 'Guia de lojas', ['Tudo o que', 'você <span class="it">procura</span>.'], esc(T.shopping))) +
+      '<p class="nota-demo reveal">Prévia do guia: nomes de lojas ilustrativos, para mostrar busca, filtros e fichas funcionando.</p>' +
+      (modoGastro ? '<figure class="cortina" style="margin:0 0 48px;aspect-ratio:21/9;position:relative"><img src="assets/img/praca-alimentacao.jpg" alt="Imagem ilustrativa de uma área de alimentação" style="width:100%;height:100%;object-fit:cover"><span class="ilustrativa">Imagem ilustrativa</span></figure>' : '') +
       '<div class="ferramentas"><div class="busca"><label class="sr-only" for="busca">Buscar loja</label>' + I.busca.replace('<svg', '<svg aria-hidden="true"') + '<input id="busca" type="search" placeholder="' + (modoGastro ? 'Buscar restaurante ou prato' : 'Buscar loja, marca ou serviço') + '" autocomplete="off"></div>' +
       (cats.length ? '<div class="filtros" role="group" aria-label="Filtrar por segmento"><button class="filtro" data-cat="" aria-pressed="true">Todas <span class="qt">' + base.length + '</span></button>' +
         cats.map(function (c) { var n = base.filter(function (l) { return l.cat === c.id; }).length; return '<button class="filtro" data-cat="' + c.id + '" aria-pressed="false">' + c.nome + ' <span class="qt">' + n + '</span></button>'; }).join('') + '</div>' :
@@ -294,7 +369,7 @@
       '<div><span class="rotulo">' + esc(catNome(l.cat)) + (l.ancora ? ' · Âncora' : '') + '</span><div style="height:16px"></div>' + linhas([esc(l.nome)], 'h1', 't-l') +
         '<p class="lead reveal" style="margin-top:18px">' + esc(l.desc) + '</p>' +
         '<dl class="ficha-dados reveal"><div><dt>Localização</dt><dd>' + piso(l.unidade) + ' · ' + unidadeTxt(l.unidade) + '</dd></div><div><dt>Horário</dt><dd>' + esc(hor) + '</dd></div><div><dt>Contato</dt><dd>Divulgado na inauguração</dd></div></dl>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#/mapa?loja=' + l.id + '">Ver no mapa ' + I.seta + '</a>' + (l.id === 'cine-morena' ? '<a class="btn btn--contorno" href="#/cinema">Programação</a>' : '') + '</div></div></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#/mapa?loja=' + l.id + '">Ver no mapa ' + I.seta + '</a>' + (l.id === 'terra-morena-cinema' ? '<a class="btn btn--contorno" href="#/cinema">Programação</a>' : '') + '</div></div></div>' +
       (mesmas.length ? '<div style="margin-top:clamp(64px,8vw,120px)"><span class="rotulo">Do mesmo segmento</span><div style="height:24px"></div><div class="grade-lojas">' + mesmas.map(lojaCard).join('') + '</div></div>' : '') +
     '</div></div>';
   };
@@ -369,7 +444,8 @@
   P.cinema = function () {
     var dias = diasSemana();
     var html = '<div class="sec--escura" style="min-height:100vh"><div class="pagina"><div class="wrap">' +
-      topoPagina('03', 'Cine Morena · programação', ['Em cartaz', 'nesta <span class="it">semana</span>.'], 'Cinco salas com projeção a laser e uma sala VIP. Escolha o dia e toque no horário para comprar o ingresso.') +
+      topoPagina('03', 'Terra Morena Cinema · prévia da programação', ['Em cartaz', 'nesta <span class="it">semana</span>.'], 'Cinema de alta definição de som e imagem. A sala maior é também um cine-teatro para 270 pessoas. Escolha o dia e toque no horário para comprar o ingresso.') +
+      '<p class="nota-demo nota-demo--escura reveal">Filmes e horários ilustrativos, para mostrar como a programação vai funcionar.</p>' +
       '<div class="dias" role="group" aria-label="Escolha o dia">' + dias.map(function (d, i) {
         return '<button class="dia" data-i="' + i + '" aria-pressed="' + (i === 0) + '"><small>' + (i === 0 ? 'hoje' : i === 1 ? 'amanhã' : SEMANA[d.getDay()]) + '</small><b>' + d.getDate() + '</b><small>' + MESES[d.getMonth()] + '</small></button>';
       }).join('') + '</div><div class="filmes" id="filmes"></div></div></div></div>';
@@ -383,7 +459,7 @@
             '<p>' + esc(f.sinopse) + '</p><div class="sessoes">' + ss.map(function (s) {
               var p = s.hora.split(':'), dt = new Date(d); dt.setHours(+p[0], +p[1], 0, 0);
               var passou = i === 0 && dt < agora;
-              return '<button class="sessao' + (passou ? ' is-passou' : '') + '" data-filme="' + esc(f.titulo) + '" data-hora="' + s.hora + '" data-sala="' + s.sala + '"' + (passou ? ' aria-disabled="true" tabindex="-1"' : '') + '><b>' + s.hora + '</b><small>Sala ' + s.sala + ' · ' + s.formatos.join(' · ') + '</small></button>';
+              return '<button class="sessao' + (passou ? ' is-passou' : '') + '" data-filme="' + esc(f.titulo) + '" data-hora="' + s.hora + '" data-sala="' + s.sala + '"' + (passou ? ' aria-disabled="true" tabindex="-1"' : '') + '><b>' + s.hora + '</b><small>' + (s.sala === 1 ? 'Cine-teatro' : 'Sala ' + s.sala) + ' · ' + s.formatos.join(' · ') + '</small></button>';
             }).join('') + '</div></div></article>';
         }).join('');
         $$('.sessao').forEach(function (b) {
@@ -419,13 +495,13 @@
   };
 
   P.visite = function () {
-    return '<div class="pagina"><div class="wrap">' + topoPagina('06', 'Visite', ['Horários,', 'acesso e <span class="it">serviços</span>.'], 'Tudo o que você precisa saber antes de sair de casa.') +
-      '<div class="info-grid"><div><span class="rotulo">Horário de funcionamento</span><div style="height:16px"></div>' +
+    return '<div class="pagina"><div class="wrap">' + topoPagina('06', 'Visite', ['Horários,', 'acesso e <span class="it">serviços</span>.'], esc(T.local)) +
+      '<div class="info-grid"><div><span class="rotulo">Horário de funcionamento (previsto)</span><div style="height:16px"></div>' +
         '<table class="tabela-horarios reveal"><tbody>' + D.horarios.map(function (h) { return '<tr><th scope="row">' + esc(h.area) + '</th><td>' + esc(h.semana) + '</td><td>' + esc(h.domingo) + '</td></tr>'; }).join('') + '</tbody></table>' +
         '<div style="height:48px"></div><span class="rotulo">Como chegar</span><div style="height:12px"></div><h2 class="t-m reveal">' + esc(D.config.endereco) + '</h2>' +
-        '<p class="lead reveal" style="margin-top:14px">Acesso pela BR-381 (Fernão Dias) e pelo centro da cidade. Estacionamento coberto com entrada pela própria avenida.</p>' +
-        '<div class="rotas"><a class="btn" href="' + D.config.mapsRota + '" target="_blank" rel="noopener">Traçar rota ' + I.seta + '</a><a class="btn btn--contorno" href="https://waze.com/ul?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações') + '" target="_blank" rel="noopener">Abrir no Waze</a></div></div>' +
-      '<div class="mapa-embed reveal"><iframe title="Mapa com a localização do Terra Morena shopping" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações, MG') + '&z=15&output=embed"></iframe></div></div>' +
+        '<p class="lead reveal" style="margin-top:14px">Localização estratégica no sul de Minas, às margens da Fernão Dias. Mais de 150 vagas de estacionamento e portaria automatizada.</p>' +
+        '<div class="rotas"><a class="btn" href="' + D.config.mapsRota + '" target="_blank" rel="noopener">Traçar rota ' + I.seta + '</a><a class="btn btn--contorno" href="https://waze.com/ul?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações') + '" target="_blank" rel="noopener">Abrir no Waze</a><a class="btn btn--contorno" href="' + D.config.tour + '" target="_blank" rel="noopener">Tour virtual</a></div></div>' +
+      '<div class="mapa-embed reveal"><iframe title="Mapa com a localização do Shopping Terra Morena" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações, MG') + '&z=15&output=embed"></iframe></div></div>' +
       '<div style="margin-top:clamp(72px,9vw,140px)"><div class="sec-topo"><div><span class="rotulo">Serviços</span><div style="height:16px"></div>' + linhas(['Pensado para', 'o seu <span class="it">conforto</span>'], 'h2', 't-l') + '</div></div>' +
       '<div class="servicos">' + D.servicos.map(function (s) { return '<div class="servico reveal">' + ico(s.icone) + '<b>' + esc(s.nome) + '</b><p>' + esc(s.desc) + '</p></div>'; }).join('') + '</div></div>' +
     '</div></div>';
@@ -433,37 +509,54 @@
 
   P.obra = function () {
     return '<div style="padding-top:var(--header-h);background:var(--marrom-prof)"></div>' + blocoObra(false) +
-      '<section class="sec"><div class="wrap"><div class="sec-topo"><div><span class="rotulo"><span class="num-sec">02</span>O lugar</span><div style="height:16px"></div>' + linhas(['Na entrada', 'da <span class="it">cidade</span>'], 'h2', 't-l') + '</div>' +
-      '<p class="lead reveal">Três Corações é polo do Sul de Minas, sede da Escola de Sargentos das Armas e cidade natal de Pelé. O Terra Morena fica na avenida que leva o nome do Rei, com acesso rápido à Fernão Dias.</p></div>' +
-      '<div class="mapa-embed reveal" style="aspect-ratio:21/9"><iframe title="Localização da obra" loading="lazy" src="https://maps.google.com/maps?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações, MG') + '&z=14&output=embed"></iframe></div></div></section>' + blocoCtas();
+      '<section class="sec"><div class="wrap"><div class="sec-topo"><div><span class="rotulo"><span class="num-sec">02</span>Fácil acesso!</span><div style="height:16px"></div>' + linhas(['Localização', '<span class="it">privilegiada</span>'], 'h2', 't-l') + '</div>' +
+      '<p class="lead reveal">' + esc(T.local) + '</p></div>' +
+      '<div class="obra-fotos"><figure class="cortina">' + img('oficial/oficial-esquina.jpg', 'Perspectiva do projeto: esquina com fachada em ripas e jardim') + '</figure><figure class="cortina">' + img('oficial/oficial-terraco.jpg', 'Perspectiva do projeto: terraço com mesas') + '</figure></div>' +
+      '<div class="mapa-embed reveal" style="aspect-ratio:21/9;margin-top:18px"><iframe title="Localização da obra" loading="lazy" src="https://maps.google.com/maps?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações, MG') + '&z=14&output=embed"></iframe></div></div></section>' + blocoTour() + blocoCtas();
+  };
+
+  P.office = function () {
+    return '<div style="height:calc(var(--header-h) + 24px)"></div>' + blocoOffice(false) +
+      '<section class="sec sec--areia"><div class="wrap lojista-grid"><div><span class="rotulo">48 salas comerciais</span><div style="height:16px"></div>' + linhas(['Todas com', 'estacionamento <span class="it">privativo</span>'], 'h2', 't-l') +
+      '<p class="lead reveal" style="margin-top:20px">Salas à venda, com recepção integrada ao shopping, restaurantes e cafés complementando a área de espera.</p></div>' +
+      '<div class="corretores corretores--compacto">' + D.contatos.slice(0, 2).map(function (c) {
+        return '<article class="corretor reveal"><span class="rotulo">' + esc(c.papel) + '</span><h3>' + esc(c.nome) + '</h3><p>' + esc(c.tel) + '</p><div class="corretor-acoes"><a class="btn" href="' + zapLink(c, 'Olá! Tenho interesse nas salas do Terra Morena Office.') + '" target="_blank" rel="noopener">' + I.zap + 'WhatsApp</a></div></article>';
+      }).join('') + '</div></div></section>';
+  };
+
+  P.corretores = function () {
+    return '<div style="height:calc(var(--header-h) + 24px)"></div>' + blocoCorretores(false) + blocoTour();
   };
 
   P.lojista = function () {
     return '<div class="pagina"><div class="wrap lojista-grid">' +
-      '<div>' + topoPagina('08', 'Seja lojista', ['Abra junto', 'com o <span class="it">shopping</span>.'], 'O Terra Morena reúne o público de Três Corações e das cidades vizinhas num endereço só. Fale com a comercialização e receba o book completo.') +
+      '<div>' + topoPagina('08', 'Seja lojista', ['Abra junto', 'com o <span class="it">shopping</span>.'], esc(T.shopping)) +
+        '<div class="previstas reveal" style="margin-top:8px"><span class="rotulo">Lojas para locação, previsto</span><div class="meta">' + T.lojasPrevistas.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div></div>' +
         '<ul class="lista-check">' + [
-          'Polo regional do Sul de Minas, com acesso direto pela BR-381',
-          'Público fixo e flutuante ligado à Escola de Sargentos das Armas',
-          'Plantas de 40 a 1.200 m², com âncoras já definidas',
-          'Praça de alimentação com terraço e cinema de cinco salas',
-          'Condições especiais para quem abre na inauguração'
+          'Localização estratégica no sul de Minas, às margens da Fernão Dias',
+          'No coração da parte nova da cidade, com grandes avenidas de acesso',
+          'Público do Terra Morena Office, com 48 salas comerciais no mesmo complexo',
+          'Cinema e cine-teatro de 270 lugares trazendo movimento à noite e nos fins de semana',
+          'Mais de 150 vagas de estacionamento e portaria automatizada'
         ].map(function (t, i) { return '<li class="reveal"><b>0' + (i + 1) + '</b><span>' + t + '</span></li>'; }).join('') + '</ul>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn btn--contorno" href="#/mapa">Ver as plantas no mapa</a><button class="btn btn--contorno" type="button" data-book>Baixar book comercial</button></div>' +
+        '<div class="corretores corretores--compacto" style="margin-top:28px">' + D.contatos.slice(0, 2).map(function (c) {
+          return '<article class="corretor reveal"><span class="rotulo">' + esc(c.papel) + '</span><h3>' + esc(c.nome) + '</h3><p>' + esc(c.tel) + '</p><div class="corretor-acoes"><a class="btn" href="' + zapLink(c, 'Olá! Tenho interesse em alugar uma loja no Shopping Terra Morena.') + '" target="_blank" rel="noopener">' + I.zap + 'WhatsApp</a></div></article>';
+        }).join('') + '</div>' +
       '</div>' +
-      '<div class="cta-bloco cta-bloco--areia reveal" style="align-self:start"><span class="rotulo">Fale com a comercialização</span><h2 class="t-m">Conte sobre a sua <span class="it">marca</span>.</h2>' +
+      '<div class="cta-bloco cta-bloco--areia reveal" style="align-self:start"><span class="rotulo">Ou deixe seu contato</span><h2 class="t-m">Conte sobre a sua <span class="it">marca</span>.</h2>' +
         '<form class="form" data-form="lojista" novalidate style="margin-top:12px">' +
           '<div class="campo"><label for="l-nome">Seu nome</label><input id="l-nome" name="nome" autocomplete="name" required></div>' +
           '<div class="linha-form"><div class="campo"><label for="l-marca">Marca ou empresa</label><input id="l-marca" name="marca" required></div>' +
-          '<div class="campo"><label for="l-seg">Segmento</label><select id="l-seg" name="segmento">' + D.categorias.map(function (c) { return '<option>' + c.nome + '</option>'; }).join('') + '</select></div></div>' +
+          '<div class="campo"><label for="l-seg">Segmento</label><select id="l-seg" name="segmento">' + D.categorias.map(function (c) { return '<option>' + c.nome + '</option>'; }).join('') + '<option>Sala comercial no Office</option></select></div></div>' +
           '<div class="linha-form"><div class="campo"><label for="l-email">E-mail</label><input id="l-email" name="email" type="email" autocomplete="email" required></div>' +
           '<div class="campo"><label for="l-zap">WhatsApp</label><input id="l-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel"></div></div>' +
-          '<div class="campo"><label for="l-area">Área desejada</label><select id="l-area" name="area"><option>Até 60 m²</option><option>60 a 150 m²</option><option>150 a 400 m²</option><option>Acima de 400 m²</option><option>Quiosque</option></select></div>' +
           '<div class="campo"><label for="l-msg">Mensagem</label><textarea id="l-msg" name="mensagem" rows="3"></textarea></div>' +
           '<label class="check"><input type="checkbox" name="consentimento" required> <span>Autorizo o contato da equipe de comercialização.</span></label>' +
           '<button class="btn" type="submit">Enviar contato ' + I.seta + '</button>' +
         '</form></div>' +
     '</div></div>';
   };
+
 
   P.naoEncontrado = function () {
     return '<div class="pagina"><div class="wrap">' + topoPagina('404', 'Página não encontrada', ['Ainda em', '<span class="it">obra</span>.'], 'Essa página não existe. Volte ao início e continue a visita.') + '<a class="btn" href="#/">Ir para o início ' + I.seta + '</a></div></div>';
@@ -554,7 +647,13 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-aberto')) { menuAberto(false); abrir.focus(); } });
 
   /* ---------- roteador ---------- */
-  var TITULOS = { '': 'Três Corações · 2027', lojas: 'Guia de lojas', gastronomia: 'Gastronomia', cinema: 'Cinema', mapa: 'Mapa do shopping', eventos: 'Eventos', visite: 'Horários e como chegar', obra: 'Acompanhe a obra', lojista: 'Seja lojista' };
+  var TITULOS = { '': 'Três Corações · 2027', lojas: 'Guia de lojas', gastronomia: 'Gastronomia', cinema: 'Cinema', mapa: 'Mapa do shopping', eventos: 'Eventos', visite: 'Horários e como chegar', obra: 'Acompanhe a obra', lojista: 'Seja lojista', office: 'Terra Morena Office', corretores: 'Fale com nossos corretores' };
+  function tour() {
+    var b = $('[data-tour]'); if (!b) return;
+    b.addEventListener('click', function () {
+      $('#tour').innerHTML = '<iframe title="Tour virtual do Shopping Terra Morena" src="' + D.config.tour + '" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>';
+    });
+  }
   function rota() {
     var h = location.hash.replace(/^#\/?/, ''), partes = h.split('?'), cam = partes[0].split('/'), q = {};
     (partes[1] || '').split('&').forEach(function (kv) { if (kv) { var p = kv.split('='); q[p[0]] = decodeURIComponent(p[1] || ''); } });
@@ -569,11 +668,11 @@
       app.innerHTML = r.html;
       document.body.classList.toggle('pagina-interna', nome !== '' && nome !== 'obra');
       var lj = nome === 'loja' && porId(D.lojas, cam[1]);
-      document.title = 'Terra Morena shopping | ' + (lj ? lj.nome : (TITULOS[nome] || 'Página não encontrada'));
+      document.title = 'Shopping Terra Morena | ' + (lj ? lj.nome : (TITULOS[nome] || 'Página não encontrada'));
       $$('.nav a').forEach(function (a) { a.toggleAttribute('aria-current', a.getAttribute('href') === '#/' + nome); if (a.getAttribute('href') === '#/' + nome) a.setAttribute('aria-current', 'page'); });
       window.scrollTo(0, 0);
       if (r.init) r.init();
-      observar(); contagem(); formularios(); aoRolar();
+      observar(); contagem(); formularios(); tour(); aoRolar();
       app.classList.remove('is-saindo');
       if (nome !== '') app.focus({ preventScroll: true });
     }, app.innerHTML ? 220 : 0);

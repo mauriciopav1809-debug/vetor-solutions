@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Terra Morena shopping | Três Corações · 2027</title>
-<meta name="description" content="O novo shopping de Três Corações (MG). Lojas, gastronomia mineira, cinema e lazer na Av. Rei Pelé, 1117. Inauguração prevista para 2027.">
+<title>Shopping Terra Morena | Três Corações · 2027</title>
+<meta name="description" content="Shopping Terra Morena, em Três Corações (MG): 38 lojas, cinema e cine-teatro de 270 lugares, Terra Morena Office com 48 salas comerciais e mais de 150 vagas. Av. Rei Pelé, 1117.">
 <meta name="theme-color" content="#241812">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/oficial/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/oficial/favicon-180.png">
 <!-- Compartilhamento (WhatsApp e redes): miniatura grande 1200x630. Trocar o nome do arquivo ao trocar a arte. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Terra Morena shopping">
-<meta property="og:title" content="Terra Morena shopping · Três Corações ganha um novo centro">
-<meta property="og:description" content="Lojas, gastronomia mineira, cinema e lazer. Inauguração prevista para 2027 na Av. Rei Pelé.">
-<meta property="og:image" content="https://vetorsolutions.dev.br/propostas/terra-morena/assets/img/og-terra-morena-v2.jpg">
+<meta property="og:site_name" content="Shopping Terra Morena">
+<meta property="og:title" content="Shopping Terra Morena · Faça parte dessa história!">
+<meta property="og:description" content="38 lojas, cinema e cine-teatro, Terra Morena Office com 48 salas comerciais. Av. Rei Pelé, 1117 · Três Corações.">
+<meta property="og:image" content="https://vetorsolutions.dev.br/propostas/terra-morena/assets/img/og-terra-morena-v2-1.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://vetorsolutions.dev.br/propostas/terra-morena/">
@@ -21,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/fachada.jpg">
+<link rel="preload" as="image" href="assets/img/oficial/oficial-fachada.jpg">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -30,14 +31,14 @@
 
 <header class="header" id="header">
   <div class="wrap">
-    <a class="logo" href="#/" aria-label="Terra Morena shopping, início">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 20c4-5 7-7 11-7s7 2 11 7" fill="none" stroke="#C58B3C" stroke-width="1.8" stroke-linecap="round"/><path d="M8 24c3-3 5-4 8-4s5 1 8 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-      <b>Terra Morena</b><span>shopping</span>
+    <a class="logo logo--oficial" href="#/" aria-label="Shopping Terra Morena, início">
+      <img class="logo-escuro" src="assets/img/oficial/logo-tm.png" alt="" width="186" height="106">
+      <img class="logo-claro" src="assets/img/oficial/logo-tm-claro.png" alt="" width="186" height="106">
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#/lojas">Lojas</a>
-      <a href="#/gastronomia">Gastronomia</a>
       <a href="#/cinema">Cinema</a>
+      <a href="#/office">Office</a>
       <a href="#/mapa">Mapa</a>
       <a href="#/eventos">Eventos</a>
       <a href="#/visite">Visite</a>
@@ -45,7 +46,7 @@
     </nav>
     <div class="header-acoes">
       <span class="aberto" id="statusObra"><i></i><span>Em obra · inauguração 2027</span></span>
-      <a class="btn btn--ocre" href="#/lojista" id="ctaLojistaTopo">Seja lojista</a>
+      <a class="btn btn--ocre" href="#/corretores" id="ctaLojistaTopo">Fale com os corretores</a>
       <button class="btn-menu" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     </div>
   </div>
@@ -55,13 +56,14 @@
   <button class="menu-fechar" id="fecharMenu" aria-label="Fechar menu">&times;</button>
   <nav>
     <a href="#/lojas">Lojas <small>01</small></a>
-    <a href="#/gastronomia">Gastronomia <small>02</small></a>
+    <a href="#/gastronomia">Alimentação <small>02</small></a>
     <a href="#/cinema">Cinema <small>03</small></a>
-    <a href="#/mapa">Mapa <small>04</small></a>
-    <a href="#/eventos">Eventos <small>05</small></a>
-    <a href="#/visite">Visite <small>06</small></a>
-    <a href="#/obra">A obra <small>07</small></a>
-    <a href="#/lojista">Seja lojista <small>08</small></a>
+    <a href="#/office">Office <small>04</small></a>
+    <a href="#/mapa">Mapa <small>05</small></a>
+    <a href="#/eventos">Eventos <small>06</small></a>
+    <a href="#/visite">Visite <small>07</small></a>
+    <a href="#/obra">A obra <small>08</small></a>
+    <a href="#/corretores">Corretores <small>09</small></a>
   </nav>
   <p class="menu-rodape">Av. Rei Pelé, 1117 · Três Corações, MG</p>
 </div>
@@ -72,29 +74,33 @@
   <div class="wrap">
     <div class="rodape-grid">
       <div>
-        <h4>Terra Morena shopping</h4>
-        <p>Um novo centro de compras, sabores e encontros para Três Corações e o Sul de Minas. Inauguração prevista para 2027.</p>
+        <img class="rodape-logo" src="assets/img/oficial/logo-tm-claro.png" alt="Shopping Terra Morena" loading="lazy">
+        <p>Já está na hora dos tricordianos acreditarem e investirem em Três Corações.</p>
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="#/lojas">Guia de lojas</a></li><li><a href="#/gastronomia">Gastronomia</a></li><li><a href="#/cinema">Cinema</a></li><li><a href="#/mapa">Mapa do shopping</a></li><li><a href="#/eventos">Eventos</a></li></ul>
+        <ul><li><a href="#/lojas">Guia de lojas</a></li><li><a href="#/cinema">Cinema e cine-teatro</a></li><li><a href="#/office">Terra Morena Office</a></li><li><a href="#/mapa">Mapa do shopping</a></li><li><a href="https://tour.meupasseiovirtual.com/view/43lEBBeO4Gz" target="_blank" rel="noopener">Tour virtual</a></li></ul>
       </div>
       <div>
-        <h4>Visite</h4>
-        <ul><li><a href="#/visite">Horários</a></li><li><a href="#/visite">Como chegar</a></li><li><a href="#/visite">Serviços</a></li><li><a href="#/obra">Acompanhe a obra</a></li></ul>
+        <h4>Fale com nossos corretores</h4>
+        <ul><li>Paulo Gazzola<br><a href="tel:+5535988854467">(35) 98885-4467</a></li><li>Rafaela Junqueira<br><a href="tel:+5535988355664">(35) 98835-5664</a></li><li>Administrativo<br><a href="tel:+5519981399612">(19) 98139-9612</a></li></ul>
       </div>
       <div>
         <h4>Contato</h4>
-        <ul><li>Av. Rei Pelé, 1117<br>Três Corações, MG</li><li><a href="https://www.instagram.com/terramorenashopping/" target="_blank" rel="noopener">@terramorenashopping</a></li><li><a href="#/lojista">Seja lojista</a></li></ul>
+        <ul><li>Avenida Rei Pelé, 1117<br>Três Corações · MG</li><li><a href="mailto:terramorenashopping@gmail.com">terramorenashopping@gmail.com</a></li><li><a href="https://www.instagram.com/terramorenashopping/" target="_blank" rel="noopener">@terramorenashopping</a></li></ul>
       </div>
+    </div>
+    <div class="creditos">
+      <img src="assets/img/oficial/credito-tc-claro.png" alt="Incorporação e execução: TC Empreendimentos" loading="lazy">
+      <img src="assets/img/oficial/credito-fabio-claro.png" alt="Arquitetura: Fabio Dias Arquitetos" loading="lazy">
     </div>
     <p class="marca-gigante" aria-hidden="true">Terra <span class="it">Morena</span></p>
   </div>
-  <div class="rodape-base"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>© 2026 Terra Morena shopping</span><span>Feito em Minas Gerais</span></div></div>
-  <p class="proposta-rotulo">Proposta demonstrativa · Vetor Solutions · lojas, filmes, eventos, números e imagens ilustrativos</p>
+  <div class="rodape-base"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><span>© 2026 Shopping Terra Morena</span><span>Perspectivas do projeto sujeitas a alteração</span></div></div>
+  <p class="proposta-rotulo">Proposta demonstrativa · Vetor Solutions · textos, contatos e perspectivas do site oficial; nomes de lojas, filmes, eventos e cronograma ilustrativos</p>
 </footer>
 
-<span class="versao" aria-hidden="true">v2.0</span>
+<span class="versao" aria-hidden="true">v2.1</span>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/data.js"></script>
