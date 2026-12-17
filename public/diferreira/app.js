@@ -427,6 +427,81 @@ function renderCatalogFilters() {
       showToast(`${cafe.nome} adicionado ao pedido`);
     }
 
+    // ==================== DADOS DE ENTREGA (v3.3) ====================
+    // Todos opcionais. Só o que a pessoa preencher vai na mensagem do WhatsApp. O Diego entrega pessoalmente.
+    const CACHE_ENTREGA = 'di_ferreira_entrega_v1';
+    const CAMPOS_ENTREGA = [
+      ['cep', 'CEP', 'Ex.: 38400-000', 'numeric', 9],
+      ['endereco', 'Endereço (rua, avenida)', '', '', 120],
+      ['numero', 'Número', '', '', 12],
+      ['complemento', 'Complemento', 'Apto, bloco, casa…', '', 60],
+      ['bairro', 'Bairro', '', '', 60],
+      ['cidade', 'Cidade', '', '', 60],
+      ['referencia', 'Ponto de referência', 'Ex.: perto da padaria', '', 120],
+      ['janela', 'Melhor horário para receber', 'Ex.: à tarde, depois das 18h', '', 80],
+      ['obs', 'Observações', '', '', 300],
+    ];
+    function lerEntrega() {
+      const o = {};
+      CAMPOS_ENTREGA.forEach(([k]) => { o[k] = (document.getElementById('ent_' + k)?.value || '').trim(); });
+      return o;
+    }
+    function guardaEntrega() {
+      try { localStorage.setItem(CACHE_ENTREGA, JSON.stringify(lerEntrega())); } catch (e) {}
+    }
+    function iniciaEntrega() {
+      const nome = document.getElementById('customerName');
+      const ref = nome ? (nome.closest('div') || nome) : null;
+      if (!ref || document.getElementById('entregaBox')) return;
+      let salvo = {};
+      try { salvo = JSON.parse(localStorage.getItem(CACHE_ENTREGA) || '{}') || {}; } catch (e) {}
+      const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      const campo = ([k, rot, ph, modo, max]) => {
+        const grande = k === 'obs';
+        const tag = grande
+          ? '<textarea id="ent_' + k + '" rows="2" maxlength="' + max + '" placeholder="' + esc(ph) + '" class="ent-campo"></textarea>'
+          : '<input id="ent_' + k + '" type="text" maxlength="' + max + '" placeholder="' + esc(ph) + '"' + (modo ? ' inputmode="' + modo + '"' : '') + ' autocomplete="off" class="ent-campo" />';
+        return '<div class="ent-linha ent-' + k + '"><label for="ent_' + k + '">' + rot + '</label>' + tag + '</div>';
+      };
+      const box = document.createElement('details');
+      box.id = 'entregaBox';
+      box.className = 'entrega-box';
+      box.innerHTML = '<summary>Dados para entrega <span>(opcional)</span></summary><div class="ent-grade">' + CAMPOS_ENTREGA.map(campo).join('') + '</div><p id="entMsg" class="cupom-msg" role="status"></p>';
+      ref.parentElement.insertBefore(box, ref.nextSibling);
+      ref.parentElement.style.maxHeight = '80vh'; ref.parentElement.style.overflowY = 'auto';
+      CAMPOS_ENTREGA.forEach(([k]) => {
+        const el = document.getElementById('ent_' + k);
+        if (salvo[k]) el.value = salvo[k];
+        el.addEventListener('input', guardaEntrega);
+      });
+      if (Object.values(salvo).some(Boolean)) box.open = true;
+      const cepEl = document.getElementById('ent_cep');
+      cepEl.addEventListener('input', () => {
+        const d = cepEl.value.replace(/\D/g, '').slice(0, 8);
+        cepEl.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+        if (d.length === 8) buscaCep(d);
+      });
+    }
+    // Preenche rua, bairro e cidade pelo CEP (ViaCEP). Só preenche o que está vazio; se falhar, a pessoa digita.
+    async function buscaCep(d) {
+      const msg = document.getElementById('entMsg');
+      const set = (t) => { if (msg) msg.textContent = t; };
+      set('Buscando o endereço…');
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const r = await fetch('https://viacep.com.br/ws/' + d + '/json/', { signal: ctrl.signal });
+        const j = await r.json();
+        if (!j || j.erro) { set('CEP não encontrado. Pode preencher o endereço à mão.'); return; }
+        const poe = (k, v) => { const el = document.getElementById('ent_' + k); if (el && v && !el.value.trim()) el.value = v; };
+        poe('endereco', j.logradouro); poe('bairro', j.bairro); poe('cidade', j.localidade ? j.localidade + (j.uf ? '/' + j.uf : '') : '');
+        guardaEntrega();
+        set('Endereço preenchido. Confira e complete o número.');
+      } catch (e) {
+        set('Não consegui buscar o CEP agora. Pode preencher à mão.');
+      } finally { clearTimeout(t); }
+    }
+
     // ==================== CUPOM DE DESCONTO ====================
     // v3.2: o Diego cria os cupons no painel (código + %). O site só pergunta ao servidor se UM código vale; a lista não é pública.
     // O pagamento segue por Pix pelo WhatsApp: o código, o desconto e o total com desconto vão escritos na mensagem do pedido.
@@ -651,7 +726,19 @@ function renderCatalogFilters() {
         linhas.push(`*Total estimado:* ${formatBRL(total)}`);
       }
       if (nome) linhas.push(`*Nome:* ${nome}`);
-      linhas.push('', 'Como combinamos a entrega?');
+      const e = lerEntrega();
+      const rua = [e.endereco, e.numero].filter(Boolean).join(', ');
+      const local = [e.bairro, e.cidade].filter(Boolean).join(' - ');
+      const ent = [];
+      if (rua) ent.push(`*Endereço:* ${rua}${e.complemento ? ' (' + e.complemento + ')' : ''}`);
+      else if (e.complemento) ent.push(`*Complemento:* ${e.complemento}`);
+      if (local) ent.push(`*Bairro/Cidade:* ${local}`);
+      if (e.cep) ent.push(`*CEP:* ${e.cep}`);
+      if (e.referencia) ent.push(`*Referência:* ${e.referencia}`);
+      if (e.janela) ent.push(`*Melhor horário para entrega:* ${e.janela}`);
+      if (e.obs) ent.push(`*Observações:* ${e.obs}`);
+      if (ent.length) linhas.push('', '*Entrega:*', ...ent);
+      linhas.push('', ent.length ? 'Pode confirmar o pedido e o Pix?' : 'Como combinamos a entrega?');
       return linhas.join('\n');
     }
 
@@ -895,7 +982,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v3.2';
+    const VERSAO = 'v3.3';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
@@ -940,6 +1027,7 @@ function polimento() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderCart();
+  iniciaEntrega();
   iniciaCupom();
   bindGlobais();
   updateAmbientUI();
