@@ -100,12 +100,12 @@ function carregarContextoCodeGs() {
  * 1. Validação do build estático (visibilidade, segurança e metadados)
  * ========================================================================= */
 
-test('Build: página existe com noindex,nofollow, título neutro, versão v0.5.0 e sem Google Fonts nem og:', () => {
+test('Build: página existe com noindex,nofollow, título neutro, versão v0.6.0 e sem Google Fonts nem og:', () => {
   const paginaPath = path.join(distDir, slug, 'index.html');
   assert.ok(fs.existsSync(paginaPath), `Arquivo não encontrado: ${paginaPath}`);
   const html = fs.readFileSync(paginaPath, 'utf8');
 
-  assert.equal(VERSAO, 'v0.5.0');
+  assert.equal(VERSAO, 'v0.6.0');
   assert.match(html, /<meta[^>]+name="robots"[^>]+content="noindex,nofollow"/i);
   assert.match(html, /<title>Workstation<\/title>/);
   assert.ok(html.includes(VERSAO), `Versão ${VERSAO} deve aparecer na página`);
@@ -171,7 +171,7 @@ test('Build: nenhuma outra página (pública ou mapa interno) contém link para 
 
   for (const arq of htmls) {
     const rel = path.relative(distDir, arq).split(path.sep).join('/');
-    if (rel === `${slug}/index.html`) continue;
+    if (rel === `${slug}/index.html` || rel === `${slug}/sites/index.html`) continue;
     const conteudo = fs.readFileSync(arq, 'utf8');
     assert.ok(!conteudo.includes(slug), `Página ${rel} não deveria mencionar ou linkar ${slug}`);
   }
@@ -578,4 +578,37 @@ test('Code.gs: gestão de sessões, proteção contra força bruta e formataçã
     local: 'Clube',
   });
   assert.equal(evComLocal.local, 'Clube');
+});
+
+/* =========================================================================
+ * Página "Meus sites" (dentro da Workstation pessoal)
+ * ========================================================================= */
+
+test('Meus sites: página oculta, sem senha nenhuma, links https e versão no cantinho', async () => {
+  const html = fs.readFileSync(path.join(distDir, slug, 'sites', 'index.html'), 'utf8');
+  assert.match(html, /<meta[^>]+name="robots"[^>]+content="noindex,nofollow"/i);
+  assert.match(html, /<title>Meus sites<\/title>/);
+  assert.doesNotMatch(html, /type="password"|<input/i, 'Sem campo de senha nem formulário');
+
+  const { GRUPOS, VERSAO_SITES } = await import('../src/lib/workstation/meus-sites.mjs');
+  assert.ok(html.includes(VERSAO_SITES), 'Versão da página deve aparecer');
+  const fonte = fs.readFileSync(path.join(repoDir, 'src', 'lib', 'workstation', 'meus-sites.mjs'), 'utf8');
+  assert.doesNotMatch(fonte, /senha\s*[:=]\s*['"][^'"]+['"]|password\s*[:=]|token\s*[:=]/i, 'Dados não podem trazer credenciais');
+
+  const itens = GRUPOS.flatMap((g) => g.itens);
+  assert.ok(itens.length >= 17, 'Todos os itens levantados presentes');
+  for (const i of itens) {
+    assert.ok(i.nome && i.cliente && i.versao, `Item incompleto: ${i.nome}`);
+    assert.ok(['ok', 'aviso', 'fora'].includes(i.estado), `Estado inválido: ${i.nome}`);
+    assert.match(i.site, /^https:\/\//, `Link do site precisa ser https: ${i.nome}`);
+    if (i.admin) assert.match(i.admin, /^https:\/\//, `Link do admin precisa ser https: ${i.nome}`);
+    assert.doesNotMatch(`${i.site} ${i.admin}`, /[?&#](senha|password|token|key)=/i, `Sem credencial na URL: ${i.nome}`);
+  }
+});
+
+test('Meus sites: atalho na Workstation aponta para a página e ela não vai a robots nem sitemap', () => {
+  const client = fs.readFileSync(path.join(repoDir, 'src', 'lib', 'workstation', 'client.mjs'), 'utf8');
+  assert.match(client, /url: '\/workstation-k7m4r\/sites\/'/);
+  const robots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
+  assert.ok(!robots.includes('sites'), 'robots.txt não pode citar a página');
 });

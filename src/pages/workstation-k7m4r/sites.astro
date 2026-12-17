@@ -1,0 +1,155 @@
+---
+import { VERSAO_SITES, CONFERIDO_EM } from '../../lib/workstation/meus-sites.mjs';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Meus sites</title>
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Crect x='7' y='7' width='8' height='18' rx='2' fill='%23db3833'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23ededed' opacity='0.55'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <style is:global>
+    @font-face { font-family: 'Inter'; src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    :root {
+      color-scheme: light dark;
+      --red: #db3833; --bg: #ededed; --card: #ffffff; --soft: #f5f5f5; --ink: #141414; --muted: #5c5c5c;
+      --line: rgba(20,20,20,.12); --ok: #15803d; --warn: #92400e; --warn-bg: rgba(217,119,6,.14); --ok-bg: rgba(22,163,74,.12); --off-bg: rgba(219,56,51,.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --red: #e54d48; --bg: #101012; --card: #18181b; --soft: #222226; --ink: #f4f4f5; --muted: #a1a1aa; --line: rgba(255,255,255,.14); --ok: #86efac; --warn: #fcd34d; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 'Inter', system-ui, sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+    .topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -.01em; }
+    .voltar { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; }
+    .sub { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    h2 { margin: 28px 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .item h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+    .cli { margin: 0; font-size: 13px; color: var(--muted); }
+    .sel { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .sel.ok { background: var(--ok-bg); color: var(--ok); }
+    .sel.aviso { background: var(--warn-bg); color: var(--warn); }
+    .sel.fora { background: var(--off-bg); color: var(--red); }
+    .ver { margin: 0; font-size: 14px; }
+    .ver b { font-weight: 600; }
+    .botoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .btn { flex: 1 1 130px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border-radius: 12px; font-weight: 700; text-decoration: none; text-align: center; }
+    .btn.site { background: var(--red); color: #fff; }
+    .btn.adm { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+    .btn.off { background: var(--soft); color: var(--muted); border: 1px dashed var(--line); }
+    ul.pend { margin: 0; padding-left: 18px; font-size: 14px; }
+    ul.pend li { margin: 2px 0; }
+    .nada { margin: 0; font-size: 14px; color: var(--muted); }
+    .rodape { margin-top: 32px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .aviso-sem-senha { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+    [hidden] { display: none !important; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <p id="verificando" class="wrap sub">Verificando a sessão…</p>
+
+  <div id="conteudo" class="wrap" hidden>
+    <div class="topo">
+      <h1>Meus sites</h1>
+      <a class="voltar" href="/workstation-k7m4r/">← Workstation</a>
+    </div>
+    <p class="sub">Sites e apps que você administra: endereço, painel, cliente, versão no ar e o que está pendente. Cada painel tem o seu próprio login; esta página não guarda senha nenhuma.</p>
+    <div id="lista"></div>
+    <div class="rodape">
+      <span>Conferido em {CONFERIDO_EM}: cada link foi aberto e a versão lida do que está no ar.</span>
+      <span aria-label="Versão">{VERSAO_SITES}</span>
+    </div>
+  </div>
+
+  <script>
+    import { GRUPOS } from '../../lib/workstation/meus-sites.mjs';
+
+    // Mesma API e mesma sessão da Workstation pessoal (token guardado no navegador).
+    const API = 'https://script.google.com/macros/s/AKfycbzd-hBNZGvS3GrWGWfAtkPxixDtXA3cmhWIVPZDH0J2Md6tozkhxmaZDVxsirzBLlUV/exec';
+    const CHAVE_TOKEN = 'ws_pessoal_token_v1';
+    const ROTULO = { ok: 'No ar', aviso: 'No ar, com ressalva', fora: 'Fora do ar' };
+
+    function lerToken() {
+      try { return localStorage.getItem(CHAVE_TOKEN) || null; } catch { return null; }
+    }
+    function voltarAoLogin() { location.replace('/workstation-k7m4r/'); }
+
+    async function sessaoValida() {
+      const token = lerToken();
+      if (!token) return false;
+      const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+      try {
+        const r = await fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ acao: 'agenda', token, de: hoje, ate: hoje }),
+        });
+        const j = await r.json();
+        return Boolean(j && j.ok);
+      } catch {
+        return false;
+      }
+    }
+
+    function el(tag, cls, texto) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    }
+    function link(cls, texto, url) {
+      const a = el('a', cls, texto);
+      if (/^https:\/\//.test(url)) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      return a;
+    }
+
+    function cartao(i) {
+      const c = el('article', 'item');
+      c.appendChild(el('h3', '', i.nome));
+      c.appendChild(el('span', 'sel ' + i.estado, ROTULO[i.estado]));
+      c.appendChild(el('p', 'cli', 'Cliente: ' + i.cliente));
+      const v = el('p', 'ver');
+      v.appendChild(el('b', '', 'Versão no ar: '));
+      v.appendChild(document.createTextNode(i.versao));
+      c.appendChild(v);
+      if (i.pendente.length) {
+        const ul = el('ul', 'pend');
+        for (const p of i.pendente) ul.appendChild(el('li', '', p));
+        c.appendChild(ul);
+      } else {
+        c.appendChild(el('p', 'nada', 'Nada pendente levantado.'));
+      }
+      const b = el('div', 'botoes');
+      b.appendChild(i.estado === 'fora' ? el('span', 'btn off', 'Site fora do ar') : link('btn site', 'Abrir o site', i.site));
+      if (i.admin) b.appendChild(link('btn adm', i.adminRotulo ? 'Abrir: ' + i.adminRotulo : 'Abrir o admin', i.admin));
+      c.appendChild(b);
+      return c;
+    }
+
+    function montar() {
+      const raiz = document.getElementById('lista');
+      for (const g of GRUPOS) {
+        raiz.appendChild(el('h2', '', g.titulo));
+        const grade = el('div', 'grade');
+        for (const i of g.itens) grade.appendChild(cartao(i));
+        raiz.appendChild(grade);
+      }
+    }
+
+    sessaoValida().then((ok) => {
+      if (!ok) return voltarAoLogin();
+      montar();
+      document.getElementById('verificando').hidden = true;
+      document.getElementById('conteudo').hidden = false;
+    });
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Controlador de interface da Workstation pessoal v0.5.0 (somente leitura na agenda)
+// Controlador de interface da Workstation pessoal v0.6.0 (somente leitura na agenda)
 import { iniciarGataAlaska } from './gata.mjs';
 import {
   AGENDAS,
@@ -49,6 +49,7 @@ const ATALHOS_PADRAO = [
   { nome: 'Google Drive', url: 'https://drive.google.com/', icone: 'drive' },
   { nome: 'Notion', url: 'https://www.notion.so/', icone: 'notion' },
   { nome: 'Vetor Solutions', url: 'https://vetorsolutions.dev.br/', icone: 'vetor' },
+  { nome: 'Meus sites', url: '/workstation-k7m4r/sites/', icone: 'vetor', interno: true },
 ];
 
 /** Helper seguro de criação de elementos DOM (nunca usa innerHTML). */
@@ -1896,8 +1897,8 @@ export function iniciarWorkstation({ api = '' } = {}) {
           {
             className: 'atalho-pill',
             href: a.url,
-            target: '_blank',
-            rel: 'noopener noreferrer',
+            target: a.interno ? null : '_blank',
+            rel: a.interno ? null : 'noopener noreferrer',
           },
           criarIcone(a.icone, 'ico ico-sm'),
           el('span', { text: a.nome })
