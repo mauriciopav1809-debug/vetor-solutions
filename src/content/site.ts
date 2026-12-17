@@ -128,8 +128,7 @@ export const portfolio: {
     categoria: 'design',
     arte: 'convite',
     imagem: '/portfolio/convite-interativo.jpg',
-    video: '/portfolio/convite-interativo.mp4',
-    alt: 'Exemplo de convite de casamento digital aberto no celular: o envelope com lacre e a página Save the Date',
+    alt: 'Demonstração de convite de casamento digital no celular, em estilo pixel: o envelope com lacre e a página de abertura com os nomes e a data',
     sobre: [
       'Um convite de casamento que abre como um livro no celular. O convidado toca no lacre, o envelope se abre e as páginas viram com o dedo, com música de fundo.',
       'Dentro do convite ficam o save the date, a foto do casal, o calendário com o dia marcado e a contagem regressiva. Na barra de baixo, o convidado acha como chegar, a lista de presentes com Pix, a confirmação de presença, o dress code e o manual do convidado.',
@@ -145,6 +144,7 @@ export const portfolio: {
     ],
     link: '/convites/exemplo/',
     rotuloLink: 'Abrir a demonstração',
+    og: '/portfolio/og/convite-interativo-v2.jpg',
   },
   {
     slug: 'cardapio-digital',
@@ -167,6 +167,7 @@ export const portfolio: {
     ],
     link: '/cardapios/exemplo/',
     rotuloLink: 'Abrir a demonstração',
+    og: '/portfolio/og/cardapio-digital-v2.jpg',
     mensagem: 'Olá! Vi o menu de mesa digital no site da Vetor e quero um para o meu evento ou buffet.',
   },
   {
