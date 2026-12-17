@@ -513,6 +513,10 @@ function renderCatalogFilters() {
       box.innerHTML = '<summary>Dados para entrega <span>(opcional)</span></summary><div class="ent-grade">' + CAMPOS_ENTREGA.map(campo).join('') + '</div><p id="entMsg" class="cupom-msg" role="status"></p>';
       ref.parentElement.insertBefore(box, ref.nextSibling);
       // A sacola inteira rola junto (itens + campos), para os campos de entrega não espremerem a lista do pedido.
+      const rotNome = ref.querySelector('label'); if (rotNome) rotNome.style.display = 'none';
+      nome.placeholder = 'Seu nome (opcional)';
+      nome.classList.add('nome-compacto');
+      ref.parentElement.classList.add('rodape-compacto');
       const aside = ref.closest('aside');
       const lista = document.getElementById('cartItemsContainer');
       if (aside && lista) { aside.style.overflowY = 'auto'; lista.style.flex = 'none'; lista.style.overflow = 'visible'; }
@@ -588,7 +592,11 @@ function renderCatalogFilters() {
       const input = document.getElementById('cupomInput');
       const btn = document.getElementById('cupomBtn');
       if (input) { input.style.display = aplicado ? 'none' : ''; }
+      const det = document.getElementById('cupomDet');
+      if (det && !aplicado && document.getElementById('cupomMsg')?.textContent.includes('inválido')) det.open = true;
       if (btn) { btn.textContent = aplicado ? 'Remover' : 'Aplicar'; btn.dataset.modo = aplicado ? 'remover' : 'aplicar'; }
+      const resumo = document.getElementById('cupomResumo');
+      if (resumo) resumo.innerHTML = aplicado ? 'Cupom ' + state.cupom.codigo + ' aplicado <span>(' + formataPct(state.cupom.pct) + '% de desconto)</span>' : 'Tenho cupom de desconto <span>(opcional)</span>';
       const totalEl = document.getElementById('cartTotalPrice');
       const rotulo = totalEl && totalEl.parentElement ? totalEl.parentElement.querySelector('span') : null;
       if (rotulo) rotulo.textContent = aplicado ? 'Total com desconto' : 'Total estimado';
@@ -664,14 +672,17 @@ function renderCatalogFilters() {
       if (!linhaTotal || document.getElementById('cupomBox')) return;
       const caixa = document.createElement('div');
       caixa.id = 'cupomBox';
-      caixa.className = 'space-y-2';
       caixa.innerHTML = `
-        <label for="cupomInput" class="block text-xs font-medium text-cinzaQuente">Cupom de desconto</label>
-        <div class="flex gap-2">
-          <input id="cupomInput" type="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="24" placeholder="Digite o código" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-none border border-areia bg-creme/50 text-sm text-espresso focus:outline-none focus:border-caramelo cupom-input" />
-          <button id="cupomBtn" type="button" data-modo="aplicar" class="shrink-0 px-4 py-2.5 rounded-none bg-espresso text-creme hover:bg-torra text-xs font-semibold transition-colors min-h-[42px]">Aplicar</button>
-        </div>
-        <p id="cupomMsg" class="cupom-msg" role="status" aria-live="polite"></p>
+        <details id="cupomDet" class="entrega-box">
+          <summary id="cupomResumo">Tenho cupom de desconto <span>(opcional)</span></summary>
+          <div class="cupom-corpo">
+            <div class="flex gap-2">
+              <input id="cupomInput" type="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="24" placeholder="Digite o código" aria-label="Código do cupom" class="flex-1 min-w-0 px-3 py-2.5 rounded-none border border-areia bg-white text-base text-espresso focus:outline-none focus:border-caramelo cupom-input" />
+              <button id="cupomBtn" type="button" data-modo="aplicar" class="shrink-0 px-4 py-2.5 rounded-none bg-espresso text-creme hover:bg-torra text-xs font-semibold transition-colors min-h-[42px]">Aplicar</button>
+            </div>
+            <p id="cupomMsg" class="cupom-msg" role="status" aria-live="polite"></p>
+          </div>
+        </details>
         <div id="cupomLinhas" class="space-y-1"></div>`;
       linhaTotal.parentElement.insertBefore(caixa, linhaTotal);
       document.getElementById('cupomBtn').addEventListener('click', () => {
@@ -715,19 +726,19 @@ function renderCatalogFilters() {
           ? `<div class="cart-aviso-moagem" role="alert"><b>ATENÇÃO À MOAGEM</b><span>${qtdInteiros} pacote${qtdInteiros > 1 ? 's' : ''} em <u>GRÃOS INTEIROS</u> (não vem moído). Sem moedor em casa, troque para Moído no item abaixo.</span></div>`
           : '';
         container.innerHTML = avisoMoagem + state.cart.map((item, idx) => `
-          <div class="rounded-none bg-white border border-areia p-3.5 flex items-start justify-between gap-3">
-            <div class="space-y-0.5 min-w-0">
-              <p class="font-semibold text-sm text-espresso truncate">${item.nome}</p>
-              <p class="text-xs text-cinzaQuente">${item.peso}</p>
-              <p class="cart-moagem ${item.moagem === 'Grãos inteiros' ? 'cart-moagem--inteiro' : 'cart-moagem--moido'}">${item.moagem === 'Grãos inteiros' ? 'GRÃOS INTEIROS · sem moer' : item.moagem.toUpperCase()}</p>
-              <select data-moag="${idx}" class="cart-moagem-sel" aria-label="Trocar a moagem">${MOAGENS.map((m) => `<option value="${m}" ${m === item.moagem ? 'selected' : ''}>${m === 'Grãos inteiros' ? 'Trocar: grãos inteiros' : 'Trocar: ' + m}</option>`).join('')}</select>
-              <p class="text-xs font-semibold text-caramelo pt-1">${formatBRL(item.preco * item.qty)}</p>
+          <div class="cart-item">
+            <div class="cart-item__topo">
+              <div class="min-w-0">
+                <p class="cart-item__nome">${item.nome}</p>
+                <p class="cart-item__peso">${item.peso} · <b>${formatBRL(item.preco * item.qty)}</b></p>
+              </div>
+              <div class="cart-item__qtd">
+                <button type="button" data-dec="${idx}" class="cart-dec" aria-label="Diminuir">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-inc="${idx}" class="cart-inc" aria-label="Aumentar">+</button>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-dec="${idx}" class="cart-dec w-8 h-8 rounded-none border border-areia bg-creme hover:bg-cremeEscuro flex items-center justify-center text-espresso font-semibold">−</button>
-              <span class="w-6 text-center text-xs font-semibold text-espresso">${item.qty}</span>
-              <button type="button" data-inc="${idx}" class="cart-inc w-8 h-8 rounded-none border border-areia bg-creme hover:bg-cremeEscuro flex items-center justify-center text-espresso font-semibold">+</button>
-            </div>
+            <select data-moag="${idx}" class="cart-moagem-sel ${item.moagem === 'Grãos inteiros' ? 'is-inteiro' : 'is-moido'}" aria-label="Moagem (toque para trocar)">${MOAGENS.map((m) => `<option value="${m}" ${m === item.moagem ? 'selected' : ''}>${m === 'Grãos inteiros' ? 'GRÃOS INTEIROS (sem moer)' : m.toUpperCase()}</option>`).join('')}</select>
           </div>
         `).join('');
 
@@ -1048,7 +1059,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v3.5';
+    const VERSAO = 'v3.6';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
