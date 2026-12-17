@@ -81,14 +81,8 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 
   <section id="telaCarregando" class="cartao"><h1>Carregando…</h1><p>Um instante.</p></section>
 
-  <section id="telaQuem" class="cartao" hidden>
-    <h1>Quem é você?</h1>
-    <p>Escolha seu nome para entrar. Cada pessoa tem a sua própria senha.</p>
-    <div class="acoes" id="quemOpc"></div>
-  </section>
-
   <section id="telaPrimeiro" class="cartao" hidden>
-    <h1 id="tPrimeiro">Primeiro acesso</h1>
+    <h1>Primeiro acesso</h1>
     <p>Crie a sua senha do painel. Use pelo menos 8 caracteres e guarde em lugar seguro: só você vai saber.</p>
     <form id="fPrimeiro" autocomplete="on">
       <label for="p1">Nova senha</label>
@@ -96,19 +90,19 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       <label for="p2">Repita a senha</label>
       <input id="p2" type="password" autocomplete="new-password" minlength="8" required />
       <button class="bt bt--cheio" type="submit">Criar senha e entrar</button>
-      <button class="link" type="button" data-voltar style="margin-top:10px">Não sou eu / voltar</button>
       <p class="msg" id="msgPrimeiro" role="alert"></p>
     </form>
   </section>
 
   <section id="telaLogin" class="cartao" hidden>
-    <h1 id="tLogin">Entrar</h1>
-    <p>Digite a sua senha do painel.</p>
+    <h1>Entrar</h1>
+    <p>Digite seu usuário e sua senha.</p>
     <form id="fLogin" autocomplete="on">
+      <label for="lu">Usuário</label>
+      <input id="lu" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required />
       <label for="ls">Senha</label>
       <input id="ls" type="password" autocomplete="current-password" required />
       <button class="bt bt--cheio" type="submit">Entrar</button>
-      <button class="link" type="button" data-voltar style="margin-top:10px">Não sou eu / voltar</button>
       <p class="msg" id="msgLogin" role="alert"></p>
     </form>
   </section>
@@ -178,7 +172,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   'use strict';
   var API = 'https://script.google.com/macros/s/AKfycbwMrRAp_BGKkjj1Iq-dFpicBvu6sAdJSEcFr376pn6GG1pvT5BLZ8__mRuwWm5Pmk_q/exec';
   var $ = function (id) { return document.getElementById(id); };
-  var token = '', usuario = '', nomes = {}, produtos = [], editando = null, fotoNova = null;
+  var token = '', usuario = '', produtos = [], editando = null, fotoNova = null;
 
   function chama(corpo) {
     var ctrl = new AbortController(), t = setTimeout(function () { ctrl.abort(); }, 60000);
@@ -191,13 +185,13 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     return chama(corpo).then(function (j) { if (j && j.erro === 'sessao') { sair(true); } return j; });
   }
   function erroTxt(j) {
-    var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Senha incorreta.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
-      usuario: 'Escolha quem é você.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
+    var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
+      usuario: 'Usuário ou senha incorretos.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
       preco: 'Digite um valor válido, como 44,90.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.' };
     return (j && m[j.erro]) || 'Algo deu errado. Tente de novo.';
   }
   function tela(nome) {
-    ['telaCarregando', 'telaQuem', 'telaPrimeiro', 'telaLogin', 'telaPainel'].forEach(function (t) { $(t).hidden = (t !== nome); });
+    ['telaCarregando', 'telaPrimeiro', 'telaLogin', 'telaPainel'].forEach(function (t) { $(t).hidden = (t !== nome); });
     $('topo').hidden = (nome !== 'telaPainel');
   }
   function brl(n) { return 'R$ ' + Number(n).toFixed(2).replace('.', ','); }
@@ -209,32 +203,17 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   function inicio() {
     token = sessionStorage.getItem('df_tk') || ''; usuario = sessionStorage.getItem('df_us') || '';
     if (token) { $('quemTopo').textContent = 'Produtos do site · ' + (sessionStorage.getItem('df_nm') || ''); carrega(); return; }
-    mostraQuem();
+    tela('telaLogin'); $('lu').focus();
   }
-  function mostraQuem() {
-    tela('telaCarregando');
-    chama({ acao: 'df.estado' }).then(function (j) {
-      if (!j.ok) { tela('telaLogin'); msg('msgLogin', erroTxt(j), 'erro'); return; }
-      j.usuarios.forEach(function (u) { nomes[u.id] = u.nome; });
-      $('quemOpc').innerHTML = j.usuarios.map(function (u) {
-        return '<button class="bt bt--claro" type="button" data-u="' + esc(u.id) + '" data-c="' + (u.configurada ? '1' : '') + '">' + esc(u.nome) + (u.configurada ? '' : ' (criar senha)') + '</button>';
-      }).join('');
-      tela('telaQuem');
-    });
+  function entrou(j) {
+    token = j.token; sessionStorage.setItem('df_tk', token); sessionStorage.setItem('df_us', usuario); sessionStorage.setItem('df_nm', j.nome || '');
+    $('quemTopo').textContent = 'Produtos do site · ' + (j.nome || ''); carrega();
   }
-  $('quemOpc').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-u]'); if (!b) return;
-    usuario = b.dataset.u;
-    if (b.dataset.c) { $('tLogin').textContent = 'Entrar, ' + nomes[usuario]; tela('telaLogin'); $('ls').focus(); }
-    else { $('tPrimeiro').textContent = 'Primeiro acesso, ' + nomes[usuario]; tela('telaPrimeiro'); $('p1').focus(); }
-  });
-  document.addEventListener('click', function (e) { if (e.target.closest('[data-voltar]')) { msg('msgLogin', ''); msg('msgPrimeiro', ''); mostraQuem(); } });
-  function entrou(j) { token = j.token; sessionStorage.setItem('df_tk', token); sessionStorage.setItem('df_us', usuario); sessionStorage.setItem('df_nm', nomes[usuario] || ''); $('quemTopo').textContent = 'Produtos do site · ' + (nomes[usuario] || ''); carrega(); }
   function sair(expirou) {
     if (token && !expirou) chama({ acao: 'df.sair', token: token });
-    token = ''; sessionStorage.clear();
-    $('ls').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
-    mostraQuem();
+    token = ''; usuario = ''; sessionStorage.clear();
+    $('ls').value = ''; $('lu').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
+    tela('telaLogin'); $('lu').focus();
   }
   $('fPrimeiro').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -250,7 +229,9 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   $('fLogin').addEventListener('submit', function (e) {
     e.preventDefault();
     msg('msgLogin', 'Entrando…');
+    usuario = $('lu').value.trim().toLowerCase();
     chama({ acao: 'df.login', usuario: usuario, senha: $('ls').value }).then(function (j) {
+      if (j.erro === 'sem_senha') { $('ls').value = ''; msg('msgLogin', ''); tela('telaPrimeiro'); $('p1').focus(); return; }
       if (!j.ok) return msg('msgLogin', erroTxt(j), 'erro');
       $('ls').value = ''; msg('msgLogin', ''); entrou(j);
     });
