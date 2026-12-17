@@ -313,3 +313,24 @@ body:has(#mobileMenu:not(.hidden)) { overflow: hidden; }
 .entrega-box .ent-campo { width: 100%; padding: 9px 11px; border: 1px solid #E4D5B8; background: #fff; font-size: 16px; color: #2B1B14; }
 .entrega-box .ent-campo:focus { outline: none; border-color: #B5651D; }
 .entrega-box .cupom-msg { padding: 0 14px 10px; }
+
+/* v3.4: moagem em destaque */
+.moagem-box { border: 2px solid #2B1B14; background: #FBF6EA; padding: 12px; }
+.moagem-box.moagem-erro { border-color: #9B2C1F; animation: moagemTreme .45s; }
+@keyframes moagemTreme { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.moagem-tit { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2B1B14; display: flex; justify-content: space-between; gap: 8px; }
+.moagem-tit span { font-size: 10px; font-weight: 700; color: #9B2C1F; letter-spacing: .08em; }
+.moagem-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.moagem-op { border: 2px solid #D9C7A3; background: #fff; padding: 10px 8px; text-align: center; cursor: pointer; min-height: 56px; display: flex; flex-direction: column; justify-content: center; gap: 2px; color: #2B1B14; }
+.moagem-op b { font-size: 14px; }
+.moagem-op small { font-size: 11px; color: #6E5E55; line-height: 1.25; }
+.moagem-op[aria-pressed="true"] { background: #2B1B14; border-color: #2B1B14; color: #FBF6EA; }
+.moagem-op[aria-pressed="true"] small { color: #E4D5B8; }
+.moagem-metodo { margin-top: 10px; }
+.moagem-metodo[hidden], .moagem-aviso[hidden] { display: none; }
+.moagem-metodo label { display: block; font-size: 12px; font-weight: 600; color: #2B1B14; margin-bottom: 4px; }
+.moagem-aviso { margin: 8px 0 0; font-size: 12px; font-weight: 700; color: #9B2C1F; }
+.cart-moagem { margin: 4px 0 0; display: inline-block; padding: 3px 7px; font-size: 11px; font-weight: 800; letter-spacing: .03em; }
+.cart-moagem--inteiro { background: #F6D9A8; color: #7A3B00; border: 1px solid #B5651D; }
+.cart-moagem--moido { background: #DDE8DC; color: #2F4A33; border: 1px solid #7D9A80; }
+.cart-moagem-sel { display: block; margin-top: 6px; max-width: 100%; font-size: 12px; padding: 5px 6px; border: 1px solid #E4D5B8; background: #FBF6EA; color: #2B1B14; }

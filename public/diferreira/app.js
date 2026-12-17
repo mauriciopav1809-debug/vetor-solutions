@@ -249,7 +249,7 @@ const state = {
     function garanteSelecoes() {
       PRODUTOS.forEach((c) => {
         if (!state.cardSelections[c.id]) {
-          state.cardSelections[c.id] = { moagem: c.permiteMoagem ? MOAGENS[0] : 'Sachês individuais' };
+          state.cardSelections[c.id] = c.permiteMoagem ? { tipo: '', metodo: MOAGENS[1], moagem: '' } : { moagem: 'Sachês individuais' };
         }
       });
     }
@@ -358,11 +358,19 @@ function renderCatalogFilters() {
             <!-- Escolha e compra -->
             <div class="p-5 pt-0 space-y-3">
               ${cafe.permiteMoagem ? `
-                <div>
-                  <label for="moagem-${cafe.id}" class="block text-[11px] font-medium text-cinzaQuente mb-1">Moagem</label>
-                  <select id="moagem-${cafe.id}" data-cafe="${cafe.id}" class="moagem-select w-full px-3 py-2 rounded-none bg-creme border border-areia text-xs text-espresso focus:outline-none focus:border-caramelo min-h-[40px]">
-                    ${MOAGENS.map((m) => `<option value="${m}" ${sel.moagem === m ? 'selected' : ''}>${m}</option>`).join('')}
-                  </select>
+                <div class="moagem-box" data-box="${cafe.id}">
+                  <p class="moagem-tit">Escolha a moagem <span>obrigatório</span></p>
+                  <div class="moagem-opcoes" role="group" aria-label="Moagem do café">
+                    <button type="button" class="moagem-op" data-cafe="${cafe.id}" data-tipo="inteiro" aria-pressed="${sel.tipo === 'inteiro'}"><b>Grãos inteiros</b><small>precisa de moedor em casa</small></button>
+                    <button type="button" class="moagem-op" data-cafe="${cafe.id}" data-tipo="moido" aria-pressed="${sel.tipo === 'moido'}"><b>Moído</b><small>pronto para coar</small></button>
+                  </div>
+                  <div class="moagem-metodo" ${sel.tipo === 'moido' ? '' : 'hidden'}>
+                    <label for="moagem-${cafe.id}">Moído para qual método?</label>
+                    <select id="moagem-${cafe.id}" data-cafe="${cafe.id}" class="moagem-select w-full px-3 py-2 rounded-none bg-white border border-areia text-sm text-espresso focus:outline-none focus:border-caramelo min-h-[42px]">
+                      ${MOAGENS.slice(1).map((m) => `<option value="${m}" ${sel.metodo === m ? 'selected' : ''}>${m.replace('Moído · ', '')}</option>`).join('')}
+                    </select>
+                  </div>
+                  <p class="moagem-aviso" hidden>Escolha grãos inteiros ou moído antes de adicionar.</p>
                 </div>
               ` : ''}
 
@@ -381,9 +389,28 @@ function renderCatalogFilters() {
         `;
       }).join('');
 
+      const aplicaMoagem = (id) => {
+        const st = state.cardSelections[id];
+        st.moagem = st.tipo === 'inteiro' ? 'Grãos inteiros' : (st.tipo === 'moido' ? st.metodo : '');
+        const box = grid.querySelector(`[data-box="${id}"]`);
+        if (!box) return;
+        box.querySelectorAll('.moagem-op').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tipo === st.tipo)));
+        const met = box.querySelector('.moagem-metodo');
+        if (met) met.hidden = st.tipo !== 'moido';
+        const av = box.querySelector('.moagem-aviso');
+        if (av && st.moagem) av.hidden = true;
+        box.classList.remove('moagem-erro');
+      };
+      grid.querySelectorAll('.moagem-op').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.cardSelections[b.dataset.cafe].tipo = b.dataset.tipo;
+          aplicaMoagem(b.dataset.cafe);
+        });
+      });
       grid.querySelectorAll('.moagem-select').forEach((sel) => {
         sel.addEventListener('change', () => {
-          state.cardSelections[sel.dataset.cafe].moagem = sel.value;
+          state.cardSelections[sel.dataset.cafe].metodo = sel.value;
+          aplicaMoagem(sel.dataset.cafe);
         });
       });
 
@@ -396,10 +423,27 @@ function renderCatalogFilters() {
       if (window.lucide) lucide.createIcons();
     }
 
+    // Antes de enviar: se algum café está em grãos inteiros, confirma (quem não tem moedor não consegue moer).
+    function confirmaInteiros() {
+      const nomes = state.cart.filter((i) => i.moagem === 'Grãos inteiros').map((i) => i.nome);
+      if (!nomes.length) return true;
+      return window.confirm('ATENÇÃO: este pedido tem café em GRÃOS INTEIROS (não vem moído):\n\n' + nomes.join('\n') + '\n\nSem moedor em casa, não dá para preparar. Está certo assim?\n\nOK = enviar assim.\nCancelar = voltar e trocar a moagem na sacola.');
+    }
+
     function addToCart(cafeId) {
       const cafe = PRODUTOS.find((c) => c.id === cafeId);
       if (!cafe) return;
       const sel = state.cardSelections[cafeId];
+      if (cafe.permiteMoagem && !sel.moagem) {
+        const box = document.querySelector(`[data-box="${cafe.id}"]`);
+        if (box) {
+          box.classList.remove('moagem-erro'); void box.offsetWidth; box.classList.add('moagem-erro');
+          const av = box.querySelector('.moagem-aviso'); if (av) av.hidden = false;
+          box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+        showToast('Escolha a moagem: grãos inteiros ou moído');
+        return;
+      }
       const key = `${cafe.id}|${sel.moagem}`;
 
       const existing = state.cart.find((item) => item.key === key);
@@ -668,7 +712,9 @@ function renderCatalogFilters() {
           <div class="rounded-none bg-white border border-areia p-3.5 flex items-start justify-between gap-3">
             <div class="space-y-0.5 min-w-0">
               <p class="font-semibold text-sm text-espresso truncate">${item.nome}</p>
-              <p class="text-xs text-cinzaQuente">${item.peso} · ${item.moagem}</p>
+              <p class="text-xs text-cinzaQuente">${item.peso}</p>
+              <p class="cart-moagem ${item.moagem === 'Grãos inteiros' ? 'cart-moagem--inteiro' : 'cart-moagem--moido'}">${item.moagem === 'Grãos inteiros' ? 'GRÃOS INTEIROS · sem moer' : item.moagem.toUpperCase()}</p>
+              <select data-moag="${idx}" class="cart-moagem-sel" aria-label="Trocar a moagem">${MOAGENS.map((m) => `<option value="${m}" ${m === item.moagem ? 'selected' : ''}>${m === 'Grãos inteiros' ? 'Trocar: grãos inteiros' : 'Trocar: ' + m}</option>`).join('')}</select>
               <p class="text-xs font-semibold text-caramelo pt-1">${formatBRL(item.preco * item.qty)}</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -678,6 +724,18 @@ function renderCatalogFilters() {
             </div>
           </div>
         `).join('');
+
+        container.querySelectorAll('.cart-moagem-sel').forEach((sl) => {
+          sl.addEventListener('change', () => {
+            const it = state.cart[Number(sl.dataset.moag)];
+            it.moagem = sl.value;
+            it.key = `${it.cafeId}|${it.moagem}`;
+            const outro = state.cart.find((x) => x !== it && x.key === it.key);
+            if (outro) { outro.qty += it.qty; state.cart.splice(state.cart.indexOf(it), 1); }
+            saveCart();
+            renderCart();
+          });
+        });
 
         container.querySelectorAll('.cart-dec').forEach((b) => {
           b.addEventListener('click', () => {
@@ -712,7 +770,7 @@ function renderCatalogFilters() {
       const linhas = [
         `Olá! Vim pelo site do *${CONFIG.marca}* e gostaria de fazer um pedido:`,
         '',
-        ...state.cart.map((i) => `• ${i.qty}x ${i.nome} (${i.peso} | ${i.moagem}) — ${formatBRL(i.preco * i.qty)}`),
+        ...state.cart.map((i) => `• ${i.qty}x ${i.nome} (${i.peso} | ${i.moagem === 'Grãos inteiros' ? '*GRÃOS INTEIROS, sem moer*' : 'Moagem: ' + i.moagem.replace('Moído · ', 'moído para ')}) — ${formatBRL(i.preco * i.qty)}`),
         '',
       ];
       if (state.cupom) {
@@ -943,6 +1001,7 @@ function bindGlobais() {
       showToast('Adicione pelo menos um café primeiro');
       return;
     }
+    if (!confirmaInteiros()) return;
     window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   });
 
@@ -952,6 +1011,7 @@ function bindGlobais() {
       showToast('Adicione pelo menos um café primeiro');
       return;
     }
+    if (!confirmaInteiros()) return;
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(msg)
         .then(() => showToast('Resumo do pedido copiado!'))
@@ -982,7 +1042,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v3.3';
+    const VERSAO = 'v3.4';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
