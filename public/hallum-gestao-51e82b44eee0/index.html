@@ -197,6 +197,7 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
       <button class="bt bt--claro" type="button" id="btCancela">Cancelar</button>
       <button class="bt" type="submit" id="btSalva">Salvar</button>
     </div>
+    <button class="bt bt--claro" type="button" id="btExclui" style="margin-top:14px;width:100%;color:#9b2c2c;border-color:#9b2c2c" hidden>Excluir este item</button>
     <p class="msg" id="msgProd" role="alert"></p>
   </form>
 </dialog>
@@ -218,7 +219,7 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.2</span>
+<span class="versao" aria-hidden="true">painel 1.3</span>
 
 <script>
 (function () {
@@ -362,10 +363,20 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
     $('fPreco2').value = p && p.preco2 !== '' && p.preco2 != null ? String(p.preco2).replace('.', ',') : '';
     $('fSecao').value = p ? p.secao : ($('filtroSecao').value || secoes[0] || ''); $('fDesc').value = p ? p.descricao : ''; $('fAtivo').checked = p ? p.ativo : true;
     $('prevFoto').src = srcFoto(fotoAtual); $('arqFoto').value = ''; msg('msgProd', '');
+    $('btExclui').hidden = !p; $('btExclui').disabled = false;
     $('btSalva').disabled = false; $('dlgProd').showModal();
   }
   $('btNovo').addEventListener('click', function () { abre(null); });
   $('btCancela').addEventListener('click', function () { $('dlgProd').close(); });
+  $('btExclui').addEventListener('click', function () {
+    if (!editando) return;
+    if (!confirm('Excluir "' + editando.nome + '" de vez? Ele some do cardápio e não dá para desfazer.\n\nPara só esconder por um tempo, use o interruptor.')) return;
+    var b = this; b.disabled = true; msg('msgProd', 'Excluindo…');
+    autenticada({ acao: 'hl.excluir', id: editando.id }).then(function (j) {
+      if (!j.ok) { b.disabled = false; return msg('msgProd', erroTxt(j), 'erro'); }
+      recebe(j); desenha(); $('dlgProd').close(); msg('msgPainel', 'Item excluído.', 'ok');
+    });
+  });
   $('btSemFoto').addEventListener('click', function () { fotoNova = null; fotoAtual = ''; $('prevFoto').removeAttribute('src'); $('arqFoto').value = ''; msg('msgProd', 'A foto sai ao salvar.', 'ok'); });
 
   // Ajusta a foto para 1200x900 (4:3), fundo desfocado, e gera JPEG leve.
