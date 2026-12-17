@@ -90,6 +90,9 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .dica { font-size: 13px; color: var(--suave); margin: 4px 0 0; }
 .rod { margin-top: 28px; font-size: 14px; color: var(--suave); }
 .rod a { color: var(--ouroE); }
+.dica-ia { margin-top: 14px; border: 2px solid var(--ouro); background: #fff; padding: 4px 12px 12px; }
+.dica-ia summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 44px; color: var(--verde); }
+.dica-ia textarea { font-size: 14px; min-height: 130px; background: var(--claro); }
 .vazio { padding: 26px 8px; text-align: center; color: var(--suave); }
 .versao { position: fixed; left: 6px; bottom: 4px; font-size: 9px; opacity: .35; pointer-events: none; }
 </style>
@@ -157,6 +160,26 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
         <p class="dica">Foto deitada (4:3) fica melhor. O tamanho é ajustado sozinho.</p>
       </div>
     </div>
+    <details class="dica-ia">
+      <summary>Foto amadora? Deixe no padrão do cardápio</summary>
+      <p class="dica">Para a foto nova combinar com as do cardápio, não use a foto do celular direto. Toque em <b>Copiar o texto</b>, abra o <b>Gemini</b> (ou outra IA que gere imagens), cole o texto e anexe a foto do prato. A IA devolve a foto tratada no mesmo estilo. Baixe a imagem e use aqui em <b>Escolher foto</b>.</p>
+      <textarea id="promptIA" readonly rows="6">Esta é uma foto de um prato de restaurante, tirada com celular. Refotografe este MESMO prato como foto profissional de cardápio premium, como ensaio de um fotógrafo gastronômico.
+
+REGRA ABSOLUTA: o prato não pode mudar. Mantenha exatamente os mesmos ingredientes, a mesma porção e quantidade, a mesma disposição, a mesma forma e o mesmo corte de cada peça e a mesma louça ou cesta em que ele é servido. Não acrescente guarnição, talher, bebida, pessoas, mãos ou decoração. Não troque, não some e não esconda nenhum ingrediente. Só mudam a luz, o fundo e o ângulo.
+
+PADRÃO VISUAL:
+- Fundo limpo e intencional: bancada de ardósia escura ou madeira escura nobre, sem pano de prato, sem toalha, sem bagunça e sem objetos ao fundo.
+- Luz de estúdio suave e direcionada, vinda de um dos lados, com sombra suave.
+- Ângulo levemente de cima (cerca de 35 a 45 graus), com o prato como protagonista.
+- O prato INTEIRO dentro do quadro, com folga nas bordas, sem cortar nenhuma parte.
+- Cores naturais e contidas, nitidez natural e texturas reais. Nada brilhante, plástico, saturado ou com cara de imagem feita por IA, e nada com cara de foto de celular.
+- Sem texto, letreiro, logotipo, marca d'água ou bordas.
+- Formato paisagem 4:3.
+
+Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que enviei (mesma forma, mesma quantidade, mesma disposição). Se algo mudou, refaça.</textarea>
+      <button class="bt bt--claro" type="button" id="btCopiaPrompt" style="margin-top:8px;width:100%">Copiar o texto</button>
+      <p class="dica">Confira se o prato ficou igual ao de verdade (forma, quantidade, ingredientes) antes de usar.</p>
+    </details>
     <label for="fNome">Nome</label>
     <input id="fNome" type="text" maxlength="80" required />
     <div class="dois">
@@ -195,7 +218,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.0</span>
+<span class="versao" aria-hidden="true">painel 1.1</span>
 
 <script>
 (function () {
@@ -398,6 +421,12 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
           recebe(j); desenha(); $('dlgProd').close(); msg('msgPainel', 'Salvo. Já aparece no cardápio.', 'ok');
         });
     });
+  });
+
+  $('btCopiaPrompt').addEventListener('click', function () {
+    var t = $('promptIA'), b = this, ok = function () { b.textContent = 'Copiado! Agora cole na IA'; setTimeout(function () { b.textContent = 'Copiar o texto'; }, 3000); };
+    var velho = function () { t.focus(); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { b.textContent = 'Segure no texto e toque em Copiar'; } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, velho); else velho();
   });
 
   /* ---------- trocar senha ---------- */
