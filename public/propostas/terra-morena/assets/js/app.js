@@ -273,6 +273,8 @@
         return '<button type="button" role="tab" data-tour-ir="' + i + '" aria-selected="' + (i === 0) + '">' + esc(c[1]) + '</button>';
       }).join('') + '</div>' +
       '<p class="tour-nota">Perspectivas do projeto, sujeitas a alteração.</p>' +
+      '<aside class="tour-aviso reveal"><span class="tour-aviso-ico">' + ico('tour') + '</span><div><strong>Sobre o tour 360 do site atual</strong>' +
+        '<p>O tour virtual 360 publicado hoje no site do shopping está aparecendo como bloqueado pelo serviço que o hospeda. Por isso montamos este tour com as perspectivas do projeto. Se vocês nos enviarem as imagens 360 originais, colocamos o tour 360 de volta no ar, dentro do próprio site, sem mensalidade.</p></div></aside>' +
     '</div></section>';
   }
 
