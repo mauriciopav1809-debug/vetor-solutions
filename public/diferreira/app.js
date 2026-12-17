@@ -427,15 +427,153 @@ function renderCatalogFilters() {
       showToast(`${cafe.nome} adicionado ao pedido`);
     }
 
+    // ==================== CUPOM DE DESCONTO ====================
+    // v3.2: o Diego cria os cupons no painel (código + %). O site só pergunta ao servidor se UM código vale; a lista não é pública.
+    // O pagamento segue por Pix pelo WhatsApp: o código, o desconto e o total com desconto vão escritos na mensagem do pedido.
+    const API_CUPOM = API_PRODUTOS.replace('acao=produtos', 'acao=cupom');
+    const CACHE_CUPOM = 'di_ferreira_cupom_v1';
+    state.cupom = null;
+    try {
+      const guardadoCupom = JSON.parse(localStorage.getItem(CACHE_CUPOM) || 'null');
+      if (guardadoCupom && /^[A-Z0-9]{3,20}$/.test(guardadoCupom.codigo) && guardadoCupom.pct >= 1 && guardadoCupom.pct <= 99) {
+        state.cupom = { codigo: guardadoCupom.codigo, pct: Number(guardadoCupom.pct) };
+      }
+    } catch (e) {}
+    function guardaCupom() {
+      try {
+        if (state.cupom) localStorage.setItem(CACHE_CUPOM, JSON.stringify(state.cupom));
+        else localStorage.removeItem(CACHE_CUPOM);
+      } catch (e) {}
+    }
+    function normalizaCodigoCupom(v) {
+      return String(v == null ? '' : v).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z0-9]/g, '');
+    }
+    function formataPct(p) { return String(Math.round(p * 100) / 100).replace('.', ','); }
+    function totaisDoPedido() {
+      const sub = state.cart.reduce((s, i) => s + i.preco * i.qty, 0);
+      const desc = state.cupom ? Math.round(sub * state.cupom.pct) / 100 : 0;
+      return { sub, desc, total: Math.round((sub - desc) * 100) / 100 };
+    }
+    function cupomMsg(texto, tipo) {
+      const el = document.getElementById('cupomMsg');
+      if (!el) return;
+      el.textContent = texto || '';
+      el.className = 'cupom-msg' + (tipo ? ` cupom-msg--${tipo}` : '');
+    }
+    function atualizaCupomUI(sub, desc) {
+      const linhas = document.getElementById('cupomLinhas');
+      if (!linhas) return;
+      const aplicado = !!state.cupom;
+      const input = document.getElementById('cupomInput');
+      const btn = document.getElementById('cupomBtn');
+      if (input) { input.style.display = aplicado ? 'none' : ''; }
+      if (btn) { btn.textContent = aplicado ? 'Remover' : 'Aplicar'; btn.dataset.modo = aplicado ? 'remover' : 'aplicar'; }
+      const totalEl = document.getElementById('cartTotalPrice');
+      const rotulo = totalEl && totalEl.parentElement ? totalEl.parentElement.querySelector('span') : null;
+      if (rotulo) rotulo.textContent = aplicado ? 'Total com desconto' : 'Total estimado';
+      linhas.innerHTML = aplicado && sub > 0
+        ? `<div class="flex items-center justify-between text-xs text-cinzaQuente"><span>Subtotal</span><span>${formatBRL(sub)}</span></div>
+           <div class="flex items-center justify-between text-xs font-semibold cupom-desc"><span>Cupom ${state.cupom.codigo} (${formataPct(state.cupom.pct)}% de desconto)</span><span>− ${formatBRL(desc)}</span></div>`
+        : '';
+    }
+    async function consultaCupom(codigo) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 12000);
+      try {
+        const r = await fetch(`${API_CUPOM}&codigo=${encodeURIComponent(codigo)}`, { signal: ctrl.signal, cache: 'no-store' });
+        const j = await r.json();
+        if (!j || j.ok !== true) return { rede: true };
+        return j;
+      } catch (e) {
+        return { rede: true };
+      } finally {
+        clearTimeout(t);
+      }
+    }
+    async function aplicaCupom() {
+      const input = document.getElementById('cupomInput');
+      const btn = document.getElementById('cupomBtn');
+      const codigo = normalizaCodigoCupom(input ? input.value : '');
+      if (!codigo) { cupomMsg('Digite o código do cupom.', 'erro'); return; }
+      if (codigo.length < 3) { cupomMsg('Cupom inválido. Confira o código e tente de novo.', 'erro'); return; }
+      if (btn) { btn.disabled = true; btn.textContent = 'Verificando…'; }
+      cupomMsg('Verificando o cupom…', '');
+      const j = await consultaCupom(codigo);
+      if (btn) btn.disabled = false;
+      if (j.rede) {
+        cupomMsg('Não consegui validar o cupom agora. Confira a internet e tente de novo.', 'erro');
+      } else if (j.valido && j.pct >= 1 && j.pct <= 99) {
+        state.cupom = { codigo: j.codigo || codigo, pct: Number(j.pct) };
+        guardaCupom();
+        cupomMsg(`Cupom ${state.cupom.codigo} aplicado: ${formataPct(state.cupom.pct)}% de desconto.`, 'ok');
+        if (input) input.value = '';
+      } else if (j.motivo === 'desligado') {
+        cupomMsg(`O cupom ${codigo} está desligado no momento.`, 'erro');
+      } else {
+        cupomMsg('Cupom inválido. Confira o código e tente de novo.', 'erro');
+      }
+      renderCart();
+    }
+    function removeCupom() {
+      state.cupom = null;
+      guardaCupom();
+      cupomMsg('Cupom removido.', '');
+      renderCart();
+    }
+    // Confere de novo, com o servidor, um cupom que ficou guardado (pode ter sido desligado ou apagado).
+    async function revalidaCupom() {
+      if (!state.cupom) return;
+      const antigo = state.cupom;
+      const j = await consultaCupom(antigo.codigo);
+      if (j.rede || !state.cupom || state.cupom.codigo !== antigo.codigo) return;
+      if (j.valido && j.pct >= 1 && j.pct <= 99) {
+        if (Number(j.pct) !== state.cupom.pct) { state.cupom.pct = Number(j.pct); guardaCupom(); renderCart(); }
+        return;
+      }
+      state.cupom = null;
+      guardaCupom();
+      cupomMsg(j.motivo === 'desligado'
+        ? `O cupom ${antigo.codigo} foi desligado e saiu do seu pedido.`
+        : `O cupom ${antigo.codigo} não existe mais e saiu do seu pedido.`, 'erro');
+      renderCart();
+    }
+    function iniciaCupom() {
+      const totalEl = document.getElementById('cartTotalPrice');
+      const linhaTotal = totalEl ? totalEl.parentElement : null;
+      if (!linhaTotal || document.getElementById('cupomBox')) return;
+      const caixa = document.createElement('div');
+      caixa.id = 'cupomBox';
+      caixa.className = 'space-y-2';
+      caixa.innerHTML = `
+        <label for="cupomInput" class="block text-xs font-medium text-cinzaQuente">Cupom de desconto</label>
+        <div class="flex gap-2">
+          <input id="cupomInput" type="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="24" placeholder="Digite o código" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-none border border-areia bg-creme/50 text-sm text-espresso focus:outline-none focus:border-caramelo cupom-input" />
+          <button id="cupomBtn" type="button" data-modo="aplicar" class="shrink-0 px-4 py-2.5 rounded-none bg-espresso text-creme hover:bg-torra text-xs font-semibold transition-colors min-h-[42px]">Aplicar</button>
+        </div>
+        <p id="cupomMsg" class="cupom-msg" role="status" aria-live="polite"></p>
+        <div id="cupomLinhas" class="space-y-1"></div>`;
+      linhaTotal.parentElement.insertBefore(caixa, linhaTotal);
+      document.getElementById('cupomBtn').addEventListener('click', () => {
+        if (state.cupom) removeCupom(); else aplicaCupom();
+      });
+      document.getElementById('cupomInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); aplicaCupom(); }
+      });
+      document.getElementById('openCartBtn')?.addEventListener('click', revalidaCupom);
+      renderCart();
+      revalidaCupom();
+    }
+
     function renderCart() {
       const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
-      const totalValue = state.cart.reduce((sum, i) => sum + i.preco * i.qty, 0);
+      const { sub: subValue, desc: descValue, total: totalValue } = totaisDoPedido();
 
       const badge = document.getElementById('cartCountBadge');
       if (badge) badge.textContent = String(totalItems);
 
       const totalEl = document.getElementById('cartTotalPrice');
       if (totalEl) totalEl.textContent = formatBRL(totalValue);
+      atualizaCupomUI(subValue, descValue);
 
       const container = document.getElementById('cartItemsContainer');
       if (!container) return;
@@ -495,14 +633,23 @@ function renderCatalogFilters() {
     function buildOrderMessage() {
       if (state.cart.length === 0) return '';
       const nome = (document.getElementById('customerName')?.value || '').trim();
-      const total = state.cart.reduce((s, i) => s + i.preco * i.qty, 0);
+      const { sub, desc, total } = totaisDoPedido();
       const linhas = [
         `Olá! Vim pelo site do *${CONFIG.marca}* e gostaria de fazer um pedido:`,
         '',
         ...state.cart.map((i) => `• ${i.qty}x ${i.nome} (${i.peso} | ${i.moagem}) — ${formatBRL(i.preco * i.qty)}`),
         '',
-        `*Total estimado:* ${formatBRL(total)}`,
       ];
+      if (state.cupom) {
+        linhas.push(
+          `*Subtotal:* ${formatBRL(sub)}`,
+          `*Cupom:* ${state.cupom.codigo} (${formataPct(state.cupom.pct)}% de desconto)`,
+          `*Desconto:* − ${formatBRL(desc)}`,
+          `*Total com desconto:* ${formatBRL(total)}`,
+        );
+      } else {
+        linhas.push(`*Total estimado:* ${formatBRL(total)}`);
+      }
       if (nome) linhas.push(`*Nome:* ${nome}`);
       linhas.push('', 'Como combinamos a entrega?');
       return linhas.join('\n');
@@ -748,7 +895,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v3.1';
+    const VERSAO = 'v3.2';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
@@ -793,6 +940,7 @@ function polimento() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderCart();
+  iniciaCupom();
   bindGlobais();
   updateAmbientUI();
   if (window.lucide) lucide.createIcons();

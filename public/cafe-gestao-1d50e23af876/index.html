@@ -81,21 +81,26 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .rod { margin-top: 28px; font-size: 14px; color: var(--cinza); }
 .rod a { color: var(--caraE); }
 .abas { display: flex; gap: 0; margin: 4px 0 0; border: 2px solid var(--esp); background: #fff; }
-.abas button { flex: 1; min-height: 52px; border: 0; background: #fff; font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; border-radius: 0; }
+.abas button { flex: 1; min-height: 52px; padding: 0 4px; border: 0; background: #fff; font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; border-radius: 0; }
 .abas button + button { border-left: 2px solid var(--esp); }
 .abas button[aria-selected=true] { background: var(--esp); color: var(--creme); }
 .item.rec { grid-template-columns: 1fr auto; }
 .item.rec .cat { margin-bottom: 2px; }
 .item.rec .rs { font-size: 14px; color: var(--cinza); margin-top: 2px; }
+.item.cup { grid-template-columns: 1fr auto; }
+.item.cup h2 { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: .06em; font-size: 20px; }
+.item.cup .pr { font-size: 18px; }
+.botoes { display: flex; gap: 8px; }
+.btperigo { border-color: var(--erro); color: var(--erro); }
 .dica2 { font-size: 13px; color: var(--cinza); margin: 4px 0 0; }
 .versao { position: fixed; left: 6px; bottom: 4px; font-size: 9px; opacity: .3; pointer-events: none; }
-@media (max-width: 460px) { .item.rec { grid-template-columns: 1fr; } .item { grid-template-columns: 64px 1fr; } .item img { width: 64px; height: 80px; } .lado { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: stretch; align-items: center; } }
+@media (max-width: 460px) { .item.rec, .item.cup { grid-template-columns: 1fr; } .item { grid-template-columns: 64px 1fr; } .item img { width: 64px; height: 80px; } .lado { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: stretch; align-items: center; } }
 </style>
 </head>
 <body>
 
 <header class="topo" id="topo" hidden>
-  <div><b>Painel Di.Ferreira</b><small id="quemTopo">Produtos e receitas do site</small></div>
+  <div><b>Painel Di.Ferreira</b><small id="quemTopo">Produtos, receitas e cupons do site</small></div>
   <div><button class="link" id="btTrocar" type="button">Trocar senha</button><button class="link" id="btSair" type="button">Sair</button></div>
 </header>
 
@@ -133,6 +138,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     <div class="abas" role="tablist">
       <button type="button" role="tab" id="abProd" aria-selected="true">Produtos</button>
       <button type="button" role="tab" id="abRec" aria-selected="false">Receitas</button>
+      <button type="button" role="tab" id="abCup" aria-selected="false">Cupons</button>
     </div>
 
     <div id="abaProdutos">
@@ -151,6 +157,15 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       <ul class="lista" id="listaRec"></ul>
       <p class="msg" id="msgRec" role="status"></p>
       <p class="rod">A receita aparece na página Receitas do site em cerca de um minuto. Receita desligada some do site, mas continua guardada aqui. A ordem daqui é a ordem do site.</p>
+    </div>
+
+    <div id="abaCupons" hidden>
+      <div class="acoes">
+        <button class="bt" id="btNovoCup" type="button">+ Novo cupom</button>
+      </div>
+      <ul class="lista" id="listaCup"></ul>
+      <p class="msg" id="msgCup" role="status"></p>
+      <p class="rod">O cliente digita o código na sacola do site e o desconto aparece no total e na mensagem do pedido no WhatsApp. Cupom desligado deixa de valer na hora, mas continua guardado aqui. Apagar remove de vez.</p>
     </div>
   </section>
 
@@ -215,6 +230,24 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
+<dialog id="dlgCup">
+  <form id="fCup" method="dialog" autocomplete="off">
+    <h2 id="tCup">Novo cupom</h2>
+    <label for="cCodigo">Código do cupom</label>
+    <input id="cCodigo" type="text" maxlength="20" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="GORDODOCAFE" style="text-transform:uppercase" required />
+    <p class="dica2">De 3 a 20 letras ou números, sem espaço nem acento. Ex.: GORDODOCAFE.</p>
+    <label for="cPct">Desconto (%)</label>
+    <input id="cPct" type="text" inputmode="decimal" placeholder="10" required />
+    <p class="dica2">De 1 a 99. Ex.: 10 para 10% de desconto.</p>
+    <label class="chave" style="margin-top:18px"><input id="cAtivo" type="checkbox" checked /> <span>Cupom ligado</span></label>
+    <div class="acoes" style="margin-top:22px">
+      <button class="bt bt--claro" type="button" id="btCupCancela">Cancelar</button>
+      <button class="bt" type="submit" id="btCupSalva">Salvar</button>
+    </div>
+    <p class="msg" id="msgCupForm" role="alert"></p>
+  </form>
+</dialog>
+
 <dialog id="dlgSenha">
   <form id="fSenha" method="dialog" autocomplete="off">
     <h2>Trocar senha</h2>
@@ -232,7 +265,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.1</span>
+<span class="versao" aria-hidden="true">painel 1.2</span>
 
 <script>
 (function () {
@@ -241,6 +274,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   var $ = function (id) { return document.getElementById(id); };
   var token = '', usuario = '', produtos = [], editando = null, fotoNova = null;
   var receitas = [], cafesRec = [], editandoRec = null, recCarregada = false;
+  var cupons = [], editandoCup = null, cupCarregada = false;
 
   function chama(corpo) {
     var ctrl = new AbortController(), t = setTimeout(function () { ctrl.abort(); }, 60000);
@@ -256,7 +290,8 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
       usuario: 'Usuário ou senha incorretos.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
       preco: 'Digite um valor válido, como 44,90.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.',
-      ingredientes: 'Escreva pelo menos um ingrediente.', preparo: 'Escreva pelo menos um passo do preparo.', cafe: 'Café inválido. Escolha outro da lista.' };
+      ingredientes: 'Escreva pelo menos um ingrediente.', preparo: 'Escreva pelo menos um passo do preparo.', cafe: 'Café inválido. Escolha outro da lista.',
+      codigo: 'Código inválido. Use de 3 a 20 letras ou números, sem espaço nem acento.', pct: 'Desconto inválido. Digite um número de 1 a 99.', existe: 'Já existe um cupom com esse código. Edite o que já existe.', nao_achou: 'Não achei esse cupom. Atualize a página.' };
     return (j && m[j.erro]) || 'Algo deu errado. Tente de novo.';
   }
   function tela(nome) {
@@ -280,7 +315,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   }
   function sair(expirou) {
     if (token && !expirou) chama({ acao: 'df.sair', token: token });
-    token = ''; usuario = ''; sessionStorage.clear(); receitas = []; recCarregada = false; aba('prod');
+    token = ''; usuario = ''; sessionStorage.clear(); receitas = []; recCarregada = false; cupons = []; cupCarregada = false; aba('prod');
     $('ls').value = ''; $('lu').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
     tela('telaLogin'); $('lu').focus();
   }
@@ -416,13 +451,16 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 
   /* ---------- abas ---------- */
   function aba(qual) {
-    var rec = qual === 'rec';
-    $('abProd').setAttribute('aria-selected', String(!rec)); $('abRec').setAttribute('aria-selected', String(rec));
-    $('abaProdutos').hidden = rec; $('abaReceitas').hidden = !rec;
-    if (rec && !recCarregada) carregaRec();
+    var m = { prod: ['abProd', 'abaProdutos'], rec: ['abRec', 'abaReceitas'], cup: ['abCup', 'abaCupons'] };
+    Object.keys(m).forEach(function (k) {
+      $(m[k][0]).setAttribute('aria-selected', String(k === qual)); $(m[k][1]).hidden = (k !== qual);
+    });
+    if (qual === 'rec' && !recCarregada) carregaRec();
+    if (qual === 'cup' && !cupCarregada) carregaCup();
   }
   $('abProd').addEventListener('click', function () { aba('prod'); });
   $('abRec').addEventListener('click', function () { aba('rec'); });
+  $('abCup').addEventListener('click', function () { aba('cup'); });
 
   /* ---------- receitas ---------- */
   function carregaRec() {
@@ -488,6 +526,68 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       $('btRecSalva').disabled = false;
       if (!j.ok) return msg('msgRecForm', erroTxt(j), 'erro');
       receitas = j.receitas; cafesRec = j.cafes || cafesRec; desenhaRec(); $('dlgRec').close(); msg('msgRec', 'Salva. Aparece no site em cerca de um minuto.', 'ok');
+    });
+  });
+
+  /* ---------- cupons ---------- */
+  function carregaCup() {
+    msg('msgCup', 'Carregando os cupons…');
+    autenticada({ acao: 'df.cupons' }).then(function (j) {
+      if (!token) return;
+      if (!j.ok) return msg('msgCup', erroTxt(j), 'erro');
+      cupons = j.cupons; cupCarregada = true; msg('msgCup', ''); desenhaCup();
+    });
+  }
+  function pctTxt(n) { return String(Number(n)).replace('.', ',') + '%'; }
+  function desenhaCup() {
+    $('listaCup').innerHTML = cupons.map(function (c) {
+      return '<li class="item cup' + (c.ativo ? '' : ' off') + '" data-cod="' + esc(c.codigo) + '">' +
+        '<div><div class="cat">' + (c.criado ? 'Criado em ' + esc(c.criado) : 'Cupom') + '</div><h2>' + esc(c.codigo) + '</h2><div class="pr">' + pctTxt(c.pct) + ' de desconto</div></div>' +
+        '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (c.ativo ? ' checked' : '') + ' /> <span>' + (c.ativo ? 'Ligado' : 'Desligado') + '</span></label>' +
+        '<div class="botoes"><button class="mini" type="button" data-a="editar">Editar</button><button class="mini btperigo" type="button" data-a="apagar">Apagar</button></div></div></li>';
+    }).join('') || '<li class="item cup"><div>Nenhum cupom ainda. Toque em "+ Novo cupom".</div></li>';
+  }
+  $('listaCup').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+    var li = b.closest('.item'), cod = li.dataset.cod, c = cupons.find(function (x) { return x.codigo === cod; }), a = b.dataset.a;
+    if (!c) return;
+    if (a === 'editar') abreCup(c);
+    else if (a === 'ativo') {
+      var novo = b.checked; msg('msgCup', 'Salvando…');
+      autenticada({ acao: 'df.cupomSalvar', cupom: { codigo: c.codigo, pct: c.pct, ativo: novo } }).then(function (j) {
+        if (!j.ok) { b.checked = !novo; return msg('msgCup', erroTxt(j), 'erro'); }
+        cupons = j.cupons; desenhaCup(); msg('msgCup', novo ? 'Cupom ' + c.codigo + ' ligado: vale no site.' : 'Cupom ' + c.codigo + ' desligado: não vale mais.', 'ok');
+      });
+    } else if (a === 'apagar') {
+      if (!window.confirm('Apagar o cupom ' + c.codigo + ' de vez? Isso não tem volta. (Para só pausar, use o interruptor.)')) return;
+      msg('msgCup', 'Apagando…');
+      autenticada({ acao: 'df.cupomApagar', codigo: c.codigo }).then(function (j) {
+        if (!j.ok) return msg('msgCup', erroTxt(j), 'erro');
+        cupons = j.cupons; desenhaCup(); msg('msgCup', 'Cupom ' + c.codigo + ' apagado.', 'ok');
+      });
+    }
+  });
+  function abreCup(c) {
+    editandoCup = c || null;
+    $('tCup').textContent = c ? 'Editar cupom' : 'Novo cupom';
+    $('cCodigo').value = c ? c.codigo : ''; $('cCodigo').disabled = !!c;
+    $('cPct').value = c ? String(c.pct).replace('.', ',') : ''; $('cAtivo').checked = c ? c.ativo : true;
+    msg('msgCupForm', ''); $('btCupSalva').disabled = false; $('dlgCup').showModal();
+  }
+  $('btNovoCup').addEventListener('click', function () { abreCup(null); });
+  $('btCupCancela').addEventListener('click', function () { $('dlgCup').close(); });
+  $('cCodigo').addEventListener('input', function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
+  $('fCup').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var cod = editandoCup ? editandoCup.codigo : $('cCodigo').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var pct = parseFloat($('cPct').value.trim().replace('%', '').replace(',', '.'));
+    if (cod.length < 3 || cod.length > 20) return msg('msgCupForm', erroTxt({ erro: 'codigo' }), 'erro');
+    if (!(pct >= 1 && pct <= 99)) return msg('msgCupForm', erroTxt({ erro: 'pct' }), 'erro');
+    $('btCupSalva').disabled = true; msg('msgCupForm', 'Salvando…');
+    autenticada({ acao: 'df.cupomSalvar', novo: !editandoCup, cupom: { codigo: cod, pct: pct, ativo: $('cAtivo').checked } }).then(function (j) {
+      $('btCupSalva').disabled = false;
+      if (!j.ok) return msg('msgCupForm', erroTxt(j), 'erro');
+      cupons = j.cupons; desenhaCup(); $('dlgCup').close(); msg('msgCup', 'Cupom ' + cod + ' salvo. Já vale no site.', 'ok');
     });
   });
 
