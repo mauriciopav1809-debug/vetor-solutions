@@ -512,13 +512,15 @@ function renderCatalogFilters() {
       box.className = 'entrega-box';
       box.innerHTML = '<summary>Dados para entrega <span>(opcional)</span></summary><div class="ent-grade">' + CAMPOS_ENTREGA.map(campo).join('') + '</div><p id="entMsg" class="cupom-msg" role="status"></p>';
       ref.parentElement.insertBefore(box, ref.nextSibling);
-      ref.parentElement.style.maxHeight = '80vh'; ref.parentElement.style.overflowY = 'auto';
+      // A sacola inteira rola junto (itens + campos), para os campos de entrega não espremerem a lista do pedido.
+      const aside = ref.closest('aside');
+      const lista = document.getElementById('cartItemsContainer');
+      if (aside && lista) { aside.style.overflowY = 'auto'; lista.style.flex = 'none'; lista.style.overflow = 'visible'; }
       CAMPOS_ENTREGA.forEach(([k]) => {
         const el = document.getElementById('ent_' + k);
         if (salvo[k]) el.value = salvo[k];
         el.addEventListener('input', guardaEntrega);
       });
-      if (Object.values(salvo).some(Boolean)) box.open = true;
       const cepEl = document.getElementById('ent_cep');
       cepEl.addEventListener('input', () => {
         const d = cepEl.value.replace(/\D/g, '').slice(0, 8);
@@ -708,7 +710,11 @@ function renderCatalogFilters() {
           </div>
         `;
       } else {
-        container.innerHTML = state.cart.map((item, idx) => `
+        const qtdInteiros = state.cart.filter((i) => i.moagem === 'Grãos inteiros').reduce((n, i) => n + i.qty, 0);
+        const avisoMoagem = qtdInteiros
+          ? `<div class="cart-aviso-moagem" role="alert"><b>ATENÇÃO À MOAGEM</b><span>${qtdInteiros} pacote${qtdInteiros > 1 ? 's' : ''} em <u>GRÃOS INTEIROS</u> (não vem moído). Sem moedor em casa, troque para Moído no item abaixo.</span></div>`
+          : '';
+        container.innerHTML = avisoMoagem + state.cart.map((item, idx) => `
           <div class="rounded-none bg-white border border-areia p-3.5 flex items-start justify-between gap-3">
             <div class="space-y-0.5 min-w-0">
               <p class="font-semibold text-sm text-espresso truncate">${item.nome}</p>
@@ -1042,7 +1048,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v3.4';
+    const VERSAO = 'v3.5';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
