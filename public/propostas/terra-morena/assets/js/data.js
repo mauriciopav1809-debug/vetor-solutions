@@ -17,8 +17,8 @@ window.TM_DATA = {
 
   // Contatos publicados no site oficial
   contatos: [
-    { nome: 'Paulo Gazzola', papel: 'Corretor', tel: '(35) 98885-4467', zap: '5535988854467' },
     { nome: 'Rafaela Junqueira', papel: 'Corretora', tel: '(35) 98835-5664', zap: '5535988355664' },
+    { nome: 'Paulo Gazzola', papel: 'Corretor', tel: '(35) 98885-4467', zap: '5535988854467' },
     { nome: 'Administrativo', papel: 'Atendimento', tel: '(19) 98139-9612', zap: '5519981399612' }
   ],
 
