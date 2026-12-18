@@ -16,6 +16,7 @@ const nomes: Record<string, string> = Object.fromEntries(servicos.map((s) => [s.
 // A home mostra só os destaques; a vitrine completa fica em /portfolio/.
 const destaques = vitrine.destaquesHome.map((slug) => portfolio.find((p) => p.slug === slug)!);
 const demoSet = new Set(vitrine.demo);
+const clienteSet = new Set(vitrine.clientes);
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -98,6 +99,7 @@ const faqSchema = {
                 <b>{p.titulo}<Arrow /></b>
                 <span>{p.descricao}</span>
                 {demoSet.has(p.slug) && <span class="work__demo">Demonstração · Vetor</span>}
+                {clienteSet.has(p.slug) && <span class="work__demo">Cliente real · em destaque</span>}
               </span>
             </a>
           </li>

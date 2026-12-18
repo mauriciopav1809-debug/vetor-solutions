@@ -14,6 +14,7 @@ const grupos = vitrine.grupos.map((g) => ({
   }),
 }));
 const demo = new Set(vitrine.demo);
+const cliente = new Set(vitrine.clientes);
 
 const title = `Portfólio · Sites, cardápios web, aplicativos e design · ${empresa.nome}`;
 const description = 'Exemplos do que a Vetor já fez: sites, cardápios web, aplicativos, convites digitais, marcas e jogos. E o que mais você imaginar, a gente faz.';
@@ -80,6 +81,7 @@ const schema = [
                   <b>{p.titulo}<Arrow /></b>
                   <span>{p.descricao}</span>
                   {demo.has(p.slug) && <span class="work__demo">Demonstração · Vetor</span>}
+                  {cliente.has(p.slug) && <span class="work__demo">Cliente real · em destaque</span>}
                 </span>
               </a>
             </li>

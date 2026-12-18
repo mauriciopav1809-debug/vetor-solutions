@@ -398,6 +398,32 @@ export const portfolio: {
     ogAlt: 'Régua da Vetor: calibrada para o seu celular, em cm, mm e polegadas',
   },
   {
+    slug: 'diferreira',
+    titulo: 'Di Ferreira Coffee',
+    descricao: 'Site e loja de cafés especiais de Minas, com pedido pelo WhatsApp',
+    categoria: 'solucoes',
+    arte: 'site',
+    imagem: '/portfolio/diferreira.jpg',
+    alt: 'Site da Di Ferreira Especial Coffee Uai: a logo, o título Café especial de Minas e três embalagens de café',
+    sobre: [
+      'O site da Di Ferreira, torrefação de cafés especiais de Três Corações, MG, feito para o celular de quem escolhe o café e fecha o pedido direto no WhatsApp.',
+      'Cada café tem a sua ficha, com a nota SCA e o jeito de preparar. O site tem ainda métodos de preparo com cronômetro, receitas, o Clube de assinatura, cursos e as notícias do café, e o dono atualiza tudo sozinho por um painel de gestão.',
+    ],
+    entregas: [
+      'Catálogo com os rótulos, a nota SCA e a ficha de cada café',
+      'Pedido montado no site e fechado pelo WhatsApp',
+      'Métodos de preparo com calculadora de água e cronômetro',
+      'Receitas, Clube de assinatura, cursos e notícias do café',
+      'Painel para o dono mudar preços, fotos e textos sem programar',
+      'Link próprio, com miniatura grande para o WhatsApp',
+    ],
+    link: '/diferreira/',
+    rotuloLink: 'Abrir o site',
+    og: '/diferreira/og-v2.jpg',
+    ogAlt: 'Di Ferreira Especial Coffee Uai: café especial de Minas, com três embalagens de café',
+    mensagem: 'Olá! Vi o site da Di Ferreira no portfólio da Vetor e quero um site ou loja assim para o meu negócio.',
+  },
+  {
     slug: 'sites-para-negocios',
     titulo: 'Sites para negócios',
     descricao: 'Páginas para o comércio local',
@@ -495,7 +521,7 @@ export const vitrine = {
       id: 'sites',
       titulo: 'Sites e cardápios web',
       texto: 'A Vetor faz site personalizado de acordo com o objetivo de cada estabelecimento, empresa e marca: vitrine, cardápio, catálogo ou apresentação, com a cara do negócio e link próprio.',
-      itens: [],
+      itens: ['diferreira'],
       exemplos: ['Site de uma página para o seu negócio', 'Loja e catálogo com pedido pelo WhatsApp', 'Cardápio por QR code'],
       cta: 'Quero um site ou cardápio',
       mensagem: 'Olá! Vi o portfólio da Vetor e quero um site ou cardápio web para o meu negócio.',
@@ -539,8 +565,10 @@ export const vitrine = {
   ],
   /** Trabalhos que são proposta ou demonstração (não cliente real): ganham o micro-rótulo abaixo do cartão. */
   demo: ['convite-interativo', 'cardapio-digital'] as string[],
+  /** Trabalhos de cliente real, em destaque: ganham o micro-rótulo abaixo do cartão. */
+  clientes: ['diferreira'] as string[],
   /** Os que aparecem na home, no resumo do portfólio (a home só mostra estes). */
-  destaquesHome: ['convite-interativo', 'cardapio-digital', 'mesa-de-vinhetas', 'identidade-visual', 'afinador', 'abducao'] as string[],
+  destaquesHome: ['diferreira', 'convite-interativo', 'cardapio-digital', 'mesa-de-vinhetas', 'identidade-visual', 'afinador'] as string[],
 };
 
 /**
