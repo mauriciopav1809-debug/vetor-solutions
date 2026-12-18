@@ -27,7 +27,7 @@ O domínio vem de `public/CNAME` — não apague.
 ## Página do Di Ferreira (`/diferreira/`)
 
 Site oficial da loja **Di.Ferreira · Especial Coffee Uai** (Três Corações, MG), feito pela Vetor Solutions e publicado em
-**https://vetorsolutions.dev.br/diferreira/** (indexável; páginas listadas em `public/diferreira/sitemap.xml`, referenciado no `robots.txt`).
+**https://diferreira.vetorsolutions.dev.br/** (endereço antigo https://vetorsolutions.dev.br/diferreira/ continua funcionando) (indexável; páginas listadas em `public/diferreira/sitemap.xml`, referenciado no `robots.txt`).
 
 Não passa pelo Astro: são HTMLs estáticos em `public/diferreira/`, copiados como estão para `dist/`.
 São páginas separadas (não é página única): `index.html` (início) e uma pasta por seção —
