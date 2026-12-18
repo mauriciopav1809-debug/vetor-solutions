@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa de Leonida · GTA VI · Guia de fã</title>
+<meta name="description" content="Mapa de Leonida redesenhado por fã: Vice City e bairros, Keys, Grassrivers, Port Gellhorn, Ambrosia e Mount Kalaga. Zoom, busca e camadas.">
+<link rel="canonical" href="https://vetorsolutions.dev.br/gta6/mapa/">
+<meta name="theme-color" content="#1b0f2e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vetor Solutions">
+<meta property="og:title" content="Mapa de Leonida · GTA VI · Guia de fã">
+<meta property="og:description" content="Mapa de Leonida redesenhado por fã: Vice City e bairros, Keys, Grassrivers, Port Gellhorn, Ambrosia e Mount Kalaga. Zoom, busca e camadas.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/gta6/mapa/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/gta6/og-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GTA VI, guia de fã: mapa de Leonida, veículos e guias">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mapa de Leonida · GTA VI · Guia de fã">
+<meta name="twitter:description" content="Mapa de Leonida redesenhado por fã: Vice City e bairros, Keys, Grassrivers, Port Gellhorn, Ambrosia e Mount Kalaga. Zoom, busca e camadas.">
+<meta name="twitter:image" content="https://vetorsolutions.dev.br/gta6/og-v2.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../s2.css">
+</head>
+<body class="mapa-pg">
+<header><div class="w bar"><a class="logo" href="../" aria-label="Início"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient></defs><rect width="34" height="34" rx="7" fill="url(#gv)"/><path d="M0 0 4 0 4 8 8 12 12 8 12 0 16 0 16 10 8 18 0 10Z" fill="#fff" transform="translate(9 8.6)"/></svg><span>Vetor · GTA VI</span></a><nav class="top"><a href="../">Início</a><a href="../mapa/" class=on>Mapa</a><a href="../veiculos/">Veículos</a><a href="../guias/">Guias</a><a href="../elenco/">Elenco</a></nav></div></header>
+<div class="app">
+<aside class="side" id="side">
+<div class="top">
+<input class="busca" id="q" type="search" placeholder="Buscar: Ocean Beach, Port Gellhorn, Keys…" autocomplete="off" aria-label="Buscar local">
+<div class="camadas" id="cam"></div>
+<div class="leg" id="leg"></div>
+<button class="cm" id="fecha" type="button" style="margin-top:10px">Fechar a lista</button>
+</div>
+<div class="lista" id="lista"></div>
+</aside>
+<div class="mapbox">
+<svg id="svg" role="img" aria-label="Mapa de Leonida, redesenhado por um fã">
+<defs>
+<linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c2447"/><stop offset=".6" stop-color="#0b3a5e"/><stop offset="1" stop-color="#0a4c68"/></linearGradient>
+<linearGradient id="ter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46318a"/><stop offset=".55" stop-color="#5a3d96"/><stop offset="1" stop-color="#7a4a9e"/></linearGradient>
+<pattern id="hat" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 7H14" stroke="#20d3c2" stroke-width="2" opacity=".55"/></pattern>
+<pattern id="grd" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1"/></pattern>
+<filter id="bl"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#0a1a38"/>
+<g id="vp">
+<rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#sea)"/>
+<rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#grd)"/>
+<polygon points="140,0 130,90 170,160 220,210 260,260 240,310 210,340 190,370 200,410 240,460 270,500 290,550 310,600 340,660 370,710 410,760 470,790 560,820 640,840 720,830 790,800 850,760 890,710 880,660 840,620 800,590 785,560 780,500 790,460 840,440 890,450 900,410 910,340 900,260 920,140 920,0" fill="#1b0f2e" opacity=".5" transform="translate(6,8)"/>
+<polygon points="140,0 130,90 170,160 220,210 260,260 240,310 210,340 190,370 200,410 240,460 270,500 290,550 310,600 340,660 370,710 410,760 470,790 560,820 640,840 720,830 790,800 850,760 890,710 880,660 840,620 800,590 785,560 780,500 790,460 840,440 890,450 900,410 910,340 900,260 920,140 920,0" fill="url(#ter)" stroke="#a68be0" stroke-width="3" stroke-linejoin="round"/>
+<g filter="url(#bl)" opacity=".5"><ellipse cx="500" cy="150" rx="250" ry="110" fill="#8f7dff"/><ellipse cx="330" cy="390" rx="170" ry="150" fill="#ff9a3c"/><ellipse cx="670" cy="330" rx="120" ry="100" fill="#ffd84a"/><ellipse cx="760" cy="560" rx="130" ry="150" fill="#ff4f9a"/><ellipse cx="470" cy="700" rx="230" ry="110" fill="#20d3c2"/></g>
+<polygon points="840,460 880,470 895,520 885,580 860,600 850,550 845,500" fill="#d9b78a" opacity=".85" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<polygon points="420,640 480,620 550,650 570,700 540,750 470,760 410,730 400,680" fill="url(#hat)" stroke="#20d3c2" stroke-opacity=".6" stroke-width="2"/>
+<polygon points="390,450 440,440 460,480 430,510 390,490" fill="url(#hat)" stroke="#20d3c2" stroke-opacity=".5" stroke-width="2"/>
+<ellipse cx="590" cy="340" rx="50" ry="33.0" fill="#12426a" stroke="#6fb3e8" stroke-width="2"/>
+<ellipse cx="550" cy="180" rx="34.0" ry="23.0" fill="#12426a" stroke="#6fb3e8" stroke-width="2"/>
+<g fill="#cdbaf2" opacity=".6"><path d="M420,240 L450,200 L480,240 Z"/><path d="M450,220 L480,180 L510,220 Z"/><path d="M480,240 L510,200 L540,240 Z"/><path d="M440,260 L470,220 L500,260 Z"/><path d="M470,260 L500,220 L530,260 Z"/><path d="M500,210 L530,170 L560,210 Z"/></g>
+<g class="ilg"><ellipse cx="800" cy="600" rx="22.0" ry="15.400000000000002" class="il"/><ellipse cx="810" cy="610" rx="16.0" ry="11.200000000000001" class="il"/><ellipse cx="800" cy="520" rx="13.0" ry="9.1" class="il"/><ellipse cx="790" cy="530" rx="9.0" ry="6.3" class="il"/><ellipse cx="810" cy="510" rx="10.0" ry="7.0" class="il"/><ellipse cx="820" cy="490" rx="14.0" ry="9.799999999999999" class="il"/><ellipse cx="870" cy="550" rx="13.0" ry="9.1" class="il"/><ellipse cx="220" cy="320" rx="28.0" ry="19.599999999999998" class="il"/><ellipse cx="220" cy="250" rx="22.0" ry="15.400000000000002" class="il"/><ellipse cx="180" cy="380" rx="16.0" ry="11.200000000000001" class="il"/><ellipse cx="750" cy="250" rx="24.0" ry="16.8" class="il"/><ellipse cx="620" cy="850" rx="30" ry="21" class="il"/><ellipse cx="280" cy="930" rx="26.0" ry="18.2" class="il"/><ellipse cx="250" cy="880" rx="20" ry="14" class="il"/><ellipse cx="320" cy="920" rx="18.0" ry="12.6" class="il"/><ellipse cx="350" cy="900" rx="20" ry="14" class="il"/><ellipse cx="400" cy="910" rx="20" ry="14" class="il"/><ellipse cx="480" cy="920" rx="22.0" ry="15.400000000000002" class="il"/><ellipse cx="550" cy="880" rx="20" ry="14" class="il"/><ellipse cx="500" cy="860" rx="22.0" ry="15.400000000000002" class="il"/></g>
+<text class="cnt" x="500" y="150" text-anchor="middle" fill="#8f7dff" style="font-size:34px;font-weight:900;letter-spacing:.12em;opacity:.17;pointer-events:none">LUMMOX</text><text class="cnt" x="330" y="380" text-anchor="middle" fill="#ff9a3c" style="font-size:34px;font-weight:900;letter-spacing:.12em;opacity:.17;pointer-events:none">KELLY</text><text class="cnt" x="670" y="330" text-anchor="middle" fill="#ffd84a" style="font-size:34px;font-weight:900;letter-spacing:.12em;opacity:.17;pointer-events:none">LEONARD</text><text class="cnt" x="760" y="640" text-anchor="middle" fill="#ff4f9a" style="font-size:34px;font-weight:900;letter-spacing:.12em;opacity:.17;pointer-events:none">VICE-DALE</text><text class="cnt" x="470" y="790" text-anchor="middle" fill="#20d3c2" style="font-size:34px;font-weight:900;letter-spacing:.12em;opacity:.17;pointer-events:none">MARIANA</text><text class="cnt" x="400" y="968" text-anchor="middle" fill="#9ad8f0" style="font-size:34px;font-weight:900;letter-spacing:.12em;opacity:.17;pointer-events:none">LEONIDA KEYS</text>
+<text class="wl" data-x="60" data-y="40" data-r="-90" text-anchor="middle" style="fill:#7f9cd0;font-size:17px;font-weight:700;letter-spacing:.22em;" transform="translate(60,40)" >GOLFO DE LEONIDA</text><text class="wl" data-x="960" data-y="500" data-r="90" text-anchor="middle" style="fill:#7f9cd0;font-size:17px;font-weight:700;letter-spacing:.22em;" transform="translate(960,500)" >OCEANO ATLÂNTICO</text><text class="wl" data-x="840" data-y="566" data-r="0" text-anchor="middle" style="fill:#7f9cd0;font-size:14px;font-weight:700;letter-spacing:.22em;font-style:italic;letter-spacing:.05em;" transform="translate(840,566)" >Catalan Bay</text><text class="wl" data-x="500" data-y="22" data-r="0" text-anchor="middle" style="fill:#7f9cd0;font-size:17px;font-weight:700;letter-spacing:.22em;" transform="translate(500,22)" >GLORIANA · ESTADO VIZINHO</text>
+<g id="dist"></g>
+<g id="mks"></g>
+</g>
+</svg>
+<div class="zoom"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zr" class="p" aria-label="Recentralizar">Tudo</button></div>
+<div class="card" id="card"></div>
+</div>
+</div>
+<nav class="bot" aria-label="Seções"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Início</a><a href="../mapa/" class=on><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Mapa</a><a href="../veiculos/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 018.4 9h7.2a2 2 0 011.9 1.5L19 16M3 16h18v3H3zM7 19v1.5M17 19v1.5"/></svg>Veículos</a><a href="../guias/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M9 7h6"/></svg>Guias</a><a href="../elenco/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Elenco</a></nav>
+<script>
+(function(){
+const P=[{"n":"Vice City","t":"cidade","c":"Vice-Dale","x":75,"y":52,"f":"a","d":"A capital do sol e da diversão: praias, arquitetura Art Déco, vida noturna e porto de cruzeiros. Fica na costa leste."},{"n":"Downtown","t":"bairro","c":"Vice-Dale","x":76,"y":53,"f":"a","d":"Bairro de Vice City."},{"n":"Little Cuba","t":"bairro","c":"Vice-Dale","x":73,"y":53,"f":"a","d":"Bairro de Vice City."},{"n":"Crosstown","t":"bairro","c":"Vice-Dale","x":75,"y":50,"f":"a","d":"Bairro de Vice City."},{"n":"La Perle","t":"bairro","c":"Vice-Dale","x":74,"y":48,"f":"a","d":"Bairro de Vice City."},{"n":"Stockyard","t":"bairro","c":"Vice-Dale","x":76,"y":47,"f":"a","d":"Bairro de Vice City."},{"n":"Vice Decor District","t":"bairro","c":"Vice-Dale","x":78,"y":46,"f":"a","d":"Bairro de Vice City."},{"n":"Bayside","t":"bairro","c":"Vice-Dale","x":77,"y":49,"f":"a","d":"Bairro de Vice City."},{"n":"Rockridge","t":"bairro","c":"Vice-Dale","x":72,"y":51,"f":"e","d":"Bairro de Vice City."},{"n":"Balsero","t":"bairro","c":"Vice-Dale","x":71,"y":52,"f":"e","d":"Bairro de Vice City."},{"n":"Salton","t":"bairro","c":"Vice-Dale","x":74,"y":55,"f":"a","d":"Bairro de Vice City."},{"n":"Tequesta","t":"bairro","c":"Vice-Dale","x":76,"y":56,"f":"a","d":"Bairro de Vice City."},{"n":"Southside","t":"bairro","c":"Vice-Dale","x":75,"y":57,"f":"a","d":"Bairro de Vice City."},{"n":"Peacock Bay","t":"bairro","c":"Vice-Dale","x":77,"y":58,"f":"e","d":"Bairro de Vice City."},{"n":"Port Vice City","t":"bairro","c":"Vice-Dale","x":79,"y":54,"f":"a","d":"Região portuária de Vice City, junto à baía."},{"n":"Catalan Key","t":"ilha","c":"Vice-Dale","x":80,"y":60,"f":"e","d":"Ilha-chave ligada a Vice City, na baía."},{"n":"Gloriana Key","t":"ilha","c":"Vice-Dale","x":81,"y":61,"f":"e","d":"Ilha-chave ligada a Vice City, na baía."},{"n":"Aeroporto Internacional de Vice City (VCIA)","t":"aero","c":"Vice-Dale","x":68,"y":56,"f":"a","d":"O grande aeroporto de Vice City, a oeste do centro."},{"n":"Vice Beach","t":"cidade","c":"Vice-Dale","x":84,"y":52,"f":"a","d":"Faixa de praias e ilhas na frente de Vice City."},{"n":"Ocean Beach","t":"bairro","c":"Vice-Dale","x":85,"y":53,"f":"a","d":"Praia famosa, cercada de hotéis e vida noturna."},{"n":"Washington Beach","t":"bairro","c":"Vice-Dale","x":86,"y":50,"f":"a","d":"Trecho de praia ao norte de Ocean Beach."},{"n":"Dalton Island","t":"ilha","c":"Vice-Dale","x":87,"y":55,"f":"e","d":"Ilha de Vice Beach."},{"n":"Leaf Links","t":"ilha","c":"Vice-Dale","x":82,"y":49,"f":"e","d":"Ilha de Vice Beach, com campo de golfe e mansões."},{"n":"Rialto Islands","t":"ilha","c":"Vice-Dale","x":81,"y":51,"f":"e","d":"Ilhas de luxo de Vice Beach."},{"n":"Starfish Island","t":"ilha","c":"Vice-Dale","x":80,"y":52,"f":"a","d":"Ilha de mansões, em Vice Beach."},{"n":"Waxman Island","t":"ilha","c":"Vice-Dale","x":79,"y":53,"f":"e","d":"Ilha de Vice Beach."},{"n":"Hamlet","t":"cidade","c":"Vice-Dale","x":66,"y":65,"f":"a","d":"Vila no sul do condado de Vice-Dale, entre Vice City e os pântanos."},{"n":"Bluegrass","t":"bairro","c":"Vice-Dale","x":67,"y":62,"f":"e","d":"Área rural no sul de Vice-Dale, citada como parte do condado."},{"n":"Grassrivers","t":"natureza","c":"Mariana","x":48,"y":68,"f":"a","d":"Pântanos no estilo Everglades: airboats, jacarés e bichos ainda piores."},{"n":"Big Pine","t":"natureza","c":"Mariana","x":45,"y":70,"f":"e","d":"Localidade dos Grassrivers."},{"n":"Pelican Valley","t":"natureza","c":"Mariana","x":52,"y":72,"f":"e","d":"Localidade dos Grassrivers."},{"n":"Watson Bay","t":"cidade","c":"Mariana","x":42,"y":74,"f":"a","d":"Vila na costa sul. Tem o aeroporto Henry J Edwards."},{"n":"Capri","t":"cidade","c":"Mariana","x":28,"y":52,"f":"e","d":"Vila do condado de Mariana, na costa do Golfo."},{"n":"Key Lento","t":"ilha","c":"Mariana","x":62,"y":85,"f":"a","d":"Uma das ilhas dos Keys, onde Jason começa."},{"n":"Southwind","t":"ilha","c":"Mariana","x":28,"y":93,"f":"e","d":"Ilha dos Keys, com a Mile Zero Air Station e pista para hidroaviões."},{"n":"Mile Zero","t":"poi","c":"Mariana","x":26,"y":94,"f":"e","d":"Estação aérea na ponta dos Keys, em Southwind."},{"n":"Abismo Key","t":"ilha","c":"Mariana","x":48,"y":92,"f":"e","d":"Parte das Leonida Keys, o arquipélago do sul."},{"n":"Corsair Key","t":"ilha","c":"Mariana","x":55,"y":88,"f":"e","d":"Parte das Leonida Keys, o arquipélago do sul."},{"n":"Goose Key","t":"ilha","c":"Mariana","x":32,"y":92,"f":"e","d":"Parte das Leonida Keys, o arquipélago do sul."},{"n":"Maroon Key","t":"ilha","c":"Mariana","x":40,"y":91,"f":"e","d":"Parte das Leonida Keys, o arquipélago do sul."},{"n":"Permit Keys","t":"ilha","c":"Mariana","x":35,"y":90,"f":"e","d":"Parte das Leonida Keys, o arquipélago do sul."},{"n":"Riquezas Keys","t":"ilha","c":"Mariana","x":25,"y":88,"f":"e","d":"Parte das Leonida Keys, o arquipélago do sul."},{"n":"Shoeless Keys","t":"ilha","c":"Mariana","x":50,"y":86,"f":"e","d":"Parte das Leonida Keys, o arquipélago do sul."},{"n":"Port Gellhorn","t":"cidade","c":"Kelly","x":25,"y":35,"f":"a","d":"A costa esquecida de Leonida: motéis baratos, atrações fechadas e shoppings vazios. Tem o Wild Hog Airfield."},{"n":"Gellhorn","t":"cidade","c":"Kelly","x":32,"y":42,"f":"e","d":"Vila de Kelly, sede do Gellhorn International Raceway."},{"n":"Frogswater","t":"natureza","c":"Kelly","x":38,"y":34,"f":"e","d":"Área de Kelly, onde fica o Thrillbilly Mud Club."},{"n":"Buckskin Swamp","t":"natureza","c":"Kelly","x":42,"y":48,"f":"a","d":"Pântano do condado de Kelly."},{"n":"Emerald Springs","t":"natureza","c":"Kelly","x":40,"y":40,"f":"e","d":"Área natural de Kelly."},{"n":"Manifest Canyon","t":"natureza","c":"Kelly","x":35,"y":28,"f":"e","d":"Cânion de Kelly."},{"n":"Sandbars","t":"ilha","c":"Kelly","x":18,"y":38,"f":"e","d":"Bancos de areia ao largo da costa do Golfo."},{"n":"Wild Hog Point","t":"natureza","c":"Kelly","x":20,"y":36,"f":"e","d":"Ponta de terra na costa de Port Gellhorn."},{"n":"Draper Island","t":"ilha","c":"Kelly","x":22,"y":32,"f":"a","d":"Ilha de Kelly, na costa do Golfo."},{"n":"Zephyr Islands","t":"ilha","c":"Kelly","x":22,"y":25,"f":"e","d":"Ilhas ao largo da costa do Golfo, no norte."},{"n":"Wild Hog Airfield","t":"aero","c":"Kelly","x":24,"y":34,"f":"e","d":"Pista de pouso de Port Gellhorn."},{"n":"Gellhorn International Raceway","t":"poi","c":"Kelly","x":33,"y":43,"f":"e","d":"Autódromo de Gellhorn."},{"n":"Thrillbilly Mud Club","t":"poi","c":"Kelly","x":39,"y":35,"f":"e","d":"Clube de lama e off-road em Frogswater."},{"n":"Ambrosia","t":"cidade","c":"Kelly","x":52,"y":38,"f":"a","d":"O coração industrial do estado, com a refinaria de açúcar Allied Crystal. Fica no interior."},{"n":"Allied Crystal Sugar Refinery","t":"poi","c":"Kelly","x":53,"y":39,"f":"e","d":"Refinaria de açúcar de Ambrosia."},{"n":"Ambrosia Raceway Park","t":"poi","c":"Kelly","x":51,"y":36,"f":"e","d":"Pista de corrida e demolition derby, em Ambrosia."},{"n":"Lake Leonida","t":"natureza","c":"Leonard","x":59,"y":34,"f":"a","d":"O grande lago do interior de Leonida."},{"n":"Belville","t":"cidade","c":"Leonard","x":62,"y":38,"f":"a","d":"Vila do condado de Leonard. A Belville Landing Strip fica ao norte."},{"n":"Belville Landing Strip","t":"aero","c":"Leonard","x":62,"y":35,"f":"e","d":"Pista de pouso ao norte de Belville."},{"n":"Waning Sands","t":"cidade","c":"Leonard","x":68,"y":32,"f":"a","d":"Vila de Leonard, com o Sundown Private Airfield."},{"n":"Sundown Private Airfield","t":"aero","c":"Leonard","x":69,"y":31,"f":"e","d":"Pista privada em Waning Sands."},{"n":"Vinewood Beach","t":"natureza","c":"Leonard","x":72,"y":30,"f":"e","d":"Trecho de praia do condado de Leonard."},{"n":"Little Hardin Island","t":"ilha","c":"Leonard","x":75,"y":25,"f":"e","d":"Ilha do condado de Leonard."},{"n":"Mount Kalaga National Park","t":"natureza","c":"Lummox","x":48,"y":20,"f":"a","d":"Parque nacional selvagem no norte: trilhas, caça, pesca e muito off-road."},{"n":"Grayson","t":"cidade","c":"Lummox","x":42,"y":18,"f":"a","d":"Vila de Lummox, inspirada na Carolina do Norte."},{"n":"Bonanza","t":"cidade","c":"Lummox","x":48,"y":12,"f":"a","d":"Vila de Lummox, no extremo norte."},{"n":"Millport","t":"cidade","c":"Lummox","x":62,"y":22,"f":"a","d":"Vila de Lummox."},{"n":"Moreau","t":"natureza","c":"Lummox","x":50,"y":16,"f":"e","d":"Região de Lummox, com a mina de ouro MacAlister."},{"n":"MacAlister Gold Mine","t":"poi","c":"Lummox","x":51,"y":17,"f":"e","d":"Mina de ouro em Moreau."},{"n":"Lake Tallaloko","t":"natureza","c":"Lummox","x":55,"y":18,"f":"a","d":"Lago do condado de Lummox."}];
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('svg'),vp=document.getElementById('vp'),mk=document.getElementById('mks');
+const COL={"Vice-Dale":"#ff4f9a","Mariana":"#20d3c2","Kelly":"#ff9a3c","Leonard":"#ffd84a","Lummox":"#8f7dff"};
+const TIPO={cidade:"Cidade ou vila",bairro:"Bairro",ilha:"Ilha",natureza:"Natureza",aero:"Aeroporto ou pista",poi:"Ponto de interesse"};
+const CAM={cidade:"Cidades",bairro:"Bairros",ilha:"Ilhas e Keys",natureza:"Natureza",aero:"Aeroportos",poi:"Pontos"};
+const NIV={cidade:1,natureza:1,ilha:2.2,aero:2.4,poi:3.6,bairro:2.8};
+const LBL={cidade:1,natureza:1,ilha:2.2,aero:3.0,poi:4.2,bairro:3.6};
+let W=1000,H=1000,k=1,tx=0,ty=0,sel=null;
+const on={cidade:1,bairro:1,ilha:1,natureza:1,aero:1,poi:1},cOn={};Object.keys(COL).forEach(c=>cOn[c]=1);let est=1;
+P.forEach((p,i)=>{p.i=i;p.id=p.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');});
+const MAJOR=new Set(['Vice City','Port Gellhorn','Ambrosia','Hamlet','Capri','Watson Bay','Mount Kalaga National Park','Grassrivers','Lake Leonida','Lake Tallaloko']);
+P.forEach(p=>{p.l=MAJOR.has(p.n)?1:(p.t==='cidade'?1.7:p.t==='natureza'?2.2:NIV[p.t])});
+const dist=document.getElementById('dist');P.filter(p=>p.t==='bairro'&&p.c==='Vice-Dale').forEach(p=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p.x*10);c.setAttribute('cy',p.y*10);c.setAttribute('r',17);c.setAttribute('fill','#ff4f9a');c.setAttribute('fill-opacity','.16');c.setAttribute('stroke','#ff4f9a');c.setAttribute('stroke-opacity','.4');c.setAttribute('stroke-dasharray','4 4');dist.appendChild(c)});
+// marcadores
+P.forEach(p=>{
+ const g=document.createElementNS(NS,'g');g.setAttribute('class','mk'+(p.f==='e'?' est':''));g.dataset.i=p.i;
+ const r=p.t==='cidade'?8:p.t==='bairro'?6:7;
+ g.innerHTML='<circle class="h" r="22"/><circle class="dot" r="'+r+'" fill="'+COL[p.c]+'"/><text class="mlbl" x="'+(r+6)+'" y="5" font-size="'+(p.t==='cidade'?14:12)+'">'+p.n+'</text>';
+ g.addEventListener('click',e=>{if(moved)return;select(p,false)});
+ p.el=g;mk.appendChild(g);
+});
+// transformação
+function fit(){const b=svg.getBoundingClientRect();W=b.width;H=b.height;}
+function clamp(){const s=Math.min(W,H)/1000,S=1000*s*k,pad=60;
+ const r=(a,L)=>S<=L?(L-S)/2:Math.min(pad,Math.max(L-S-pad,a));tx=r(tx,W);ty=r(ty,H);}
+function apply(){
+ const s=Math.min(W,H)/1000;
+ vp.setAttribute('transform','translate('+tx+','+ty+') scale('+(s*k)+')');
+ const inv=1/(s*k);
+ P.forEach(p=>{
+  let show=sel===p||(on[p.t]&&cOn[p.c]&&(est||p.f==='a')&&k>=p.l);
+  if(p.n==='Vice City'&&k>=3.4&&sel!==p)show=false;
+  p.el.style.display=show?'':'none';
+  if(show){p.el.setAttribute('transform','translate('+(p.x*10)+','+(p.y*10)+') scale('+inv*Math.min(1.15,.85+k*.08)+')');
+   p.el.querySelector('text').style.display=(k>=LBL[p.t]||sel===p)?'':'none';}
+ });
+ dist.style.display=(on.bairro&&k>=2.4)?'':'none';
+ document.querySelectorAll('.cnt').forEach(e=>e.style.opacity=k<2.4?1:Math.max(0,1-(k-2.4)/1.2));
+ document.querySelectorAll('.wl').forEach(e=>{e.setAttribute('transform','translate('+e.dataset.x+','+e.dataset.y+') rotate('+e.dataset.r+') scale('+inv+')')});
+}
+function toCenter(x,y,kk){k=kk;const s=Math.min(W,H)/1000;tx=W/2-x*10*s*k;ty=H/2-y*10*s*k;clamp();apply();}
+function zoomAt(f,cx,cy){const nk=Math.max(1,Math.min(10,k*f));f=nk/k;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;k=nk;clamp();apply();}
+// gestos
+let moved=0,pts={},last=null,pd=0;
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;last=null;if(Object.keys(pts).length===2){const a=Object.values(pts);pd=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}});
+svg.addEventListener('pointermove',e=>{
+ if(!pts[e.pointerId])return;const b=svg.getBoundingClientRect();
+ const n=Object.keys(pts).length;
+ if(n===1){const dx=e.clientX-pts[e.pointerId].x,dy=e.clientY-pts[e.pointerId].y;if(Math.abs(dx)+Math.abs(dy)>0){if(Math.abs(dx)+Math.abs(dy)>3||moved){moved=1;svg.classList.add('drag')}tx+=dx;ty+=dy;clamp();apply();}pts[e.pointerId]={x:e.clientX,y:e.clientY};}
+ else if(n===2){pts[e.pointerId]={x:e.clientX,y:e.clientY};const a=Object.values(pts);const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pd){moved=1;zoomAt(d/pd,(a[0].x+a[1].x)/2-b.left,(a[0].y+a[1].y)/2-b.top);}pd=d;}
+});
+function up(e){delete pts[e.pointerId];pd=0;svg.classList.remove('drag');setTimeout(()=>moved=0,60)}
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();const b=svg.getBoundingClientRect();zoomAt(e.deltaY<0?1.25:.8,e.clientX-b.left,e.clientY-b.top)},{passive:false});
+svg.addEventListener('dblclick',e=>{const b=svg.getBoundingClientRect();zoomAt(2,e.clientX-b.left,e.clientY-b.top)});
+document.getElementById('zi').onclick=()=>zoomAt(1.6,W/2,H/2);
+document.getElementById('zo').onclick=()=>zoomAt(1/1.6,W/2,H/2);
+document.getElementById('zr').onclick=()=>{k=1;tx=ty=0;clamp();apply();unsel()};
+// seleção
+const card=document.getElementById('card');
+function select(p,fly){
+ sel=p;P.forEach(q=>q.el.classList.toggle('on',q===p));
+ document.querySelectorAll('.it').forEach(e=>e.classList.toggle('on',+e.dataset.i===p.i));
+ card.innerHTML='<button class="x" aria-label="Fechar">×</button><h3>'+p.n+'</h3><div class="tg"><span>'+TIPO[p.t]+'</span><span>'+p.c+(p.c==='Vice-Dale'||1?' (condado)':'')+'</span><span class="'+p.f+'">'+(p.f==='a'?'Posição confiável':'Posição estimada')+'</span></div><p>'+p.d+'</p><button class="cp" type="button">Copiar link do local</button>';
+ card.classList.add('on');
+ card.querySelector('.x').onclick=unsel;
+ card.querySelector('.cp').onclick=function(){const u=location.origin+location.pathname+'#'+p.id;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{this.textContent='Link copiado'},()=>{prompt('Copie o link:',u)})};
+ history.replaceState(null,'','#'+p.id);
+ if(fly)toCenter(p.x,p.y,Math.max(k,p.t==='bairro'?5:p.t==='poi'?5:p.t==='ilha'?3.4:2.6));else apply();
+ document.getElementById('side').classList.remove('open');
+}
+function unsel(){sel=null;P.forEach(q=>q.el.classList.remove('on'));card.classList.remove('on');document.querySelectorAll('.it').forEach(e=>e.classList.remove('on'));history.replaceState(null,'',location.pathname);apply()}
+// lista e busca
+const lista=document.getElementById('lista'),q=document.getElementById('q');
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function draw(){
+ const t=norm(q.value.trim());
+ const L=P.filter(p=>(!t||norm(p.n).includes(t)||norm(p.c).includes(t))).sort((a,b)=>a.n.localeCompare(b.n));
+ lista.innerHTML=L.map(p=>'<button class="it" data-i="'+p.i+'"><i style="background:'+COL[p.c]+'"></i><span><b>'+p.n+'</b><small>'+TIPO[p.t]+' · '+p.c+(p.f==='e'?' · estimada':'')+'</small></span></button>').join('')||'<p class="nota" style="padding:0 12px">Nada encontrado.</p>';
+ lista.querySelectorAll('.it').forEach(b=>b.onclick=()=>select(P[+b.dataset.i],true));
+}
+q.addEventListener('input',draw);q.addEventListener('focus',()=>{if(innerWidth<=860)document.getElementById('side').classList.add('open')});
+document.getElementById('fecha').onclick=()=>{document.getElementById('side').classList.remove('open');q.blur()};
+// camadas
+const cam=document.getElementById('cam');
+Object.keys(CAM).forEach(t=>{const b=document.createElement('button');b.className='cm on';b.type='button';b.textContent=CAM[t];b.onclick=()=>{on[t]=on[t]?0:1;b.classList.toggle('on',!!on[t]);apply()};cam.appendChild(b)});
+const be=document.createElement('button');be.className='cm est on';be.type='button';be.textContent='Estimados';be.title='Mostrar também os locais com posição estimada';be.onclick=()=>{est=est?0:1;be.classList.toggle('on',!!est);apply()};cam.appendChild(be);
+const leg=document.getElementById('leg');
+Object.keys(COL).forEach(c=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i style="background:'+COL[c]+'"></i>'+c;b.onclick=()=>{cOn[c]=cOn[c]?0:1;b.classList.toggle('off',!cOn[c]);apply()};leg.appendChild(b)});
+// início
+window.addEventListener('resize',()=>{fit();clamp();apply()});
+fit();draw();apply();
+function fromHash(){const h=location.hash.slice(1);const p=P.find(x=>x.id===h);if(p)select(p,true)}
+window.addEventListener('hashchange',fromHash);fromHash();
+})();
+
+</script>
+</body>
+</html>
