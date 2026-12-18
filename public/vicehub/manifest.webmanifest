@@ -1,7 +1,7 @@
 {
   "name": "Vice Hub · Mapa de GTA VI",
   "short_name": "Vice Hub",
-  "description": "O mapa de Leonida no seu bolso: busque, filtre e marque o que já visitou.",
+  "description": "Mapa pessoal de Leonida: colecionáveis, atividades e progresso.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

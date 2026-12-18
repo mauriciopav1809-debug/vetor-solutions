@@ -1,10 +1,10 @@
-/* Vice Hub service worker — v0.1 */
-const VERSAO = "vh-0.1.0";
-const SHELL = ["./", "index.html", "app.css?v=0.1.0", "app.js?v=0.1.0", "vendor/leaflet/leaflet.js",
-  "vendor/leaflet/leaflet.css", "data/lugares.json", "fonts/inter.woff2", "fonts/bricolage.woff2",
+/* Vice Hub service worker — v0.2 */
+const VERSAO = "vh-0.2.0";
+const SHELL = ["./", "index.html", "app.css?v=0.2.0", "app.js?v=0.2.0", "vendor/leaflet/leaflet.js",
+  "vendor/leaflet/leaflet.css", "data/locais.json", "data/rotulos.json", "fonts/inter.woff2", "fonts/bricolage.woff2",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 const TILES = "vh-tiles-1";
-const MAX_TILES = 1500;
+const MAX_TILES = 3000;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
