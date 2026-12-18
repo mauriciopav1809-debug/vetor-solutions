@@ -1,0 +1,17 @@
+Vice Hub v0.1 — créditos e licenças
+
+Mapa (tiles) e lugares:
+  "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org"
+  "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org"
+  gtadb.org e colaboradores. Licença: https://creativecommons.org/licenses/by/4.0/
+  Alterações feitas pelo Vice Hub: seleção de lugares (sem demolidos e sem nome),
+  categorias próprias, rótulos de bairro calculados a partir das posições,
+  reorganização dos campos e textos de interface em português.
+  Tiles servidos sem alteração (zoom 0 a 5).
+  Base cartográfica derivada do mapa de Leonida da Rockstar Games.
+
+Leaflet 1.9.4 — BSD-2-Clause — https://leafletjs.com (vendor/leaflet/LICENSE)
+Inter e Bricolage Grotesque — SIL Open Font License 1.1
+
+Vice Hub é independente. Não é afiliado, patrocinado nem endossado pela
+Rockstar Games ou pela Take-Two Interactive.

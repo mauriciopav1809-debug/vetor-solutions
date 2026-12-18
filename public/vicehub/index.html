@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vice Hub · O mapa de GTA VI no seu bolso</title>
+<meta name="description" content="Mapa de Leonida para GTA VI: busque qualquer lugar, filtre por tipo e marque o que já visitou. Feito para o celular.">
+<meta name="theme-color" content="#0E0C16">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vice Hub">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vice Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vice Hub · O mapa de GTA VI no seu bolso">
+<meta property="og:description" content="Busque qualquer lugar de Leonida, filtre por tipo e marque o que já visitou.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/vicehub/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/vicehub/og.jpg">
+<meta property="og:image:secure_url" content="https://vetorsolutions.dev.br/vicehub/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vice Hub: mapa de Leonida no celular">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vetorsolutions.dev.br/vicehub/og.jpg">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css?v=0.1.0">
+</head>
+<body>
+
+<div id="map" aria-label="Mapa de Leonida"></div>
+
+<!-- Busca + filtro: o topo do mapa -->
+<header class="top" id="top">
+  <div class="search">
+    <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+           placeholder="Buscar em Leonida" aria-label="Buscar lugar no mapa">
+    <button class="search-clear" id="qClear" aria-label="Limpar busca" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="chips" id="chips" role="radiogroup" aria-label="Filtrar por tipo de lugar"></div>
+  <ol class="results" id="results" hidden></ol>
+</header>
+
+<div class="map-meta">
+  <span class="ver" id="ver">v0.1</span>
+  <span>Mapa e lugares: <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> · CC BY 4.0</span>
+</div>
+
+<!-- Ficha: folha inferior -->
+<section class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sTitle" role="dialog">
+  <div class="sheet-grip" id="grip" aria-hidden="true"></div>
+  <button class="sheet-close" id="sClose" aria-label="Fechar ficha">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <p class="sheet-kicker" id="sKicker"></p>
+  <h2 class="sheet-title" id="sTitle"></h2>
+  <p class="sheet-line" id="sLine"></p>
+  <div class="sheet-actions">
+    <button class="btn-main" id="sDone"></button>
+    <button class="btn-icon" id="sFav" aria-pressed="false" aria-label="Favoritar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+    </button>
+  </div>
+  <details class="sheet-more">
+    <summary>Ver mais</summary>
+    <div id="sMore"></div>
+  </details>
+</section>
+
+<!-- Progresso -->
+<section class="view" id="view-progresso" hidden>
+  <div class="view-inner">
+    <h1 class="view-title">Progresso</h1>
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3D8B"/><stop offset="1" stop-color="#FF9A3D"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="52" class="ring-bg"/>
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
+      </svg>
+      <div class="ring-num"><b id="pctNum">0</b><span>%</span></div>
+    </div>
+    <p class="view-lead" id="progLead"></p>
+    <div class="next" id="nextBox"></div>
+    <h2 class="view-sub" id="favTitle" hidden>Favoritos</h2>
+    <ul class="list" id="favList"></ul>
+    <p class="view-note">Seu progresso fica salvo neste aparelho.</p>
+  </div>
+</section>
+
+<!-- Mais -->
+<section class="view" id="view-mais" hidden>
+  <div class="view-inner">
+    <h1 class="view-title">Mais</h1>
+    <ul class="list rows">
+      <li><button class="row" id="btnInstall"><span>Instalar na tela inicial</span><small id="installHint">Abre como app, em tela cheia</small></button></li>
+      <li><button class="row" id="btnShare"><span>Compartilhar o Vice Hub</span><small>Mande o link no WhatsApp</small></button></li>
+      <li>
+        <details class="row-details">
+          <summary class="row"><span>Créditos e licenças</span><small>De onde vem o mapa</small></summary>
+          <div class="prose">
+            <p><b>Mapa e lugares:</b> GTA VI Map Tiles e GTA VI Landmarks Data, de <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> e colaboradores, sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>. Alterações feitas pelo Vice Hub: seleção de lugares, agrupamento em categorias próprias, nomes de bairros calculados a partir das posições e textos em português.</p>
+            <p><b>Base cartográfica:</b> derivada do mapa de Leonida da Rockstar Games.</p>
+            <p><b>Motor do mapa:</b> <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (licença BSD-2).</p>
+            <p><b>Fontes:</b> Inter e Bricolage Grotesque (SIL Open Font License).</p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="row-details">
+          <summary class="row"><span>Sobre</span><small>O que é o Vice Hub</small></summary>
+          <div class="prose">
+            <p>O Vice Hub é um guia independente de GTA VI feito para o celular: abrir, achar e seguir jogando.</p>
+            <p>Não é afiliado, patrocinado nem endossado pela Rockstar Games ou pela Take-Two Interactive. Grand Theft Auto e GTA são marcas de seus respectivos donos.</p>
+          </div>
+        </details>
+      </li>
+    </ul>
+    <p class="version-foot">Vice Hub <b id="verFoot">v0.1</b> · 18/12/2026</p>
+  </div>
+</section>
+
+<!-- Navegação: três destinos, grandes -->
+<nav class="tabs" id="tabs" aria-label="Navegação principal">
+  <button class="tab is-on" data-view="mapa" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>
+    <span>Mapa</span>
+  </button>
+  <button class="tab" data-view="progresso">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>
+    <span>Progresso</span>
+  </button>
+  <button class="tab" data-view="mais">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+    <span>Mais</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js?v=0.1.0"></script>
+</body>
+</html>
