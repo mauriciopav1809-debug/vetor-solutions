@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Afinador">
-  <rect width="512" height="512" rx="112" fill="#15181F"/>
-  <circle cx="256" cy="256" r="205" fill="none" stroke="#20242F" stroke-width="3"/>
-  <g fill="none" stroke-linecap="round">
-    <path d="M150 108a118 118 0 0 0 0 128" stroke="#E2483D" stroke-width="17"/>
-    <path d="M362 108a118 118 0 0 1 0 128" stroke="#E2483D" stroke-width="17"/>
-    <path d="M104 78a165 165 0 0 0 0 188" stroke="#F2A93B" stroke-width="17"/>
-    <path d="M408 78a165 165 0 0 1 0 188" stroke="#F2A93B" stroke-width="17"/>
-    <path d="M216 84v196a40 40 0 0 0 80 0V84" stroke="#F6F1E7" stroke-width="29"/>
-    <path d="M256 312v84" stroke="#F6F1E7" stroke-width="29"/>
-  </g>
-  <circle cx="216" cy="84" r="15" fill="#F2A93B"/><circle cx="296" cy="84" r="15" fill="#F2A93B"/>
-  <circle cx="256" cy="424" r="27" fill="#E2483D"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="28" y="28" width="456" height="456" rx="96" fill="#db3833"/><path d="M182 92v164a74 74 0 0 0 148 0V92" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round"/><path d="M256 322v104" stroke="#fff" stroke-width="54" stroke-linecap="round"/><path d="M356 132a92 92 0 0 1 0 104M398 104a132 132 0 0 1 0 160" fill="none" stroke="#ffd6d0" stroke-width="18" stroke-linecap="round"/></svg>

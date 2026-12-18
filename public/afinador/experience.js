@@ -526,7 +526,7 @@ export const GUITAR_READ = {
 
 export class StableReading {
   constructor() {
-    this._out = { cents: 0, inTune: false };
+    this._out = { cents: 0, inTune: false, liveCents: 0 };
     this.reset();
   }
 
@@ -534,9 +534,11 @@ export class StableReading {
     this.cents = null;
     this.peakRms = 0;
     this.prevRms = 0;
-    this.strayAt = null;
     this.noteKey = '';
     this.lockedAt = 0;
+    this.lastNow = 0;
+    this.inTuneSince = null;
+    this.confirmedInTune = false;
   }
 
   update({
@@ -553,7 +555,6 @@ export class StableReading {
     const t = Number.isFinite(tol) ? tol : 4;
     const raw = Number.isFinite(cents) ? cents : 0;
     const level = Number.isFinite(rms) && rms > 0 ? rms : 0;
-    const timing = GUITAR_READ[profile] ?? GUITAR_READ.nylon;
     const out = this._out;
 
     if (noteKey !== this.noteKey || this.cents === null) {
@@ -561,71 +562,63 @@ export class StableReading {
       this.cents = raw;
       this.peakRms = level;
       this.prevRms = level;
-      this.strayAt = null;
       this.lockedAt = now;
+      this.lastNow = now;
+      this.inTuneSince = Math.abs(raw) <= t ? now : null;
+      this.confirmedInTune = false;
       out.cents = Math.round(this.cents);
-      out.inTune = Math.abs(this.cents) <= t;
+      out.liveCents = raw;
+      out.inTune = false;
       return out;
     }
 
+    const dt = Math.max(8, Math.min(120, now - this.lastNow || 16));
+    this.lastNow = now;
     const prev = this.prevRms;
     this.prevRms = level;
     const hadFallen = this.peakRms > 0 && prev < this.peakRms * 0.55;
     if (level > this.peakRms) this.peakRms = level;
-
-    // Novo toque: o volume sobe de novo só depois da corda ter caído.
     const newPluck = hadFallen && prev > 0.0008 && level > prev * 2.1;
-    if (newPluck && !holding) {
-      this.cents = raw;
-      this.peakRms = level;
-      this.strayAt = null;
-      this.lockedAt = now;
-      out.cents = Math.round(this.cents);
-      out.inTune = Math.abs(this.cents) <= t;
-      return out;
+
+    if (!holding) {
+      const delta = raw - this.cents;
+      const absDelta = Math.abs(delta);
+      // Leitura viva: nunca congela enquanto há sinal. Giro e salto grande
+      // usam constante curta; corda assentada usa constante maior, sem lag
+      // perceptível. Nylon só ganha um pouco mais de calma no ataque.
+      let tau = profile === 'steel' ? 55 : 75;
+      if (isRamp || absDelta >= 18) tau = 28;
+      else if (absDelta >= 7) tau = 42;
+      else if (absDelta <= 1.5) tau = profile === 'steel' ? 90 : 120;
+      if (settleMs > 0 && now - this.lockedAt < settleMs && absDelta < 12) tau = Math.max(tau, 95);
+      if (newPluck) {
+        this.cents = raw;
+        this.peakRms = level;
+        this.lockedAt = now;
+      } else {
+        const alpha = 1 - Math.exp(-dt / tau);
+        this.cents += delta * alpha;
+        // Não deixa a suavização esconder movimento real da tarraxa.
+        if (absDelta >= 25 && Math.abs(raw - this.cents) > 12) {
+          this.cents = raw - Math.sign(delta) * 12;
+        }
+      }
     }
 
-    const decaying = this.peakRms > 0 && level < this.peakRms * 0.5;
-    const delta = Math.abs(raw - this.cents);
-    const pegTurn = Boolean(isRamp) && !holding && delta >= 6;
-    const settling = settleMs > 0
-      && now - this.lockedAt < settleMs
-      && !holding
-      && !decaying
-      && level > this.peakRms * 0.62
-      && Math.abs(raw) + 3 < Math.abs(this.cents);
-
-    if (pegTurn || settling) {
-      this.cents = raw;
-      this.strayAt = null;
-      if (settling) this.lockedAt = now;
-    } else if (holding || decaying) {
-      this.strayAt = null;
-    } else if (Math.abs(this.cents) <= t) {
-      // Já mostrou afinada: não sai do verde por causa da deriva da corda.
-      // Nylon espera mais, porque o tom escorrega. Aço solta antes.
-      if (Math.abs(raw) > t + 2.5) {
-        if (this.strayAt === null) this.strayAt = now;
-        if (now - this.strayAt >= timing.inTuneMs) {
-          this.cents = raw;
-          this.strayAt = null;
-        }
-      } else {
-        this.strayAt = null;
-      }
-    } else if (delta >= 4) {
-      // Ainda desafinada: acompanha o giro, mas não cada centavo solto.
-      if (this.strayAt === null) this.strayAt = now;
-      if (now - this.strayAt >= timing.moveMs) {
-        this.cents = raw;
-        this.strayAt = null;
-      }
+    // Verde é confirmação, não congelamento da agulha: precisa ficar na
+    // tolerância por um instante curto e sai assim que a leitura viva sai.
+    if (!holding && Math.abs(this.cents) <= t && Math.abs(raw) <= t + 2) {
+      if (this.inTuneSince === null) this.inTuneSince = now;
+      const confirmMs = profile === 'steel' ? 140 : 220;
+      this.confirmedInTune = now - this.inTuneSince >= confirmMs;
     } else {
-      this.strayAt = null;
+      this.inTuneSince = null;
+      this.confirmedInTune = false;
     }
 
     out.cents = Math.round(this.cents);
-    out.inTune = Math.abs(this.cents) <= t;
+    out.liveCents = raw;
+    out.inTune = this.confirmedInTune;
     return out;
   }
 }

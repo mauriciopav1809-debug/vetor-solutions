@@ -2130,3 +2130,13 @@ input:focus-visible {
   outline: 2px solid var(--vetor-red);
   outline-offset: 2px;
 }
+
+/* v4.8 ajustes progressivos */
+.quick-card{border-color:var(--accent,#db3833)}
+.advanced-settings{border:1px solid var(--border,#ddd);border-radius:18px;padding:14px;background:var(--card,#fff)}
+.advanced-settings>summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;list-style:none}
+.advanced-settings>summary::-webkit-details-marker{display:none}
+.advanced-settings>summary::after{content:'＋';margin-left:auto;font-size:20px}
+.advanced-settings[open]>summary::after{content:'−'}
+.advanced-hint{margin:0 0 12px}
+.advanced-settings .setting-card{margin-top:12px}

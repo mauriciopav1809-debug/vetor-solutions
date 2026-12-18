@@ -2365,10 +2365,10 @@ export class PitchTracker {
     this.medianSize = options.medianSize ?? 5;
     this.holdMs = options.holdMs ?? 1200;
     this.attackHoldMs = options.attackHoldMs ?? 55;
-    this.switchConfirmFrames = options.switchConfirmFrames ?? 3;
-    this.octaveSwitchConfirmFrames = options.octaveSwitchConfirmFrames ?? 5;
-    this.stringHysteresisCents = options.stringHysteresisCents ?? 45;
-    this.chromaticHysteresisCents = options.chromaticHysteresisCents ?? 25;
+    this.switchConfirmFrames = options.switchConfirmFrames ?? 2;
+    this.octaveSwitchConfirmFrames = options.octaveSwitchConfirmFrames ?? 3;
+    this.stringHysteresisCents = options.stringHysteresisCents ?? 28;
+    this.chromaticHysteresisCents = options.chromaticHysteresisCents ?? 18;
 
     this.lockedString = null;
     this.lockedOctavePref = 'auto';
@@ -2870,14 +2870,17 @@ export class PitchTracker {
     if (nowMs <= this.lowOnsetUntilMs) return bufLen;
     if (this.lockedString !== null && this.lockedOctavePref === 'octave') return bufLen;
     if (this.minF >= 140) return 4096;
-    if (this.lastValid) {
-      const f = this.lastValid.freq;
-      if (this.isRamp) {
-        if (f >= 100) return 4096;
-        if (f >= 70) return 6144;
-      }
-      if (f >= 220) return 4096;
+    // Corda conhecida não precisa arrastar 171 ms de áudio velho: janela
+    // menor responde ao giro e o fallback completo entra se clareza cair.
+    let knownF = this.lastValid ? this.lastValid.freq : 0;
+    if (this.mode === 'strings') {
+      const idx = this.lockedString !== null ? this.lockedString : this.currentString;
+      const str = idx !== null && idx !== undefined ? this.strings[idx] : null;
+      if (str) knownF = this.currentIsOctave && Number.isFinite(str.octaveF) ? str.octaveF : str.f;
     }
+    if (knownF >= 105) return 4096;
+    if (knownF >= 68) return 6144;
+    if (this.lastValid && this.lastValid.freq >= 220) return 4096;
     return bufLen;
   }
 
@@ -2918,7 +2921,7 @@ export class PitchTracker {
     for (let i = 0; i < this.reversalCount; i++) {
       if (nowMs - this.reversalTimes[i] <= 480) recentReversals++;
     }
-    if (recentReversals >= 2 || n < 4 || confidence < 0.78) {
+    if (recentReversals >= 3 || n < 4 || confidence < 0.62) {
       this.isRamp = false;
       return;
     }
@@ -2926,11 +2929,11 @@ export class PitchTracker {
     const d1 = cents(this.rawRing[n - 3], this.rawRing[n - 4]);
     const d2 = cents(this.rawRing[n - 2], this.rawRing[n - 3]);
     const d3 = cents(this.rawRing[n - 1], this.rawRing[n - 2]);
-    const up = d1 >= 1.5 && d2 >= 1.5 && d3 >= 1.5;
-    const down = d1 <= -1.5 && d2 <= -1.5 && d3 <= -1.5;
+    const up = d1 >= 0.8 && d2 >= 0.8 && d3 >= 0.8;
+    const down = d1 <= -0.8 && d2 <= -0.8 && d3 <= -0.8;
     const saneStep = Math.abs(d1) < 60 && Math.abs(d2) < 60 && Math.abs(d3) < 60;
     const totalShift = Math.abs(d1 + d2 + d3);
-    this.isRamp = (up || down) && saneStep && totalShift >= 7.0;
+    this.isRamp = (up || down) && saneStep && totalShift >= 4.0;
   }
 
   // P0-2 (rev3.5) CORRIGIDO:
@@ -3231,7 +3234,7 @@ export class PitchTracker {
     this.lastWindowSize = activeBuf.length;
 
     // Gate de entrada a partir de idle (barra transientes fracos)
-    const minEntryConfidence = Math.max(0.54, this.minClarity + 0.12);
+    const minEntryConfidence = Math.max(0.50, this.minClarity + 0.04);
     if (det && this.lastValid === null && det.confidence < minEntryConfidence) {
       det = null;
     }
@@ -3239,7 +3242,7 @@ export class PitchTracker {
     // P2-10 (rev3.5): exige 2 quadros consecutivos estáveis (<= 35 c) para sair de idle quando
     // confiança < 0.86 ou harmStrongCount <= 2 (barra batidas de tampo τ=62 ms, fala rápida e chiado grave
     // sem atrasar cordas limpas de violão de nylon!)
-    if (det && this.lastValid === null && (det.confidence < 0.86 || det.harmStrongCount <= 2)) {
+    if (det && this.lastValid === null && det.confidence < 0.72 && det.harmStrongCount <= 2) {
       const sameEntry =
         this.entryCandFreq > 0 &&
         nowMs - this.entryCandMs <= 120 &&
@@ -3264,8 +3267,25 @@ export class PitchTracker {
       return this._makeHoldOrIdle(nowMs, raw, db, 'idle', 0, 0, null);
     }
 
+    // Recuperação anti-envenenamento: se o piso aprendeu a própria corda
+    // como ruído, o gate bloqueia todas as leituras seguintes. Sinal forte
+    // sem detecção merece uma segunda tentativa com piso limitado.
+    if (!det && raw.rms > this.minRms * 10 && effectiveNoise > raw.rms / (this.snrGate * 1.25)) {
+      dOpts.noiseFloor = raw.rms / (this.snrGate * 1.25);
+      dOpts.fluxBandsOut = null;
+      det = detectPitch(activeBuf, sr, dOpts);
+      if (det) {
+        this.noiseFloor = Math.min(this.noiseFloor, dOpts.noiseFloor);
+        this.noiseRing.fill(this.noiseFloor);
+      }
+    }
+
     if (!det) {
-      this._updateNoiseFloor(raw.rms, false);
+      // Nunca aprende sinal alto de corda como ambiente. Calibração explícita
+      // continua sendo a fonte para sala realmente barulhenta.
+      if (raw.rms < 0.025 || (effectiveNoise > 0 && raw.rms < effectiveNoise * 1.6)) {
+        this._updateNoiseFloor(raw.rms, false);
+      }
       const aboveAmbient = raw.rms > Math.max(this.minRms * 0.85, effectiveNoise * 1.45);
       const isWeakSignal = aboveAmbient && raw.rms < Math.max(this.minRms * 6, effectiveNoise * this.snrGate * 2.2);
       if (isWeakSignal) {
@@ -3331,15 +3351,15 @@ export class PitchTracker {
         raw.rms < this.notePeakRms * 0.16 &&
         !this.isRamp &&
         nowMs - this.lastAttackMs > 500;
-      const lowQualTail = inWeakTail && (det.confidence < 0.72 || det.clarity < 0.75);
+      const lowQualTail = inWeakTail && det.confidence < 0.58 && det.clarity < 0.68;
       const noisyDeepTail =
         inDeepTail &&
-        (det.clarity < 0.88 || det.confidence < 0.88 || raw.rms < effectiveNoise * 4.5);
+        (det.clarity < 0.70 && det.confidence < 0.70);
       const glitchTail =
         this.notePeakRms > 0 &&
         raw.rms < this.notePeakRms * 0.18 &&
         Math.abs(cents(det.freq, this.lastValid.freq)) > 10.0 &&
-        det.confidence < 0.84 &&
+        det.confidence < 0.66 &&
         !this.isRamp &&
         nowMs - this.lastAttackMs > 600;
       if (lowQualTail || noisyDeepTail || glitchTail) {
@@ -3441,7 +3461,8 @@ export class PitchTracker {
           const curTargetF = this.currentIsOctave && Number.isFinite(curStr.octaveF) ? curStr.octaveF : curStr.f;
           const distCur = Math.abs(cents(det.freq, curTargetF));
           const distCand = matched.distCents;
-          const beyondHysteresis = distCur - distCand > this.stringHysteresisCents;
+          const obviousSwitch = distCand <= 42 && distCur >= 95 && det.confidence >= 0.68;
+          const beyondHysteresis = obviousSwitch || distCur - distCand > this.stringHysteresisCents;
 
           if (!beyondHysteresis) {
             this.pendingTarget = null;
@@ -3452,9 +3473,11 @@ export class PitchTracker {
             const prevFreq = this._freqHistLen ? weightedMedian(this._freqHistBuf, this._freqHistLen) : det.freq;
             const jumpCents = Math.abs(cents(det.freq, prevFreq));
             const looksLikeOctaveJump = Math.abs(jumpCents - 1200) < 70 || Math.abs(jumpCents - 2400) < 70;
-            const needed = freshAfterAttack || lowOnsetActive
-              ? Math.min(2, this.switchConfirmFrames)
-              : (looksLikeOctaveJump ? this.octaveSwitchConfirmFrames : this.switchConfirmFrames);
+            const needed = obviousSwitch
+              ? 1
+              : freshAfterAttack || lowOnsetActive
+                ? Math.min(2, this.switchConfirmFrames)
+                : (looksLikeOctaveJump ? this.octaveSwitchConfirmFrames : this.switchConfirmFrames);
 
             if (this.pendingTarget === candIdx && this.pendingIsOctave === candOct) {
               this.pendingCount++;
@@ -3520,7 +3543,7 @@ export class PitchTracker {
 
     const effectiveMedianSize = this.isRamp
       ? Math.min(2, this.medianSize)
-      : (this.lastWindowSize <= 4096 ? Math.min(4, this.medianSize) : this.medianSize);
+      : Math.min(3, this.medianSize);
 
     if (this.isRamp) {
       entryWeight *= 3.0;

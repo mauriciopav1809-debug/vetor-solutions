@@ -24,10 +24,10 @@
 <meta name="twitter:title" content="Afinador · Vetor Solutions">
 <meta name="twitter:description" content="Afine o violão no celular. O áudio fica no seu aparelho.">
 <meta name="twitter:image" content="https://vetorsolutions.dev.br/afinador/og.jpg">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261218">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20261218">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261218">
+<link rel="manifest" href="./manifest.webmanifest?v=20261218-48">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261218-48">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20261218-48">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261218-48">
 <link rel="stylesheet" href="./styles.css">
 <title>Afinador · Vetor Solutions</title>
 </head>
@@ -244,7 +244,7 @@
           </svg>
           <div class="pegs r" id="pegsR"></div>
         </div>
-        <div class="tip" id="tipText">Toque numa tarraxa para travar o afinador nessa corda.</div>
+        <div class="tip" id="tipText">Toque uma corda. Para travar nela, toque na tarraxa correspondente.</div>
       </section>
 
       <!-- Seção Modo Cromático: faixa de notas vizinhas -->
@@ -313,6 +313,8 @@
     </header>
 
     <div class="settings-body">
+      <details class="advanced-settings">
+        <summary>Referência A4</summary>
       <!-- Referência A4 -->
       <div class="setting-card">
         <div class="setting-row">
@@ -331,6 +333,27 @@
           <span>430 Hz</span>
           <button class="link-btn" id="a4Reset440" type="button">Voltar para 440 Hz</button>
           <span>450 Hz</span>
+        </div>
+      </div>
+
+      </details>
+
+      <div class="setting-card quick-card">
+        <span class="setting-label">Ajuste rápido</span>
+        <p class="setting-desc">Escolha nylon ou aço e toque uma corda. O resto já vem pronto; sensibilidade e precisão ficam aqui se precisar.</p>
+      </div>
+
+      <!-- Tipo do violão: nylon escorrega, aço segura a nota -->
+      <div class="setting-card">
+        <div class="setting-row">
+          <div>
+            <span class="setting-label">Seu violão</span>
+            <p class="setting-desc">As notas são as mesmas. O nylon muda de tom enquanto a corda soa, sobretudo a sol. O aço segura a nota por mais tempo. A leitura e o som de Ouvir a nota seguem esta escolha.</p>
+          </div>
+        </div>
+        <div class="segmented seg-2" id="guitarTimbreGroup" role="radiogroup" aria-label="Tipo do violão">
+          <button type="button" class="seg-btn on" data-timbre="nylon" role="radio" aria-checked="true">Nylon</button>
+          <button type="button" class="seg-btn" data-timbre="steel" role="radio" aria-checked="false">Aço</button>
         </div>
       </div>
 
@@ -354,7 +377,7 @@
         <div class="setting-row">
           <div>
             <label class="setting-label" for="tolRange">Precisão</label>
-            <p class="setting-desc">Afinada até essa margem. A leitura fica parada enquanto a corda soa e só anda de novo no próximo toque ou ao girar a tarraxa.</p>
+            <p class="setting-desc">Afinada até essa margem. A agulha acompanha a corda ao vivo; o verde confirma quando ela fica nessa margem.</p>
           </div>
           <div class="setting-val" id="tolValue">±4 cents</div>
         </div>
@@ -370,6 +393,9 @@
         </div>
       </div>
 
+      <details class="advanced-settings">
+        <summary>Mais ajustes</summary>
+        <p class="setting-desc advanced-hint">Aparência, microfone, calibração do ambiente, autoteste, histórico, vibração, tela acesa e diagnóstico. Nada foi removido.</p>
       <!-- Tema -->
       <div class="setting-card">
         <div class="setting-row">
@@ -462,20 +488,6 @@
         </div>
       </div>
 
-      <!-- Tipo do violão: nylon escorrega, aço segura a nota -->
-      <div class="setting-card">
-        <div class="setting-row">
-          <div>
-            <span class="setting-label">Seu violão</span>
-            <p class="setting-desc">As notas são as mesmas. O nylon muda de tom enquanto a corda soa, sobretudo a sol. O aço segura a nota por mais tempo. A leitura e o som de Ouvir a nota seguem esta escolha.</p>
-          </div>
-        </div>
-        <div class="segmented seg-2" id="guitarTimbreGroup" role="radiogroup" aria-label="Tipo do violão">
-          <button type="button" class="seg-btn on" data-timbre="nylon" role="radio" aria-checked="true">Nylon</button>
-          <button type="button" class="seg-btn" data-timbre="steel" role="radio" aria-checked="false">Aço</button>
-        </div>
-      </div>
-
       <!-- Modo diagnóstico -->
       <div class="setting-card">
         <div class="setting-row setting-row-center">
@@ -486,6 +498,8 @@
           <button type="button" class="switch-btn" id="diagToggleBtn" role="switch" aria-labelledby="diagLbl" aria-checked="false">Desligado</button>
         </div>
       </div>
+
+      </details>
 
       <button class="reset-btn" id="resetSettings" type="button">Restaurar padrões</button>
     </div>
@@ -516,7 +530,7 @@
       </div>
       <div class="setting-card">
         <span class="setting-label">2. Cores, agulha e estroboscópio</span>
-        <p class="setting-desc">Esquerda pede para apertar a tarraxa; direita, para afrouxar. No verde, até ±4 cents (ajustável em Precisão), a corda já está afinada. A leitura fica estável no toque e só acompanha um novo toque ou giro de tarraxa.</p>
+        <p class="setting-desc">Esquerda pede para apertar a tarraxa; direita, para afrouxar. No verde, até ±4 cents (ajustável em Precisão), a corda já está afinada. A agulha acompanha o giro da tarraxa ao vivo e o verde confirma a afinação.</p>
       </div>
       <div class="setting-card">
         <span class="setting-label">3. Afinação guiada e histórico</span>
