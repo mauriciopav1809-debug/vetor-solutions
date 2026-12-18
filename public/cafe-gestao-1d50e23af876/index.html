@@ -80,9 +80,15 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .dica { font-size: 13px; color: var(--cinza); margin: 4px 0 0; }
 .rod { margin-top: 28px; font-size: 14px; color: var(--cinza); }
 .rod a { color: var(--caraE); }
-.abas { display: flex; gap: 0; margin: 4px 0 0; border: 2px solid var(--esp); background: #fff; }
+.abas { display: flex; flex-wrap: wrap; gap: 0; margin: 4px 0 0; border: 2px solid var(--esp); background: #fff; }
 .abas button { flex: 1; min-height: 52px; padding: 0 4px; border: 0; background: #fff; font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; border-radius: 0; }
+.abas button { flex: 1 1 33.33%; }
 .abas button + button { border-left: 2px solid var(--esp); }
+.abas button:nth-child(n+4) { border-top: 2px solid var(--esp); }
+.abas button:nth-child(4) { border-left: 0; }
+.sub { font-size: 15px; font-weight: 700; margin: 18px 0 4px; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--esp); padding: 1px 6px; margin-right: 6px; }
 .abas button[aria-selected=true] { background: var(--esp); color: var(--creme); }
 .item.rec { grid-template-columns: 1fr auto; }
 .item.rec .cat { margin-bottom: 2px; }
@@ -139,6 +145,9 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       <button type="button" role="tab" id="abProd" aria-selected="true">Produtos</button>
       <button type="button" role="tab" id="abRec" aria-selected="false">Receitas</button>
       <button type="button" role="tab" id="abCup" aria-selected="false">Cupons</button>
+      <button type="button" role="tab" id="abClu" aria-selected="false">Clube</button>
+      <button type="button" role="tab" id="abCur" aria-selected="false">Cursos</button>
+      <button type="button" role="tab" id="abNot" aria-selected="false">Notícias</button>
     </div>
 
     <div id="abaProdutos">
@@ -166,6 +175,40 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       <ul class="lista" id="listaCup"></ul>
       <p class="msg" id="msgCup" role="status"></p>
       <p class="rod">O cliente digita o código na sacola do site e o desconto aparece no total e na mensagem do pedido no WhatsApp. Cupom desligado deixa de valer na hora, mas continua guardado aqui. Apagar remove de vez.</p>
+    </div>
+
+    <div id="abaClube" hidden>
+      <form id="fClu" autocomplete="off" class="cartao" style="margin-top:16px">
+        <label class="chave"><input id="kAtivo" type="checkbox" checked /> <span>Clube aberto no site</span></label>
+        <p class="dica2">Desligado, a página do Clube mostra "em preparação" e o cliente é levado ao seu WhatsApp.</p>
+        <p class="sub">Desconto de assinante por prazo (%)</p>
+        <div class="grade2">
+          <div><label for="kD3">3 meses</label><input id="kD3" type="text" inputmode="decimal" placeholder="5" /></div>
+          <div><label for="kD6">6 meses</label><input id="kD6" type="text" inputmode="decimal" placeholder="8" /></div>
+          <div><label for="kD12">12 meses</label><input id="kD12" type="text" inputmode="decimal" placeholder="12" /></div>
+          <div><label for="kQtd">Máximo de pacotes por mês</label><input id="kQtd" type="text" inputmode="numeric" placeholder="6" /></div>
+        </div>
+        <p class="dica2">Mês a mês não tem desconto. Use 0 para não dar desconto em um prazo. Máximo 50%.</p>
+        <label for="kAviso">Aviso para quem monta o pacote (opcional)</label>
+        <textarea id="kAviso" maxlength="300" placeholder="Ex.: Primeira entrega em até 7 dias."></textarea>
+        <button class="bt bt--cheio" type="submit" id="btCluSalva">Salvar o Clube</button>
+        <p class="msg" id="msgClu" role="status"></p>
+      </form>
+      <p class="rod">O cliente monta o pacote no site e a mensagem chega no seu WhatsApp. O pagamento você combina com ele na conversa. A mudança aparece no site em cerca de um minuto.</p>
+    </div>
+
+    <div id="abaCursos" hidden>
+      <div class="acoes"><button class="bt" id="btNovoCur" type="button">+ Novo curso ou workshop</button></div>
+      <ul class="lista" id="listaCur"></ul>
+      <p class="msg" id="msgCur" role="status"></p>
+      <p class="rod">Aparece na página Cursos do site. Depois da data, o encontro sai sozinho da página. A inscrição vai para o seu WhatsApp. Desligado, some do site mas continua guardado aqui.</p>
+    </div>
+
+    <div id="abaNoticias" hidden>
+      <div class="acoes"><button class="bt" id="btNovaNot" type="button">+ Nova notícia</button></div>
+      <ul class="lista" id="listaNot"></ul>
+      <p class="msg" id="msgNot" role="status"></p>
+      <p class="rod">Suas notícias aparecem no topo da página Notícias, antes das notícias automáticas do café. Use para avisar de workshop, novidade ou promoção.</p>
     </div>
   </section>
 
@@ -230,6 +273,55 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
+<dialog id="dlgCur">
+  <form id="fCur" method="dialog" autocomplete="off">
+    <h2 id="tCur">Novo curso ou workshop</h2>
+    <label for="uTitulo">Título</label>
+    <input id="uTitulo" type="text" maxlength="120" placeholder="Ex.: Workshop de análise sensorial" required />
+    <div class="grade2">
+      <div><label for="uData">Data</label><input id="uData" type="date" /></div>
+      <div><label for="uHora">Horário</label><input id="uHora" type="text" maxlength="12" placeholder="19h" /></div>
+    </div>
+    <label for="uMod">Modalidade</label>
+    <select id="uMod"><option value="presencial">Presencial</option><option value="online">Online</option><option value="hibrido">Online e presencial</option></select>
+    <label for="uLocal">Local ou link (opcional)</label>
+    <input id="uLocal" type="text" maxlength="120" placeholder="Ex.: Loja Di.Ferreira ou Google Meet" />
+    <label for="uDesc">Descrição (opcional)</label>
+    <textarea id="uDesc" maxlength="800"></textarea>
+    <div class="grade2">
+      <div><label for="uPreco">Valor (opcional)</label><input id="uPreco" type="text" maxlength="40" placeholder="Gratuito ou R$ 150" /></div>
+      <div><label for="uVagas">Vagas (opcional)</label><input id="uVagas" type="text" maxlength="20" placeholder="20" /></div>
+    </div>
+    <label class="chave" style="margin-top:18px"><input id="uAtivo" type="checkbox" checked /> <span>Aparece no site</span></label>
+    <div class="acoes" style="margin-top:22px">
+      <button class="bt bt--claro" type="button" id="btCurCancela">Cancelar</button>
+      <button class="bt" type="submit" id="btCurSalva">Salvar</button>
+    </div>
+    <p class="msg" id="msgCurForm" role="alert"></p>
+  </form>
+</dialog>
+
+<dialog id="dlgNot">
+  <form id="fNot" method="dialog" autocomplete="off">
+    <h2 id="tNot">Nova notícia</h2>
+    <label for="nTitulo">Título</label>
+    <input id="nTitulo" type="text" maxlength="140" placeholder="Ex.: Workshop de sensorial dia 20" required />
+    <label for="nData">Data</label>
+    <input id="nData" type="date" />
+    <label for="nResumo">Texto curto (opcional)</label>
+    <textarea id="nResumo" maxlength="400"></textarea>
+    <label for="nLink">Link (opcional)</label>
+    <input id="nLink" type="text" inputmode="url" maxlength="300" placeholder="https://..." />
+    <p class="dica2">Sem link, o cliente que tocar na notícia vai para o seu WhatsApp.</p>
+    <label class="chave" style="margin-top:18px"><input id="nAtivo" type="checkbox" checked /> <span>Aparece no site</span></label>
+    <div class="acoes" style="margin-top:22px">
+      <button class="bt bt--claro" type="button" id="btNotCancela">Cancelar</button>
+      <button class="bt" type="submit" id="btNotSalva">Salvar</button>
+    </div>
+    <p class="msg" id="msgNotForm" role="alert"></p>
+  </form>
+</dialog>
+
 <dialog id="dlgCup">
   <form id="fCup" method="dialog" autocomplete="off">
     <h2 id="tCup">Novo cupom</h2>
@@ -265,7 +357,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.2</span>
+<span class="versao" aria-hidden="true">painel 1.3</span>
 
 <script>
 (function () {
@@ -275,6 +367,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   var token = '', usuario = '', produtos = [], editando = null, fotoNova = null;
   var receitas = [], cafesRec = [], editandoRec = null, recCarregada = false;
   var cupons = [], editandoCup = null, cupCarregada = false;
+  var cursos = [], editandoCur = null, curCarregada = false, noticias = [], editandoNot = null, notCarregada = false, cluCarregada = false;
 
   function chama(corpo) {
     var ctrl = new AbortController(), t = setTimeout(function () { ctrl.abort(); }, 60000);
@@ -291,7 +384,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       usuario: 'Usuário ou senha incorretos.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
       preco: 'Digite um valor válido, como 44,90.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.',
       ingredientes: 'Escreva pelo menos um ingrediente.', preparo: 'Escreva pelo menos um passo do preparo.', cafe: 'Café inválido. Escolha outro da lista.',
-      codigo: 'Código inválido. Use de 3 a 20 letras ou números, sem espaço nem acento.', pct: 'Desconto inválido. Digite um número de 1 a 99.', existe: 'Já existe um cupom com esse código. Edite o que já existe.', nao_achou: 'Não achei esse cupom. Atualize a página.' };
+      titulo: 'Digite o título.', data: 'Data inválida. Escolha pelo calendário.', link: 'Link inválido. Comece com https://', desconto: 'Desconto inválido. Use de 0 a 50.', qtdmax: 'Máximo de pacotes inválido. Use de 1 a 20.', codigo: 'Código inválido. Use de 3 a 20 letras ou números, sem espaço nem acento.', pct: 'Desconto inválido. Digite um número de 1 a 99.', existe: 'Já existe um cupom com esse código. Edite o que já existe.', nao_achou: 'Não achei esse cupom. Atualize a página.' };
     return (j && m[j.erro]) || 'Algo deu errado. Tente de novo.';
   }
   function tela(nome) {
@@ -315,7 +408,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   }
   function sair(expirou) {
     if (token && !expirou) chama({ acao: 'df.sair', token: token });
-    token = ''; usuario = ''; sessionStorage.clear(); receitas = []; recCarregada = false; cupons = []; cupCarregada = false; aba('prod');
+    token = ''; usuario = ''; sessionStorage.clear(); receitas = []; recCarregada = false; cupons = []; cupCarregada = false; cursos = []; curCarregada = false; noticias = []; notCarregada = false; cluCarregada = false; aba('prod');
     $('ls').value = ''; $('lu').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
     tela('telaLogin'); $('lu').focus();
   }
@@ -451,16 +544,22 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 
   /* ---------- abas ---------- */
   function aba(qual) {
-    var m = { prod: ['abProd', 'abaProdutos'], rec: ['abRec', 'abaReceitas'], cup: ['abCup', 'abaCupons'] };
+    var m = { prod: ['abProd', 'abaProdutos'], rec: ['abRec', 'abaReceitas'], cup: ['abCup', 'abaCupons'], clu: ['abClu', 'abaClube'], cur: ['abCur', 'abaCursos'], not: ['abNot', 'abaNoticias'] };
     Object.keys(m).forEach(function (k) {
       $(m[k][0]).setAttribute('aria-selected', String(k === qual)); $(m[k][1]).hidden = (k !== qual);
     });
     if (qual === 'rec' && !recCarregada) carregaRec();
     if (qual === 'cup' && !cupCarregada) carregaCup();
+    if (qual === 'clu' && !cluCarregada) carregaClu();
+    if (qual === 'cur' && !curCarregada) carregaCur();
+    if (qual === 'not' && !notCarregada) carregaNot();
   }
   $('abProd').addEventListener('click', function () { aba('prod'); });
   $('abRec').addEventListener('click', function () { aba('rec'); });
   $('abCup').addEventListener('click', function () { aba('cup'); });
+  $('abClu').addEventListener('click', function () { aba('clu'); });
+  $('abCur').addEventListener('click', function () { aba('cur'); });
+  $('abNot').addEventListener('click', function () { aba('not'); });
 
   /* ---------- receitas ---------- */
   function carregaRec() {
@@ -588,6 +687,158 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       $('btCupSalva').disabled = false;
       if (!j.ok) return msg('msgCupForm', erroTxt(j), 'erro');
       cupons = j.cupons; desenhaCup(); $('dlgCup').close(); msg('msgCup', 'Cupom ' + cod + ' salvo. Já vale no site.', 'ok');
+    });
+  });
+
+  /* ---------- clube ---------- */
+  function numTxt(n) { return String(Number(n)).replace('.', ','); }
+  function carregaClu() {
+    msg('msgClu', 'Carregando…');
+    autenticada({ acao: 'df.clube' }).then(function (j) {
+      if (!token) return;
+      if (!j.ok) return msg('msgClu', erroTxt(j), 'erro');
+      var c = j.clube; cluCarregada = true; msg('msgClu', '');
+      $('kAtivo').checked = !!c.ativo; $('kD3').value = numTxt(c.desc3); $('kD6').value = numTxt(c.desc6); $('kD12').value = numTxt(c.desc12);
+      $('kQtd').value = String(c.qtdMax); $('kAviso').value = c.aviso || '';
+    });
+  }
+  $('fClu').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p = function (id) { return parseFloat($(id).value.trim().replace('%', '').replace(',', '.')); };
+    var c = { ativo: $('kAtivo').checked, desc3: p('kD3'), desc6: p('kD6'), desc12: p('kD12'), qtdMax: parseInt($('kQtd').value.trim(), 10), aviso: $('kAviso').value.trim() };
+    if (![c.desc3, c.desc6, c.desc12].every(function (x) { return x >= 0 && x <= 50; })) return msg('msgClu', erroTxt({ erro: 'desconto' }), 'erro');
+    if (!(c.qtdMax >= 1 && c.qtdMax <= 20)) return msg('msgClu', erroTxt({ erro: 'qtdmax' }), 'erro');
+    $('btCluSalva').disabled = true; msg('msgClu', 'Salvando…');
+    autenticada({ acao: 'df.clubeSalvar', clube: c }).then(function (j) {
+      $('btCluSalva').disabled = false;
+      if (!j.ok) return msg('msgClu', erroTxt(j), 'erro');
+      msg('msgClu', 'Clube salvo. Aparece no site em cerca de um minuto.', 'ok');
+    });
+  });
+
+  /* ---------- cursos ---------- */
+  var MODTXT = { online: 'Online', presencial: 'Presencial', hibrido: 'Online e presencial' };
+  function dataBr(iso) { return /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.slice(8) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : ''; }
+  function carregaCur() {
+    msg('msgCur', 'Carregando…');
+    autenticada({ acao: 'df.cursos' }).then(function (j) {
+      if (!token) return;
+      if (!j.ok) return msg('msgCur', erroTxt(j), 'erro');
+      cursos = j.cursos; curCarregada = true; msg('msgCur', ''); desenhaCur();
+    });
+  }
+  function desenhaCur() {
+    $('listaCur').innerHTML = cursos.map(function (c) {
+      return '<li class="item cup' + (c.ativo ? '' : ' off') + '" data-id="' + esc(c.id) + '">' +
+        '<div><div class="cat"><span class="chip">' + esc(MODTXT[c.modalidade] || 'Presencial') + '</span>' + esc(dataBr(c.data) || 'Sem data') + (c.hora ? ' · ' + esc(c.hora) : '') + '</div><h2>' + esc(c.titulo) + '</h2>' + (c.local ? '<div class="pr">' + esc(c.local) + '</div>' : '') + '</div>' +
+        '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (c.ativo ? ' checked' : '') + ' /> <span>' + (c.ativo ? 'Ligado' : 'Desligado') + '</span></label>' +
+        '<div class="botoes"><button class="mini" type="button" data-a="editar">Editar</button><button class="mini btperigo" type="button" data-a="apagar">Apagar</button></div></div></li>';
+    }).join('') || '<li class="item cup"><div>Nenhum curso ainda. Toque em "+ Novo curso ou workshop".</div></li>';
+  }
+  function corpoCur(c, ativo) {
+    return { id: c ? c.id : '', titulo: c ? c.titulo : '', data: c ? c.data : '', hora: c ? c.hora : '', modalidade: c ? c.modalidade : 'presencial', local: c ? c.local : '', descricao: c ? c.descricao : '', preco: c ? c.preco : '', vagas: c ? c.vagas : '', ativo: ativo };
+  }
+  $('listaCur').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+    var id = b.closest('.item').dataset.id, c = cursos.find(function (x) { return String(x.id) === id; }), a = b.dataset.a;
+    if (!c) return;
+    if (a === 'editar') abreCur(c);
+    else if (a === 'ativo') {
+      var novo = b.checked; msg('msgCur', 'Salvando…');
+      autenticada({ acao: 'df.cursoSalvar', item: corpoCur(c, novo) }).then(function (j) {
+        if (!j.ok) { b.checked = !novo; return msg('msgCur', erroTxt(j), 'erro'); }
+        cursos = j.cursos; desenhaCur(); msg('msgCur', novo ? 'Ligado: aparece no site.' : 'Desligado: saiu do site.', 'ok');
+      });
+    } else if (a === 'apagar') {
+      if (!window.confirm('Apagar "' + c.titulo + '" de vez? Isso não tem volta. (Para só pausar, use o interruptor.)')) return;
+      msg('msgCur', 'Apagando…');
+      autenticada({ acao: 'df.cursoApagar', id: c.id }).then(function (j) {
+        if (!j.ok) return msg('msgCur', erroTxt(j), 'erro');
+        cursos = j.cursos; desenhaCur(); msg('msgCur', 'Apagado.', 'ok');
+      });
+    }
+  });
+  function abreCur(c) {
+    editandoCur = c || null;
+    $('tCur').textContent = c ? 'Editar curso ou workshop' : 'Novo curso ou workshop';
+    $('uTitulo').value = c ? c.titulo : ''; $('uData').value = c ? c.data : ''; $('uHora').value = c ? c.hora : '';
+    $('uMod').value = c ? c.modalidade : 'presencial'; $('uLocal').value = c ? c.local : ''; $('uDesc').value = c ? c.descricao : '';
+    $('uPreco').value = c ? c.preco : ''; $('uVagas').value = c ? c.vagas : ''; $('uAtivo').checked = c ? c.ativo : true;
+    msg('msgCurForm', ''); $('btCurSalva').disabled = false; $('dlgCur').showModal();
+  }
+  $('btNovoCur').addEventListener('click', function () { abreCur(null); });
+  $('btCurCancela').addEventListener('click', function () { $('dlgCur').close(); });
+  $('fCur').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('uTitulo').value.trim();
+    if (!t) return msg('msgCurForm', erroTxt({ erro: 'titulo' }), 'erro');
+    var item = { id: editandoCur ? editandoCur.id : '', titulo: t, data: $('uData').value, hora: $('uHora').value.trim(), modalidade: $('uMod').value, local: $('uLocal').value.trim(), descricao: $('uDesc').value.trim(), preco: $('uPreco').value.trim(), vagas: $('uVagas').value.trim(), ativo: $('uAtivo').checked };
+    $('btCurSalva').disabled = true; msg('msgCurForm', 'Salvando…');
+    autenticada({ acao: 'df.cursoSalvar', item: item }).then(function (j) {
+      $('btCurSalva').disabled = false;
+      if (!j.ok) return msg('msgCurForm', erroTxt(j), 'erro');
+      cursos = j.cursos; desenhaCur(); $('dlgCur').close(); msg('msgCur', 'Salvo. Aparece no site em cerca de um minuto.', 'ok');
+    });
+  });
+
+  /* ---------- notícias do Diego ---------- */
+  function carregaNot() {
+    msg('msgNot', 'Carregando…');
+    autenticada({ acao: 'df.noticias' }).then(function (j) {
+      if (!token) return;
+      if (!j.ok) return msg('msgNot', erroTxt(j), 'erro');
+      noticias = j.noticias; notCarregada = true; msg('msgNot', ''); desenhaNot();
+    });
+  }
+  function desenhaNot() {
+    var l = noticias.slice().sort(function (a, b) { return a.data < b.data ? 1 : -1; });
+    $('listaNot').innerHTML = l.map(function (n) {
+      return '<li class="item cup' + (n.ativo ? '' : ' off') + '" data-id="' + esc(n.id) + '">' +
+        '<div><div class="cat">' + esc(dataBr(n.data)) + '</div><h2>' + esc(n.titulo) + '</h2>' + (n.resumo ? '<div class="pr">' + esc(n.resumo) + '</div>' : '') + '</div>' +
+        '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (n.ativo ? ' checked' : '') + ' /> <span>' + (n.ativo ? 'Ligada' : 'Desligada') + '</span></label>' +
+        '<div class="botoes"><button class="mini" type="button" data-a="editar">Editar</button><button class="mini btperigo" type="button" data-a="apagar">Apagar</button></div></div></li>';
+    }).join('') || '<li class="item cup"><div>Nenhuma notícia sua ainda. Toque em "+ Nova notícia".</div></li>';
+  }
+  function corpoNot(n, ativo) { return { id: n ? n.id : '', titulo: n ? n.titulo : '', data: n ? n.data : '', resumo: n ? n.resumo : '', link: n ? n.link : '', ativo: ativo }; }
+  $('listaNot').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+    var id = b.closest('.item').dataset.id, n = noticias.find(function (x) { return String(x.id) === id; }), a = b.dataset.a;
+    if (!n) return;
+    if (a === 'editar') abreNot(n);
+    else if (a === 'ativo') {
+      var novo = b.checked; msg('msgNot', 'Salvando…');
+      autenticada({ acao: 'df.noticiaSalvar', item: corpoNot(n, novo) }).then(function (j) {
+        if (!j.ok) { b.checked = !novo; return msg('msgNot', erroTxt(j), 'erro'); }
+        noticias = j.noticias; desenhaNot(); msg('msgNot', novo ? 'Ligada: aparece no site.' : 'Desligada: saiu do site.', 'ok');
+      });
+    } else if (a === 'apagar') {
+      if (!window.confirm('Apagar "' + n.titulo + '" de vez? Isso não tem volta. (Para só pausar, use o interruptor.)')) return;
+      msg('msgNot', 'Apagando…');
+      autenticada({ acao: 'df.noticiaApagar', id: n.id }).then(function (j) {
+        if (!j.ok) return msg('msgNot', erroTxt(j), 'erro');
+        noticias = j.noticias; desenhaNot(); msg('msgNot', 'Apagada.', 'ok');
+      });
+    }
+  });
+  function abreNot(n) {
+    editandoNot = n || null;
+    $('tNot').textContent = n ? 'Editar notícia' : 'Nova notícia';
+    $('nTitulo').value = n ? n.titulo : ''; $('nData').value = n ? n.data : ''; $('nResumo').value = n ? n.resumo : '';
+    $('nLink').value = n ? n.link : ''; $('nAtivo').checked = n ? n.ativo : true;
+    msg('msgNotForm', ''); $('btNotSalva').disabled = false; $('dlgNot').showModal();
+  }
+  $('btNovaNot').addEventListener('click', function () { abreNot(null); });
+  $('btNotCancela').addEventListener('click', function () { $('dlgNot').close(); });
+  $('fNot').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('nTitulo').value.trim();
+    if (!t) return msg('msgNotForm', erroTxt({ erro: 'titulo' }), 'erro');
+    var item = { id: editandoNot ? editandoNot.id : '', titulo: t, data: $('nData').value, resumo: $('nResumo').value.trim(), link: $('nLink').value.trim(), ativo: $('nAtivo').checked };
+    $('btNotSalva').disabled = true; msg('msgNotForm', 'Salvando…');
+    autenticada({ acao: 'df.noticiaSalvar', item: item }).then(function (j) {
+      $('btNotSalva').disabled = false;
+      if (!j.ok) return msg('msgNotForm', erroTxt(j), 'erro');
+      noticias = j.noticias; desenhaNot(); $('dlgNot').close(); msg('msgNot', 'Salva. Aparece no site em cerca de um minuto.', 'ok');
     });
   });
 

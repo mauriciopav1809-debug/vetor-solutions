@@ -6,8 +6,41 @@ function escapaHtml(texto = '') {
     }
 
     function dataCurta(iso) {
-      const d = new Date(iso);
+      const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? iso + 'T12:00:00' : iso);
       return Number.isNaN(+d) ? '' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
+    }
+
+    // Notícias que o Diego cadastra no painel (workshops, novidades da loja). Ficam no topo, com selo.
+    async function noticiasDoDiego() {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const r = await fetch(API_PRODUTOS.replace('acao=produtos', 'acao=noticiasDiego'), { signal: ctrl.signal, cache: 'no-store' });
+        const j = await r.json();
+        if (!j || !j.ok || !Array.isArray(j.noticias)) return [];
+        return j.noticias.filter((n) => n && n.titulo).sort((a, b) => (a.data < b.data ? 1 : -1)).map((n) => ({ ...n, proprio: true, fonte: 'Novidade Di.Ferreira' }));
+      } catch (e) {
+        return [];
+      } finally {
+        clearTimeout(t);
+      }
+    }
+
+    function cartaoDiego(n) {
+      const temLink = /^https?:\/\//i.test(n.link || '');
+      const url = temLink ? n.link : `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Olá! Vi a novidade no site: ' + n.titulo + '. Pode me passar mais detalhes?')}`;
+      return `
+          <a href="${escapaHtml(url)}" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between gap-4 rounded-none bg-espresso text-creme border-2 border-espresso p-5 hover:border-caramelo transition-colors">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-carameloClaro">
+                <span class="inline-flex items-center gap-1.5 min-w-0"><i data-lucide="megaphone" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${escapaHtml(n.fonte)}</span></span>
+                <span class="shrink-0 text-creme/70 font-medium normal-case tracking-normal">${escapaHtml(dataCurta(n.data))}</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold leading-snug">${escapaHtml(n.titulo)}</h3>
+              ${n.resumo ? `<p class="text-xs sm:text-sm text-creme/80 leading-relaxed">${escapaHtml(n.resumo)}</p>` : ''}
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-carameloClaro">${temLink ? 'Saiba mais' : 'Falar no WhatsApp'}<i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </a>`;
     }
 
     async function renderNews() {
@@ -20,12 +53,13 @@ function escapaHtml(texto = '') {
         const resposta = await fetch(RAIZ_REL + 'noticias.json', { cache: 'no-store' });
         if (!resposta.ok) throw new Error(String(resposta.status));
         const dados = await resposta.json();
-        const itens = dados.itens || [];
+        const proprias = await noticiasDoDiego();
+        const itens = [...proprias, ...(dados.itens || [])];
         if (!itens.length) throw new Error('sem notícias');
 
         const POR_VEZ = 9;
         let mostradas = 0;
-        const cartao = (n) => `
+        const cartao = (n) => n.proprio ? cartaoDiego(n) : `
           <a href="${escapaHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between gap-4 rounded-none bg-creme/60 border border-areia p-5 hover:border-caramelo/60 transition-colors">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-caramelo">
