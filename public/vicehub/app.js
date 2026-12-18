@@ -1,8 +1,8 @@
-/* Vice Hub v0.2 — mapa pessoal de GTA VI */
+/* Vice Hub v0.3 — mapa pessoal de GTA VI */
 (function () {
   "use strict";
 
-  const VERSAO = "v0.2";
+  const VERSAO = "v0.3";
   const COR_OUTROS = "#A8B3C4";
 
   // ---------- armazenamento local ----------
@@ -12,7 +12,8 @@
   };
   const encontrados = new Set(store.get("encontrados", []));
   const favoritos = new Set(store.get("favoritos2", []));
-  const salvar = () => { store.set("encontrados", [...encontrados]); store.set("favoritos2", [...favoritos]); };
+  const garagem = new Set(store.get("garagem", []));
+  const salvar = () => { store.set("encontrados", [...encontrados]); store.set("favoritos2", [...favoritos]); store.set("garagem", [...garagem]); };
 
   // ---------- utilidades ----------
   const $ = (s) => document.querySelector(s);
@@ -56,8 +57,9 @@
   const camRotulos = L.layerGroup().addTo(map);
   let selMarker = null;
 
-  Promise.all([fetch("data/locais.json").then((r) => r.json()), fetch("data/rotulos.json").then((r) => r.json())])
-    .then(([d, r]) => {
+  Promise.all([fetch("data/locais.json").then((r) => r.json()), fetch("data/rotulos.json").then((r) => r.json()),
+    fetch("data/veiculos.json").then((r) => r.json()).catch(() => null)])
+    .then(([d, r, dv]) => {
       D = d;
       grupos = d.grupos.map((g) => g[1]);
       cats = d.categorias.map((c, i) => ({ i, key: c[0], nome: c[1], cor: c[2], g: c[3], conta: !!c[4], total: 0 }));
@@ -70,6 +72,7 @@
           buscaDesc: norm(a[6]),
         };
       });
+      if (dv) montarVeiculos(dv);
       locais.forEach((l) => porId.set(l.id, l));
       rotulos = r.map((x) => ({ nome: x[0], ll: toLL(x[1], x[2]), nivel: x[3] }));
       if (filtro.k >= cats.length) filtro = { g: -1, k: -1 };
@@ -218,9 +221,13 @@
       achados.push([s + (feito(l) ? 0.5 : 0), l]);
     }
     achados.sort((a, b) => a[0] - b[0] || a[1].nome.localeCompare(b[1].nome));
+    const vs = veics.filter((v) => partes.every((p) => v.busca.includes(p)))
+      .sort((a, b) => (norm(a.nome).includes(termo) ? 0 : 1) - (norm(b.nome).includes(termo) ? 0 : 1)).slice(0, 3);
     let h = cs.map((c) => '<li><button data-k="' + c.i + '"><i class="sq" style="--c:' + c.cor + '"></i><span><b>' + esc(c.nome) +
       "</b><small>Categoria · " + fmt(c.total) + " no mapa</small></span></button></li>").join("");
-    h += achados.slice(0, 8).map(([, l]) => '<li><button data-id="' + esc(l.id) + '"><i style="--c:' + l.c.cor + '"></i><span><b>' + esc(l.nome) +
+    h += vs.map((v) => '<li><button data-v="' + esc(v.slug) + '"><i class="sq" style="--c:' + COR_VEIC + '"></i><span><b>' + esc(v.nome) +
+      "</b><small>Veículo · " + esc(v.cl.nome) + (v.pontos.length ? " · " + fmt(v.pontos.length) + " no mapa" : "") + "</small></span></button></li>").join("");
+    h += achados.filter(([, l]) => !l.v).slice(0, 8).map(([, l]) => '<li><button data-id="' + esc(l.id) + '"><i style="--c:' + l.c.cor + '"></i><span><b>' + esc(l.nome) +
       "</b><small>" + esc(subtitulo(l)) + (feito(l) ? " · encontrado" : "") + "</small></span></button></li>").join("");
     res.innerHTML = h || '<li class="empty">Nada encontrado para “' + esc(q.value.trim()) + "”.</li>";
     res.hidden = false;
@@ -243,6 +250,7 @@
     const b = e.target.closest("button"); if (!b) return;
     fecharBusca(); q.blur();
     if (b.dataset.k) { q.value = ""; qClear.hidden = true; return escolherCategoria(+b.dataset.k); }
+    if (b.dataset.v) return abrirVeiculo(veicPorSlug.get(b.dataset.v));
     abrir(porId.get(b.dataset.id), true);
   });
 
@@ -256,7 +264,9 @@
     atual = l;
     irPara("mapa"); fecharCats();
     sPhoto.hidden = true; sImg.removeAttribute("src");
-    if (l.foto) { sImg.alt = "Foto: " + l.nome; sImg.src = D.fotos + l.foto; }
+    const fotoV = l.v ? fotoVeiculo(l.v) : null;
+    if (fotoV) { sImg.alt = "Foto: " + l.nome; sImg.src = fotoV; }
+    else if (l.foto) { sImg.alt = "Foto: " + l.nome; sImg.src = D.fotos + l.foto; }
     $("#sKicker").innerHTML = '<i style="--c:' + l.c.cor + '"></i>' + esc(l.tipo + (l.area ? " · " + l.area : ""));
     $("#sTitle").textContent = l.nome;
     const frase = l.desc ? primeiraFrase(l.desc) : "";
@@ -283,6 +293,13 @@
     if (!atual) return;
     const f = feito(atual);
     const b = $("#sDone");
+    if (atual.v) {
+      b.classList.remove("is-done");
+      b.textContent = "Ver ficha do veículo";
+      $("#sFav").hidden = true;
+      return;
+    }
+    $("#sFav").hidden = false;
     b.classList.toggle("is-done", f);
     const verbo = atual.c.conta ? "encontrado" : "visitado";
     b.innerHTML = f ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' + verbo[0].toUpperCase() + verbo.slice(1)
@@ -302,6 +319,7 @@
   $("#sClose").addEventListener("click", fechar);
   $("#sDone").addEventListener("click", () => {
     if (!atual) return;
+    if (atual.v) return abrirVeiculo(atual.v);
     if (feito(atual)) encontrados.delete(atual.id);
     else {
       encontrados.add(atual.id); store.set("ultimaCat", atual.c.key); store.set("ultimoId", atual.id);
@@ -344,8 +362,174 @@
   function abrirDoHash() {
     const m = location.hash.match(/^#l=(.+)$/);
     if (m) abrir(porId.get(decodeURIComponent(m[1])), true);
+    const mv = location.hash.match(/^#v=(.+)$/);
+    if (mv) abrirVeiculo(veicPorSlug.get(decodeURIComponent(mv[1])));
   }
   window.addEventListener("hashchange", abrirDoHash);
+
+
+  // ---------- veículos ----------
+  const COR_VEIC = "#7DD3FC";
+  const STATS = [["vel", "Velocidade"], ["acel", "Aceleração"], ["dir", "Dirigibilidade"], ["off", "Off-road"], ["res", "Resistência"]];
+  const ORDENS = [["vel", "Mais rápidos"], ["off", "Melhor off-road"], ["res", "Mais resistentes"], ["az", "A–Z"]];
+  let DV = null, veics = [], veicPorSlug = new Map(), vChip = store.get("vChip", -1), vOrdem = store.get("vOrdem", 0);
+  let vAtual = null;
+  const camVeic = L.layerGroup().addTo(map);
+  function fotoVeiculo(v) {
+    if (v.f) return "veiculos/fotos/" + v.slug + ".webp";
+    if (v.fo && D) return D.fotos + v.fo.replace(/^screenshots\//, "");
+    return null;
+  }
+  function montarVeiculos(dv) {
+    DV = dv;
+    const classes = dv.classes.map((c) => ({ key: c[0], nome: c[1], chip: c[2] }));
+    veics = dv.v.map((a) => ({
+      slug: a.s, nome: a.n, marca: a.m, cl: classes[a.c], st: a.st, pl: a.p, reg: a.reg, lug: a.lug, tr: a.tr, real: a.real,
+      cj: a.cj, resumo: a.r, como: a.como || [], onde: a.onde, pontos: a.pt || [], ogm: a.ogm || [], f: a.f, fo: a.fo, url: a.u,
+      busca: norm([a.n, a.m, classes[a.c].nome, a.cj || "", a.real || ""].join(" ")),
+    }));
+    veics.forEach((v) => veicPorSlug.set(v.slug, v));
+    // vagas de carros: os pontos onde cada modelo pode aparecer viram uma camada do mapa
+    const g = Math.max(0, grupos.indexOf("Outros"));
+    const cat = { i: cats.length, key: "carspot", nome: "Vagas de carros", cor: COR_VEIC, g, conta: false, total: 0 };
+    cats.push(cat);
+    D.tipos.push("Vaga de carro");
+    for (const v of veics) v.pontos.forEach((p, j) => {
+      cat.total++;
+      locais.push({ id: "vg-" + v.slug + "-" + j, k: cat.i, c: cat, tipo: "Vaga de carro", x: p[0], y: p[1], nome: v.nome,
+        desc: "Pode estar estacionado aqui, mas nem sempre está." + (v.resumo ? " " + v.resumo : ""), foto: null, area: p[2] || "",
+        ll: toLL(p[0], p[1]), v, busca: norm(v.nome + " vaga carro " + (p[2] || "")), buscaDesc: "" });
+    });
+  }
+  const vChips = $("#vChips"), vList = $("#vList"), vq = $("#vq"), vqClear = $("#vqClear");
+  function pintarChipsV() {
+    if (!DV) return;
+    let h = '<button class="chip" role="radio" data-c="-1" aria-checked="' + (vChip === -1) + '">Todos</button>';
+    DV.chips.forEach((c, i) => { h += '<button class="chip" role="radio" data-c="' + i + '" aria-checked="' + (vChip === i) + '">' + esc(c) + "</button>"; });
+    h += '<button class="chip" role="radio" data-c="-2" aria-checked="' + (vChip === -2) + '">Minha garagem' + (garagem.size ? " · " + garagem.size : "") + "</button>";
+    vChips.innerHTML = h;
+  }
+  function pintarListaV() {
+    if (!DV) { vList.innerHTML = '<li class="empty">Carregando veículos…</li>'; return; }
+    pintarChipsV();
+    const termo = norm(vq.value.trim()), partes = termo.split(/\s+/).filter(Boolean);
+    vqClear.hidden = !vq.value;
+    let lista = veics.filter((v) => (vChip === -1 || (vChip === -2 ? garagem.has(v.slug) : v.cl.chip === vChip)) &&
+      partes.every((p) => v.busca.includes(p)));
+    const o = ORDENS[vOrdem][0];
+    $("#vSortNome").textContent = ORDENS[vOrdem][1];
+    if (o === "az") lista.sort((a, b) => a.nome.localeCompare(b.nome));
+    else lista.sort((a, b) => ((b.st && b.st[o]) ?? -1) - ((a.st && a.st[o]) ?? -1) || a.nome.localeCompare(b.nome));
+    $("#vConta").textContent = fmt(lista.length) + (lista.length === 1 ? " veículo" : " veículos");
+    const lbl = o === "az" ? "vel" : o;
+    vList.innerHTML = lista.slice(0, 300).map((v) => {
+      const f = fotoVeiculo(v), val = v.st ? v.st[lbl] : null;
+      return '<li><button class="vrow" data-v="' + esc(v.slug) + '">' +
+        (f ? '<img src="' + esc(f) + '" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement(\'i\'),{className:\'vph\'}))">' : '<i class="vph"></i>') +
+        '<span class="vrow-t"><b>' + esc(v.nome) + "</b><small>" + esc(v.cj ? "Standout · " + v.cj : v.cl.nome) + (garagem.has(v.slug) ? " · na garagem" : "") + "</small></span>" +
+        (val != null ? '<span class="vrow-n"><em style="--p:' + val * 10 + '%"></em><small>' + val.toFixed(1) + "</small></span>" : "") +
+        "</button></li>";
+    }).join("") || '<li class="empty">Nenhum veículo encontrado.</li>';
+  }
+  vChips.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    vChip = +b.dataset.c; store.set("vChip", vChip); pintarListaV();
+    $("#view-veiculos").scrollTop = 0;
+  });
+  $("#vSort").addEventListener("click", () => { vOrdem = (vOrdem + 1) % ORDENS.length; store.set("vOrdem", vOrdem); pintarListaV(); });
+  vq.addEventListener("input", pintarListaV);
+  vq.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === "Escape") vq.blur(); });
+  vqClear.addEventListener("click", () => { vq.value = ""; pintarListaV(); vq.focus(); });
+  vList.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) abrirVeiculo(veicPorSlug.get(b.dataset.v)); });
+
+  const vFicha = $("#vFicha"), vfImg = $("#vfImg"), vfPhoto = $("#vfPhoto");
+  vfImg.addEventListener("load", () => vfPhoto.classList.remove("is-empty"));
+  vfImg.addEventListener("error", () => vfPhoto.classList.add("is-empty"));
+  const lugaresNoMapa = (v) => v.pontos.length + v.ogm.filter((id) => porId.has(id)).length;
+  function barra(nome, val, extra) {
+    return '<div class="vstat"><span>' + nome + "</span><i><em style=\"--p:" + (val == null ? 0 : val * 10) + '%"></em></i><b>' +
+      (val == null ? "–" : val.toFixed(1)) + "</b>" + (extra ? '<small>' + esc(extra) + "</small>" : "") + "</div>";
+  }
+  function abrirVeiculo(v) {
+    if (!v) return;
+    vAtual = v;
+    if ($("#view-veiculos").hidden) irPara("veiculos");
+    fechar();
+    const f = fotoVeiculo(v);
+    vfPhoto.classList.toggle("is-empty", !f);
+    if (f) { vfImg.src = f; vfImg.alt = "Foto: " + v.nome; } else vfImg.removeAttribute("src");
+    $("#vfKicker").innerHTML = '<i style="--c:' + COR_VEIC + '"></i>' + esc([v.cj ? "Standout · " + v.cj : v.cl.nome, v.marca].filter(Boolean).join(" · "));
+    $("#vfTitle").textContent = v.nome;
+    $("#vfResumo").textContent = v.resumo || "";
+    $("#vfResumo").hidden = !v.resumo;
+    const n = lugaresNoMapa(v), bm = $("#vfMapa");
+    bm.disabled = !n;
+    bm.innerHTML = n ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Ver no mapa · ' + fmt(n) + (n === 1 ? " local" : " locais")
+                     : "Sem local no mapa ainda";
+    pintarGaragem();
+    $("#vfStats").innerHTML = v.st ? STATS.map(([k, nome]) => barra(nome, v.st[k])).join("") : '<p class="vnone">Sem estatísticas publicadas para este veículo.</p>';
+    if (v.pl) {
+      const p = v.pl, t = { vel: p.tun_vel, acel: p.tun_acel, res: p.tun_res };
+      $("#vfPlanilha").innerHTML = '<details class="vplan"><summary>Na sua planilha</summary>' +
+        STATS.map(([k, nome]) => barra(nome, typeof p[k] === "number" ? p[k] : null, (typeof p[k] === "string" ? p[k] : "") + (t[k] ? " · com tuning " + t[k] : ""))).join("") +
+        (p.nota ? '<p class="vnota">' + esc(p.nota) + "</p>" : "") + "</details>";
+    } else $("#vfPlanilha").innerHTML = "";
+    const fatos = [["Registro", v.reg != null ? "$" + fmt(v.reg) : null], ["Lugares", v.lug], ["Tração", v.tr], ["Inspirado em", v.real]].filter((x) => x[1] != null && x[1] !== "");
+    $("#vfFatos").innerHTML = fatos.map(([a, b]) => "<dt>" + a + "</dt><dd>" + esc(String(b)) + "</dd>").join("");
+    let como = v.como.map((c) => "<li><b>" + esc(c.m || c[0] || "") + "</b>" + esc(c.t || c[1] || "") + "</li>").join("");
+    if (v.onde) como += "<li><b>Onde</b>" + esc(v.onde) + "</li>";
+    $("#vfComo").innerHTML = como ? '<h3 class="vh3">Como conseguir</h3><ul class="vcomo">' + como + "</ul>" : "";
+    $("#vfFonte").innerHTML = 'Dados: <a href="' + esc(v.url) + '" target="_blank" rel="noopener">GTA Town</a>' +
+      (v.ogm.length ? " · pontos: Open GTA 6 Map" : "") + (v.pl ? " · sua planilha" : "");
+    vFicha.hidden = false; vFicha.scrollTop = 0;
+    history.replaceState(null, "", "#v=" + encodeURIComponent(v.slug));
+  }
+  function pintarGaragem() {
+    const on = vAtual && garagem.has(vAtual.slug), b = $("#vfGaragem");
+    b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Tirar da garagem" : "Tenho na garagem");
+  }
+  function fecharVeiculo() {
+    vFicha.hidden = true;
+    history.replaceState(null, "", location.pathname + location.search);
+    pintarListaV();
+  }
+  $("#vfBack").addEventListener("click", fecharVeiculo);
+  $("#vfGaragem").addEventListener("click", () => {
+    if (!vAtual) return;
+    if (garagem.has(vAtual.slug)) { garagem.delete(vAtual.slug); toast("Saiu da sua garagem"); }
+    else { garagem.add(vAtual.slug); toast("Na sua garagem · " + garagem.size + (garagem.size === 1 ? " veículo" : " veículos")); if (navigator.vibrate) navigator.vibrate(12); }
+    salvar(); pintarGaragem();
+  });
+  // ver no mapa: só os pontos deste veículo, com uma faixa no topo
+  let vNoMapa = null;
+  function verNoMapa(v) {
+    vNoMapa = v;
+    irPara("mapa");
+    aplicarFiltro({ g: -1, k: -1 }, false);
+    camVeic.clearLayers();
+    const pts = [];
+    const add = (l) => {
+      pts.push(l.ll);
+      const m = L.circleMarker(l.ll, { renderer, radius: 9, weight: 3, color: "#fff", fillColor: COR_VEIC, fillOpacity: 1 });
+      m.on("click", (e) => { L.DomEvent.stop(e); abrir(l, false); });
+      camVeic.addLayer(m);
+    };
+    locais.filter((l) => l.v === v).forEach(add);
+    v.ogm.map((id) => porId.get(id)).filter(Boolean).forEach(add);
+    $("#vBanner").hidden = false; $("#chips").hidden = true;
+    const f = fotoVeiculo(v), bi = $("#vBannerImg");
+    bi.hidden = !f; if (f) bi.src = f;
+    $("#vBannerNome").textContent = v.nome;
+    $("#vBannerInfo").textContent = fmt(pts.length) + (pts.length === 1 ? " local" : " locais") + " · toque num ponto";
+    if (pts.length) map.flyToBounds(L.latLngBounds(pts), { paddingTopLeft: [32, 150], paddingBottomRight: [32, 40], maxZoom: 5, duration: 0.7 });
+  }
+  function tirarVeiculoDoMapa() {
+    vNoMapa = null; camVeic.clearLayers();
+    $("#vBanner").hidden = true; $("#chips").hidden = false;
+  }
+  $("#vfMapa").addEventListener("click", () => { if (vAtual) verNoMapa(vAtual); });
+  $("#vBannerX").addEventListener("click", tirarVeiculoDoMapa);
+  $("#vBannerOpen").addEventListener("click", () => { if (vNoMapa) abrirVeiculo(vNoMapa); });
 
   // ---------- telas ----------
   const tabs = document.querySelectorAll(".tab");
@@ -356,10 +540,13 @@
       if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
     });
     $("#view-progresso").hidden = v !== "progresso";
+    $("#view-veiculos").hidden = v !== "veiculos";
+    $("#vFicha").hidden = true;
     $("#view-mais").hidden = v !== "mais";
     $("#top").hidden = v !== "mapa";
     if (v !== "mapa") { fechar(); fecharCats(); }
     if (v === "progresso") pintarProgresso();
+    if (v === "veiculos") pintarListaV();
     if (v === "mapa") setTimeout(() => map.invalidateSize(), 0);
   }
   tabs.forEach((t) => t.addEventListener("click", () => irPara(t.dataset.view)));
@@ -427,7 +614,7 @@
   });
   $("#btnBackup").addEventListener("click", () => {
     const dados = { app: "vicehub", versao: VERSAO, data: new Date().toISOString(),
-      encontrados: [...encontrados], favoritos: [...favoritos] };
+      encontrados: [...encontrados], favoritos: [...favoritos], garagem: [...garagem] };
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(dados)], { type: "application/json" }));
     a.download = "vicehub-progresso-" + new Date().toISOString().slice(0, 10) + ".json";
@@ -442,6 +629,7 @@
       if (d.app !== "vicehub" || !Array.isArray(d.encontrados)) throw 0;
       d.encontrados.forEach((id) => encontrados.add(id));
       (d.favoritos || []).forEach((id) => favoritos.add(id));
+      (d.garagem || []).forEach((id) => garagem.add(id));
       salvar(); redesenhar();
       toast("Progresso restaurado: " + fmt(encontrados.size) + " itens");
     } catch { toast("Esse arquivo não é uma cópia do Vice Hub"); }

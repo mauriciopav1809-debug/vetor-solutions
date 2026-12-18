@@ -1,4 +1,4 @@
-/* Vice Hub v0.2 — celular primeiro */
+/* Vice Hub v0.3 — celular primeiro */
 @font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Bricolage"; src: url(fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 
@@ -288,3 +288,72 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .cat-row small, .sug-row small { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .cat-row small.ok { color: #4ADE80; }
 .sug { display: grid; gap: 4px; margin-top: 8px; }
+
+/* ---------- v0.3: veículos ---------- */
+.search-inline { margin: 0 0 12px; box-shadow: 0 0 0 1px var(--line); }
+.chips-flat { margin: 0 0 4px; padding: 0 0 6px; }
+.chips-flat .chip { box-shadow: 0 0 0 1px var(--line); background: var(--surface); }
+.chips-flat .chip[aria-checked="true"] { background: #fff; color: #111; }
+.vbar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; color: var(--muted); font-size: 14px; }
+.vsort { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px 0 12px; font-weight: 600; color: var(--text); }
+.vsort svg { width: 18px; height: 18px; color: var(--accent); }
+.vlist { list-style: none; margin: 0; padding: 0; }
+.vlist li + li { border-top: 1px solid var(--line); }
+.vlist .empty { padding: 24px 4px; color: var(--muted); }
+.vrow { width: 100%; min-height: 76px; display: flex; align-items: center; gap: 14px; padding: 10px 2px; text-align: left; }
+.vrow img, .vph { flex: none; width: 96px; height: 54px; border-radius: 10px; object-fit: cover; background: var(--surface-2); display: block; }
+.vph { background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A39FB0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 16V11l2-5h10l2 5v5'/%3E%3Cpath d='M3 16h18v3H3z'/%3E%3C/svg%3E") center / 28px no-repeat; }
+.vrow-t { flex: 1; min-width: 0; }
+.vrow-t b { display: block; font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vrow-t small { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vrow-n { flex: none; width: 52px; text-align: right; }
+.vrow-n em { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); position: relative; overflow: hidden; }
+.vrow-n em::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--grad); border-radius: 3px; }
+.vrow-n small { display: block; margin-top: 4px; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.vficha { z-index: 32; }
+.vf-back { position: fixed; top: calc(var(--safe-t) + 12px); left: 12px; z-index: 3; width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(14,12,22,.7); color: #fff; backdrop-filter: blur(6px); }
+.vf-back svg { width: 24px; height: 24px; }
+.vf-photo { margin: 0; aspect-ratio: 16 / 9; max-height: 42vh; width: 100%; background: var(--surface); overflow: hidden; }
+.vf-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vf-photo.is-empty { aspect-ratio: auto; height: calc(var(--safe-t) + 72px); }
+.vf-photo.is-empty img { display: none; }
+.vf-inner { padding-top: 18px; }
+.vf-title { margin: 0 0 6px; font: 800 30px/1.08 var(--display); letter-spacing: -.01em; }
+.btn-main:disabled { background: var(--surface-2); color: var(--muted); box-shadow: none; cursor: default; }
+.vstats { margin: 24px 0 8px; display: grid; gap: 14px; }
+.vstat { display: grid; grid-template-columns: 112px 1fr 34px; align-items: center; gap: 12px; font-size: 15px; }
+.vstat span { color: var(--muted); }
+.vstat i { height: 10px; border-radius: 5px; background: var(--surface-2); position: relative; overflow: hidden; }
+.vstat em { position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--grad); border-radius: 5px; }
+.vstat b { text-align: right; font-variant-numeric: tabular-nums; }
+.vstat small { grid-column: 2 / 4; margin-top: -8px; color: var(--muted); font-size: 12px; }
+.vnone { color: var(--muted); margin: 0; }
+.vplan { margin: 8px 0 0; background: var(--surface); border-radius: var(--r); padding: 0 16px; box-shadow: 0 0 0 1px var(--line); }
+.vplan summary { list-style: none; min-height: 52px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.vplan summary::-webkit-details-marker { display: none; }
+.vplan summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 22px; }
+.vplan[open] summary::after { content: "–"; }
+.vplan .vstat { margin-bottom: 14px; }
+.vnota { margin: 0 0 16px; color: #E4E0EC; font-size: 15px; }
+.vfacts { margin: 24px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: 15px; }
+.vfacts dt { color: var(--muted); }
+.vfacts dd { margin: 0; }
+.vh3 { font: 700 20px var(--display); margin: 28px 0 8px; }
+.vcomo { list-style: none; margin: 0; padding: 0; }
+.vcomo li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; color: #E4E0EC; }
+.vcomo b { display: block; color: var(--text); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.vficha .src { margin: 24px 0 0; font-size: 13px; color: var(--muted); }
+.vficha .src a { color: #FFB0CB; }
+
+.vbanner { display: flex; align-items: center; gap: 4px; max-width: 640px; margin: 10px auto 0; background: var(--surface);
+  border-radius: var(--r); box-shadow: 0 8px 28px rgba(0,0,0,.35), 0 0 0 1px var(--line); }
+.vbanner-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 4px 8px 8px; text-align: left; }
+.vbanner-main img { flex: none; width: 64px; height: 36px; border-radius: 8px; object-fit: cover; }
+.vbanner-main b { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vbanner-main small { display: block; color: var(--muted); font-size: 13px; }
+.vbanner-main span { min-width: 0; }
+.vbanner-x { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; color: var(--muted); }
+.vbanner-x svg { width: 22px; height: 22px; }
+.tab { font-size: 11.5px; }

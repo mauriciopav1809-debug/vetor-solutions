@@ -1,4 +1,4 @@
-Vice Hub v0.2 — créditos e licenças (uso pessoal, sem fins comerciais)
+Vice Hub v0.3 — créditos e licenças (uso pessoal, sem fins comerciais)
 
 Locais, categorias e traduções pt-BR:
   Open GTA 6 Map (fbritoferreira e colaboradores) — CC BY 4.0
@@ -16,3 +16,11 @@ Inter e Bricolage Grotesque — SIL Open Font License 1.1
 
 Vice Hub é independente. Não é afiliado, patrocinado nem endossado pela
 Rockstar Games ou pela Take-Two Interactive.
+
+Veículos (fotos, estatísticas 0-10, vagas, registro, como conseguir):
+  GTA Town — https://gtatown.com/garage/vehicles (Data: GTA Town; link de cada veículo na ficha)
+  Cruzados com os pontos do Open GTA 6 Map e com a planilha pessoal de stats do dono.
+  Imagens do jogo: Rockstar Games.
+
+Itens a mais no mapa (ids gv-):
+  GTAVIMap (jeanropke) — posições dos arquivos do jogo, via cópia pública suntoryl2/gtavimap-pwa.
