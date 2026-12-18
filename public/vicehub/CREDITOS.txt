@@ -1,4 +1,4 @@
-Vice Hub v0.3 — créditos e licenças (uso pessoal, sem fins comerciais)
+Vice Hub v0.4 — créditos e licenças (uso pessoal, sem fins comerciais)
 
 Locais, categorias e traduções pt-BR:
   Open GTA 6 Map (fbritoferreira e colaboradores) — CC BY 4.0
@@ -24,3 +24,7 @@ Veículos (fotos, estatísticas 0-10, vagas, registro, como conseguir):
 
 Itens a mais no mapa (ids gv-):
   GTAVIMap (jeanropke) — posições dos arquivos do jogo, via cópia pública suntoryl2/gtavimap-pwa.
+
+Mapa no zoom alto (a partir do zoom 6,5):
+  Tiles "detailed-v2" do GTA Town (maptiles.gtatown.com), redesenho da arte do gtadb.org (CC BY 4.0).
+  Carregados direto do servidor deles; sem rede, o app usa os tiles próprios do gtadb.

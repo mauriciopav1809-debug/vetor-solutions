@@ -1,6 +1,6 @@
-/* Vice Hub service worker — v0.3 */
-const VERSAO = "vh-0.3.0";
-const SHELL = ["./", "index.html", "app.css?v=0.3.0", "app.js?v=0.3.0", "vendor/leaflet/leaflet.js",
+/* Vice Hub service worker — v0.4 */
+const VERSAO = "vh-0.4.0";
+const SHELL = ["./", "index.html", "app.css?v=0.4.0", "app.js?v=0.4.0", "vendor/leaflet/leaflet.js",
   "vendor/leaflet/leaflet.css", "data/locais.json", "data/rotulos.json", "data/veiculos.json", "fonts/inter.woff2", "fonts/bricolage.woff2",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 const TILES = "vh-tiles-1";

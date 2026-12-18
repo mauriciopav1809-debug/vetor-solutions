@@ -1,8 +1,8 @@
-/* Vice Hub v0.3 — mapa pessoal de GTA VI */
+/* Vice Hub v0.4 — mapa pessoal de GTA VI */
 (function () {
   "use strict";
 
-  const VERSAO = "v0.3";
+  const VERSAO = "v0.4";
   const COR_OUTROS = "#A8B3C4";
 
   // ---------- armazenamento local ----------
@@ -33,7 +33,7 @@
   const toLL = (px, py) => L.latLng(-py, px);
   const MUNDO = L.latLngBounds([-1024, 0], [0, 768]);
   const map = L.map("map", {
-    crs: L.CRS.Simple, minZoom: -1, maxZoom: 8, zoomSnap: 0.25, wheelPxPerZoomLevel: 90,
+    crs: L.CRS.Simple, minZoom: -1, maxZoom: 9, zoomSnap: 0.25, wheelPxPerZoomLevel: 90,
     maxBounds: MUNDO.pad(0.15), maxBoundsViscosity: 0.8,
     attributionControl: false, zoomControl: true, preferCanvas: true, tapTolerance: 20,
   });
@@ -41,6 +41,12 @@
   L.tileLayer("tiles/{z}/{z},{y},{x}.jpg", {
     minZoom: -1, maxZoom: 8, minNativeZoom: 0, maxNativeZoom: 6,
     tileSize: 256, noWrap: true, keepBuffer: 4, bounds: MUNDO,
+  }).addTo(map);
+  // perto do chão: tiles redesenhados do GTA Town (mesma arte do gtadb, mais nítida, 1 nível a mais).
+  // Ficam por cima dos nossos; sem rede, os nossos continuam aparecendo.
+  L.tileLayer("https://maptiles.gtatown.com/detailed-v2/{z}/{y}/{x}.webp", {
+    minZoom: 6.5, maxZoom: 9, minNativeZoom: 6, maxNativeZoom: 8, zoomOffset: 1,
+    tileSize: 512, noWrap: true, keepBuffer: 2, bounds: MUNDO, crossOrigin: false,
   }).addTo(map);
   const ILHA = L.latLngBounds(toLL(170, 210), toLL(640, 780));
   map.fitBounds(ILHA, { paddingTopLeft: [8, 120], paddingBottomRight: [8, 24] });
@@ -52,6 +58,7 @@
   let filtro = store.get("filtro", { g: -1, k: -1 }); // g: grupo (-1 = tudo); k: categoria (-1 = nenhuma)
   let esconder = store.get("esconder", false);
   let atual = null;
+  let vNoMapa = null;           // veículo mostrado sozinho no mapa
   const renderer = L.canvas({ padding: 0.3, tolerance: 14 });
   const camada = L.layerGroup().addTo(map);
   const camRotulos = L.layerGroup().addTo(map);
@@ -85,6 +92,7 @@
   // ---------- pinos ----------
   const feito = (l) => encontrados.has(l.id);
   function visivel(l, z) {
+    if (vNoMapa) return false; // mostrando um veículo: só os pontos dele
     if (esconder && feito(l)) return false;
     if (filtro.k >= 0) return l.k === filtro.k;
     if (filtro.g >= 0) return l.c.g === filtro.g;
@@ -145,6 +153,7 @@
     chips.innerHTML = h;
   }
   function aplicarFiltro(f, avisar) {
+    if (f.g >= 0 || f.k >= 0) tirarVeiculoDoMapa();
     filtro = f; store.set("filtro", f);
     if (f.k >= 0) store.set("ultimaCat", cats[f.k].key);
     montarChips(); fechar(); redesenhar();
@@ -249,6 +258,7 @@
   res.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     fecharBusca(); q.blur();
+    if (!b.dataset.v) tirarVeiculoDoMapa();
     if (b.dataset.k) { q.value = ""; qClear.hidden = true; return escolherCategoria(+b.dataset.k); }
     if (b.dataset.v) return abrirVeiculo(veicPorSlug.get(b.dataset.v));
     abrir(porId.get(b.dataset.id), true);
@@ -297,9 +307,11 @@
       b.classList.remove("is-done");
       b.textContent = "Ver ficha do veículo";
       $("#sFav").hidden = true;
+      $("#sNext").hidden = true;
       return;
     }
     $("#sFav").hidden = false;
+    $("#sNext").hidden = false;
     b.classList.toggle("is-done", f);
     const verbo = atual.c.conta ? "encontrado" : "visitado";
     b.innerHTML = f ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' + verbo[0].toUpperCase() + verbo.slice(1)
@@ -501,34 +513,37 @@
     salvar(); pintarGaragem();
   });
   // ver no mapa: só os pontos deste veículo, com uma faixa no topo
-  let vNoMapa = null;
   function verNoMapa(v) {
     vNoMapa = v;
     irPara("mapa");
     aplicarFiltro({ g: -1, k: -1 }, false);
     camVeic.clearLayers();
     const pts = [];
-    const add = (l) => {
+    const lista = [...v.ogm.map((id) => porId.get(id)).filter(Boolean), ...locais.filter((l) => l.v === v)];
+    lista.forEach((l, i) => {
       pts.push(l.ll);
-      const m = L.circleMarker(l.ll, { renderer, radius: 9, weight: 3, color: "#fff", fillColor: COR_VEIC, fillOpacity: 1 });
+      const m = L.marker(l.ll, { keyboard: false, riseOnHover: true, zIndexOffset: 1000,
+        icon: L.divIcon({ className: "vpin", html: "<b>" + (lista.length > 1 ? '<span style="transform:rotate(45deg)">' + (i + 1) + "</span>" : "") + "</b>", iconSize: null }) });
       m.on("click", (e) => { L.DomEvent.stop(e); abrir(l, false); });
       camVeic.addLayer(m);
-    };
-    locais.filter((l) => l.v === v).forEach(add);
-    v.ogm.map((id) => porId.get(id)).filter(Boolean).forEach(add);
+    });
     $("#vBanner").hidden = false; $("#chips").hidden = true;
     const f = fotoVeiculo(v), bi = $("#vBannerImg");
     bi.hidden = !f; if (f) bi.src = f;
     $("#vBannerNome").textContent = v.nome;
     $("#vBannerInfo").textContent = fmt(pts.length) + (pts.length === 1 ? " local" : " locais") + " · toque num ponto";
-    if (pts.length) map.flyToBounds(L.latLngBounds(pts), { paddingTopLeft: [32, 150], paddingBottomRight: [32, 40], maxZoom: 5, duration: 0.7 });
+    redesenhar();
+    if (pts.length === 1) map.flyTo(pts[0], 6, { duration: 0.8 });
+    else if (pts.length) map.flyToBounds(L.latLngBounds(pts), { paddingTopLeft: [40, 170], paddingBottomRight: [40, 60], maxZoom: 5, duration: 0.7 });
   }
   function tirarVeiculoDoMapa() {
+    if (!vNoMapa) return;
     vNoMapa = null; camVeic.clearLayers();
     $("#vBanner").hidden = true; $("#chips").hidden = false;
+    redesenhar();
   }
   $("#vfMapa").addEventListener("click", () => { if (vAtual) verNoMapa(vAtual); });
-  $("#vBannerX").addEventListener("click", tirarVeiculoDoMapa);
+  $("#vBannerX").addEventListener("click", () => { fechar(); tirarVeiculoDoMapa(); });
   $("#vBannerOpen").addEventListener("click", () => { if (vNoMapa) abrirVeiculo(vNoMapa); });
 
   // ---------- telas ----------

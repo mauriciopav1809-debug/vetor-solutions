@@ -1,0 +1,24 @@
+const { chromium, devices } = require('playwright');
+const out = '/tmp/claude-0/s/080689114463/scratchpad/';
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 });
+  const p = await ctx.newPage();
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type()==='error' && errs.push(m.text()));
+  await p.goto('http://localhost:8080/'); await p.waitForTimeout(1500);
+  await p.screenshot({ path: out + 's1.png' });
+  await p.click('.chip[data-cat="hoteis"]'); await p.waitForTimeout(1200);
+  await p.screenshot({ path: out + 's2.png' });
+  await p.click('.chip[data-cat=""]');
+  await p.fill('#q', 'vice regal'); await p.waitForTimeout(300);
+  await p.screenshot({ path: out + 's3.png' });
+  await p.click('#results button'); await p.waitForTimeout(1500);
+  await p.screenshot({ path: out + 's4.png' });
+  await p.click('#sDone'); await p.waitForTimeout(200);
+  await p.click('.tab[data-view="progresso"]'); await p.waitForTimeout(1000);
+  await p.screenshot({ path: out + 's5.png' });
+  await p.click('.tab[data-view="mais"]'); await p.waitForTimeout(300);
+  await p.screenshot({ path: out + 's6.png' });
+  console.log('erros:', JSON.stringify(errs));
+  await b.close();
+})();
