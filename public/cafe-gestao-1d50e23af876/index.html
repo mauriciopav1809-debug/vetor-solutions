@@ -390,7 +390,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.5</span>
+<span class="versao" aria-hidden="true">painel 1.6</span>
 
 <script>
 (function () {
@@ -621,6 +621,11 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   var AC_URL = 'https://vetor-acessos.vetorsolutions.workers.dev/diferreira';
   var AC_MIN = 5 * 60 * 1000, AC_CK = 'df_acessos_v1', AC_TOP = 8;
   var acDados = null, acUltima = 0, acBusy = false, acTimer = null, acPend = false, acErro = '';
+  /* Foto de reserva: números lidos à mão no painel do Cloudflare Web Analytics (filtro "Path starts with /diferreira") em 18/12/2026 07:42.
+     Só aparece enquanto não houver nenhuma leitura real guardada neste aparelho; é rotulada como foto e nunca é gravada como leitura. */
+  var AC_FOTO = { foto: true, readAtLabel: '18/12 07:42', periods: {
+    '24h': { label: 'Últimas 24 horas', visits: 5, views: 7, paths: [] },
+    '7d': { label: 'Últimos 7 dias', visits: 5, views: 7, paths: [] } } };
   var AC_NOMES = { '/diferreira': 'Início', '/diferreira/': 'Início', '/diferreira/catalogo/': 'Cafés', '/diferreira/clube/': 'Clube', '/diferreira/cursos/': 'Cursos', '/diferreira/metodos/': 'Métodos e cronômetro', '/diferreira/noticias/': 'Notícias', '/diferreira/playlist/': 'Playlist', '/diferreira/receitas/': 'Receitas', '/diferreira/sobre/': 'Sobre e contato' };
   function acNome(p) { return AC_NOMES[p] || AC_NOMES[String(p).replace(/index\.html$/, '')] || ''; }
   function acNum(n) { return Number(n || 0).toLocaleString('pt-BR'); }
@@ -655,7 +660,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     return '<section class="ac-card" aria-label="' + esc(rotulo) + '"><h2>' + esc(rotulo) + '</h2>' +
       '<div class="ac-nums"><div class="ac-n"><b>' + acNum(p.visits) + '</b><span>Visitas</span></div><div class="ac-n"><b>' + acNum(p.views) + '</b><span>Págs vistas</span></div></div>' +
       '<p class="sub">Páginas mais acessadas</p>' +
-      (linhas ? '<ul class="ac-lista"><li class="cab"><span>Página</span><span class="v">Visitas</span><span class="v">Págs</span></li>' + linhas + '</ul>' : '<p class="ac-vazio">Nenhuma visita neste período.</p>') + '</section>';
+      (linhas ? '<ul class="ac-lista"><li class="cab"><span>Página</span><span class="v">Visitas</span><span class="v">Págs</span></li>' + linhas + '</ul>' : '<p class="ac-vazio">' + (acDados.foto ? 'A foto do Cloudflare não traz o detalhe por página.' : 'Nenhuma visita neste período.') + '</p>') + '</section>';
   }
   function desenhaAc() {
     var q = $('acQuando');
@@ -664,7 +669,8 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       q.innerHTML = acBusy ? 'Carregando…' : '<b>Sem leitura ainda</b>'; return;
     }
     $('acGrade').innerHTML = acCard('24h', 'Últimas 24 horas') + acCard('7d', 'Últimos 7 dias');
-    q.innerHTML = acErro ? '<b>Última leitura boa: ' + esc(acDados.readAtLabel) + '</b> · guardada neste aparelho' : '<b>Atualizado ' + esc(acDados.readAtLabel) + '</b> · Cloudflare Web Analytics';
+    if (acDados.foto) q.innerHTML = '<b>Foto do painel do Cloudflare, ' + esc(acDados.readAtLabel) + '</b> · não é ao vivo' + (acBusy ? ' · atualizando…' : '');
+    else q.innerHTML = acErro ? '<b>Última leitura boa: ' + esc(acDados.readAtLabel) + '</b> · guardada neste aparelho' : '<b>Atualizado ' + esc(acDados.readAtLabel) + '</b> · Cloudflare Web Analytics';
   }
   function acAtiva() { return !!token && !$('abaAcessos').hidden; }
   /* próxima leitura automática: no mínimo 5 minutos depois da última tentativa, nunca mais rápido */
@@ -675,7 +681,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     acPend = false; if (Date.now() - acUltima >= AC_MIN) carregaAc(); else acAgenda();
   });
   function acAbre() {
-    if (!acDados) acDados = acLeCache();
+    if (!acDados) acDados = acLeCache() || AC_FOTO;
     desenhaAc();
     if (!acUltima || Date.now() - acUltima >= AC_MIN) carregaAc(); else acAgenda();
   }
@@ -691,7 +697,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
         if (!token) return;
         var d = x.s === 200 ? acValida(x.j) : null;
         if (d) { acDados = d; acErro = ''; try { localStorage.setItem(AC_CK, JSON.stringify(d)); } catch (e) {} msg('msgAc', ''); }
-        else { acErro = acErroTxt(x.j, x.s); msg('msgAc', acErro + (acDados ? ' Mostrando a última leitura boa.' : ''), 'erro'); }
+        else { acErro = acErroTxt(x.j, x.s); msg('msgAc', acErro + (acDados ? (acDados.foto ? ' Mostrando a foto do painel do Cloudflare de ' + acDados.readAtLabel + ' (não é ao vivo).' : ' Mostrando a última leitura boa.') : ''), 'erro'); }
         desenhaAc(); acAgenda();
       });
   }
