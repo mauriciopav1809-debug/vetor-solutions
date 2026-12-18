@@ -86,6 +86,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .abas button + button { border-left: 2px solid var(--esp); }
 .abas button:nth-child(n+4) { border-top: 2px solid var(--esp); }
 .abas button:nth-child(4) { border-left: 0; }
+@media (min-width: 720px) { .abas button { flex: 1 1 16%; } .abas button:nth-child(n+4) { border-top: 0; } .abas button:nth-child(4) { border-left: 2px solid var(--esp); } }
 .sub { font-size: 15px; font-weight: 700; margin: 18px 0 4px; }
 .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 .chip { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--esp); padding: 1px 6px; margin-right: 6px; }
@@ -357,7 +358,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.3</span>
+<span class="versao" aria-hidden="true">painel 1.3.1</span>
 
 <script>
 (function () {

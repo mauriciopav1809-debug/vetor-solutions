@@ -1059,7 +1059,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v4.0';
+    const VERSAO = 'v4.1';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)

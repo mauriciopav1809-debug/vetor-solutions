@@ -146,7 +146,7 @@
       ${t.periodo ? `<p class="clb-res__per">Em ${st.prazo} meses: <b>${formatBRL(t.periodo)}</b></p>` : ''}
       ${cfg.aviso ? `<p class="clb-res__av">${esc(cfg.aviso)}</p>` : ''}
       <p id="clbMsgEnvio" class="clb-msg" role="alert"></p>
-      <button id="clbEnviar" type="button" class="bt2 bt2--sol clb-env"><i data-lucide="message-circle" class="w-4 h-4"></i> Enviar para o Diego</button>
+      <button id="clbEnviar" type="button" class="bt2 bt2--sol clb-env">Enviar para o Diego</button>
       <p class="clb-res__nota">O pagamento você combina com o Diego pelo WhatsApp. Valores estimados, conforme os preços de hoje.</p>`;
     if (window.lucide) lucide.createIcons();
   }

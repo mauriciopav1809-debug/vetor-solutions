@@ -469,3 +469,7 @@ body:has(#mobileMenu:not(.hidden)) { overflow: hidden; }
 .cur-rev .clb-lead{color:#F5ECD7}
 .cur-rev .eye2{color:#F5ECD7}
 @media(max-width:520px){.clb-ent{grid-template-columns:1fr}.cur-card{grid-template-columns:64px 1fr}}
+.cur-hero__in{display:grid;gap:2rem;align-items:center}
+.cur-hero__img{display:none}
+@media(min-width:900px){.cur-hero__in{grid-template-columns:1.15fr .85fr}.cur-hero__img{display:block}.cur-hero__img img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:3px solid #1E1512;box-shadow:10px 10px 0 #964222;display:block}}
+.cur-rev .clb-h2{line-height:1.15}
