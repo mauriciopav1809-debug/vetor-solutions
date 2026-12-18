@@ -86,7 +86,8 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .abas button + button { border-left: 2px solid var(--esp); }
 .abas button:nth-child(n+4) { border-top: 2px solid var(--esp); }
 .abas button:nth-child(4) { border-left: 0; }
-@media (min-width: 720px) { .abas button { flex: 1 1 16%; } .abas button:nth-child(n+4) { border-top: 0; } .abas button:nth-child(4) { border-left: 2px solid var(--esp); } }
+.abas button:nth-child(7) { flex: 1 1 100%; border-left: 0; }
+@media (min-width: 720px) { .abas button { flex: 1 1 0; min-width: 0; font-size: 14px; letter-spacing: .02em; } .abas button:nth-child(n+4) { border-top: 0; } .abas button:nth-child(4), .abas button:nth-child(7) { border-left: 2px solid var(--esp); } .abas button:nth-child(7) { flex: 1 1 0; } }
 .sub { font-size: 15px; font-weight: 700; margin: 18px 0 4px; }
 .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 .chip { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--esp); padding: 1px 6px; margin-right: 6px; }
@@ -100,6 +101,26 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .botoes { display: flex; gap: 8px; }
 .btperigo { border-color: var(--erro); color: var(--erro); }
 .dica2 { font-size: 13px; color: var(--cinza); margin: 4px 0 0; }
+.ac-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 0 4px; }
+.ac-quando { flex: 1 1 240px; font-size: 14px; color: var(--cinza); line-height: 1.35; }
+.ac-quando b { color: var(--esp); }
+.ac-topo .bt { flex: 0 0 auto; min-width: 150px; }
+@media (max-width: 460px) { .ac-topo .bt { width: 100%; } }
+.ac-grade { display: grid; gap: 14px; margin-top: 10px; }
+@media (min-width: 720px) { .ac-grade { grid-template-columns: 1fr 1fr; align-items: start; } }
+.ac-card { background: #fff; border: 2px solid var(--esp); padding: 16px 16px 8px; min-width: 0; }
+.ac-card h2 { font-size: 21px; margin-bottom: 12px; }
+.ac-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ac-n b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 42px; line-height: 1; font-variant-numeric: tabular-nums; }
+.ac-n span { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cinza); }
+.ac-lista { list-style: none; margin: 6px 0 0; padding: 0; }
+.ac-lista li { display: grid; grid-template-columns: minmax(0, 1fr) 52px 52px; gap: 8px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--areia); font-size: 15px; }
+.ac-lista li:last-child { border-bottom: 0; }
+.ac-lista li.cab { padding: 4px 0 6px; border-bottom: 2px solid var(--esp); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--cinza); }
+.ac-lista .nm { font-weight: 600; overflow-wrap: anywhere; }
+.ac-lista .nm small { display: block; font-weight: 400; font-size: 12px; color: var(--cinza); }
+.ac-lista .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ac-vazio { color: var(--cinza); font-size: 14px; margin: 6px 0 10px; }
 .versao { position: fixed; left: 6px; bottom: 4px; font-size: 9px; opacity: .3; pointer-events: none; }
 @media (max-width: 460px) { .item.rec, .item.cup { grid-template-columns: 1fr; } .item { grid-template-columns: 64px 1fr; } .item img { width: 64px; height: 80px; } .lado { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: stretch; align-items: center; } }
 </style>
@@ -149,6 +170,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       <button type="button" role="tab" id="abClu" aria-selected="false">Clube</button>
       <button type="button" role="tab" id="abCur" aria-selected="false">Cursos</button>
       <button type="button" role="tab" id="abNot" aria-selected="false">Notícias</button>
+      <button type="button" role="tab" id="abAce" aria-selected="false">Acessos</button>
     </div>
 
     <div id="abaProdutos">
@@ -210,6 +232,16 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       <ul class="lista" id="listaNot"></ul>
       <p class="msg" id="msgNot" role="status"></p>
       <p class="rod">Suas notícias aparecem no topo da página Notícias, antes das notícias automáticas do café. Use para avisar de workshop, novidade ou promoção.</p>
+    </div>
+
+    <div id="abaAcessos" hidden>
+      <div class="ac-topo">
+        <div class="ac-quando" id="acQuando" role="status">Carregando…</div>
+        <button class="bt" id="btAcAtual" type="button">Atualizar</button>
+      </div>
+      <p class="msg" id="msgAc" role="status"></p>
+      <div class="ac-grade" id="acGrade"></div>
+      <p class="rod">Só o site Di.Ferreira (as páginas /diferreira), medido pelo Cloudflare Web Analytics, sem cookies e sem robôs. Visita é uma chegada ao site (de uma busca, de outro site ou direto); págs é quantas páginas foram abertas. Atualiza sozinho a cada 5 minutos enquanto esta aba está aberta e visível, ou toque em Atualizar.</p>
     </div>
   </section>
 
@@ -358,7 +390,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.4</span>
+<span class="versao" aria-hidden="true">painel 1.5</span>
 
 <script>
 (function () {
@@ -418,7 +450,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   }
   function sair(expirou) {
     if (token && !expirou) chama({ acao: 'df.sair', token: token });
-    token = ''; usuario = ''; sessionStorage.clear(); try { localStorage.removeItem(CK); } catch (e) {} receitas = []; recCarregada = false; cupons = []; cupCarregada = false; cursos = []; curCarregada = false; noticias = []; notCarregada = false; cluCarregada = false; aba('prod');
+    token = ''; usuario = ''; sessionStorage.clear(); try { localStorage.removeItem(CK); } catch (e) {} receitas = []; recCarregada = false; cupons = []; cupCarregada = false; cursos = []; curCarregada = false; noticias = []; notCarregada = false; cluCarregada = false; clearTimeout(acTimer); acDados = null; acUltima = 0; acErro = ''; acPend = false; try { localStorage.removeItem(AC_CK); } catch (e) {} aba('prod');
     $('ls').value = ''; $('lu').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
     tela('telaLogin'); $('lu').focus();
   }
@@ -565,7 +597,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 
   /* ---------- abas ---------- */
   function aba(qual) {
-    var m = { prod: ['abProd', 'abaProdutos'], rec: ['abRec', 'abaReceitas'], cup: ['abCup', 'abaCupons'], clu: ['abClu', 'abaClube'], cur: ['abCur', 'abaCursos'], not: ['abNot', 'abaNoticias'] };
+    var m = { prod: ['abProd', 'abaProdutos'], rec: ['abRec', 'abaReceitas'], cup: ['abCup', 'abaCupons'], clu: ['abClu', 'abaClube'], cur: ['abCur', 'abaCursos'], not: ['abNot', 'abaNoticias'], ace: ['abAce', 'abaAcessos'] };
     Object.keys(m).forEach(function (k) {
       $(m[k][0]).setAttribute('aria-selected', String(k === qual)); $(m[k][1]).hidden = (k !== qual);
     });
@@ -574,6 +606,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     if (qual === 'clu' && !cluCarregada) carregaClu();
     if (qual === 'cur' && !curCarregada) carregaCur();
     if (qual === 'not' && !notCarregada) carregaNot();
+    if (qual === 'ace') acAbre(); else clearTimeout(acTimer);
   }
   $('abProd').addEventListener('click', function () { aba('prod'); });
   $('abRec').addEventListener('click', function () { aba('rec'); });
@@ -581,6 +614,88 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   $('abClu').addEventListener('click', function () { aba('clu'); });
   $('abCur').addEventListener('click', function () { aba('cur'); });
   $('abNot').addEventListener('click', function () { aba('not'); });
+  $('abAce').addEventListener('click', function () { aba('ace'); });
+
+  /* ---------- acessos (v1.5): Cloudflare Web Analytics só da Di Ferreira, por um Worker somente leitura ---------- */
+  /* O recorte (/diferreira e subpáginas) é feito no servidor do Worker; aqui só se lê e se mostra. Sem token nem chave neste arquivo. */
+  var AC_URL = 'https://vetor-acessos.vetorsolutions.workers.dev/diferreira';
+  var AC_MIN = 5 * 60 * 1000, AC_CK = 'df_acessos_v1', AC_TOP = 8;
+  var acDados = null, acUltima = 0, acBusy = false, acTimer = null, acPend = false, acErro = '';
+  var AC_NOMES = { '/diferreira': 'Início', '/diferreira/': 'Início', '/diferreira/catalogo/': 'Cafés', '/diferreira/clube/': 'Clube', '/diferreira/cursos/': 'Cursos', '/diferreira/metodos/': 'Métodos e cronômetro', '/diferreira/noticias/': 'Notícias', '/diferreira/playlist/': 'Playlist', '/diferreira/receitas/': 'Receitas', '/diferreira/sobre/': 'Sobre e contato' };
+  function acNome(p) { return AC_NOMES[p] || AC_NOMES[String(p).replace(/index\.html$/, '')] || ''; }
+  function acNum(n) { return Number(n || 0).toLocaleString('pt-BR'); }
+  function acLeCache() { try { var o = JSON.parse(localStorage.getItem(AC_CK) || 'null'); return o && o.periods ? o : null; } catch (e) { return null; } }
+  function acNoEscopo(p) { return typeof p === 'string' && (p === '/diferreira' || p.indexOf('/diferreira/') === 0); }
+  /* confere o formato e, por garantia, descarta qualquer caminho fora de /diferreira (o Worker já filtra) */
+  function acValida(j) {
+    if (!j || j.ok !== true || !j.periods) return null;
+    var saida = { readAtLabel: String(j.readAtLabel || '').slice(0, 16), periods: {} };
+    var ok = ['24h', '7d'].every(function (k) {
+      var p = j.periods[k]; if (!p || !isFinite(p.visits) || !isFinite(p.views) || !Array.isArray(p.paths)) return false;
+      saida.periods[k] = { label: String(p.label || ''), visits: +p.visits, views: +p.views,
+        paths: p.paths.filter(function (x) { return x && acNoEscopo(x.path); }).slice(0, AC_TOP).map(function (x) { return { path: String(x.path).slice(0, 80), visits: +x.visits || 0, views: +x.views || 0 }; }) };
+      return true;
+    });
+    return ok ? saida : null;
+  }
+  function acErroTxt(j, status) {
+    var e = j && j.error;
+    if (e === 'segredo_ausente') return 'O contador de acessos ainda não foi ligado no servidor da Vetor.';
+    if (e === 'token_sem_permissao') return 'O servidor de acessos está sem permissão de leitura no Cloudflare. Avise a Vetor.';
+    if (e) return 'O Cloudflare não respondeu agora. Tente de novo daqui a pouco.';
+    if (!status) return 'Não consegui falar com o servidor de acessos. Confira a internet e tente de novo.';
+    return 'Não consegui atualizar os acessos agora.';
+  }
+  function acCard(chave, rotulo) {
+    var p = acDados.periods[chave];
+    var linhas = p.paths.map(function (x) {
+      var n = acNome(x.path);
+      return '<li><span class="nm">' + esc(n || x.path) + (n ? '<small>' + esc(x.path) + '</small>' : '') + '</span><span class="v">' + acNum(x.visits) + '</span><span class="v">' + acNum(x.views) + '</span></li>';
+    }).join('');
+    return '<section class="ac-card" aria-label="' + esc(rotulo) + '"><h2>' + esc(rotulo) + '</h2>' +
+      '<div class="ac-nums"><div class="ac-n"><b>' + acNum(p.visits) + '</b><span>Visitas</span></div><div class="ac-n"><b>' + acNum(p.views) + '</b><span>Págs vistas</span></div></div>' +
+      '<p class="sub">Páginas mais acessadas</p>' +
+      (linhas ? '<ul class="ac-lista"><li class="cab"><span>Página</span><span class="v">Visitas</span><span class="v">Págs</span></li>' + linhas + '</ul>' : '<p class="ac-vazio">Nenhuma visita neste período.</p>') + '</section>';
+  }
+  function desenhaAc() {
+    var q = $('acQuando');
+    if (!acDados) {
+      $('acGrade').innerHTML = '<p class="ac-vazio">' + (acBusy ? 'Carregando os acessos…' : 'Ainda sem leitura. Toque em Atualizar.') + '</p>';
+      q.innerHTML = acBusy ? 'Carregando…' : '<b>Sem leitura ainda</b>'; return;
+    }
+    $('acGrade').innerHTML = acCard('24h', 'Últimas 24 horas') + acCard('7d', 'Últimos 7 dias');
+    q.innerHTML = acErro ? '<b>Última leitura boa: ' + esc(acDados.readAtLabel) + '</b> · guardada neste aparelho' : '<b>Atualizado ' + esc(acDados.readAtLabel) + '</b> · Cloudflare Web Analytics';
+  }
+  function acAtiva() { return !!token && !$('abaAcessos').hidden; }
+  /* próxima leitura automática: no mínimo 5 minutos depois da última tentativa, nunca mais rápido */
+  function acAgenda() { clearTimeout(acTimer); if (!acAtiva()) return; acTimer = setTimeout(acTick, Math.max(1000, AC_MIN - (Date.now() - acUltima))); }
+  function acTick() { if (!acAtiva()) return; if (document.hidden) { acPend = true; return; } carregaAc(); }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || !acPend || !acAtiva()) return;
+    acPend = false; if (Date.now() - acUltima >= AC_MIN) carregaAc(); else acAgenda();
+  });
+  function acAbre() {
+    if (!acDados) acDados = acLeCache();
+    desenhaAc();
+    if (!acUltima || Date.now() - acUltima >= AC_MIN) carregaAc(); else acAgenda();
+  }
+  function carregaAc() {
+    if (!token || acBusy) return;
+    acBusy = true; acUltima = Date.now(); $('btAcAtual').disabled = true; msg('msgAc', 'Atualizando…'); if (!acDados) desenhaAc();
+    var ctrl = new AbortController(), t = setTimeout(function () { ctrl.abort(); }, 15000);
+    fetch(AC_URL, { cache: 'no-store', signal: ctrl.signal })
+      .then(function (r) { clearTimeout(t); return r.json().then(function (j) { return { s: r.status, j: j }; }, function () { return { s: r.status, j: null }; }); })
+      .catch(function () { clearTimeout(t); return { s: 0, j: null }; })
+      .then(function (x) {
+        acBusy = false; $('btAcAtual').disabled = false;
+        if (!token) return;
+        var d = x.s === 200 ? acValida(x.j) : null;
+        if (d) { acDados = d; acErro = ''; try { localStorage.setItem(AC_CK, JSON.stringify(d)); } catch (e) {} msg('msgAc', ''); }
+        else { acErro = acErroTxt(x.j, x.s); msg('msgAc', acErro + (acDados ? ' Mostrando a última leitura boa.' : ''), 'erro'); }
+        desenhaAc(); acAgenda();
+      });
+  }
+  $('btAcAtual').addEventListener('click', function () { carregaAc(); });
 
   /* ---------- receitas ---------- */
   function carregaRec() {
