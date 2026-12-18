@@ -25,7 +25,7 @@
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'" />
 <style>
 :root { --verde:#1E4634; --verdeE:#143327; --creme:#F5EEDD; --claro:#FBF6E9; --ouro:#C9A227; --ouroE:#77600F; --texto:#22301F; --suave:#4C5B4A; --linha:rgba(34,48,31,.22); --ok:#2F6B45; --erro:#9B2C1F; }
 * { box-sizing: border-box; }
@@ -219,7 +219,7 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.3</span>
+<span class="versao" aria-hidden="true">painel 1.4</span>
 
 <script>
 (function () {
@@ -238,6 +238,15 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
     corpo.token = token;
     return chama(corpo).then(function (j) { if (j && j.erro === 'sessao') { sair(true); } return j; });
   }
+
+  /* ---------- leveza (v1.4): cache no aparelho, servidor acordado cedo, ordem com atraso ---------- */
+  var CK = 'hl_cache_v1';
+  function leCache() { try { return JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) { return null; } }
+  function gravaCache(o) { try { localStorage.setItem(CK, JSON.stringify(o)); } catch (e) {} }
+  function marca(b, novo, sim, nao) { var li = b.closest('.item'); if (li) li.classList.toggle('off', !novo); var s = b.nextElementSibling; if (s) s.textContent = novo ? sim : nao; }
+  var timers = {}, fila = Promise.resolve(), pendentes = 0;
+  function adia(chave, fn, ms) { clearTimeout(timers[chave]); timers[chave] = setTimeout(fn, ms || 700); }
+  chama({ acao: 'hl.ping' });
   function erroTxt(j) {
     var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
       senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o nome do item.', secao: 'Escolha ou digite a seção do cardápio.',
@@ -266,7 +275,7 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
   }
   function sair(expirou) {
     if (token && !expirou) chama({ acao: 'hl.sair', token: token });
-    token = ''; usuario = ''; sessionStorage.clear();
+    token = ''; usuario = ''; sessionStorage.clear(); try { localStorage.removeItem(CK); } catch (e) {}
     $('ls').value = ''; $('lu').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
     tela('telaLogin'); $('lu').focus();
   }
@@ -299,11 +308,14 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
     if (j.links) { $('lkPlan').href = j.links.planilha; $('lkFotos').href = j.links.fotos; }
   }
   function carrega() {
-    tela('telaCarregando');
+    var c = leCache();
+    if (c && c.itens) { recebe(c); desenha(); tela('telaPainel'); msg('msgPainel', 'Atualizando…'); }
+    else tela('telaCarregando');
     autenticada({ acao: 'hl.listar' }).then(function (j) {
       if (!token) return;
-      if (!j.ok) { tela('telaLogin'); msg('msgLogin', erroTxt(j), 'erro'); return; }
-      recebe(j); desenha(); tela('telaPainel');
+      if (!j.ok) { if (c) return msg('msgPainel', erroTxt(j), 'erro'); tela('telaLogin'); msg('msgLogin', erroTxt(j), 'erro'); return; }
+      recebe(j); gravaCache({ itens: j.itens, secoes: j.secoes, links: j.links });
+      desenha(); tela('telaPainel'); if (c) msg('msgPainel', '');
     });
   }
   function desenha() {
@@ -318,8 +330,9 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
       if (!lista.length) return;
       vistos += lista.length;
       html += '<div class="secao"><h3>' + esc(s) + '<span>' + lista.length + (lista.length === 1 ? ' item' : ' itens') + '</span></h3><ul class="lista">';
+      var todos = itens.filter(function (x) { return x.secao === s; });
       lista.forEach(function (p) {
-        var todos = itens.filter(function (x) { return x.secao === s; }), k = todos.indexOf(p);
+        var k = todos.indexOf(p);
         var pr = brl(p.preco) + (p.preco2 !== '' && p.preco2 != null ? ' · ' + brl(p.preco2) : '');
         html += '<li class="item' + (p.ativo ? '' : ' off') + '" data-id="' + esc(p.id) + '">' +
           (p.foto ? '<img class="mini-foto" loading="lazy" src="' + esc(srcFoto(p.foto)) + '" alt="" />' : '<div class="sem-foto">sem foto</div>') +
@@ -332,7 +345,7 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
     });
     $('lista').innerHTML = html || '<p class="vazio">Nenhum item encontrado.</p>';
   }
-  $('busca').addEventListener('input', desenha);
+  $('busca').addEventListener('input', function () { adia('busca', desenha, 120); });
   $('filtroSecao').addEventListener('change', desenha);
   $('lista').addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
@@ -340,17 +353,21 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
     var a = b.dataset.a;
     if (a === 'editar') abre(p);
     else if (a === 'ativo') {
-      var novo = b.checked; msg('msgPainel', 'Salvando…');
+      var novo = b.checked; msg('msgPainel', 'Salvando…'); marca(b, novo, 'No cardápio', 'Desligado'); p.ativo = novo;
       var q = Object.assign({}, p, { ativo: novo });
       autenticada({ acao: 'hl.salvar', item: q }).then(function (j) {
-        if (!j.ok) { b.checked = !novo; return msg('msgPainel', erroTxt(j), 'erro'); }
-        recebe(j); desenha(); msg('msgPainel', novo ? 'Ligado: aparece no cardápio.' : 'Desligado: some do cardápio.', 'ok');
+        if (!j.ok) { p.ativo = !novo; b.checked = !novo; marca(b, !novo, 'No cardápio', 'Desligado'); return msg('msgPainel', erroTxt(j), 'erro'); }
+        recebe(j); gravaCache({ itens: j.itens, secoes: j.secoes, links: j.links }); msg('msgPainel', novo ? 'Ligado: aparece no cardápio.' : 'Desligado: some do cardápio.', 'ok');
       });
     } else if (a === 'sobe' || a === 'desce') {
-      msg('msgPainel', 'Salvando a ordem…');
-      autenticada({ acao: 'hl.ordem', id: id, dir: a }).then(function (j) {
-        if (!j.ok) return msg('msgPainel', erroTxt(j), 'erro');
-        recebe(j); desenha(); msg('msgPainel', 'Ordem salva.', 'ok');
+      // troca na tela na hora; os envios vão em fila, um de cada vez, na mesma ordem dos cliques
+      var mesma = itens.filter(function (x) { return x.secao === p.secao; }), k = mesma.indexOf(p), viz = mesma[a === 'sobe' ? k - 1 : k + 1];
+      if (viz) { var ia = itens.indexOf(p), ib = itens.indexOf(viz); itens[ia] = viz; itens[ib] = p; desenha(); }
+      msg('msgPainel', 'Salvando a ordem…'); pendentes++;
+      fila = fila.then(function () { return autenticada({ acao: 'hl.ordem', id: id, dir: a }); }).then(function (j) {
+        pendentes--;
+        if (!j.ok) { pendentes = 0; msg('msgPainel', erroTxt(j), 'erro'); return carrega(); }
+        if (!pendentes) { recebe(j); gravaCache({ itens: j.itens, secoes: j.secoes, links: j.links }); desenha(); msg('msgPainel', 'Ordem salva.', 'ok'); }
       });
     }
   });

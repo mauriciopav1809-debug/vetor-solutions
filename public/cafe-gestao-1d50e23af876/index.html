@@ -358,7 +358,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.3.1</span>
+<span class="versao" aria-hidden="true">painel 1.4</span>
 
 <script>
 (function () {
@@ -380,6 +380,15 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     corpo.token = token;
     return chama(corpo).then(function (j) { if (j && j.erro === 'sessao') { sair(true); } return j; });
   }
+
+  /* ---------- leveza (v1.4): cache no aparelho, servidor acordado cedo, ordem com atraso ---------- */
+  var CK = 'df_cache_v1';
+  function leCache() { try { return JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) { return null; } }
+  function gravaCache(o) { try { localStorage.setItem(CK, JSON.stringify(o)); } catch (e) {} }
+  function marca(b, novo, sim, nao) { var li = b.closest('.item'); if (li) li.classList.toggle('off', !novo); var s = b.nextElementSibling; if (s) s.textContent = novo ? sim : nao; }
+  var timers = {};
+  function adia(chave, fn, ms) { clearTimeout(timers[chave]); timers[chave] = setTimeout(fn, ms || 700); }
+  chama({ acao: 'df.ping' });
   function erroTxt(j) {
     var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
       usuario: 'Usuário ou senha incorretos.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
@@ -409,7 +418,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   }
   function sair(expirou) {
     if (token && !expirou) chama({ acao: 'df.sair', token: token });
-    token = ''; usuario = ''; sessionStorage.clear(); receitas = []; recCarregada = false; cupons = []; cupCarregada = false; cursos = []; curCarregada = false; noticias = []; notCarregada = false; cluCarregada = false; aba('prod');
+    token = ''; usuario = ''; sessionStorage.clear(); try { localStorage.removeItem(CK); } catch (e) {} receitas = []; recCarregada = false; cupons = []; cupCarregada = false; cursos = []; curCarregada = false; noticias = []; notCarregada = false; cluCarregada = false; aba('prod');
     $('ls').value = ''; $('lu').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
     tela('telaLogin'); $('lu').focus();
   }
@@ -438,18 +447,26 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 
   /* ---------- lista ---------- */
   function carrega() {
-    tela('telaCarregando');
+    var c = leCache();
+    if (c && c.produtos) { produtos = c.produtos; if (c.links) { $('lkPlan').href = c.links.planilha; $('lkFotos').href = c.links.fotos; } desenha(); tela('telaPainel'); msg('msgPainel', 'Atualizando…'); }
+    else tela('telaCarregando');
     autenticada({ acao: 'df.listar' }).then(function (j) {
       if (!token) return;
-      if (!j.ok) { tela('telaLogin'); msg('msgLogin', erroTxt(j), 'erro'); return; }
+      if (!j.ok) { if (c) return msg('msgPainel', erroTxt(j), 'erro'); tela('telaLogin'); msg('msgLogin', erroTxt(j), 'erro'); return; }
       produtos = j.produtos; if (j.links) { $('lkPlan').href = j.links.planilha; $('lkFotos').href = j.links.fotos; }
-      desenha(); tela('telaPainel');
+      gravaCache({ produtos: j.produtos, links: j.links });
+      desenha(); tela('telaPainel'); if (c) msg('msgPainel', '');
+      setTimeout(function () {
+        if (!token) return;
+        if (!recCarregada) carregaRec(); if (!cupCarregada) carregaCup(); if (!cluCarregada) carregaClu();
+        if (!curCarregada) carregaCur(); if (!notCarregada) carregaNot();
+      }, 300);
     });
   }
   function desenha() {
     $('lista').innerHTML = produtos.map(function (p, i) {
       return '<li class="item' + (p.ativo ? '' : ' off') + '" data-id="' + esc(p.id) + '">' +
-        '<img src="' + esc(srcFoto(p.foto)) + '" alt="" />' +
+        '<img loading="lazy" decoding="async" src="' + esc(srcFoto(p.foto)) + '" alt="" />' +
         '<div><div class="cat">' + esc(p.categoria) + '</div><h2>' + esc(p.nome) + '</h2><div class="pr">' + brl(p.preco) + '</div></div>' +
         '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (p.ativo ? ' checked' : '') + ' /> <span>' + (p.ativo ? 'No site' : 'Desligado') + '</span></label>' +
         '<button class="mini" type="button" data-a="editar">Editar</button>' +
@@ -463,17 +480,20 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     var a = b.dataset.a;
     if (a === 'editar') abre(p);
     else if (a === 'ativo') {
-      var novo = b.checked; msg('msgPainel', 'Salvando…');
+      var novo = b.checked; msg('msgPainel', 'Salvando…'); marca(b, novo, 'No site', 'Desligado');
       autenticada({ acao: 'df.salvar', produto: { id: p.id, nome: p.nome, preco: p.preco, foto: p.foto, categoria: p.categoria, descricao: p.descricao, ativo: novo } }).then(function (j) {
         if (!j.ok) { b.checked = !novo; return msg('msgPainel', erroTxt(j), 'erro'); }
         produtos = j.produtos; desenha(); msg('msgPainel', novo ? 'Ligado: aparece no site.' : 'Desligado: some do site.', 'ok');
       });
     } else if (a === 'sobe' || a === 'desce') {
-      var k = a === 'sobe' ? i - 1 : i + 1, ids = produtos.map(function (x) { return x.id; });
-      ids.splice(k, 0, ids.splice(i, 1)[0]); msg('msgPainel', 'Salvando a ordem…');
-      autenticada({ acao: 'df.ordem', ids: ids }).then(function (j) {
-        if (!j.ok) return msg('msgPainel', erroTxt(j), 'erro');
-        produtos = j.produtos; desenha(); msg('msgPainel', 'Ordem salva.', 'ok');
+      var k = a === 'sobe' ? i - 1 : i + 1;
+      produtos.splice(k, 0, produtos.splice(i, 1)[0]); desenha(); msg('msgPainel', 'Salvando a ordem…');
+      adia('prod', function () {
+        autenticada({ acao: 'df.ordem', ids: produtos.map(function (x) { return x.id; }) }).then(function (j) {
+          if (!j.ok) { msg('msgPainel', erroTxt(j), 'erro'); return carrega(); }
+          gravaCache({ produtos: produtos, links: { planilha: $('lkPlan').href, fotos: $('lkFotos').href } });
+          msg('msgPainel', 'Ordem salva.', 'ok');
+        });
       });
     }
   });
@@ -589,17 +609,19 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     var li = b.closest('.item'), id = li.dataset.id, i = receitas.findIndex(function (r) { return r.id === id; }), r = receitas[i], a = b.dataset.a;
     if (a === 'editar') abreRec(r);
     else if (a === 'ativo') {
-      var novo = b.checked; msg('msgRec', 'Salvando…');
+      var novo = b.checked; msg('msgRec', 'Salvando…'); marca(b, novo, 'No site', 'Desligada');
       autenticada({ acao: 'df.receitaSalvar', receita: corpoRec(r, novo) }).then(function (j) {
         if (!j.ok) { b.checked = !novo; return msg('msgRec', erroTxt(j), 'erro'); }
         receitas = j.receitas; desenhaRec(); msg('msgRec', novo ? 'Ligada: aparece no site.' : 'Desligada: some do site.', 'ok');
       });
     } else if (a === 'sobe' || a === 'desce') {
-      var k = a === 'sobe' ? i - 1 : i + 1, ids = receitas.map(function (x) { return x.id; });
-      ids.splice(k, 0, ids.splice(i, 1)[0]); msg('msgRec', 'Salvando a ordem…');
-      autenticada({ acao: 'df.receitaOrdem', ids: ids }).then(function (j) {
-        if (!j.ok) return msg('msgRec', erroTxt(j), 'erro');
-        receitas = j.receitas; desenhaRec(); msg('msgRec', 'Ordem salva.', 'ok');
+      var k = a === 'sobe' ? i - 1 : i + 1;
+      receitas.splice(k, 0, receitas.splice(i, 1)[0]); desenhaRec(); msg('msgRec', 'Salvando a ordem…');
+      adia('rec', function () {
+        autenticada({ acao: 'df.receitaOrdem', ids: receitas.map(function (x) { return x.id; }) }).then(function (j) {
+          if (!j.ok) { msg('msgRec', erroTxt(j), 'erro'); return carregaRec(); }
+          msg('msgRec', 'Ordem salva.', 'ok');
+        });
       });
     }
   });
@@ -653,7 +675,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     if (!c) return;
     if (a === 'editar') abreCup(c);
     else if (a === 'ativo') {
-      var novo = b.checked; msg('msgCup', 'Salvando…');
+      var novo = b.checked; msg('msgCup', 'Salvando…'); marca(b, novo, 'Ligado', 'Desligado');
       autenticada({ acao: 'df.cupomSalvar', cupom: { codigo: c.codigo, pct: c.pct, ativo: novo } }).then(function (j) {
         if (!j.ok) { b.checked = !novo; return msg('msgCup', erroTxt(j), 'erro'); }
         cupons = j.cupons; desenhaCup(); msg('msgCup', novo ? 'Cupom ' + c.codigo + ' ligado: vale no site.' : 'Cupom ' + c.codigo + ' desligado: não vale mais.', 'ok');
@@ -745,7 +767,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     if (!c) return;
     if (a === 'editar') abreCur(c);
     else if (a === 'ativo') {
-      var novo = b.checked; msg('msgCur', 'Salvando…');
+      var novo = b.checked; msg('msgCur', 'Salvando…'); marca(b, novo, 'Ligado', 'Desligado');
       autenticada({ acao: 'df.cursoSalvar', item: corpoCur(c, novo) }).then(function (j) {
         if (!j.ok) { b.checked = !novo; return msg('msgCur', erroTxt(j), 'erro'); }
         cursos = j.cursos; desenhaCur(); msg('msgCur', novo ? 'Ligado: aparece no site.' : 'Desligado: saiu do site.', 'ok');
@@ -807,7 +829,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     if (!n) return;
     if (a === 'editar') abreNot(n);
     else if (a === 'ativo') {
-      var novo = b.checked; msg('msgNot', 'Salvando…');
+      var novo = b.checked; msg('msgNot', 'Salvando…'); marca(b, novo, 'Ligada', 'Desligada');
       autenticada({ acao: 'df.noticiaSalvar', item: corpoNot(n, novo) }).then(function (j) {
         if (!j.ok) { b.checked = !novo; return msg('msgNot', erroTxt(j), 'erro'); }
         noticias = j.noticias; desenhaNot(); msg('msgNot', novo ? 'Ligada: aparece no site.' : 'Desligada: saiu do site.', 'ok');
