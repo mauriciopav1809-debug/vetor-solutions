@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Di Ferreira painel">
+  <rect width="512" height="512" rx="112" fill="#1E1512"/>
+  <rect x="75" y="75" width="362" height="362" rx="44" fill="none" stroke="#F8F1E3" stroke-width="17"/>
+  <path d="M79 150h354" stroke="#F8F1E3" stroke-width="11"/>
+  <circle cx="126" cy="113" r="12" fill="#C96F4A"/><circle cx="163" cy="113" r="12" fill="#F8F1E3"/><circle cx="200" cy="113" r="12" fill="#F8F1E3"/>
+  <g transform="rotate(-28 256 262)">
+    <ellipse cx="256" cy="262" rx="59" ry="84" fill="#F8F1E3"/>
+    <path d="M246 186c22 34-22 52 0 76s-20 44 2 76" fill="none" stroke="#1E1512" stroke-width="15" stroke-linecap="round"/>
+  </g>
+  <g stroke="#F8F1E3" stroke-width="13" stroke-linecap="round"><path d="M150 376h212"/><path d="M150 408h212"/></g>
+  <circle cx="235" cy="376" r="20" fill="#C96F4A"/><circle cx="300" cy="408" r="20" fill="#C96F4A"/>
+</svg>

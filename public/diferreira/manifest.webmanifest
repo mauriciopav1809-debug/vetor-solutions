@@ -1,0 +1,24 @@
+{
+  "name": "Di.Ferreira · Especial Coffee Uai",
+  "short_name": "Di.Ferreira",
+  "lang": "pt-BR",
+  "start_url": "/diferreira/",
+  "scope": "/diferreira/",
+  "display": "standalone",
+  "background_color": "#1E1512",
+  "theme_color": "#1E1512",
+  "icons": [
+    {
+      "src": "/diferreira/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/diferreira/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
