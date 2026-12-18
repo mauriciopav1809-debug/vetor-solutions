@@ -27,7 +27,7 @@ export const seo = {
  * CONTADOR DE ACESSOS (Cloudflare Web Analytics: gratuito, sem cookies, invisível no site).
  * Cole aqui o token do site criado em dash.cloudflare.com > Web Analytics. Vazio = desligado.
  */
-export const analytics = { cloudflareToken: '4889d007adde485d92ae0806ef466925' };
+export const analytics = { cloudflareToken: 'defbd769de3b480fbb966e684d82d232' };
 
 /** Mensagem do botão fixo de WhatsApp e dos CTAs gerais. */
 export const mensagens = {
