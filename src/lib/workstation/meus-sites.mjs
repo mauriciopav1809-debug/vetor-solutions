@@ -17,7 +17,7 @@ export const GRUPOS = [
         nome: 'Hallúm · cardápio e painel',
         cliente: 'Hallúm Empório Bar',
         estado: 'ok',
-        site: `${V}/hallum/`,
+        site: 'https://hallum.vetorsolutions.dev.br/',
         admin: `${V}/hallum-gestao-51e82b44eee0/`,
         versao: 'Cardápio v2.1 · painel 1.3',
         pendente: [
