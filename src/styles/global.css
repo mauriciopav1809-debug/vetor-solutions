@@ -19,7 +19,7 @@
    arquivo atende todos os pesos e o navegador não inventa negrito. */
 @font-face {
   font-family: 'Vetor';
-  src: url('/fonts/vetor.woff2') format('woff2');
+  src: url('/fonts/vetor.woff2?v=1.2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
