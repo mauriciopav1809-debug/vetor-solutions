@@ -1,8 +1,8 @@
-/* Vice Hub v0.4 — mapa pessoal de GTA VI */
+/* Sunset 06 v1.0 — mapa de GTA VI (nasceu do Vice Hub v0.4) */
 (function () {
   "use strict";
 
-  const VERSAO = "v0.4";
+  const VERSAO = "v1.0";
   const COR_OUTROS = "#A8B3C4";
 
   // ---------- armazenamento local ----------
@@ -11,9 +11,8 @@
     set(k, v) { try { localStorage.setItem("vh:" + k, JSON.stringify(v)); } catch {} },
   };
   const encontrados = new Set(store.get("encontrados", []));
-  const favoritos = new Set(store.get("favoritos2", []));
   const garagem = new Set(store.get("garagem", []));
-  const salvar = () => { store.set("encontrados", [...encontrados]); store.set("favoritos2", [...favoritos]); store.set("garagem", [...garagem]); };
+  const salvar = () => { store.set("encontrados", [...encontrados]); store.set("garagem", [...garagem]); };
 
   // ---------- utilidades ----------
   const $ = (s) => document.querySelector(s);
@@ -33,7 +32,7 @@
   const toLL = (px, py) => L.latLng(-py, px);
   const MUNDO = L.latLngBounds([-1024, 0], [0, 768]);
   const map = L.map("map", {
-    crs: L.CRS.Simple, minZoom: -1, maxZoom: 9, zoomSnap: 0.25, wheelPxPerZoomLevel: 90,
+    crs: L.CRS.Simple, minZoom: -1, maxZoom: 8, zoomSnap: 0.25, wheelPxPerZoomLevel: 90,
     maxBounds: MUNDO.pad(0.15), maxBoundsViscosity: 0.8,
     attributionControl: false, zoomControl: true, preferCanvas: true, tapTolerance: 20,
   });
@@ -41,12 +40,6 @@
   L.tileLayer("tiles/{z}/{z},{y},{x}.jpg", {
     minZoom: -1, maxZoom: 8, minNativeZoom: 0, maxNativeZoom: 6,
     tileSize: 256, noWrap: true, keepBuffer: 4, bounds: MUNDO,
-  }).addTo(map);
-  // perto do chão: tiles redesenhados do GTA Town (mesma arte do gtadb, mais nítida, 1 nível a mais).
-  // Ficam por cima dos nossos; sem rede, os nossos continuam aparecendo.
-  L.tileLayer("https://maptiles.gtatown.com/detailed-v2/{z}/{y}/{x}.webp", {
-    minZoom: 6.5, maxZoom: 9, minNativeZoom: 6, maxNativeZoom: 8, zoomOffset: 1,
-    tileSize: 512, noWrap: true, keepBuffer: 2, bounds: MUNDO, crossOrigin: false,
   }).addTo(map);
   const ILHA = L.latLngBounds(toLL(170, 210), toLL(640, 780));
   map.fitBounds(ILHA, { paddingTopLeft: [8, 120], paddingBottomRight: [8, 24] });
@@ -306,20 +299,14 @@
     if (atual.v) {
       b.classList.remove("is-done");
       b.textContent = "Ver ficha do veículo";
-      $("#sFav").hidden = true;
       $("#sNext").hidden = true;
       return;
     }
-    $("#sFav").hidden = false;
     $("#sNext").hidden = false;
     b.classList.toggle("is-done", f);
     const verbo = atual.c.conta ? "encontrado" : "visitado";
     b.innerHTML = f ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' + verbo[0].toUpperCase() + verbo.slice(1)
                     : "Marcar como " + verbo;
-    const fav = favoritos.has(atual.id);
-    const fb = $("#sFav");
-    fb.setAttribute("aria-pressed", fav);
-    fb.textContent = fav ? "Remover dos favoritos" : "Favoritar";
   }
   function fechar() {
     if (!sheet.classList.contains("is-open")) return;
@@ -342,11 +329,6 @@
       }
     }
     salvar(); pintarFicha(); redesenhar();
-  });
-  $("#sFav").addEventListener("click", () => {
-    if (!atual) return;
-    if (favoritos.has(atual.id)) favoritos.delete(atual.id); else { favoritos.add(atual.id); toast("Salvo nos favoritos"); }
-    salvar(); pintarFicha();
   });
   // próximo: o mais perto, da mesma categoria, ainda não encontrado
   function proximo(de) {
@@ -374,6 +356,8 @@
   function abrirDoHash() {
     const m = location.hash.match(/^#l=(.+)$/);
     if (m) abrir(porId.get(decodeURIComponent(m[1])), true);
+    const mt = location.hash.match(/^#(veiculos|guia|mais)$/);
+    if (mt) irPara(mt[1]);
     const mv = location.hash.match(/^#v=(.+)$/);
     if (mv) abrirVeiculo(veicPorSlug.get(decodeURIComponent(mv[1])));
   }
@@ -554,65 +538,25 @@
       t.classList.toggle("is-on", on);
       if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
     });
-    $("#view-progresso").hidden = v !== "progresso";
+    $("#view-guia").hidden = v !== "guia";
     $("#view-veiculos").hidden = v !== "veiculos";
     $("#vFicha").hidden = true;
     $("#view-mais").hidden = v !== "mais";
     $("#top").hidden = v !== "mapa";
     if (v !== "mapa") { fechar(); fecharCats(); }
-    if (v === "progresso") pintarProgresso();
     if (v === "veiculos") pintarListaV();
     if (v === "mapa") setTimeout(() => map.invalidateSize(), 0);
   }
   tabs.forEach((t) => t.addEventListener("click", () => irPara(t.dataset.view)));
 
-  // ---------- progresso: um anel, uma frase, continuar de onde parou ----------
-  function pintarProgresso() {
-    if (!D) return;
-    const conta = locais.filter((l) => l.c.conta);
-    const total = conta.length, n = conta.filter(feito).length;
-    const pct = (n / total) * 100;
-    $("#pctNum").textContent = n && pct < 1 ? "<1" : Math.round(pct);
-    $("#ringFg").style.strokeDashoffset = 326.7 * (1 - n / total);
-    $("#progLead").innerHTML = n
-      ? "Você já encontrou <b>" + fmt(n) + "</b> de " + fmt(total) + " itens."
-      : "Escolha uma categoria e comece a marcar o que encontrar.";
-    const porCat = cats.filter((c) => c.conta && c.total).map((c) => ({ c, n: progressoCat(c) }));
-    const ult = cats.find((c) => c.key === store.get("ultimaCat", ""));
-    const foco = (ult && ult.conta && progressoCat(ult) < ult.total) ? ult
-      : (porCat.filter((p) => p.n > 0 && p.n < p.c.total).sort((a, b) => b.n / b.c.total - a.n / a.c.total)[0] || {}).c;
-    let h = "";
-    if (foco) {
-      const fn = progressoCat(foco);
-      h = '<p>Continue de onde parou</p><h3>' + esc(foco.nome) + "</h3><small>" + fmt(fn) + " de " + fmt(foco.total) +
-        ' encontrados</small><button class="btn-main" data-k="' + foco.i + '">Continuar</button>';
-    } else {
-      const sug = ["meteorite", "package", "flamingo"].map((k) => cats.find((c) => c.key === k)).filter(Boolean);
-      h = '<p>Por onde começar</p><div class="sug">' + sug.map((c) =>
-        '<button class="sug-row" data-k="' + c.i + '"><i style="--c:' + c.cor + '"></i><span>' + esc(c.nome) + "</span><small>" + fmt(c.total) + "</small></button>").join("") + "</div>";
-    }
-    $("#nextBox").innerHTML = h;
-    const iniciadas = porCat.filter((p) => p.n > 0 && p.c !== foco).sort((a, b) => b.n / b.c.total - a.n / a.c.total);
-    $("#catProgTitle").hidden = !iniciadas.length;
-    $("#catProg").innerHTML = iniciadas.map((p) =>
-      '<li><button class="fav" data-k="' + p.c.i + '"><span>' + esc(p.c.nome) + "</span><small>" + fmt(p.n) + " de " + fmt(p.c.total) +
-      (p.n === p.c.total ? " · completo" : "") + "</small></button></li>").join("");
-    const favs = [...favoritos].map((id) => porId.get(id)).filter(Boolean);
-    $("#favTitle").hidden = !favs.length;
-    $("#favList").innerHTML = favs.map((l) =>
-      '<li><button class="fav" data-id="' + esc(l.id) + '"><span>' + esc(l.nome) + "</span><small>" + esc(l.tipo) + "</small></button></li>").join("");
-  }
-  $("#view-progresso").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-k],[data-id]"); if (!b) return;
-    if (b.dataset.id) return abrir(porId.get(b.dataset.id), true);
-    const k = +b.dataset.k;
+  // ---------- guia: atalhos para o mapa ----------
+  $("#view-guia").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ir-cat],[data-ir-tab]"); if (!b) return;
+    if (b.dataset.irTab) return irPara(b.dataset.irTab);
+    const c = cats.find((x) => x.key === b.dataset.irCat);
+    if (!c) return;
     irPara("mapa");
-    aplicarFiltro({ g: -1, k }, false);
-    // vai até o próximo por encontrar, perto do último encontrado
-    const ultimo = porId.get(store.get("ultimoId", ""));
-    const ref = ultimo && ultimo.k === k ? ultimo : locais.find((l) => l.k === k);
-    const alvo = ref && (feito(ref) ? proximo(ref) : ref);
-    if (alvo) abrir(alvo, true);
+    escolherCategoria(c.i);
   });
 
   // ---------- mais: instalar, cópia do progresso ----------
@@ -622,17 +566,17 @@
   const instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   if (instalado) $("#installHint").textContent = "Já está instalado neste aparelho";
   $("#btnInstall").addEventListener("click", async () => {
-    if (instalado) return toast("O Vice Hub já está na sua tela inicial");
+    if (instalado) return toast("O Sunset 06 já está na sua tela inicial");
     if (promptInstalar) { promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar = null; return; }
     toast(ehIOS ? "No Safari: toque em Compartilhar e depois em “Adicionar à Tela de Início”"
                 : "No menu do navegador, toque em “Instalar app” ou “Adicionar à tela inicial”");
   });
   $("#btnBackup").addEventListener("click", () => {
-    const dados = { app: "vicehub", versao: VERSAO, data: new Date().toISOString(),
-      encontrados: [...encontrados], favoritos: [...favoritos], garagem: [...garagem] };
+    const dados = { app: "sunset06", versao: VERSAO, data: new Date().toISOString(),
+      encontrados: [...encontrados], garagem: [...garagem] };
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(dados)], { type: "application/json" }));
-    a.download = "vicehub-progresso-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.download = "sunset06-progresso-" + new Date().toISOString().slice(0, 10) + ".json";
     document.body.appendChild(a); a.click(); a.remove();
     toast("Cópia salva com " + fmt(encontrados.size) + " itens");
   });
@@ -641,13 +585,12 @@
     const f = e.target.files[0]; if (!f) return;
     try {
       const d = JSON.parse(await f.text());
-      if (d.app !== "vicehub" || !Array.isArray(d.encontrados)) throw 0;
+      if ((d.app !== "sunset06" && d.app !== "vicehub") || !Array.isArray(d.encontrados)) throw 0;
       d.encontrados.forEach((id) => encontrados.add(id));
-      (d.favoritos || []).forEach((id) => favoritos.add(id));
       (d.garagem || []).forEach((id) => garagem.add(id));
       salvar(); redesenhar();
       toast("Progresso restaurado: " + fmt(encontrados.size) + " itens");
-    } catch { toast("Esse arquivo não é uma cópia do Vice Hub"); }
+    } catch { toast("Esse arquivo não é uma cópia do Sunset 06"); }
     e.target.value = "";
   });
 

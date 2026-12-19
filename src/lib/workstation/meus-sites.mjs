@@ -4,8 +4,8 @@
 // REGRA: só entra o que é do Mau. Plataformas de terceiros (ex.: EquiScore) ficam de fora.
 // O widget "Vetor no ar" (iPhone) tem lista própria: ao acrescentar um site aqui, acrescentar lá também.
 
-export const VERSAO_SITES = 'Meus sites v1.1';
-export const CONFERIDO_EM = '18/12/2026';
+export const VERSAO_SITES = 'Meus sites v1.2';
+export const CONFERIDO_EM = '19/12/2026';
 
 const V = 'https://vetorsolutions.dev.br';
 const GH = 'https://vetor-solutions.github.io';
@@ -294,21 +294,12 @@ export const GRUPOS = [
     titulo: 'Jogos e projetos de fã',
     itens: [
       {
-        nome: 'GTA VI · guia de fã',
-        cliente: 'Projeto pessoal (mapa de Leonida, veículos, guias, elenco)',
+        nome: 'Sunset 06 · mapa de GTA VI',
+        cliente: 'Projeto pessoal (mapa com 9.305 locais, veículos e guia rápido; junta o antigo Vice Hub e o guia de fã)',
         estado: 'ok',
-        site: `${V}/gta6/`,
+        site: `${V}/sunset06/`,
         admin: '',
-        versao: 'v2.0',
-        pendente: [],
-      },
-      {
-        nome: 'Vice Hub · mapa de GTA VI',
-        cliente: 'Projeto pessoal (9.305 locais, veículos, progresso)',
-        estado: 'ok',
-        site: `${V}/vicehub/`,
-        admin: '',
-        versao: 'v0.4',
+        versao: 'v1.0',
         pendente: [],
       },
       {

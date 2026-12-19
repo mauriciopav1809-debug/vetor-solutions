@@ -1,4 +1,5 @@
-Vice Hub v0.4 — créditos e licenças (uso pessoal, sem fins comerciais)
+Sunset 06 v1.0 — créditos e licenças (site de fã, sem fins comerciais)
+(antes chamado Vice Hub; unido ao guia de fã da Vetor em 19/12/2026)
 
 Locais, categorias e traduções pt-BR:
   Open GTA 6 Map (fbritoferreira e colaboradores) — CC BY 4.0
@@ -14,7 +15,7 @@ Mapa (tiles, zoom 0 a 6):
 Leaflet 1.9.4 — BSD-2-Clause — https://leafletjs.com (vendor/leaflet/LICENSE)
 Inter e Bricolage Grotesque — SIL Open Font License 1.1
 
-Vice Hub é independente. Não é afiliado, patrocinado nem endossado pela
+Sunset 06 é independente. Não é afiliado, patrocinado nem endossado pela
 Rockstar Games ou pela Take-Two Interactive.
 
 Veículos (fotos, estatísticas 0-10, vagas, registro, como conseguir):
@@ -25,6 +26,6 @@ Veículos (fotos, estatísticas 0-10, vagas, registro, como conseguir):
 Itens a mais no mapa (ids gv-):
   GTAVIMap (jeanropke) — posições dos arquivos do jogo, via cópia pública suntoryl2/gtavimap-pwa.
 
-Mapa no zoom alto (a partir do zoom 6,5):
-  Tiles "detailed-v2" do GTA Town (maptiles.gtatown.com), redesenho da arte do gtadb.org (CC BY 4.0).
-  Carregados direto do servidor deles; sem rede, o app usa os tiles próprios do gtadb.
+Guia rápido: texto próprio, resumido de guias da comunidade (Player.one, GameLeap, PowerPyx, Gfinity, games.gg).
+O zoom alto usa os tiles do gtadb (o redesenho do GTA Town foi retirado: sem licença para tiles).
+Veículos: licença de dados do GTA Town (https://gtatown.com/licence/data): crédito "Data: GTA Town" com link em cada ficha.
